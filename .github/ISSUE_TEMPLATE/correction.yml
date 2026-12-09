@@ -1,0 +1,55 @@
+name: Correction
+description: Report a factual error, an overstated claim, unclear teaching or a broken link on a page.
+title: "Correction: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping to correct the wiki. GitHub Issues are public: please do not include patient-identifiable information or any other personal data.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The page's path or link, for example wiki/sources/src-bert-2018.md
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: The claim
+      description: Quote the sentence or passage on the page that you think is wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      description: Say what is wrong with it, and what it should say if you know.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence from the original source
+      description: Where the original source says otherwise (section, table, figure or page), with its DOI or arXiv number.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type of problem
+      options:
+        - Factual error
+        - Claim stronger than the source
+        - Unclear or wrong teaching
+        - Broken link or rendering
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: checked
+    attributes:
+      label: Source
+      options:
+        - label: I checked the original source.
+          required: false

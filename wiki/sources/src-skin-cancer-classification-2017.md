@@ -1,0 +1,130 @@
+---
+title: Dermatologist-level classification of skin cancer with deep neural networks
+type: source
+tags: [CNN, CV, medical-imaging, diagnostic-accuracy, skin-cancer, transfer-learning]
+created: 2026-11-26
+last_updated: 2026-11-26
+status: draft
+sources: [esteva2017skincancer]
+citation_key: esteva2017skincancer
+doi: "10.1038/nature21056"
+pmid: "28117445"
+year: 2017
+category: health-bio
+architecture_family: cnn
+paradigm: supervised
+key_innovation: "One CNN learns fine-grained skin disease classes and sums their probabilities into different task-specific classes using a clinician-built taxonomy."
+lineage: []
+task: image-classification
+venue: Nature
+---
+> **Status: `draft` (has not passed the checks).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it has not passed the wiki's AI checks. It may contain errors: check anything you rely on against the original source. No human expert has reviewed it. [About page status](../../README.md#page-status)
+
+
+# Dermatologist-level classification of skin cancer with deep neural networks (2017)
+
+## TL;DR
+
+Esteva and colleagues fine-tuned one image classifier to recognize fine-grained skin disease classes, then combined their scores to answer coarser diagnostic questions. On selected biopsy-proven images, its sensitivity–specificity curves compared favorably with the tested dermatologists' image-only decisions in three evaluations. The paper calls for further evaluation in clinical practice.
+
+## 🎓 For the newcomer
+
+- **Intuition** — Teach a model to tell apart several kinds of skin lesion. For a narrower question, such as whether a lesion is a melanoma or a benign nevus, add up the scores assigned to the relevant specific diagnoses.
+- **Prerequisites** — [convolution](../concepts/convolution.md), [fine-tuning](../concepts/fine-tuning.md), and [softmax](../concepts/softmax.md).
+- **Analogy (epidemiology)** — Think of a diagnosis coding hierarchy. If an observation has a probability assigned to each of several mutually exclusive subtypes, their probabilities can be added to estimate the probability of the corresponding broader category.
+- **Why it mattered** — The same trained model could be evaluated on photos and dermoscopic images for the reported lesion comparisons. The reader study made the comparison concrete by placing each dermatologist's decision point against the model's curve on the same images.
+
+## Background
+
+Visual inspection can lead to dermoscopy, biopsy and histopathology. Ordinary photographs vary in zoom, angle and lighting, and different diagnoses can look alike. The authors describe earlier computer-aided work based on smaller datasets, more standardized images, or separately designed segmentation and feature extraction. Their approach uses image pixels and disease labels with a single CNN for photographs and dermoscopic images (pp. 115–116).
+
+**Source coverage** — The owner-supplied journal PDF contains the Letter (pp. 115–118), Methods, Extended Data Figs. 1–4 and Tables 1–2, and the appended funding Corrigendum. The corrected acknowledgements appear in the Letter. The paper's DOI is 10.1038/nature21056 and the Corrigendum's DOI is 10.1038/nature22985. Physical PDF pages 1–12 were read through the annotation-safe route.
+
+## Method
+
+1. **Data and split** — The reported collection contains 129,450 images, including 3,374 dermoscopy images, and spans 2,032 diseases. Sources include 18 clinician-curated public repositories and Stanford clinical data. The Letter reports 127,463 training and validation images and 1,942 biopsy-labelled test images (p. 115). The Methods describe linking similar images using EXIF metadata, repository information and nearest-neighbour retrieval with CNN features, then keeping each graph component within one side of the train–validation split. Blurry and distant images were retained for training and excluded from validation and test sets. The authors report no lesion overlap between the test sets and training or validation data.
+2. **Taxonomy and partition** — Dermatologists merged individual disease labels by clinical and visual similarity. The first-level categories represent benign, malignant and non-neoplastic lesions. Starting at the top node, the algorithm defined a class from a candidate subtree when its image count was strictly below the threshold. Otherwise, it recursed into the children. The authors used maxClassSize = 1,000 and obtained 757 training classes (Methods and Extended Data Table 1, algorithm lines 13–19).
+3. **Training** — The Inception v3 CNN was pretrained on approximately 1.28 million ImageNet images in 1,000 object classes. The authors removed the final classifier, resized images to 299 × 299 pixels, and fine-tuned all layers with a global learning rate of 0.001 and a decay factor of 16 every 30 epochs. RMSProp used decay 0.9, momentum 0.9 and epsilon 0.1. For augmentation the authors report a factor of 720, rotation between 0° and 359°, cropping the largest upright inscribed rectangle, and vertical flipping with probability 0.5 (Methods).
+4. **Inference** — The CNN outputs a distribution over the training classes. For a taxonomy node $`u`$ with children $`C(u)`$, the paper writes $`P(u)=\sum_{v\in C(u)}P(v)`$. The probability of a coarser inference class is the sum of the probabilities of its descendant training nodes. General validation sums all training classes into inference classes. The binary tests start with images of a known lesion origin, epidermal or melanocytic, and use the corresponding descendants (Methods and Extended Data Fig. 1).
+5. **Evaluation** — The paper separates nine-fold general validation against dermatologist-assigned labels from testing on biopsy-proven images. In the direct comparison, each dermatologist decided whether to biopsy or treat the lesion or reassure the patient based on the image. Methods reports that a dermatologist outside the reader comparison, blinded to diagnosis, removed images of insufficient resolution from the randomly sampled images. For each task, sensitivity divides correct malignant predictions by the number of malignant images, and specificity divides correct benign predictions by the number of benign images. The CNN predicts malignancy when $`P \ge t`$. Sweeping $`t`$ from 0 to 1 yields the model curve. Each reader contributes one sensitivity–specificity point (pp. 116–118, Fig. 3 and Methods).
+
+## Results
+
+**Biopsy-proven image tests.** Sample sizes and class counts are from Methods, Sample selection. AUC and reader counts are the printed labels in Fig. 3a–b. The full-set panels show the CNN alone.
+
+| Task | Reader comparison images (malignant / benign) | Readers | CNN AUC, Fig. 3a | Full-set images (malignant / benign) | CNN AUC, Fig. 3b |
+|---|---:|---:|---:|---:|---:|
+| Keratinocyte carcinoma vs benign seborrheic keratosis, photographs | 135 (65 / 70) | 25 | 0.96 | 707 (450 / 257) | 0.96 |
+| Malignant melanoma vs benign nevi, photographs | 130 (33 / 97) | 22 | 0.94 | 225 (58 / 167) | 0.96 |
+| Malignant melanoma vs benign nevi, dermoscopy | 111 (71 / 40) | 21 | 0.91 | 1,010 (88 / 922) | 0.94 |
+
+The authors compare each reader's point with the model curve and report that most points fall below it (Fig. 3 and p. 118). These reader counts apply to the individual tasks. The caption marks one standard deviation around the mean reader point. Extended Data Fig. 4 asks readers to judge whether a lesion appears malignant or benign and keeps the CNN curves from Fig. 3. The authors attribute the lower AUC in the dermoscopy reader sample to differences in image difficulty. The photograph and dermoscopy samples comprised different images.
+
+**General disease validation.** Extended Data Table 2a–b reports fold mean ± standard deviation for the CNNs over $`n=9`$ folds. Dermatologists were tested on 180 sampled validation images for each task, with 60 per class in the three-way task and 20 per class in the nine-way task. The labels did not necessarily have biopsy confirmation. Overall accuracy here averages class accuracies (p. 116).
+
+| Classifier | Three-way accuracy | Nine-way accuracy |
+|---|---:|---:|
+| Dermatologist 1 | 65.6% | 53.3% |
+| Dermatologist 2 | 66.0% | 55.0% |
+| CNN trained directly on coarse classes | 69.4 ± 0.8% | 48.9 ± 1.9% |
+| CNN with the partitioning algorithm | 72.1 ± 0.9% | 55.4 ± 1.7% |
+
+**Source differences to retain** — The narrative gives 65.56% for the first dermatologist's three-way accuracy, while Extended Data Table 2a prints 65.6%. Page 118 says each comparison AUC is over 91% and the sample-to-full AUC changes are under 0.03. Fig. 3 prints 0.91 and 0.94 for the dermoscopy comparison and full test, respectively. The table above uses the panel labels at their displayed precision. The dataset total on p. 115 and its two reported split counts do not add up. Their reconciliation is unresolved in this draft.
+
+## Figures
+
+[figure-extract-deferred] Raster export is deferred. Descriptions use the printed captions and the identified panel or legend labels where specified. The underlying figures and Extended Data Tables 1–2 were checked on annotation-safe renders.
+
+Source for all figure references — Esteva et al. (2017), *Dermatologist-level classification of skin cancer with deep neural networks*, Nature 542, 115–118, doi:10.1038/nature21056.
+
+- **Fig. 1 (p. 116)** — The diagram follows a lesion image through Inception v3 and the 757 training classes to the broader inference classes. Its 92% and 8% in-figure labels illustrate a single classification.
+- **Fig. 2 (p. 116)** — Panel a illustrates part of the clinician-built taxonomy. Panel b shows benign and malignant examples for epidermal photographs, melanocytic photographs and melanocytic dermoscopy.
+- **Fig. 3 (p. 117)** — Panel a compares the CNN curve with individual reader points and their mean. Panel b shows CNN-only curves on the larger sets. The AUCs above come from the in-panel legends.
+- **Fig. 4 (p. 117)** — t-SNE projects the last hidden-layer representations of 932 biopsy-proven photographic test images into two dimensions. The legend groups the points by lesion origin and malignancy status. Insets show example lesions.
+- **Extended Data Fig. 1 (PDF p. 6)** — A mock taxonomy illustrates how the probabilities of descendant training nodes sum into a coarser inference node.
+- **Extended Data Fig. 2 (PDF p. 7)** — Nine-way confusion matrices compare the CNN and the two readers. The caption reports 684 randomly sampled validation images for the CNN and 180 for each reader. It highlights confusion between classes 7 and 8 and frequent assignment to the inflammatory class (6).
+- **Extended Data Fig. 3 (PDF p. 8)** — Nine examples illustrate input-gradient saliency. The Methods describe taking the L1 norm of the input loss gradient across RGB channels. These examples describe where the fitted classifier is sensitive to changes in pixels.
+- **Extended Data Fig. 4 (PDF p. 9)** — Panel a uses the alternative reader question about apparent malignancy. Panel b reprints the full-set plots from Fig. 3b.
+
+## Key innovation
+
+The taxonomy serves two purposes in one classifier. It lets training retain clinically and visually related fine-grained classes, and it provides a fixed way to combine their probabilities for selected coarser tasks. Within the reported general validation, the partitioned classifier scored higher than the CNN trained directly on the coarse classes.
+
+## Lineage
+
+- **Builds on** — The paper uses Inception v3 pretrained on ImageNet and adapts its weights to lesion images. It cites Szegedy et al., *Rethinking the Inception Architecture for Computer Vision* (ref. 9), for the backbone and Pan & Yang (ref. 28) for transfer learning. Its own method contribution is the disease taxonomy and partitioning procedure. These references document the backbone and training approach.
+- **Led to** — The authors propose testing the method in clinical settings and discuss applications on mobile devices. These are proposed uses in the source.
+
+## Connections
+
+- [uses fine-tuning](../concepts/fine-tuning.md) — The authors update the pretrained CNN across all layers on labelled lesion images.
+- [uses softmax](../concepts/softmax.md) — Fig. 1 labels the final softmax. Its fine-grained probabilities feed the taxonomy aggregation.
+- [related architecture](src-googlenet-2014.md) — This page covers the earlier GoogLeNet model. The lesion classifier uses Inception v3, cited separately as ref. 9.
+- [parallel clinical imaging study](src-diabetic-retinopathy-2016.md) — The retinal study evaluates decisions on fundus photographs against panel grades. The skin-lesion comparison in Fig. 3 uses biopsy-confirmed labels and image-only reader decisions.
+
+## Common confusions
+
+- **Training classes and inference classes** — The CNN estimates a distribution over 757 training classes. A diagnostic comparison selects and groups the relevant descendant classes.
+- **Curve and operating point** — AUC summarizes a threshold sweep. Each dermatologist contributes a single decision point for a given task. The scope of the comparison is the displayed images and reader question.
+- **General validation and biopsy-proven testing** — The first measures agreement with dermatologist-assigned disease labels. The second evaluates selected malignancy tasks against biopsy-confirmed labels.
+- **Reader results and clinical use** — Patient history, examination and the spectrum of cases encountered in practice are part of the clinical question the paper leaves open.
+
+## Glossary terms
+
+- **Dermoscopy** — Imaging of a skin lesion with a specialized instrument.
+- **Sensitivity / specificity** — The fraction of malignant / benign images correctly classified for a chosen decision rule.
+- **Disease partition** — A set of training classes formed by recursively grouping labels within the taxonomy according to available image counts.
+- **Saliency map** — Here, the RGB-channel L1 norm of the gradient of classification loss with respect to input pixels.
+
+## Quotes
+
+> “We restrict the comparisons to image-based classification.” — p. 115.
+>
+> “Further research is necessary to evaluate performance in a real-world, clinical setting” — p. 118.
+
+## Open Questions
+
+- How well do the image-based results generalize to the full spectrum of lesions seen in clinical practice?
+- How would the decision rule perform when integrated into a clinical pathway with access to the patient context that the reader test leaves out?
+- Can the published dataset total and split counts be reconciled from the original data documentation?
+

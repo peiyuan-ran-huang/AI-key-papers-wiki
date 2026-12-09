@@ -1,0 +1,212 @@
+---
+title: "Masked autoencoders are scalable vision learners (MAE)"
+type: source
+tags: [MAE, ViT, SSL, self-supervised, transformer, autoencoder, CV, pretraining]
+created: 2026-06-21
+last_updated: 2026-10-06
+status: cross-verified
+sources: [he2021mae]
+citation_key: he2021mae
+arxiv_id: "2111.06377"
+year: 2021
+category: vit-ssl
+architecture_family: transformer
+paradigm: self-supervised
+task: self-supervised representation learning
+key_innovation: "An asymmetric encoder-decoder masked autoencoder that masks a high ratio (~75%) of image patches and reconstructs the missing pixels — the encoder processes only the visible ~25% of patches (no mask tokens) — enabling efficient (3x+) self-supervised pre-training of large ViTs whose representations transfer better than supervised pre-training."
+lineage: [dosovitskiy2021vit, devlin2019bert]
+audit_scope: facts-and-teaching
+audited_on: 2026-06-22
+audited_by: paper-audit-v0.6.0
+cross_model_verified_by: codex(gpt-5.5)
+cross_model_verified_on: 2026-06-22
+---
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. It passed its last audit on 2026-06-22, under the wiki's earlier rule, which let a page pass with up to two major problems outstanding; minor problems and claims the checkers could not confirm may also remain. This page has an open re-check: it was edited, or had a problem recorded, after it passed, and until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
+
+
+# Masked Autoencoders Are Scalable Vision Learners (2021)
+
+## TL;DR
+MAE is a simple, scalable **self-supervised** method for vision: mask a large random fraction of an image's patches (≈75%) and train the model to reconstruct the missing **pixels**. Its key design is an **asymmetric encoder-decoder** — a large encoder (a [ViT](src-vit-2020.md)) that sees only the ~25% visible patches (no mask tokens), plus a lightweight decoder that reconstructs the full image from the encoded patches + mask tokens. Because the encoder runs on only a quarter of the patches, pre-training is **3× or more** faster and memory-lighter, so data-hungry ViT-Large/Huge can be trained on ImageNet-1K alone — a vanilla ViT-Huge reaches **87.8%** fine-tuning accuracy (the best among ImageNet-1K-only methods), and MAE transfer beats supervised pre-training on detection/segmentation.
+
+## 🎓 For the newcomer
+
+- **Intuition.** Borrow the trick that made [BERT](src-bert-2018.md) work in language — hide part of the input and train the model to fill it back in — and apply it to images. MAE hides ~75% of the image's patches and asks the network to paint back the missing pixels. To make this efficient, MAE's encoder *only looks at the visible patches* and never wastes compute on the blanks; a small, separate decoder does the actual filling-in (and is thrown away afterward — only the encoder is kept for downstream tasks). The surprise: hiding *most* of the image (not 15% as in BERT) is what makes the task hard enough to force real understanding, because images are so spatially redundant that filling small gaps would be trivial.
+- **Prerequisites.**
+  - [src-vit-2020](src-vit-2020.md) — the Vision Transformer; MAE's encoder *is* a ViT (patchify → linear-embed → Transformer blocks), just applied to a subset of patches.
+  - [src-bert-2018](src-bert-2018.md) — BERT's masked-language-modeling ("mask-and-predict", loss only on masked tokens) is the direct conceptual ancestor.
+  - [attention](../concepts/attention.md) — self-attention, the operation inside every Transformer block.
+  - *self-supervised learning* — learning useful representations from unlabeled data via a "pretext" task (here, reconstruction); the alternative to supervised pre-training on labels.
+  - *denoising autoencoder* — the classical family (corrupt the input, learn to restore it) that MAE is a modern, masking-based instance of.
+- **Analogy** *(illustration, not an identity)*.
+  - The masked-reconstruction pretext task is a form of **self-supervised imputation**: deliberately hold out part of the data and learn to predict it from what remains — much as an epidemiologist might learn the joint structure of a dataset by training a model to impute deliberately-masked covariate values from the observed ones. The learned "how variables relate" is the reusable representation. *(Analogy only: MAE reconstructs raw pixels with an MSE loss, not a principled imputation model.)*
+  - **Why 75% masking works** maps to **redundancy / collinearity**: images have heavy spatial redundancy (a missing patch is easily guessed from neighbours), just as highly-correlated covariates carry overlapping information. You must remove a *lot* of redundant signal before the prediction task becomes genuinely informative — which is why images tolerate a far higher masking ratio (75%) than the information-dense text BERT masks (15%). *(Analogy only.)*
+- **Why it mattered** *(post-publication impact, not a claim of the paper itself)*. MAE made BERT-style "masked" self-supervision finally work *well and cheaply* for vision (earlier masked-image attempts had lagged contrastive methods, notably on linear probing), and showed self-supervised pre-training can beat supervised pre-training on transfer. It became a cornerstone of modern vision self-supervised learning and scalable ViT pre-training, and the masked-image-modeling recipe spread to video, audio, and multimodal models.
+
+## Background
+In NLP, self-supervised pre-training (autoregressive GPT; masked-autoencoding BERT) solved the data-appetite of large models by "[removing] a portion of the data and [learning] to predict the removed content", scaling to 100B+ parameters. Masked autoencoding is a form of the classical **denoising autoencoder** (Vincent et al.) and is natural for vision too — yet progress on masked autoencoding in vision had lagged NLP. The paper asks *what makes masked autoencoding different between vision and language?* and gives three answers:
+1. **Architecture gap (now closed).** Convolutional networks dominated vision for a decade and don't naturally handle mask tokens / positional embeddings; the [Vision Transformer](src-vit-2020.md) removed this obstacle.
+2. **Information density differs.** Language is dense and semantic (predicting a few missing words needs real understanding); images are spatially redundant (a missing patch is recoverable from neighbours with little understanding). MAE's fix: mask a *very high* fraction so the task needs holistic, not local, understanding.
+3. **Decoder role differs.** A text decoder predicts semantically-rich words; a vision decoder reconstructs low-semantic pixels, so the decoder design matters more for the abstraction level of the learned features.
+
+## Method
+
+### Masking
+Following ViT, the image is split into regular non-overlapping patches. MAE samples a subset uniformly at random **without replacement** ("random sampling") and masks (removes) the rest at a high ratio (default **75%**). The uniform high-ratio sampling eliminates redundancy, prevents a center bias, and yields a sparse input enabling an efficient encoder.
+
+### Asymmetric encoder-decoder
+- **Encoder** — a ViT applied **only to the visible (unmasked) patches** (e.g. 25%): linear patch embedding + positional embeddings → Transformer blocks. **No mask tokens enter the encoder.** This lets a very large encoder be trained with a fraction of compute/memory.
+- **Decoder** — lightweight; its input is the *full* token set: the encoded visible patches **plus shared, learned `[mask]` tokens** (one vector marking each missing patch). Positional embeddings are added to **all** tokens (otherwise mask tokens have no location). A series of Transformer blocks reconstructs the image. The decoder is used **only during pre-training** and discarded afterward — so it can be much smaller than the encoder (default **8 blocks, width 512**, ≈9% FLOPs per token vs ViT-L's 24 blocks / 1024).
+- **Positional embeddings** are the fixed **sine-cosine** version (added to both encoder and decoder inputs).
+
+### Reconstruction target & loss
+The decoder's last layer is a linear projection to the number of pixel values in a patch; its output is reshaped into the reconstructed image. The loss is **mean squared error (MSE) in pixel space, computed only on masked patches** (as in BERT; computing it on all pixels is ~0.5% worse). A variant target — **per-patch normalized pixels** (subtract each patch's mean / divide by its std) — improves quality (fine-tune 85.4 / linear-probe 73.9 vs 84.9 / 73.5 for unnormalized).
+
+### Simple, sparse-op-free implementation
+Generate a token per patch (linear projection + positional embedding); randomly **shuffle** the token list and drop the last (masking-ratio)% → the encoder's visible subset; after encoding, append `[mask]` tokens and **unshuffle** to align all tokens with their targets; run the decoder. No specialized sparse operations are needed.
+
+### Efficiency
+Shifting mask tokens out of the encoder both **improves accuracy** (an encoder that sees mask tokens drops 14% in linear probing — a pre-train/deploy gap) and **cuts compute**: −3.3× FLOPs and a 2.8× wall-clock speedup (3.5–4.1× for a small decoder and/or a larger encoder). The encoder sees only 25% of patches per epoch (vs 200%+ for two-/multi-crop contrastive methods).
+
+### Evaluation protocols
+Pre-train self-supervised on **ImageNet-1K (IN1K)**, then evaluate by (i) end-to-end **fine-tuning**, (ii) **linear probing** (a linear classifier on frozen features, with an extra affine-free BatchNorm), or (iii) **partial fine-tuning** (tune only the last few blocks). Default ablation backbone: **ViT-L/16**; the compared models are ViT-B/16, ViT-L/16, and ViT-H/14 (the "/N" suffix is the patch size).
+
+## Results
+
+**Headline.** A vanilla ViT-Huge fine-tunes to **86.9%** (224 image size) and **87.8%** (448 size) on ImageNet-1K using only IN1K data — beating the previous IN1K-only best (87.1%). MAE pre-training lifts the ViT-L baseline from 82.5% (supervised from scratch, the authors' recipe) to **84.9%**.
+
+**Comparison with self-supervised methods (Table 3, IN1K fine-tuning accuracy %).** Best per column underlined in the paper.
+
+| method | pre-train data | ViT-B | ViT-L | ViT-H | ViT-H₄₄₈ |
+|---|---|---|---|---|---|
+| scratch, our impl. | — | 82.3 | 82.6 | 83.1 | — |
+| DINO | IN1K | 82.8 | — | — | — |
+| MoCo v3 | IN1K | 83.2 | 84.1 | — | — |
+| BEiT | IN1K+DALLE | 83.2 | 85.2 | — | — |
+| **MAE** | IN1K | **83.6** | **85.9** | **86.9** | **87.8** |
+
+**Key ablations (Table 1, ViT-L/16 on IN1K; fine-tune / linear-probe %; defaults in the paper marked gray).**
+- **Masking ratio (Fig 5):** 75% works well for *both* fine-tuning and linear probing (vs BERT's 15%) — it is the linear-probe optimum and within 0.1% of the fine-tune optimum (the fine-tune peak, 85.0%, is at 60%; 75% gives 84.9%); fine-tuning is robust over a 40–80% range. Linear probing rises steeply to ~73.5% at 75% (a ~20% gap from low ratios).
+- **Decoder depth (1a):** 8 blocks → 84.9 / 73.5; a deep decoder mainly helps linear probing; even a 1-block decoder fine-tunes strongly (84.8).
+- **Decoder width (1b):** 512-d → 84.9 / 73.5 (narrower than the encoder is fine).
+- **Mask token (1c):** encoder *without* mask tokens → 84.9 / 73.5 at 1× FLOPs; *with* mask tokens → 84.2 / 59.6 at 3.3× FLOPs (a large linear-probing drop).
+- **Reconstruction target (1d):** normalized pixels **85.4 / 73.9** > unnormalized 84.9 / 73.5; dVAE tokens (BEiT-style) 85.3 / 71.6 — tokenization gives no advantage over normalized pixels.
+- **Data augmentation (1e):** MAE works with crop-only, and even decently with *no* augmentation — unlike contrastive methods that depend heavily on augmentation (the paper notes random masking *mainly performs* the role of augmentation, so MAE needs little).
+- **Mask sampling (1f):** random sampling (84.9 / 73.5) beats block-wise (83.9 / 72.3 at 50%) and grid-wise (84.0 / 66.0).
+
+**Training schedule (Fig 7):** accuracy keeps improving up to 1600 epochs (no saturation), unlike MoCo v3 which saturates ~300 epochs for ViT-L.
+
+**Partial fine-tuning (Fig 9):** fine-tuning just **one** Transformer block jumps from 73.5% (linear probe) to **81.0%**; half a block (its MLP) → 79.1%. MAE features are *less linearly separable* but *stronger non-linear* features — they beat contrastive MoCo v3 once ≥1 block is tuned.
+
+**Transfer learning (better than supervised pre-training):**
+- **COCO detection/segmentation (Table 4, Mask R-CNN):** MAE ViT-L **53.3** APᵇᵒˣ vs supervised 49.3 (**+4.0**); ViT-B 50.3 vs 47.9 (+2.4). Mask AP follows.
+- **ADE20K semantic segmentation (Table 5, UperNet, mIoU):** MAE ViT-L **53.6** vs supervised 49.9 (**+3.7**).
+- **Classification transfer (Table 6):** strong scaling on iNaturalist (2017/2018/2019) and Places (205/365), surpassing previous bests (some obtained with billions of pre-training images).
+- **Linear probing (Table 12):** MAE ViT-L 75.8% — best among masking-based methods, but still below contrastive MoCo v3 (77.6%); this is why the paper argues fine-tuning/transfer, not linear probing, is the better quality metric.
+
+**Robustness (Table 13):** MAE-pretrained models are far more robust than their supervised counterparts (e.g. ViT-H on ImageNet-Adversarial 68.2% vs 33.1%).
+
+## Figures
+
+> **Figures (11 of 11 — all backfilled 2026-06-22 via the poppler `pdftoppm` 200-DPI page-rasterize + Pillow crop fallback).** MAE's figures include the defining architecture schematic, reconstruction examples (ImageNet and COCO), ablation plots (masking ratio, training schedule, mask sampling, partial fine-tuning, model scaling), and appendix grids of uncurated samples. The Docling sidecar fails end-to-end on this figure-dense arXiv PDF (the `docling_parse` backend chokes on such PDFs — the Docling-defeat pattern proven on [Stable Diffusion](src-stable-diffusion-2022.md) / [DDPM](src-ddpm-2020.md) / [MoCo](src-moco-2019.md)), so each figure-bearing page was rendered to a 1700×2200 PNG and each figure cropped to its tight content box (caption text excluded — it is rendered as markdown below). Every crop was **visually verified (Read)** against the full-page render before its description was written; `raw/` files are extractor ground-truth (never hand-edited); the manifest (`wiki/source-figures/src-mae-2021/manifest.json`) records each figure's page and pixel box. The result **tables (Tables 1–7) are not figures** — they are transcribed inline in **## Results** / **## Method** and are deliberately not re-extracted here.
+
+- **Figure 1 — the MAE architecture (the defining figure).** The pipeline: an input image is divided into patches, ~75% are **masked** (removed), and only the **visible** patches are fed to the (large) **encoder**; after encoding, **mask tokens** are re-introduced, and the full set is processed by a (small) **decoder** that **reconstructs the original image in pixels**. The vertical bars between encoder and decoder represent the latent token sequences (visible = colored; mask = grey/red); the "..." dots indicate the sequence continues. After pre-training the decoder is discarded and the encoder is applied to uncorrupted images for recognition.
+  *Figure omitted in the public edition; see Figure 1 in the [original paper](https://arxiv.org/abs/2111.06377).*
+  *Source: He et al. (2021), "Masked Autoencoders Are Scalable Vision Learners", Fig 1 (p.1).*
+
+- **Figure 2 — example reconstructions on ImageNet validation images.** Two rows of four triplets each: **masked input** (left; masking ratio 80% — only 39 of 196 patches visible), **MAE reconstruction** (middle), **ground-truth** (right). The reconstructions recover plausible structure and texture from very sparse visible patches. (No loss is computed on visible patches, so the model's output there is qualitatively worse; the paper intentionally does not overlay the output with the visible patches, to show the method's behaviour more fully.)
+  *Figure omitted in the public edition; see Figure 2 in the [original paper](https://arxiv.org/abs/2111.06377).*
+  *Source: He et al. (2021), "Masked Autoencoders Are Scalable Vision Learners", Fig 2 (p.2).*
+
+- **Figure 3 — example reconstructions on COCO validation images (ImageNet-trained MAE).** Two rows of four triplets. The same MAE model weights as Figure 2 (trained on ImageNet) are applied to COCO images. The two right-most examples show reconstructions that differ from the ground truth but are **semantically plausible** — demonstrating the model has learned generalizable visual concepts beyond ImageNet.
+  *Figure omitted in the public edition; see Figure 3 in the [original paper](https://arxiv.org/abs/2111.06377).*
+  *Source: He et al. (2021), "Masked Autoencoders Are Scalable Vision Learners", Fig 3 (p.2).*
+
+- **Figure 4 — reconstructions at higher masking ratios (75%/85%/95%).** Five rows of four columns: **original**, then reconstructions from an MAE pre-trained at 75% masking but **applied** at 75%, 85%, and 95% masking. Even at 95% masking (only ~10 of 196 patches visible), the model produces plausible — though different — reconstructions, showing it has learned holistic scene understanding rather than local texture extrapolation.
+  *Figure omitted in the public edition; see Figure 4 in the [original paper](https://arxiv.org/abs/2111.06377).*
+  *Source: He et al. (2021), "Masked Autoencoders Are Scalable Vision Learners", Fig 4 (p.3).*
+
+- **Figure 5 — masking ratio sweep.** Two stacked plots of ImageNet-1K validation accuracy (%) vs masking ratio (10–90%). **Top (fine-tuning)**: accuracy is relatively flat across 40–80% (84.5–85.0), peaking at 60% (85.0%) with the default 75% essentially tied (84.9%); even 90% masking (83.0%) stays above training from scratch (82.5%). **Bottom (linear probing)**: accuracy rises steadily with masking ratio to a peak at 75% (73.5%) — the paper notes a gap of up to ~20% over the lowest ratios (10% masking = 54.6%). The chosen 75% ratio is much higher than BERT's 15% or prior vision methods' 20–50%.
+  ![Figure 5 — masking ratio ablation](../figures/src-mae-2021/fig-05-page-4.png)
+  *Source: He et al. (2021), "Masked Autoencoders Are Scalable Vision Learners", Fig 5 (p.4). Image source: [arXiv:2111.06377](https://arxiv.org/abs/2111.06377). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The image was extracted from the paper's PDF by an automated tool (cropped to the figure) and was not otherwise edited.*
+
+- **Figure 6 — mask sampling strategies.** Three panels showing reconstruction outputs from MAEs trained with different masking strategies (2 example images each: ambulance, fox). **Left (random 75%)**: the default — sharp, plausible reconstructions. **Middle (block-wise 50%)**: removes large contiguous blocks; reconstructions are blurrier (harder task, higher training loss). **Right (grid-wise 75%)**: keeps one of every four patches in a regular grid; sharper reconstructions but lower representation quality (easier task). Random sampling achieves the best accuracy (Table 1f).
+  *Figure omitted in the public edition; see Figure 6 in the [original paper](https://arxiv.org/abs/2111.06377).*
+  *Source: He et al. (2021), "Masked Autoencoders Are Scalable Vision Learners", Fig 6 (p.6).*
+
+- **Figure 7 — training schedule length.** Two stacked plots of ImageNet-1K validation accuracy (%) vs pre-training epochs (100–1600, log-scale). **Top (fine-tuning)**: steady improvement from 82.3% (100 epochs) to 85.1% (1600 epochs). **Bottom (linear probing)**: steeper improvement from 57.3% to 75.1%; no saturation observed even at 1600 epochs. This is unlike contrastive methods (e.g., MoCo v3 saturates at 300 epochs for ViT-L), partly because the MAE encoder sees only 25% of patches per epoch vs 200%+ in contrastive two-crop training.
+  ![Figure 7 — training schedule ablation](../figures/src-mae-2021/fig-07-page-6.png)
+  *Source: He et al. (2021), "Masked Autoencoders Are Scalable Vision Learners", Fig 7 (p.6). Image source: [arXiv:2111.06377](https://arxiv.org/abs/2111.06377). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The image was extracted from the paper's PDF by an automated tool (cropped to the figure) and was not otherwise edited.*
+
+- **Figure 8 — MAE pre-training vs supervised pre-training across model sizes.** ImageNet-1K fine-tuning accuracy (%) vs model parameters (M) for four training regimes: **MAE IN1K** (blue solid — ViT-B/L/H), **supervised IN1K our impl.** (grey dashed), **supervised IN1K [16]** (grey circles), and **supervised JFT-300M [16]** (grey dotted). MAE shows **stronger scaling** — the gain over supervised-from-scratch widens with model size (ViT-B: ~1 point; ViT-H: ~4 points). MAE on IN1K alone follows a trajectory similar to supervised JFT-300M pre-training, demonstrating that self-supervised pre-training can substitute for a 300× larger labelled dataset.
+  ![Figure 8 — MAE vs supervised pre-training scaling](../figures/src-mae-2021/fig-08-page-7.png)
+  *Source: He et al. (2021), "Masked Autoencoders Are Scalable Vision Learners", Fig 8 (p.7). Image source: [arXiv:2111.06377](https://arxiv.org/abs/2111.06377). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The image was extracted from the paper's PDF by an automated tool (cropped to the figure) and was not otherwise edited.*
+
+- **Figure 9 — partial fine-tuning (MAE vs MoCo v3).** ImageNet-1K validation accuracy (%) vs number of fine-tuned Transformer blocks (0 = linear probing, 24 = full fine-tuning) for ViT-L. **MAE** (blue solid) starts lower at 0 blocks (73.5% vs MoCo v3's 77.6%) — its representations are less linearly separable — but **overtakes MoCo v3** (grey dashed) after tuning just 1 block (81.0% vs 79.9%) and stays consistently better throughout. The gap is 2.6% at 4 blocks. This shows MAE learns strong **non-linear** features that perform well when a non-linear head is tuned.
+  ![Figure 9 — partial fine-tuning MAE vs MoCo v3](../figures/src-mae-2021/fig-09-page-7.png)
+  *Source: He et al. (2021), "Masked Autoencoders Are Scalable Vision Learners", Fig 9 (p.7). Image source: [arXiv:2111.06377](https://arxiv.org/abs/2111.06377). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The image was extracted from the paper's PDF by an automated tool (cropped to the figure) and was not otherwise edited.*
+
+- **Figure 10 — uncurated random reconstruction samples (ImageNet validation).** A large grid of triplets (masked input | MAE reconstruction | ground-truth) at 75% masking, drawn randomly from ImageNet validation without curation. The diversity of objects, scenes, and textures demonstrates that MAE generalises across the dataset, not just on cherry-picked examples.
+  *Figure omitted in the public edition; see Figure 10 in the [original paper](https://arxiv.org/abs/2111.06377).*
+  *Source: He et al. (2021), "Masked Autoencoders Are Scalable Vision Learners", Fig 10 (p.13).*
+
+- **Figure 11 — uncurated random reconstruction samples (COCO validation).** Same format as Figure 10 but on COCO validation images, using the same ImageNet-trained MAE. The model reconstructs plausible scenes even for complex multi-object COCO images it was never trained on.
+  *Figure omitted in the public edition; see Figure 11 in the [original paper](https://arxiv.org/abs/2111.06377).*
+  *Source: He et al. (2021), "Masked Autoencoders Are Scalable Vision Learners", Fig 11 (p.14).*
+
+
+## Key innovation
+Two coupled designs make masked-image modeling both *effective* and *efficient*: (1) a **very high masking ratio (75%)** that turns reconstruction into a task demanding holistic understanding (defeating image redundancy); and (2) an **asymmetric encoder-decoder** where the heavy encoder processes only the visible patches (no mask tokens) and a lightweight, discard-after-pre-training decoder handles the full set. Together they let large ViTs be self-supervised on ImageNet-1K alone, faster than contrastive methods and with representations that transfer better than supervised pre-training.
+
+## Lineage
+- **Builds on**: [src-vit-2020](src-vit-2020.md) (builds-on) (the encoder is a ViT, applied to visible patches; MAE inherits patchify + Transformer-block design); [src-bert-2018](src-bert-2018.md) (builds-on) (masked autoencoding — mask a portion and predict it, loss only on masked tokens — explicitly "similar to BERT"). Also a modern, masking-based **denoising autoencoder** (Vincent et al., 2008/2010).
+- **Led to**: masked-image-modeling successors (SimMIM, MixMAE, VideoMAE, AudioMAE, multimodal MAE) — not yet in vault. Established (alongside BEiT) the generative/reconstructive branch of vision self-supervision as a peer to the contrastive branch.
+
+## Connections
+- [src-vit-2020](src-vit-2020.md) (builds-on) — MAE's encoder is a ViT; MAE is the self-supervised pre-training of a ViT that the original ViT paper only previewed (its preliminary masked-patch experiment).
+- [src-bert-2018](src-bert-2018.md) (builds-on) — the mask-and-predict pretext + loss-on-masked-only come from BERT.
+- [attention](../concepts/attention.md) — self-attention, inside both encoder and decoder Transformer blocks.
+- [src-simclr-2020](src-simclr-2020.md) (contrasts-with) — SimCLR is *contrastive* self-supervision (needs heavy augmentation + view pairs); MAE is *generative/reconstructive* (minimal augmentation, no negatives). The two SSL paradigms; MAE trades lower linear-probing for better fine-tuning/transfer.
+- [src-moco-2019](src-moco-2019.md) (contrasts-with) — the MoCo contrastive family; MAE benchmarks extensively against the later **MoCo v3** (which has higher linear-probing but loses on partial-fine-tuning/transfer).
+- iGPT (generative pixel prediction) and BEiT (predicts dVAE tokens, needs a pretrained tokenizer) are the closest masked/generative relatives — MAE is simpler (pixels, no tokenizer) and faster.
+
+## Common confusions
+- **MAE vs BERT.** Same mask-and-predict idea, but MAE masks **75%** (vs BERT's 15%) because images are far more redundant than text; MAE reconstructs **pixels** (low-semantic) whereas BERT predicts **words** (high-semantic); and MAE keeps mask tokens **out of the encoder**.
+- **MAE vs contrastive & related joint-embedding SSL (SimCLR / MoCo / BYOL / DINO).** MAE is generative/reconstructive — it reconstructs masked pixels rather than matching embeddings of two augmented views. Unlike the *contrastive* subset (SimCLR, MoCo) it uses no negative pairs, and unlike all of these joint-embedding methods it needs *minimal or no* data augmentation (they depend heavily on it). (The paper groups them as "contrastive **and related**" methods — BYOL and DINO are not strictly contrastive: they drop negative pairs and instead rely on a momentum teacher / self-distillation.) MAE has *lower linear-probing* but *higher fine-tuning / partial-FT / transfer* accuracy.
+- **MAE vs BEiT.** Both are masked-image modeling, but BEiT predicts discrete **dVAE tokens** (requiring a tokenizer pretrained on 250M images); MAE reconstructs **pixels** directly — simpler, ~3.5× faster, and at least as accurate.
+- **Linear probing ≠ representation quality.** MAE's features are *less linearly separable* (lower linear probe) yet *stronger non-linear* features (better fine-tuning, partial fine-tuning, and transfer). Don't rank MAE by linear probing alone.
+- **The "autoencoder" is asymmetric.** Unlike a classical (symmetric) autoencoder, MAE's encoder sees only the *partial* (visible) input and the decoder is deliberately small and discarded after pre-training.
+- **Mask-token placement is the efficiency trick.** Mask tokens go only in the lightweight **decoder**, never the encoder — this is what gives both the speedup and the accuracy gain.
+- **MAE vs iGPT.** iGPT autoregressively generates low-resolution pixels; MAE reconstructs masked patches (non-autoregressive) at full patch resolution.
+
+## Glossary terms
+- **Masked autoencoder (MAE)** — a denoising autoencoder that masks input patches and reconstructs them.
+- **Asymmetric encoder-decoder** — a large encoder on visible patches + a small decoder on the full token set; decoder discarded after pre-training.
+- **Masking ratio** — fraction of patches removed (default 75%).
+- **`[mask]` token** — a shared, learned vector inserted (in the decoder) to mark a missing patch's location.
+- **Reconstruction target** — the pixels (optionally per-patch normalized) the decoder predicts; MSE loss on masked patches only.
+- **Linear probing** — train a linear classifier on frozen pre-trained features.
+- **Partial fine-tuning** — fine-tune only the last few Transformer blocks (0 blocks = linear probing; all = full fine-tuning).
+- **Masked image modeling (MIM)** — the family of self-supervised methods that mask and predict image content (MAE, BEiT, SimMIM).
+- **Denoising autoencoder (DAE)** — classical autoencoder trained to restore a corrupted input.
+
+## Quotes
+- "Our MAE approach is simple: we mask random patches of the input image and reconstruct the missing pixels." (Abstract)
+- "we ﬁnd that masking a high proportion of the input image, e.g., 75%, yields a nontrivial and meaningful self-supervisory task." (Abstract)
+- "a vanilla ViT-Huge model achieves the best accuracy (87.8%) among methods that use only ImageNet-1K data." (Abstract)
+- "Simple algorithms that scale well are the core of deep learning." (§6 Discussion and Conclusion, p.8)
+
+## Open Questions
+- MAE beyond images: video, audio, and multimodal masked autoencoding (later VideoMAE, AudioMAE, multimodal MAE).
+- Why does linear probing lag contrastive while fine-tuning/transfer wins? The right metric for "representation quality" remains debated.
+- Health-research bridge: MAE-style self-supervised pre-training on large *unlabeled* medical-imaging corpora (radiology, pathology, retinal) — could it reduce the labeled-data burden that limits clinical CV, the same way it freed ImageNet-1K-only ViT training? (The owner's AI-method → health-application translation goal.)
+
+## Wiki Log
+
+<details>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+
+- 2026-06-22 [figures + re-audit] Backfilled all 11 figures (Figs 1–9 main-body + appendix Figs 10–11) into `## Figures` via the poppler `pdftoppm` 200-DPI rasterize + Pillow crop Docling-defeat fallback; added `figures_manifest`. A dedicated extraction subagent produced the crops + draft descriptions; the orchestrator **independently re-viewed all 11** and corrected 3 slips at commit A (Fig 5 fine-tune peak is 85.0 at 60%, not 75%/84.9; Fig 2 four triplets per row; Fig 3 re-cropped — its lower triplet row had been clipped). Because this is a non-cosmetic edit to an `ai-verified` page (CLAUDE.md §6 editor-requeue duty), a full re-audit followed: **Gate 1** (7 theme-rounds) passed (0 Critical, 0 Major, 2 Minor — plus **1 Major surfaced & fixed**: the Results "75% optimal for *both*" over-claim → the paper's "works well for both" with the precise 60%/75% peak noted; also removed a now-stale figure-backfill TODO from Open Questions and aligned the Fig 5 linear-probe gap to the paper's "~20%"; the `[mask]`-vs-paper-`[M]` notation left as a teaching-clarity choice). **Gate 2** cross-model (codex / GPT-5, `gpt-5.5`) PASS (19/19 verified, 0 mismatch, 0 EXTRACTION-SUSPECT). **Gate 3** teaching/coherence/lineage passed (1 non-actionable Minor — the Fig 9 "2.6% gap" is the paper's own verbatim text value). Stays `ai-verified`; `audited_on` + `cross_model_verified_on` refreshed to 2026-06-22. Reports: `_meta/audit-reports/2026-06-22-0650-src-mae-2021-reaudit.md` (audit-id `c5ad1eff`) + `_meta/audit-reports/2026-06-22-0651-src-mae-2021-gate3-reaudit.md` (gate3-id `d8fc289b`).
+
+</details>
+

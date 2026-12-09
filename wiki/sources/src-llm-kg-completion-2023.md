@@ -1,0 +1,130 @@
+---
+title: "Exploring large language models for knowledge graph completion"
+type: source
+tags: [NLP, LLM, knowledge-graphs, instruction-tuning]
+created: 2026-11-25
+last_updated: 2026-11-25
+status: draft
+sources: [yao2025kgcompletion]
+citation_key: yao2025kgcompletion
+arxiv_id: "2308.13916"
+url: "https://arxiv.org/abs/2308.13916v5"
+year: 2025
+category: nlp
+architecture_family: transformer
+paradigm: supervised
+task: knowledge-graph-completion
+key_innovation: "KG-LLM turns graph-completion tasks into factual question-and-answer pairs for instruction-tuning language models."
+lineage: []
+---
+> **Status: `draft` (has not passed the checks).** AI models wrote this page, and it has not passed the wiki's AI checks. It may contain errors: check anything you rely on against the original source. No human expert has reviewed it. [About page status](../../README.md#page-status)
+
+
+# Exploring large language models for knowledge graph completion (2025)
+
+## TL;DR
+
+KG-LLM converts knowledge graph triples into questions and expected text responses, then instruction-tunes language models on examples from the graph. The reported gains depend on the task and evaluation set. On the 100-example entity-prediction subset, GPT-4 has the highest reported Hits@1 (Sections III–IV, Tables II–V).
+
+**Source version.** Liang Yao, Jiazhen Peng, Chengsheng Mao and Yuan Luo. The admitted source is the five-page [arXiv v5 manuscript](https://arxiv.org/abs/2308.13916v5), stamped 13 February 2025. The arXiv record reports acceptance at ICASSP 2025. The results below are from the v5 PDF. Page locators count PDF pages from the first page.
+
+## 🎓 For the newcomer
+
+- **Intuition** — A knowledge graph stores facts as links between named things. Turn a missing or questionable link into a short question the model can answer in words. Teaching the model with worked examples helps it give answers in the expected form (Section III, Fig. 1).
+- **Prerequisites** — [Prompting](../concepts/prompting.md) turns the graph task into a question. [Instruction tuning](../concepts/instruction-tuning.md) adapts a pretrained model with example questions and responses.
+- **Analogy** — In an epidemiology data dictionary, a concept might have a recorded link to a clinical coding category. Asking a model to suggest a missing category is analogous to predicting a missing entity. Checking whether a proposed concept–category link belongs in the dictionary is analogous to triple classification. The suggested link still calls for checking against the authoritative dictionary.
+- **Why it mattered** — The study tested whether the same question-and-answer setup could handle several graph-completion tasks and showed how much the answer depends on the dataset, the target being predicted and the evaluation rule (Sections III–IV).
+
+## Background
+
+A knowledge graph is a multi-relational graph whose entities are nodes and whose relations are edges. The paper writes an edge as a triple $`(h, r, t)`$, with head entity $`h`$, relation $`r`$ and tail entity $`t`$. Knowledge graph completion asks about the plausibility of triples missing from the graph (Section I, p. 1).
+
+The paper describes conventional embedding models as relying largely on the graph's observed structure. It places KG-LLM alongside approaches that use textual entity descriptions, including KG-BERT [13], and earlier sequence-to-sequence formulations KGT5 [30] and KG-S2S [31] (Sections I–II, pp. 1–2).
+
+## Method
+
+**Three prompt tasks (Section III.A, Fig. 1).**
+
+| Task | Information given | Requested output |
+| --- | --- | --- |
+| Triple classification | A complete $`(h, r, t)`$ | A text response indicating whether the triple is correct |
+| Relation prediction | $`h`$ and $`t`$ plus relation options | The relation, with the paper's example output phrased as a completed fact |
+| Entity (link) prediction | One entity and $`r`$ | A response completing the missing head or tail |
+
+The paper illustrates the tasks with the triple $`(\text{Steve Jobs}, \text{founded}, \text{Apple Inc.})`$. In entity prediction the prompt changes according to which end of the triple is missing (Section III.A, p. 2).
+
+**Adaptation (Section III.B, p. 2).** The authors form prompt–response pairs using training triples and use P-tuning v2 for ChatGLM-6B and LoRA for LLaMA versions 1 and 2. KG-ChatGLM-6B and KG-LLaMA denote the tuned models. For the neighbor-conditioned entity-prediction setup, the prompts for both training and testing include $`K = 5`$ neighboring entities sampled for the given entity, excluding the target entity.
+
+## Results
+
+**Benchmarks (Table I, p. 2).** Printed counts for the full datasets follow. The authors randomly selected 100 test examples each from FB13 and YAGO3-10 because access to GPT-4 was limited. They report the subsets as FB13-100 and YAGO3-10-100 (Section IV.A).
+
+| Dataset | Entities | Relations | Train | Dev | Test |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| WN11 | 38,696 | 11 | 112,581 | 2,609 | 10,544 |
+| FB13 | 75,043 | 13 | 316,232 | 5,908 | 23,733 |
+| WN18RR | 40,943 | 11 | 86,835 | 3,034 | 3,134 |
+| YAGO3-10 | 123,182 | 37 | 1,079,040 | 5,000 | 5,000 |
+
+**Triple classification (Tables II–III, p. 3 and Section IV.B, pp. 3–4).** In Table II the paper scores the generated responses with affirmative and negative word rules. On WN11 and FB13 the reported accuracies for KG-LLaMA2-13B are 96.6% and 90.7%, with an average of 93.7%. KG-BERT(a) has 93.5%, 90.4% and 91.9% respectively. On the manually scored FB13-100 subset, Table III reports 0.94 for both GPT-4 and KG-LLaMA-13B, 0.93 for KG-LLaMA-7B and 0.90 for ChatGPT.
+
+**Entity prediction (Table IV, p. 3 and Section IV.B, p. 4).** The paper averages head and tail predictions for Hits@1 and treats an LLM response as correct if it contains the label words. The table reports the following selected rows. A dash denotes a score left unreported in the source table.
+
+| Model | WN18RR | YAGO3-10 | YAGO3-10-100 |
+| --- | ---: | ---: | ---: |
+| KGLM | 0.3050 | – | – |
+| KG-LLaMA2-13B | 0.2682 | 0.0949 | 0.16 |
+| KG-LLaMA2-13B + 5 Neighbors | 0.3151 | 0.1330 | 0.22 |
+| ChatGPT | – | – | 0.22 |
+| GPT-4 | – | – | 0.24 |
+
+**Relation prediction (Table V, p. 3).** KG-LLaMA-7B reaches 0.7028 Hits@1 on full YAGO3-10 and 0.71 on YAGO3-10-100. KG-BERT(b) has 0.6816 on the full set. On the subset, KGT5 has 0.60, GPT-4 has 0.56 and ChatGPT has 0.39. GPT-4 and ChatGPT are reported for the subset.
+
+Table VI gives two illustrative inputs and their outputs (p. 4). Some untuned models hedge or give unrelated text. The tuned variants shown often yield shorter responses closer to the benchmark label. The examples illustrate output behavior under those prompts.
+
+## Figures
+
+[figure-extract-deferred] The raster is deferred. The description uses the printed caption, in-figure labels and Section III.A.
+
+- **Fig. 1 (p. 3)** traces one input triple through the labels “Triple Classification,” “Relation Prediction,” and “Entity Prediction.” The labels show how the task determines the question format and expected output.
+
+Source: Yao et al. (2025), *Exploring Large Language Models for Knowledge Graph Completion*, Fig. 1, arXiv v5.
+
+## Key innovation
+
+The paper applies one instruction-tuning approach to three kinds of graph-completion question. It supplies names or descriptions as text and demonstrates adding graph context by placing sampled neighbor names directly in the entity-prediction prompt (Section III, Fig. 1).
+
+## Lineage
+
+**Builds on.** The authors say “Our study is inspired by these works” about the three studies in references [32]–[34] (Section II.B, p. 2), namely LambdaKG, *Large language models for knowledge graph construction and reasoning*, and KICGPT. This is a collective attribution. Section II.A discusses KGT5 and KG-S2S as earlier sequence-to-sequence formulations. Section III.B uses LLaMA and ChatGLM as backbones. Section IV.A reports using the same entity and relation descriptions as KG-BERT [13].
+
+**Led to.** Section II.B identifies the follow-on work by Liu et al. [35], which incorporated structural information from embeddings during instruction tuning and focused on link prediction.
+
+## Connections
+
+- [instruction-tuning](../concepts/instruction-tuning.md) (applies) — adapts a pretrained model with task-formatted prompt–response pairs.
+- [src-llama-2023](src-llama-2023.md) (uses) — uses LLaMA-family backbones in the KG-LLaMA models.
+- [prompting](../concepts/prompting.md) (applies) — expresses each missing-triple task as a textual instruction.
+
+## Common confusions
+
+- **Relation vs. entity prediction.** Relation prediction supplies both entities and requests the edge type. Entity prediction supplies the edge type and one entity and requests the missing endpoint (Section III.A).
+- **Prompt format vs. tuning.** Prompt formatting defines the input and target text. Instruction tuning adapts the pretrained model on graph examples. The paper also runs its prompts through ChatGPT and GPT-4 as comparisons (Sections III–IV.A).
+- **Full benchmark vs. subset.** FB13-100 and YAGO3-10-100 are sampled evaluation sets. Their scores apply to the sampled examples and scoring procedures. Table II prints percentage accuracy, while Table III prints accuracy as a proportion (Section IV, Tables II–III).
+
+## Glossary terms
+
+- **Triple** — a head entity, relation and tail entity, written $`(h, r, t)`$ (Section I).
+- **Knowledge graph completion** — evaluating possible missing graph triples, including predicting their missing relation or entity (Sections I, III.A).
+- **Hits@1** — a top-answer correctness measure. For link prediction the paper averages across head and tail predictions and scores LLM text by whether it contains the label words (Section IV.B).
+
+## Quotes
+
+- “we treat entities, relations, and triples as textual sequences” (Section I, p. 1).
+- “K = 5 neighboring entities (excluding the target entity)” (Section III.B, p. 2).
+
+## Open Questions
+
+- The authors propose first selecting the top $`n`$ candidate entities with a structural method such as TransE and then ranking them with an LLM (Section V, p. 4). How much does this improve over the neighbor-conditioned model on the same splits?
+- Wiki question prompted by Section IV.B. How often would an answer containing the label words change classification under a scorer that checked the full meaning of the response?
+

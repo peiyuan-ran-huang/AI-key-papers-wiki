@@ -1,0 +1,335 @@
+---
+title: "Denoising diffusion probabilistic models (DDPM)"
+type: source
+tags: [diffusion, generative, score-matching, ELBO, Markov-chain, image-generation, CIFAR10, LSUN]
+created: 2026-06-17
+last_updated: 2026-12-09
+status: cross-verified
+audit_scope: facts-and-teaching
+audited_on: 2026-11-01
+audited_by: paper-audit-v0.21.5
+cross_model_verified_by: codex(gpt-6.1-sol)
+cross_model_verified_on: 2026-11-01
+sources: [ho2020ddpm]
+citation_key: ho2020ddpm
+arxiv_id: "2006.11239"
+year: 2020
+category: generative
+architecture_family: diffusion
+paradigm: generative
+key_innovation: "Demonstrates that diffusion probabilistic models can generate high-quality images by training the reverse (denoising) Markov chain with a simplified noise-prediction objective (L_simple) — what the paper calls a weighted variational bound, whose underlying Eq. 12 form it shows is equivalent to denoising score matching over multiple noise scales with Langevin-dynamics sampling — reaching state-of-the-art FID 3.17 on unconditional CIFAR10 with non-adversarial likelihood-based training."
+lineage: []
+task: image-generation
+venue: "NeurIPS 2020 (also arXiv:2006.11239)"
+params_millions: 35.7
+---
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it was edited, or had a problem recorded, after it passed, and until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
+
+
+# Denoising diffusion probabilistic models (2020)
+
+## TL;DR
+DDPM shows that a **diffusion model** — a latent-variable generative model built from two Markov chains — can produce image samples competitive with, and sometimes better than, GANs. A **fixed forward (diffusion) process** gradually corrupts a real image $`x_0`$ into near-pure Gaussian noise $`x_T`$ over $`T`$ steps by adding a little Gaussian noise at each step; a **learned reverse process** $`p_\theta(x_{t-1}\mid x_t)`$ is trained to undo one noising step at a time, so that running it from $`x_T\sim\mathcal{N}(0,I)`$ back to $`x_0`$ synthesizes a new image. The central practical finding: you need not predict the reverse step's mean directly — reparameterizing the network to **predict the noise $`\epsilon`$ that was added** turns training into a plain mean-squared-error denoising objective ($`L_{\text{simple}}`$, Eq. 14), which the authors call a *weighted* variational bound. The exact equivalence they prove is stated one step earlier, for the **weighted** Eq. 12 form of that objective: optimizing it is **equivalent to variational inference for a Langevin-like sampler**, which is what connects diffusion to **denoising score matching with annealed Langevin dynamics** (Eq. 14 is then described as *analogous* to NCSN's loss weighting). With $`T=1000`$ and a fixed linear noise schedule, an unconditional model reaches an **Inception score of 9.46** and a then state-of-the-art **FID of 3.17** on CIFAR10, plus high-quality $`256\times256`$ LSUN and CelebA-HQ samples.
+
+## 🎓 For the newcomer
+
+- **Intuition** — Imagine slowly dissolving a photo into TV static by stirring in a tiny bit of noise, over and over, until nothing of the original remains. That is the **forward process**, and crucially it is *fixed* — there is nothing to learn in it. Now train a neural network to run the film **backwards**: given a slightly-noisier image, predict the slightly-cleaner one a single step back. If the network can reliably take one small step toward "less noise," then starting from pure static and applying it $`T=1000`$ times produces a brand-new, clean image. The clever simplification that makes it train well: instead of asking the network "what did the cleaner image look like?", ask it "**what noise is mixed into this image?**", meaning *all* the static that separates the current noisy image from the original, not just the last step's worth: because the forward process has a closed form, a noisy image at any level is a shrunken copy of the clean image plus one scaled draw of noise, mixed in one shot (the jump described in the analogy below). The two questions are algebraically linked (from the noisy image and the predicted noise the paper computes the mean of the slightly-cleaner step back, its Eq. 11), but predicting the *noise* turns the training loss into a simple "guess the noise vector" mean-squared error.
+
+- **Prerequisites** — [the variational bound / ELBO](src-vae-2013.md) (DDPM is a latent-variable model trained on a variational bound on negative log-likelihood, exactly like a VAE — but with a *fixed, non-learned* encoder); [U-Net](src-u-net-2015.md) (the denoiser network is a U-Net); the Gaussian distribution and the **reparameterization trick** (writing a noisy sample as a deterministic function of clean data plus scaled noise); and **Markov chains**. Also helpful: **denoising score matching** (Vincent 2011; Song & Ermon's NCSN, 2019), **Langevin dynamics**, and the original diffusion-model paper (**Sohl-Dickstein et al. 2015**, "Deep Unsupervised Learning using Nonequilibrium Thermodynamics") that DDPM refines into a working image generator. *(Several prerequisite names above are not yet vault pages.)*
+
+- **Analogy (epidemiology / biostatistics — illustration, not an identity)** — The forward process is a **known, incremental measurement-error model**: at each step it adds independent Gaussian noise of a tiny, pre-specified variance $`\beta_t`$, much as a measurement-error model adds known-variance error to a true value — and the learned reverse model is a **denoising / deconvolution estimator** trained to invert that corruption one increment at a time. A sharper analogy for the paper's **closed-form marginal** (Eq. 4): because every step adds *independent* Gaussian noise, the cumulative corruption after $`t`$ steps is itself Gaussian, with mean $`\sqrt{\bar\alpha_t}\,x_0`$ and variance $`1-\bar\alpha_t`$ — the same "variances of independent additions accumulate" logic behind the variance of a sum of independent measurements. That is exactly why you can jump *directly* to any noise level $`t`$ in one shot (sample $`x_t`$ from $`x_0`$ without simulating all the intermediate steps), which is what makes training cheap. *(Both are intuition aids: the diffusion objective is a variational bound, not a measurement-error likelihood, and the "denoiser" is a learned neural net, not a closed-form estimator.)*
+
+- **Why it mattered** — DDPM is the paper that **made diffusion models actually work**. Sohl-Dickstein et al. (2015) had *defined* them, but — in the paper's own hedged words — "to the best of our knowledge, there has been no demonstration that they are capable of generating high quality samples." DDPM's recipe — $`\epsilon`$-prediction objective + linear noise schedule + U-Net backbone — matched GANs on CIFAR10 and, on $`256\times256`$ LSUN, reached what the abstract calls "sample quality similar to ProgressiveGAN" (Table 3 still has StyleGAN ahead of it on all three LSUN categories, and StyleGAN2 ahead on the two categories StyleGAN2 reports — Church and Cat; its Bedroom entry is blank), with **non-adversarial, likelihood-based** training (no discriminator; the paper never discusses mode collapse).
+
+## Background
+
+By 2020, deep generative models of every kind — GANs, autoregressive models, normalizing flows, and VAEs — had produced striking image and audio samples, and energy-based modeling and score matching had advanced to images comparable to GANs. **Diffusion probabilistic models** were introduced by Sohl-Dickstein et al. [53] (2015), inspired by considerations from **nonequilibrium thermodynamics**: a parameterized Markov chain trained by variational inference to *reverse* a diffusion process that gradually adds noise to the data until signal is destroyed. They are "straightforward to define and efficient to train, but to the best of our knowledge, there has been no demonstration that they are capable of generating high quality samples."
+
+DDPM's contributions are three: (1) it **shows that diffusion models can generate high-quality samples**, sometimes better than published results on other generative model types; (2) it reveals that a particular ($`\epsilon`$-prediction) parameterization makes diffusion training **equivalent to denoising score matching over multiple noise levels** (as in Song & Ermon's NCSN [55]) with **annealed Langevin dynamics** for sampling — the authors "consider this equivalence to be one of our primary contributions"; and (3) it observes that diffusion models have an inductive bias for **excellent lossy compression** and that their sampling is a kind of **progressive decoding** generalizing autoregressive decoding. The paper is candid about one limitation up front: *"our models do not have competitive log likelihoods compared to other likelihood-based models"* — though the same sentence immediately qualifies that, *"(our models do, however, have log likelihoods better than the large estimates annealed importance sampling has been reported to produce for energy based models and score matching [11, 55])"*, a clause this page omitted until 2026-08-27 — and the majority of their lossless codelengths are spent describing imperceptible image detail (§4.3).
+
+## Method
+
+**Setup.** A diffusion model is a latent-variable model $`p_\theta(x_0):=\int p_\theta(x_{0:T})\,dx_{1:T}`$, where $`x_1,\dots,x_T`$ are latents of the **same dimensionality** as the data $`x_0\sim q(x_0)`$.
+
+**Reverse process (Eq. 1).** The joint $`p_\theta(x_{0:T})`$ — the *reverse process* — is a Markov chain of learned Gaussian transitions starting at $`p(x_T)=\mathcal{N}(x_T;0,I)`$:
+
+```math
+p_\theta(x_{0:T}) := p(x_T)\prod_{t=1}^{T} p_\theta(x_{t-1}\mid x_t),\qquad p_\theta(x_{t-1}\mid x_t) := \mathcal{N}\big(x_{t-1};\,\mu_\theta(x_t,t),\,\Sigma_\theta(x_t,t)\big)
+```
+
+**Forward process (Eq. 2).** What distinguishes diffusion models is that the approximate posterior $`q(x_{1:T}\mid x_0)`$ — the *forward* or *diffusion* process — is **fixed** (not learned) to a Markov chain that gradually adds Gaussian noise according to a variance schedule $`\beta_1,\dots,\beta_T`$:
+
+```math
+q(x_{1:T}\mid x_0):=\prod_{t=1}^{T} q(x_t\mid x_{t-1}),\qquad q(x_t\mid x_{t-1}):=\mathcal{N}\big(x_t;\,\sqrt{1-\beta_t}\,x_{t-1},\,\beta_t I\big)
+```
+
+**Closed-form marginal (Eq. 4).** A key property: the forward process admits sampling $`x_t`$ at an **arbitrary timestep in closed form**. Using the notation $`\alpha_t:=1-\beta_t`$ and $`\bar\alpha_t:=\prod_{s=1}^{t}\alpha_s`$,
+
+```math
+q(x_t\mid x_0)=\mathcal{N}\big(x_t;\,\sqrt{\bar\alpha_t}\,x_0,\,(1-\bar\alpha_t)I\big),
+```
+
+so $`x_t(x_0,\epsilon)=\sqrt{\bar\alpha_t}\,x_0+\sqrt{1-\bar\alpha_t}\,\epsilon`$ for $`\epsilon\sim\mathcal{N}(0,I)`$.
+
+**Variational bound (Eq. 3) and its reduced-variance form (Eq. 5).** Training optimizes the usual variational bound on negative log likelihood, $`\mathbb{E}[-\log p_\theta(x_0)]\le \mathbb{E}_q\big[-\log\frac{p_\theta(x_{0:T})}{q(x_{1:T}\mid x_0)}\big]=:L`$. Rewriting $`L`$ for variance reduction (Appendix A) gives a sum of KL divergences against the **tractable forward-process posteriors**:
+
+```math
+\mathbb{E}_q\Big[\underbrace{D_{\mathrm{KL}}\!\big(q(x_T\mid x_0)\,\|\,p(x_T)\big)}_{L_T} + \sum_{t>1}\underbrace{D_{\mathrm{KL}}\!\big(q(x_{t-1}\mid x_t,x_0)\,\|\,p_\theta(x_{t-1}\mid x_t)\big)}_{L_{t-1}} \underbrace{{}-\log p_\theta(x_0\mid x_1)}_{L_0}\Big]
+```
+
+The forward-process posterior is itself Gaussian (Eqs. 6–7):
+
+```math
+q(x_{t-1}\mid x_t,x_0)=\mathcal{N}\big(x_{t-1};\,\tilde\mu_t(x_t,x_0),\,\tilde\beta_t I\big),
+```
+
+```math
+\tilde\mu_t(x_t,x_0):=\frac{\sqrt{\bar\alpha_{t-1}}\,\beta_t}{1-\bar\alpha_t}\,x_0+\frac{\sqrt{\alpha_t}\,(1-\bar\alpha_{t-1})}{1-\bar\alpha_t}\,x_t,\qquad \tilde\beta_t:=\frac{1-\bar\alpha_{t-1}}{1-\bar\alpha_t}\,\beta_t
+```
+
+Because **all the KL divergences** in this bound compare Gaussians, they can be evaluated in closed form (Rao-Blackwellized) instead of by high-variance Monte Carlo. (The paper's scope is exactly that — "all KL divergences in Eq. (5)". The third term $`L_0=-\log p_\theta(x_0\mid x_1)`$ is *not* a KL, and §3.3 gives it its own discrete decoder.)
+
+**$`L_T`$ (§3.1).** The $`\beta_t`$ are **fixed as constants** (not learned by reparameterization), so $`q`$ has no learnable parameters and $`L_T`$ is a constant during training — ignored.
+
+**Reverse-process variances (§3.2).** Set $`\Sigma_\theta(x_t,t)=\sigma_t^2 I`$ to **untrained, time-dependent constants**. Experimentally, both $`\sigma_t^2=\beta_t`$ and $`\sigma_t^2=\tilde\beta_t=\frac{1-\bar\alpha_{t-1}}{1-\bar\alpha_t}\beta_t`$ had similar results (the two extremes — optimal for $`x_0\sim\mathcal{N}(0,I)`$ and for $`x_0`$ set deterministically to one point, respectively).
+
+**$`\epsilon`$-prediction parameterization (Eqs. 8–12).** With $`p_\theta(x_{t-1}\mid x_t)=\mathcal{N}(x_{t-1};\mu_\theta(x_t,t),\sigma_t^2 I)`$, the term $`L_{t-1}`$ reduces to $`\mathbb{E}_q\big[\frac{1}{2\sigma_t^2}\|\tilde\mu_t(x_t,x_0)-\mu_\theta(x_t,t)\|^2\big]+C`$ (Eq. 8). The most direct choice is to make $`\mu_\theta`$ predict $`\tilde\mu_t`$. But reparameterizing $`x_t`$ via Eq. 4 and simplifying (Eqs. 9–10) shows $`\mu_\theta`$ must predict $`\frac{1}{\sqrt{\alpha_t}}\big(x_t-\frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\epsilon\big)`$. Since $`x_t`$ is an input to the network, this motivates predicting the **noise** $`\epsilon`$ instead, via a function approximator $`\epsilon_\theta`$ (Eq. 11):
+
+```math
+\mu_\theta(x_t,t)=\frac{1}{\sqrt{\alpha_t}}\Big(x_t-\frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\,\epsilon_\theta(x_t,t)\Big)
+```
+
+Sampling $`x_{t-1}\sim p_\theta(x_{t-1}\mid x_t)`$ then computes $`x_{t-1}=\frac{1}{\sqrt{\alpha_t}}\big(x_t-\frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\epsilon_\theta(x_t,t)\big)+\sigma_t z`$, $`z\sim\mathcal{N}(0,I)`$ — a procedure that "**resembles Langevin dynamics with $`\epsilon_\theta`$ as a learned gradient of the data density**." Under this parameterization, $`L_{t-1}`$ becomes (Eq. 12)
+
+```math
+\mathbb{E}_{x_0,\epsilon}\Big[\frac{\beta_t^2}{2\sigma_t^2\,\alpha_t\,(1-\bar\alpha_t)}\,\big\|\epsilon-\epsilon_\theta\big(\sqrt{\bar\alpha_t}\,x_0+\sqrt{1-\bar\alpha_t}\,\epsilon,\,t\big)\big\|^2\Big],
+```
+
+which **resembles denoising score matching over multiple noise scales** indexed by $`t`$. (There is also the option of predicting $`x_0`$ directly, but the authors "found this to lead to worse sample quality early in our experiments.")
+
+**Training and sampling (Algorithms 1 & 2).** Training repeatedly draws $`x_0\sim q(x_0)`$, a uniform timestep $`t\sim\mathrm{Uniform}(\{1,\dots,T\})`$, and noise $`\epsilon\sim\mathcal{N}(0,I)`$, then takes a gradient step on $`\nabla_\theta\,\|\epsilon-\epsilon_\theta(\sqrt{\bar\alpha_t}x_0+\sqrt{1-\bar\alpha_t}\epsilon,\,t)\|^2`$. Sampling starts at $`x_T\sim\mathcal{N}(0,I)`$ and applies the reverse step above for $`t=T,\dots,1`$ (with $`z=0`$ at $`t=1`$), returning $`x_0`$. (Algorithm 2 writes the noise coefficient as $`\frac{1-\alpha_t}{\sqrt{1-\bar\alpha_t}}`$, identical to the $`\frac{\beta_t}{\sqrt{1-\bar\alpha_t}}`$ of Eq. 11 since $`\beta_t=1-\alpha_t`$.)
+
+**Data scaling, decoder, and $`L_0`$ (§3.3, Eq. 13).** Image data — integers in $`\{0,1,\dots,255\}`$ scaled linearly to $`[-1,1]`$ — is given a final **independent discrete decoder** $`p_\theta(x_0\mid x_1)`$ derived from the Gaussian $`\mathcal{N}(x_0;\mu_\theta(x_1,1),\sigma_1^2 I)`$, integrating the Gaussian density over each pixel's $`\pm\frac{1}{255}`$ bin (with $`\pm\infty`$ edges). This makes the variational bound a **lossless codelength of discrete data** without adding noise to the data or incorporating the Jacobian of the scaling operation into the log-likelihood. At the end of sampling, $`\mu_\theta(x_1,1)`$ is displayed noiselessly.
+
+**Simplified training objective (§3.4, Eq. 14).** Although the full variational bound is differentiable, the authors found it beneficial to sample quality (and simpler to implement) to train on
+
+```math
+L_{\text{simple}}(\theta):=\mathbb{E}_{t,x_0,\epsilon}\Big[\big\|\epsilon-\epsilon_\theta\big(\sqrt{\bar\alpha_t}\,x_0+\sqrt{1-\bar\alpha_t}\,\epsilon,\,t\big)\big\|^2\Big],
+```
+
+with $`t`$ uniform between $`1`$ and $`T`$. The paper splits this by $`t`$: the **$`t>1`$** cases are Eq. 12 with the **weighting discarded**, while the **$`t=1`$** case corresponds to $`L_0`$ with the Eq. 13 discrete decoder approximated by a Gaussian density times the bin width. Because Eq. 14 discards Eq. 12's weighting, the paper calls it a ***weighted*** variational bound. The diffusion setup makes $`L_{\text{simple}}`$ **down-weight the small-$`t`$ terms** (tiny-noise denoising), letting the network focus on the harder large-$`t`$ denoising tasks — which the experiments show improves sample quality. ($`L_T`$ does not appear because the $`\beta_t`$ are fixed.)
+
+**Experimental configuration (§4).** $`T=1000`$ for all experiments. The forward variances are constants **increasing linearly from $`\beta_1=10^{-4}`$ to $`\beta_T=0.02`$** — chosen "small relative to data scaled to [−1, 1], ensuring that reverse and forward processes have approximately the same functional form while keeping the signal-to-noise ratio at $`x_T`$ as small as possible" ($`L_T=D_{\mathrm{KL}}(q(x_T\mid x_0)\,\|\,\mathcal{N}(0,I))\approx 10^{-5}`$ bits per dimension). The same condition justifies the Gaussian reverse transitions of Eq. 1: "both processes have the same functional form when $`\beta_t`$ are small" (§2, citing [53]). The reverse process $`\epsilon_\theta`$ is a **U-Net backbone** (similar to an unmasked PixelCNN++, built on a Wide ResNet) with **group normalization**; parameters are shared across time, fed to the network via the **Transformer sinusoidal position embedding**, and **self-attention** is used at the $`16\times16`$ feature-map resolution (Appendix B). The CIFAR10 model has **35.7M parameters**; the LSUN/CelebA-HQ models have **114M** (a larger LSUN-Bedroom variant ≈**256M**). Optimizer: Adam, learning rate $`2\times10^{-4}`$ ($`2\times10^{-5}`$ for $`256\times256`$); EMA on weights with decay $`0.9999`$; dropout $`0.1`$ on CIFAR10.
+
+## Results
+
+**Sample quality (§4.1, Table 1).** On unconditional CIFAR10, DDPM with $`L_{\text{simple}}`$ achieves **Inception score 9.46 ± 0.11** and a then state-of-the-art **FID of 3.17** (computed against the training set, standard practice; against the test set it is **5.24**) — better than most models in the literature, *including class-conditional ones*. NLL is measured in bits/dim; "Ours" rows give an upper bound (the variational bound) with the train value in parentheses.
+
+**Table 1 — CIFAR10 results (NLL in bits/dim; IS and FID, lower FID is better). Bold as in the paper.**
+
+| Model | IS | FID | NLL Test (Train) |
+|---|---|---|---|
+| *Conditional* | | | |
+| EBM [11] | 8.30 | 37.9 | |
+| JEM [17] | 8.76 | 38.4 | |
+| BigGAN [3] | 9.22 | 14.73 | |
+| StyleGAN2 + ADA (v1) [29] | **10.06** | **2.67** | |
+| *Unconditional* | | | |
+| Diffusion (original) [53] | | | ≤ 5.40 |
+| Gated PixelCNN [59] | 4.60 | 65.93 | 3.03 (2.90) |
+| Sparse Transformer [7] | | | **2.80** |
+| PixelIQN [43] | 5.29 | 49.46 | |
+| EBM [11] | 6.78 | 38.2 | |
+| NCSNv2 [56] | | 31.75 | |
+| NCSN [55] | 8.87 ± 0.12 | 25.32 | |
+| SNGAN [39] | 8.22 ± 0.05 | 21.7 | |
+| SNGAN-DDLS [4] | 9.09 ± 0.10 | 15.42 | |
+| StyleGAN2 + ADA (v1) [29] | **9.74** ± 0.05 | 3.26 | |
+| Ours ($`L`$, fixed isotropic $`\Sigma`$) | 7.67 ± 0.13 | 13.51 | ≤ 3.70 (3.69) |
+| **Ours ($`L_{\text{simple}}`$)** | 9.46 ± 0.11 | **3.17** | ≤ 3.75 (3.72) |
+
+**Parameterization / objective ablation (§4.2, Table 2).** Predicting $`\tilde\mu`$ works well *only* when trained on the true variational bound, not on unweighted MSE; **learning** the reverse variances (a parameterized diagonal $`\Sigma_\theta`$) gave **unstable training** and poorer samples than fixed variances; and predicting $`\epsilon`$ performs about as well as predicting $`\tilde\mu`$ when trained on the variational bound **with fixed variances**, but **much better** with the simplified objective — the paper's own scoping, which matters because on the *learned diagonal* $`\Sigma`$ row of the same table $`\tilde\mu`$ scores 7.28±0.10 / 23.69 while $`\epsilon`$ is blank. Blank entries were unstable to train (out-of-range scores).
+
+**Table 2 — Unconditional CIFAR10 reverse-process parameterization and objective ablation.**
+
+| Objective | IS | FID |
+|---|---|---|
+| *$`\tilde\mu`$ prediction (baseline)* | | |
+| $`L`$, learned diagonal $`\Sigma`$ | 7.28 ± 0.10 | 23.69 |
+| $`L`$, fixed isotropic $`\Sigma`$ | 8.06 ± 0.09 | 13.22 |
+| $`\lVert\tilde\mu-\tilde\mu_\theta\rVert^2`$ | — | — |
+| *$`\epsilon`$ prediction (ours)* | | |
+| $`L`$, learned diagonal $`\Sigma`$ | — | — |
+| $`L`$, fixed isotropic $`\Sigma`$ | 7.67 ± 0.13 | 13.51 |
+| $`\lVert\epsilon-\epsilon_\theta\rVert^2`$ ($`L_{\text{simple}}`$) | **9.46 ± 0.11** | **3.17** |
+
+**Progressive coding (§4.3).** The train–test NLL gap is **at most 0.03 bits/dim** (no overfitting). Treating $`L_1+\dots+L_T`$ as rate and $`L_0`$ as distortion, the best-sample model has a **rate of 1.78 bits/dim and a distortion of 1.97 bits/dim**, i.e. a root-mean-squared error of **0.95 on a 0–255 scale** — **more than half** the lossless codelength describes imperceptible distortions. The lossless codelengths beat the large estimates reported for energy-based models / score matching via annealed importance sampling, but are **not competitive** with other likelihood-based models. A progressive lossy-compression scheme (Algorithms 3–4) and a progressive-generation view (large-scale features appear first, details last) accompany this — though the authors stress the compression scheme is **only a proof of concept**, depending on minimal random coding that is "not tractable for high dimensional data," and so is "not yet" a practical compression system. The rate–distortion detail is in **Table 4** (e.g. at reverse-process time $`1000`$: rate $`1.77581`$ bits/dim, distortion RMSE $`0.95136`$; the rate collapses to near-zero while distortion rises monotonically as fewer steps are received).
+
+**Connection to autoregressive decoding (§4.3, Eq. 16).** Rewriting the bound as $`L=D_{\mathrm{KL}}(q(x_T)\|p(x_T))+\mathbb{E}_q[\sum_{t\ge1}D_{\mathrm{KL}}(q(x_{t-1}\mid x_t)\|p_\theta(x_{t-1}\mid x_t))]+H(x_0)`$ and choosing a masking forward process recovers an autoregressive model — so Gaussian diffusion is "a kind of autoregressive model with a generalized bit ordering" not expressible by reordering coordinates, and its length need not equal the data dimension ($`T=1000\ll 32\times32\times3`$).
+
+**LSUN $`256\times256`$ (Table 3).** Sample quality similar to ProgressiveGAN. Scores marked $`^\ast`$ are reported by StyleGAN2 as baselines; others by their respective authors.
+
+**Table 3 — FID scores for LSUN $`256\times256`$ datasets.**
+
+| Model | LSUN Bedroom | LSUN Church | LSUN Cat |
+|---|---|---|---|
+| ProgressiveGAN [27] | 8.34 | 6.42 | 37.52 |
+| StyleGAN [28] | **2.65** | 4.21$`^\ast`$ | 8.53$`^\ast`$ |
+| StyleGAN2 [30] | – | **3.86** | **6.93** |
+| Ours ($`L_{\text{simple}}`$) | 6.36 | 7.89 | 19.75 |
+| Ours ($`L_{\text{simple}}`$, large) | 4.90 | – | – |
+
+**Interpolation (§4.4).** Encoding two images to a shared timestep $`t`$ with $`q`$, linearly interpolating the latents, and decoding with the reverse process yields smooth, plausible interpolations of pose, skin tone, hairstyle, expression, and background — **but not eyewear**, the paper's own stated exception; larger $`t`$ gives coarser, more varied interpolations (novel samples at $`t=1000`$).
+
+## Figures
+
+> **Figures (Figure 2 embedded 2026-06-17; Figures 1 and 3–19 backfilled 2026-06-20 — all 19 now embedded).** Figure 2 (the directed graphical model) was first extracted via the Docling sidecar from a single-page subset. The other 18 figures — mostly full-page generated-sample grids — defeated Docling (the default `docling_parse` backend throws a native `std::bad_alloc` on this PDF's document-wide recursive-dictionary structure, and the `pypdfium2` backend times out, >460s, on the image-dense pages). They were captured instead with the **poppler `pdftoppm` 200-DPI page-rasterize + Pillow crop** fallback — the same Docling-defeat path proven on [Stable Diffusion](src-stable-diffusion-2022.md): each source page is rendered to a 1700×2200 PNG and each figure cropped to its tight content box. Every crop was **visually verified (Read)** against the full-page render before its description was written; `raw/` files are extractor ground-truth (never hand-edited); the manifest (`wiki/source-figures/src-ddpm-2020/manifest.json`) records each figure's page and pixel box. **Glyph note (corrected 2026-08-28):** this is a property of the *extraction path used at ingest*, not of the document. Re-measured with poppler `pdftotext -layout`, the PDF text layer **carries both**: Table 3's caption yields `×` as byte `0xD7` (present, merely not UTF-8), and the hat extracts as `^` (e.g. Fig 6's caption as "x^0"). The abstract's own "256x256" is a literal ASCII `x` **in the paper**. Captions below give the canonical printed form, verified against the visual render.
+
+- **Figure 1 — headline samples.** Generated samples on CelebA-HQ $`256\times256`$ (left: a $`2\times2`$ block of high-fidelity faces) and unconditional CIFAR10 (right: a dense grid of $`32\times32`$ samples). The paper's opening qualitative result — diffusion samples competitive with GANs.
+  *Figure omitted in the public edition; see Figure 1 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 1 (p.1).*
+
+- **Figure 2 — the directed graphical model.** The chain $`x_T\to\cdots\to x_t\to x_{t-1}\to\cdots\to x_0`$ with the learned reverse transition $`p_\theta(x_{t-1}\mid x_t)`$ (solid straight arrow, generative direction) and the fixed forward transition $`q(x_t\mid x_{t-1})`$ (dashed curved arrow, noising direction); the thumbnails below the chain (under $`x_T`$, $`x_{t-1}`$ and $`x_0`$; $`x_t`$ carries none) show the denoising trajectory from noise to a clean face. The single most important schematic — the structure underlying all of **Method**.
+  *Figure omitted in the public edition; see Figure 2 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 2 (p.2).*
+
+- **Figure 3 — LSUN Church samples (FID 7.89).** Two rows of generated church / cathedral exteriors. Some samples carry faint residual stock-photo watermark text (at least one is clearly visible in the source render). *Reading, not a source claim:* the natural explanation is that the model reproduces watermarks present in the LSUN training images, but the paper neither notes the watermarks nor accounts for them.
+  *Figure omitted in the public edition; see Figure 3 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 3 (p.6).*
+
+- **Figure 4 — LSUN Bedroom samples (FID 4.90, large model).** Two rows of generated bedroom interiors from the larger LSUN-Bedroom model — at FID 4.90, DDPM's lowest LSUN $`256\times256`$ FID in the paper (Table 3). The paper never sets this beside its CIFAR10 figure, and Appendix B records that the two were computed with different reference implementations — OpenAI/TTUR for CIFAR10, the StyleGAN2 repository for LSUN — so they do not form a ranking.
+  *Figure omitted in the public edition; see Figure 4 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 4 (p.6).*
+
+- **Figure 5 — rate–distortion vs. time.** Three plots for unconditional CIFAR10 (test set): (left) **distortion** (RMSE on a $`[0,255]`$ scale) falls steadily as the number of reverse-process steps $`T-t`$ increases; (middle) **rate** (bits/dim) stays near zero until a sharp rise in the final steps; (right) the **distortion–rate curve** drops steeply in the low-rate region — most bits buy imperceptible detail. The data behind Table 4.
+  *Figure omitted in the public edition; see Figure 5 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 5 (p.7).*
+
+- **Figure 6 — progressive generation.** Four rows, each showing the predicted $`\hat{x}_0`$ over the course of the reverse process (left = early/noisy, right = final), evolving from a blur into a sharp CIFAR10 image. Large-scale features (object, color) appear first; fine details emerge last.
+  *Figure omitted in the public edition; see Figure 6 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 6 (p.7).*
+
+- **Figure 7 — shared-latent samples.** When several runs are conditioned on the **same latent** $`x_t`$, the resulting CelebA-HQ $`256\times256`$ samples share high-level attributes. Appendix D qualifies this: split right after the prior draw at $`x_T`$ ($`t=1000`$), "the samples differ significantly"; split "after more steps", they share "gender, hair color, eyewear, saturation, pose and facial expression". Within each labelled group the bottom-right quadrant is the conditioning $`x_t`$; the other quadrants are independent draws from $`p_\theta(x_0\mid x_t)`$, sharing fewer features the larger $`t`$ is.
+  *Figure omitted in the public edition; see Figure 7 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 7 (p.7).*
+
+- **Figure 8 — interpolation (500 timesteps).** Left: a schematic contrasting **pixel-space** interpolation (off the image manifold) with **denoised latent-space** interpolation (encode each image to its own latent at the same timestep, $`x_t`$ and $`x'_t`$, interpolate the two, then decode). Right: rows of CelebA-HQ interpolations with columns labelled Source, Rec., $`\lambda=0.1\ldots0.9`$, Rec., Source — smoothly morphing pose, skin tone, hairstyle, and background.
+  *Figure omitted in the public edition; see Figure 8 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 8 (p.8).*
+
+- **Figure 9 — coarse-to-fine interpolations.** A grid whose columns are the interpolation coefficient (Source, Rec., $`\lambda=0.1\ldots0.9`$, Rec., Source) and whose rows are the **number of diffusion steps applied before latent mixing** (1000 steps at top down to 0 steps at bottom). More steps → coarser, more-varied interpolations; 0 steps is plain pixel-space mixing (ghosted blends).
+  *Figure omitted in the public edition; see Figure 9 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 9 (p.16).*
+
+- **Figure 10 — progressive sampling quality over time.** Two plots for unconditional CIFAR10: (left) **Inception Score** rises and (right) **FID** falls as the reverse process proceeds ($`T-t`$ on the x-axis) — sample quality improves sharply over the middle of the reverse process. **Not monotonically**, though: the FID panel *rises* over the first ~100 steps before turning over. The paper's caption claims only "progressive sampling quality over time". The quantitative companion to Figure 6's qualitative view, and like it, plotted on the $`\hat{x}_0`$ prediction.
+  *Figure omitted in the public edition; see Figure 10 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 10 (p.16).*
+
+- **Figure 11 — CelebA-HQ generated samples.** A full-page grid of uncurated CelebA-HQ $`256\times256`$ samples.
+  *Figure omitted in the public edition; see Figure 11 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 11 (p.17).*
+
+- **Figure 12 — CelebA-HQ nearest neighbours.** Two panels — (a) **pixel-space** and (b) **Inception-feature-space** nearest neighbours, computed on a $`100\times100`$ crop around the faces. The leftmost column of each row is a generated sample; the remaining columns are its nearest training-set images — evidence the model generalizes rather than memorizes.
+  *Figure omitted in the public edition; see Figure 12 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 12 (p.18).*
+
+- **Figure 13 — CIFAR10 generated samples.** A full-page dense grid of unconditional CIFAR10 samples.
+  *Figure omitted in the public edition; see Figure 13 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 13 (p.19).*
+
+- **Figure 14 — CIFAR10 progressive generation (extended).** A large grid where each row is a full reverse-process trajectory, progressing left to right to the final sample. As in Figure 6 — of which this is the paper's own "extended samples" version — what is plotted is the **$`\hat{x}_0`$ prediction** at each step, not $`x_t`$ itself; the leftmost columns therefore *look* like noise because the prediction is near-worthless at large $`t`$, not because they are the Gaussian noise the chain starts from.
+  *Figure omitted in the public edition; see Figure 14 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 14 (p.20).*
+
+- **Figure 15 — CIFAR10 nearest neighbours.** Two panels — (a) pixel-space and (b) Inception-feature-space nearest neighbours; leftmost column generated, remaining columns the closest training images (the CIFAR10 counterpart to Figure 12).
+  *Figure omitted in the public edition; see Figure 15 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 15 (p.21).*
+
+- **Figure 16 — LSUN Church generated samples (FID 7.89).** A full-page grid of generated church / cathedral exteriors (a few again show faint residual watermark artifacts).
+  *Figure omitted in the public edition; see Figure 16 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 16 (p.22).*
+
+- **Figure 17 — LSUN Bedroom generated samples (large model, FID 4.90).** A full-page grid of bedroom interiors from the larger model.
+  *Figure omitted in the public edition; see Figure 17 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 17 (p.23).*
+
+- **Figure 18 — LSUN Bedroom generated samples (small model, FID 6.36).** The same scene category from the smaller model, at FID 6.36 against the larger model's 4.90 (Table 3). The paper does not attribute the gap, and its own appendix supplies a confound running the other way: the two differ in filter count (114M vs ≈256M parameters) **and** in training length, and it is the *smaller* model that trained more than twice as long (2.4M vs 1.15M steps).
+  *Figure omitted in the public edition; see Figure 18 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 18 (p.24).*
+
+- **Figure 19 — LSUN Cat generated samples (FID 19.75).** A full-page grid of generated cats. Its FID is the highest of the three LSUN categories the paper reports for this model. *Reading, not a source claim:* many samples are visibly malformed, which is consistent with that FID — but the paper's caption asserts only the category and the score, and never ranks the categories by difficulty.
+  *Figure omitted in the public edition; see Figure 19 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 19 (p.25).*
+
+
+## Key innovation
+
+Take the diffusion-model framework of Sohl-Dickstein et al. (2015) — a *fixed* forward Markov chain that gradually Gaussian-noises the data, and a *learned* reverse Markov chain that denoises it — and make it generate high-quality images through three coupled design choices: (1) **fix** the forward variance schedule and the reverse variances $`\sigma_t^2`$ (nothing to learn there), so all modeling capacity goes into the reverse mean; (2) reparameterize the reverse mean as **$`\epsilon`$-prediction** — train a U-Net to predict the noise $`\epsilon`$ mixed into $`x_t`$ (the single Eq. 4 draw that separates $`x_t`$ from $`x_0`$, not just one step's increment) rather than the denoised image or the posterior mean; and (3) train on the **simplified objective $`L_{\text{simple}}`$**, an unweighted $`\|\epsilon-\epsilon_\theta\|^2`$ that the paper calls a *weighted* variational bound, down-weighting easy low-noise steps. The paper's theoretical contribution is showing that the $`\epsilon`$-prediction objective in its **weighted Eq. 12 form** is **equivalent to variational inference for a Langevin-like sampler, and so to denoising score matching over multiple noise scales with annealed Langevin-dynamics sampling**, unifying the variational-inference (likelihood) and score-matching views of diffusion. The empirical payoff: GAN-competitive FID with **non-adversarial** training.
+
+## Lineage
+
+**Builds on** — the framework comes from Sohl-Dickstein et al. 2015 ("Deep Unsupervised Learning using Nonequilibrium Thermodynamics", ref [53]), which defined diffusion probabilistic models and the reduced-variance bound (Eq. 5 / Appendix A); DDPM refines it into a working image generator. The paper credits that same bound to [53] in Appendix A — "This material is from Sohl-Dickstein et al. [53]; we include it here only for completeness" — and not to the VAE. It **shares** the latent-variable / variational framing with [Kingma & Welling 2013](src-vae-2013.md) (ref [33]), which the paper cites as a *contrast* ("While diffusion models might resemble flows … and VAEs [33, 47, 37], diffusion models are designed so that $`q`$ has no parameters", §5) and, in §2, for a $`\beta_t`$-learning reparameterization ("The forward process variances $`\beta_t`$ can be learned by reparameterization [33] or held constant as hyperparameters") that §3.1 **explicitly declines** without re-citing [33] ("We ignore the fact that the forward process variances $`\beta_t`$ are learnable by reparameterization and instead fix them to constants"). The reverse-process network is a [U-Net](src-u-net-2015.md) (Ronneberger et al. 2015, ref [48]), taken off the shelf and described at one remove — "our neural network architecture follows the backbone of PixelCNN++ [52], which is a U-Net [48] based on a Wide ResNet [72]" — with **Transformer** sinusoidal position embeddings (Vaswani et al. 2017, ref [60]) for time conditioning. The $`\epsilon`$-prediction / score-matching equivalence connects it to Song & Ermon's **NCSN** (denoising score matching + annealed Langevin, refs [55, 56]) and Vincent 2011 (ref [61]). **No `lineage:` key is emitted for [53]** (`lineage: []`). The paper names it in "This paper presents progress in diffusion probabilistic models [53]" (§1) and "Diffusion models [53] are latent variable models of the form…" (§2), and it gives the variational bound it trains on as [53]'s: "This material is from Sohl-Dickstein et al. [53]; we include it here only for completeness" (Appendix A). The vault's 2026-11-01 re-audit read [53]'s model form and bound as constituents of the paper's own model, and the owner ruled on 2026-11-01 that a cited work supplying such constituents, which the paper then modifies and extends, is not recorded as an upstream key; `sohldickstein2015diffusion` was withdrawn on that ruling (`_meta/decisions/0024` § Applied case, 2026-11-01). The historical relationship described above is unchanged. `kingma2013vae` and `ronneberger2015unet` were **withdrawn 2026-08-25**. Ref [33] occurs three times in the body and each is an excluded class — a thirteen-member collective bundle (§1), a technique the paper cites in §2 and declines in §3.1, and a Related-Work contrast in which refs [47] and [37] stand in identical role and receive no key (§5). Ref [48] occurs twice: "we use a U-Net backbone similar to an unmasked PixelCNN++ [52, 48]" (§4), and an appendix clause whose derivation object is PixelCNN++ rather than this paper. Both are the *merely uses* class of `_meta/decisions/0019` — the same ruling under which [src-stable-diffusion-2022](src-stable-diffusion-2022.md), whose denoiser is likewise a U-Net, shed these two keys on 2026-08-19.
+
+**Led to** — *(post-publication context, not from the paper)* DDPM is the foundation of the modern diffusion era: improved-DDPM and classifier(-free) guidance, **latent diffusion / Stable Diffusion** (Rombach et al. 2022), DALL·E 2, Imagen, and **diffusion transformers (DiT)** (Peebles & Xie 2023).
+
+## Connections
+
+- [src-vae-2013](src-vae-2013.md) — DDPM is a latent-variable model trained on a **variational bound on negative log-likelihood** (Eq. 3), the same ELBO machinery as the VAE; the crucial difference is that the diffusion "encoder" $`q`$ is **fixed**, not learned, and the top latent $`x_T`$ carries near-zero mutual information with the data.
+- [src-u-net-2015](src-u-net-2015.md) — the reverse-process denoiser $`\epsilon_\theta`$ is a **U-Net** (with group normalization and self-attention at $`16\times16`$).
+- [src-transformer-2017](src-transformer-2017.md) (introduces-use-of) — the diffusion timestep $`t`$ is supplied to the network via the **Transformer sinusoidal position embedding**.
+- [src-gan-2014](src-gan-2014.md) (contrasts-with) — GANs train a generator adversarially with **no explicit likelihood**; DDPM is **likelihood-based and non-adversarial** (no discriminator; mode collapse is a standard GAN failure mode that this paper never raises about either family) yet reaches a then state-of-the-art FID on unconditional CIFAR10 (Table 1), while StyleGAN and StyleGAN2 stay ahead on $`256\times256`$ LSUN (Table 3).
+- [src-stylegan-2019](src-stylegan-2019.md) (contrasts-with) — StyleGAN/StyleGAN2 are the GAN-era SOTA DDPM benchmarks against (Tables 1 and 3); the StyleGAN page already forward-links here. Diffusion would go on to overtake GANs for image synthesis *(post-publication context, not from the paper)*.
+- [src-stable-diffusion-2022](src-stable-diffusion-2022.md) (relates-to) and [src-dit-2023](src-dit-2023.md) (relates-to) — latent diffusion and diffusion transformers. Retyped `led-to` → `relates-to` on 2026-08-19: Stable Diffusion's `lineage:` no longer carries this page's key, so `led-to` would assert the reciprocal of an edge that no longer exists (see that page's `## Lineage`). The relationship described here is unchanged and remains accurate — it is component reuse, which `_meta/decisions/0019` places in the excluded *merely uses* class. **Superseded the same day**: the DiT link was retyped `relates-to` too, hours later, when DiT's own `lineage:` was re-derived and `ho2020ddpm` was removed from it — per the vault's DiT page (not re-checked against the DiT paper in this page's audits), DiT cites ref [19] at several sites but makes no claim to build on it, and it follows Nichol & Dhariwal [36] in learning the reverse-process covariance. The earlier sentence here read “[src-dit-2023](src-dit-2023.md) keeps `led-to`: its `lineage:` still carries `ho2020ddpm`”, which was true when written and is quoted rather than deleted, because it records why the link was left alone one commit earlier. The word “descendants” was dropped for the pair because **neither** array now carries this page's key. *That sentence read “since it now holds of only one of them” until 2026-08-19: true for the single commit that stood between the two retypings, and false in the final state either way — on the typed reading neither array carries `ho2020ddpm`, and on the technical reading both remain diffusion models descended from this one. Only the typed `builds-on` reading changed; the technical relationship to both is untouched.*
+
+## Common confusions
+
+- **The forward process is FIXED, not learned.** Unlike a VAE's learned encoder, $`q(x_t\mid x_{t-1})`$ has *no learnable parameters* (the $`\beta_t`$ are fixed constants — they *could* be learned by reparameterization, but DDPM chooses not to) — only the reverse process $`p_\theta`$ is trained. This is why $`L_T`$ is a constant and is dropped.
+- **$`\epsilon`$-prediction vs $`x_0`$-prediction vs $`\mu`$-prediction.** These are three algebraically-linked parameterizations of the *same* reverse step. Predicting the **noise $`\epsilon`$** is the one that works best with $`L_{\text{simple}}`$; predicting $`x_0`$ directly gave worse sample quality "early in our experiments" (not a Table 2 ablation); predicting the posterior mean $`\tilde\mu`$ only matched $`\epsilon`$-prediction on the *true* variational bound with fixed variances (Table 2). "Predict the noise" ≠ "predict the clean image," even though each can be recovered from the other.
+- **$`L_{\text{simple}}`$ is NOT the exact variational bound.** It is what the paper calls a *weighted* variational bound (the per-term weights of Eq. 12 are dropped), which down-weights small-$`t`$ terms. The paper names it a "weighted variational bound" and calls the same down-weighting "this reweighting". It gives **better samples but worse codelength** than the true bound — the paper trains on the true bound when it wants likelihood, on $`L_{\text{simple}}`$ when it wants samples.
+- **$`\alpha_t`$ vs $`\bar\alpha_t`$.** $`\alpha_t:=1-\beta_t`$ is the *single-step* retention; $`\bar\alpha_t:=\prod_{s=1}^{t}\alpha_s`$ is the *cumulative* retention that appears in the closed-form marginal (Eq. 4). Easy to conflate; they play different roles.
+- **The sampling noise $`\sigma_t`$ is fixed, not learned.** $`\Sigma_\theta=\sigma_t^2 I`$ uses preset constants ($`\beta_t`$ or $`\tilde\beta_t`$); *learning* it was unstable (Table 2).
+- **"Diffusion" names the forward (noising) direction; generation runs the reverse.** The generative model is the *reverse* chain $`p_\theta`$; the "diffusion" is the corruption it learns to undo.
+- **Diffusion model vs score-based model.** DDPM (discrete-time, variational/likelihood view) and NCSN (denoising score matching with annealed Langevin sampling, the score view) are *different models*. The paper shows that under the $`\epsilon`$-prediction parameterization DDPM's training objective resembles denoising score matching over multiple noise levels and its sampler resembles annealed Langevin dynamics: "a certain weighted form of denoising score matching is the same as variational inference to train a Langevin-like sampler" (§5). DDPM still differs from NCSN in architecture, forward process, prior and sampler coefficients (Appendix C), and it admits straightforward log-likelihood evaluation (§5).
+- **$`T`$ is a design choice, not the data dimension.** Here $`T=1000`$, less than the data dimension ($`32\times32\times3=3072`$ for CIFAR10; far less than $`256\times256\times3`$ for the larger images); the autoregressive-decoding analogy (§4.3) sets $`T`$ = data dimension as a thought experiment. Note where the paper's own "for the sake of argument" hedge sits: not on that choice of $`T`$, but on the *further* assumption it makes alongside it — "taking $`p_\theta(x_{t-1}\mid x_t)`$ to be a fully expressive conditional distribution".
+
+## Glossary terms
+
+- **Diffusion (forward) process $`q`$** — the fixed Markov chain $`q(x_t\mid x_{t-1})=\mathcal{N}(\sqrt{1-\beta_t}\,x_{t-1},\beta_t I)`$ that gradually adds Gaussian noise (Eq. 2); has no learnable parameters.
+- **Reverse process $`p_\theta`$** — the learned Markov chain $`p_\theta(x_{t-1}\mid x_t)=\mathcal{N}(\mu_\theta,\Sigma_\theta)`$ that denoises back toward data (Eq. 1).
+- **Variance schedule $`\beta_t`$** — the per-step forward noise variances; here linear from $`10^{-4}`$ to $`0.02`$.
+- **$`\alpha_t,\ \bar\alpha_t`$** — $`\alpha_t:=1-\beta_t`$ (single-step), $`\bar\alpha_t:=\prod_{s=1}^{t}\alpha_s`$ (cumulative).
+- **Closed-form marginal (Eq. 4)** — $`q(x_t\mid x_0)=\mathcal{N}(\sqrt{\bar\alpha_t}\,x_0,(1-\bar\alpha_t)I)`$, letting one sample $`x_t`$ from $`x_0`$ in one step.
+- **Forward-process posterior** — $`q(x_{t-1}\mid x_t,x_0)=\mathcal{N}(\tilde\mu_t,\tilde\beta_t I)`$ (Eqs. 6–7); the tractable Gaussian target the reverse step is matched against.
+- **$`\epsilon`$-prediction** — parameterizing $`\mu_\theta`$ via a network $`\epsilon_\theta`$ that predicts the added noise (Eq. 11), turning the loss into noise-MSE.
+- **Variational bound $`L`$ ($`L_T`$, $`L_{t-1}`$, $`L_0`$)** — the variational bound on negative log-likelihood (Eqs. 3, 5), an upper bound that training minimizes (the negative of the VAE's ELBO); $`L_T`$ constant, $`L_{t-1}`$ the denoising KL terms, $`L_0`$ the discrete decoder.
+- **$`L_{\text{simple}}`$ (Eq. 14)** — the unweighted $`\mathbb{E}_{t,x_0,\epsilon}\|\epsilon-\epsilon_\theta(\cdot)\|^2`$ objective; the paper's "weighted variational bound", favoring sample quality.
+- **Denoising score matching / annealed Langevin dynamics** — the score-based approach (as in NCSN) that DDPM's $`\epsilon`$-prediction objective is shown to connect to (a certain weighted form of denoising score matching); sampling resembles Langevin dynamics with $`\epsilon_\theta`$ as a learned gradient of the data density.
+- **Reparameterization $`x_t=\sqrt{\bar\alpha_t}\,x_0+\sqrt{1-\bar\alpha_t}\,\epsilon`$** — the trick (from Eq. 4) used to express the noised sample and derive $`L_{\text{simple}}`$.
+
+## Quotes
+
+- "We present high quality image synthesis results using diffusion probabilistic models, a class of latent variable models inspired by considerations from nonequilibrium thermodynamics." (Abstract, p.1)
+- "A diffusion probabilistic model (which we will call a 'diffusion model' for brevity) is a parameterized Markov chain trained using variational inference to produce samples matching the data after finite time." (§1, p.2)
+- "We obtained our best sample quality results using this parameterization (Section 4.2), so we consider this equivalence to be one of our primary contributions." (§1, p.2)
+- "Despite their sample quality, our models do not have competitive log likelihoods compared to other likelihood-based models (our models do, however, have log likelihoods better than the large estimates annealed importance sampling has been reported to produce for energy based models and score matching [11, 55])." (§1, p.2)
+- "We have shown that the $`\epsilon`$-prediction parameterization both resembles Langevin dynamics and simplifies the diffusion model's variational bound to an objective that resembles denoising score matching." (§3.2, p.4)
+- "We set $`T=1000`$ for all experiments ... We set the forward process variances to constants increasing linearly from $`\beta_1=10^{-4}`$ to $`\beta_T=0.02`$." (§4, p.5)
+
+## Open Questions
+- DDPM's log-likelihoods are not competitive with other likelihood-based models, and most codelength is "imperceptible" detail — is the lossy-compression / inductive-bias framing (§4.3) the right lens, or a limitation later work (improved-DDPM's learned variances, variational diffusion models) genuinely closes? Track when those are ingested.
+- The reverse variances $`\sigma_t^2`$ are fixed because *learning* them was unstable (Table 2); Later work by Nichol & Dhariwal learned them successfully *(post-publication context, not from the paper)*. What changed? A natural follow-up note when improved-DDPM enters the vault.
+- $`T=1000`$ sampling steps make generation slow (Algorithm 2 is sequential). DDIM and later fast samplers cut this drastically *(post-publication context, not from the paper)* — a `wiki/concepts/` page on sampling acceleration would situate this.
+- The $`\epsilon`$-prediction ↔ denoising-score-matching equivalence (§3.2) is the conceptual bridge to the later score-SDE framework of Song et al. *(post-publication context, not from the paper)*; a comparison page tying DDPM, NCSN, and score-SDEs together would be valuable.
+- A GAN-vs-VAE-vs-diffusion comparison page ([src-gan-2014](src-gan-2014.md), [src-vae-2013](src-vae-2013.md), src-ddpm-2020) would situate diffusion's place among generative paradigms — a natural future `wiki/comparisons/` page.
+
+## Wiki Log
+
+<details>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+
+- [maintenance] 2026-06-20 — figure backfill (continuation of the 2026-06-17 Figure-2 pass): embedded the remaining **18 figures** — Figs 1 and 3–19 — into `## Figures`, bringing coverage to **all 19** of the paper's figures and retiring the manifest's "deferred until a working extraction path exists" caveat. Each crop was captured via the poppler `pdftoppm` (200 DPI) rasterize-then-Pillow-crop fallback (Docling defeated this image-dense PDF at ingest: `docling_parse` `std::bad_alloc`; `pypdfium2` timeout >460s) and **visually verified (Read) against the source page render before its description was written**; `manifest.json` rebuilt to 19 entries with verbatim captions (math glyphs dropped by the PDF text layer — the × sign and the x̂ accent — restored to their canonical printed form, verified against the render; FID values 7.89 / 4.90 / 6.36 / 19.75 cross-checked against Table 3). The original Figure-2 file `fig-01-page-2.png` was renamed `fig-02-page-2.png` for label-based naming consistency. No fact, number, equation, or attribution changed. Non-cosmetic edit to an `ai-verified` page (editor-requeue duty, CLAUDE.md §6): `last_updated` bumped 2026-06-17 → 2026-06-20, the five AI-audit fields preserved, status unchanged (`ai-verified`); a `stale-reverify` entry appended to `_meta/ingest-pipeline/pending-verification-queue.md` (drain via a full re-audit Gate 1+2 + `--gate3`).
+- [reaudit] 2026-06-21 — recovery-sweep full re-audit (this session), draining the 2026-06-20 figure-backfill `stale-reverify` entry. **Gate 1+2 `019ee7ff`**: Gate 1 R1–R7 = 0 Critical / 0 Major / 6 non-blocking Minor (incl. the three stale forward-link caveats below + minor calibration/style nits); **R6 figure/caption fidelity = 19/19 figures visually re-verified** against the source PDF render (every crop, description, FID caption 7.89/4.90/6.36/19.75, and the Fig-2 arrow semantics confirmed). Gate 2 codex(gpt-5.5)/MODEL=GPT-5 Codex **VERDICT CLEAN** (verified=45, 0 mismatch, 0 EXTRACTION-SUSPECT, 6 benign not-in-source) — re-verified every FID/IS/NLL/rate–distortion number, the full config (`T=1000`, β-schedule $`10^{-4}\!\to\!0.02`$, params 35.7M/114M/≈256M, Adam lr $`2\!\times\!10^{-4}`$, EMA 0.9999, dropout 0.1, $`16\times16`$ self-attention), `arxiv_id` 2006.11239, and all attributions (Sohl-Dickstein ref [53]; VAE ref [33]; U-Net ref [48]; NCSN refs [55,56]; Vincent ref [61]; Transformer ref [60]; the "$`\epsilon`$-prediction ↔ denoising-score-matching equivalence = one of our primary contributions" claim). **Gate 3 `aacb3894`**: PASS (0 Critical / 3 Major / 2 Minor) — teaching layer accurate, both epidemiology/biostatistics analogies sound and explicitly flagged as analogies, all 11 wikilinks resolve to `ai-verified` pages, no cross-page contradiction. The 3 Majors are exactly the known **stale forward-link caveats** (the "Why it mattered" tutor bullet, the `## Lineage` Led-to line, and the `## Connections` descendants line), now **fixed** — `src-stable-diffusion-2022` and `src-dit-2023` are both `ai-verified`, so the "may not yet exist / are queued" hedges were removed/corrected. No fact, number, equation, citation, or attribution changed. `audited_on` + `cross_model_verified_on` refreshed → 2026-06-21; `last_updated` → 2026-06-21 (the caveat fixes are content edits); five AI-audit fields preserved; status unchanged (`ai-verified`). The `pending-verification-queue.md` entry marked **resolved**. Reports: `_meta/audit-reports/2026-06-21-0334-src-ddpm-2020-reaudit.md`, `_meta/audit-reports/2026-06-21-0335-src-ddpm-2020-gate3-reaudit.md`.
+- 2026-10-07 — **`cross-verified → draft`** under the held-trusted Step-6 `rejected` terminal (ADR 0016), on the owner's ruling ② A of 2026-10-06 (`_meta/audit-simplification-manifests/I2.md`: a Step-6 `rejected` gets one disconfirmation attempt, then auto-demotes). The held-trusted drain of queue row 498 ran re-audit #1 (run `20261007T041957Z-6b95ac24`), whose scripted tally is `rejected` 3 Critical / 11 Major / 42 Minor (Critical ≥ 3). The three Criticals: L42 says the paper "reserves the word *unstable* for the learned-variance alternatives it rejects", but the paper also calls a fixed-variance Table 2 row and its own 256×256 models unstable; L173 places Figure 2's thumbnails under x_t, x_{t-1} and x_0 with none under x_T, where the figure has them under x_T, x_{t-1} and x_0 with none under x_t (and the p_θ arrow is straight, not curved); and L264 says the DiT paper "cites ref [19] only historically", which every version of the vault's DiT page contradicts (the DiT PDF itself was not read in this run). All three were confirmed by independent V-rounds, and the one Step-6 disconfirmation attempt upheld all three, while noting that the verdict rests on a count of exactly three and that "if R5-1 were re-banded Major the verdict would fall to needs-fix". Five AI-audit fields stripped. No page cites this one through `lineage:` or `sources:`. Report `_meta/audit-reports/2026-10-07-0544-src-ddpm-2020-reaudit1.md`. Closed by demotion, not by factual clearance; re-promotion goes through a normal audit.
+
+</details>
+

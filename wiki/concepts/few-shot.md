@@ -1,0 +1,82 @@
+---
+title: "Few-shot learning"
+type: concept
+tags: [few-shot, in-context-learning, zero-shot, prompting, NLP, multimodal, VLM, scaling, language-model]
+created: 2026-06-23
+last_updated: 2026-11-04
+status: cross-verified
+sources: [brown2020gpt3, alayrac2022flamingo]
+audit_scope: facts-and-teaching
+audited_on: 2026-11-04
+audited_by: paper-audit-v0.10.0
+cross_model_verified_by: provenance-chain
+cross_model_verified_on: 2026-11-04
+---
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: a check of its claims against the wiki's own cross-verified source pages that it cites; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it was edited, or had a problem recorded, after it passed, and until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
+
+
+# Few-shot learning
+
+> **Status: `cross-verified`.** A `concept` page synthesised from the vault's `cross-verified` source pages (the `/paper-query` "compound the answer back" design); it cleared the non-source audit path (source-grounding gate + Gate 3). Every claim is grounded in the two `sources:` pages ([GPT-3](../sources/src-gpt-3-2020.md), [Flamingo](../sources/src-flamingo-2022.md)). A scoping note is declared in *Open questions*: both sources use few-shot in its **in-context, no-weight-update** sense; the contrast with **gradient-based** few-shot adaptation is documented only as far as those two pages state it.
+
+## TL;DR
+Few-shot learning is adapting to a task from a small handful of examples. In the sense used by both of this page's sources, the examples are placed **in the prompt** and the model performs the task in a single forward pass with **no gradient updates and no fine-tuning**: [GPT-3](../sources/src-gpt-3-2020.md) showed this works for text tasks once a Transformer language model is scaled to 175 billion parameters, and [Flamingo](../sources/src-flamingo-2022.md) carried the same in-context few-shot paradigm into vision-language tasks. This is the **in-context** form of few-shot learning, and must be distinguished from few-shot learning that *adapts weights* on a few examples.
+
+## 🎓 For the newcomer
+- **Intuition.** Before few-shot prompting, getting a model to do a new task usually meant collecting many labelled examples and updating ("fine-tuning") the model's weights for that one task. Few-shot learning in the [GPT-3](../sources/src-gpt-3-2020.md) / [Flamingo](../sources/src-flamingo-2022.md) sense is different: you take one large model that was pre-trained once, and at the moment you use it you *describe* the task in plain text and paste in a few worked examples. The model reads those examples in its input window and continues the pattern. **Nothing inside the model changes** — the adaptation happens entirely *in context*, inside a single forward pass. GPT-3 defines a spectrum by how many examples you give: **zero-shot** (instruction only, no examples), **one-shot** (one worked example), and **few-shot** (a handful — GPT-3 typically used K in the range 10 to 100, as many as fit in its 2048-token context window). Flamingo applies the same idea to images and video: you string together a few (image, answer) pairs and then the query image, and the model answers without retraining.
+- **Prerequisites** (each links to an existing or being-created vault page): [language-model](language-model.md) (few-shot here rides on a pre-trained language model that predicts the next token), [in-context-learning](in-context-learning.md) (the underlying mechanism — adapting from examples in the context window with no weight change), [prompting](prompting.md) (the text interface in which examples are supplied), [zero-shot](zero-shot.md) (the no-examples end of the same spectrum), [fine-tuning](fine-tuning.md) (the weight-updating paradigm few-shot is defined against), [the Transformer](../sources/src-transformer-2017.md) (the architecture both sources are built on), [cross-attention](cross-attention.md) (how Flamingo's text stream reads the visual examples).
+- **Analogy** (grounded in the owner's field — it *illuminates*, it is **not** an identity). Few-shot prompting is like **briefing an experienced research assistant** rather than sending them back to school. A seasoned RA does not need a new degree (re-training) for each coding task; you hand them the coding-manual sentence ("classify each free-text response as happy or sad") and two or three worked examples at the top of the sheet, and they continue the pattern. The "education" (pre-training) already happened; the examples merely *specify* the task. On this analogy, zero-shot = instruction only, one-shot = instruction + one worked example, few-shot = instruction + a page of worked examples. (Analogy only: there is no estimation step, no parameters being fit — the examples condition the prediction, they do not update the model. This is the GPT-3 page's own "briefing an experienced research assistant" framing.)
+- **Why it matters.** Few-shot learning reframed how a large pre-trained model is used: instead of a new architecture and a fresh round of weight updates per task, a single frozen model is *prompted*. [GPT-3](../sources/src-gpt-3-2020.md) made the case that this ability is not a parlour trick but a capability that **grows with model scale** — and established the zero-/one-/few-shot evaluation protocol. [Flamingo](../sources/src-flamingo-2022.md) showed the same paradigm transfers to multimodal tasks, with a single set of frozen weights adapting to new vision-language tasks by prompting alone.
+
+## What it is — the in-context, no-weight-update sense
+Both sources use few-shot learning in one specific sense: **demonstrations are supplied at inference time and no weights are updated**.
+
+[GPT-3](../sources/src-gpt-3-2020.md) makes this explicit. It defines its evaluation settings on a spectrum of how much task-specific data is used (§2, Figure 2.1):
+- **Few-Shot (FS)** — K demonstrations are placed in the context window at inference, "but no weight updates are allowed"; K is typically in the range 10 to 100, bounded by how many fit in the context window ($`n_{ctx} = 2048`$).
+- **One-Shot (1S)** — one demonstration plus a natural-language description; the GPT-3 page singles this out because it most closely matches the way some tasks are communicated to humans.
+- **Zero-Shot (0S)** — instruction only, no demonstrations; described as the most convenient but also the most challenging setting, sometimes "unfairly hard" even for a human.
+- These three are contrasted with **Fine-Tuning (FT)** — updating weights on many labelled examples — which GPT-3 deliberately *does not* use, because its focus is task-agnostic performance (the GPT-3 page notes GPT-3 can be fine-tuned in principle, flagged there as a direction for future work).
+
+The GPT-3 page underlines that these "learning" curves involve **no gradient updates or fine-tuning, just increasing numbers of demonstrations given as conditioning**. It also coins the term **in-context learning** for the inner loop of this process — adapting to or recognising the task purely from text in the forward pass — which is the mechanism few-shot learning relies on.
+
+[Flamingo](../sources/src-flamingo-2022.md) ports exactly this paradigm to vision-language. Once trained on web data, Flamingo is adapted to a new task **purely by in-context few-shot prompting** (the Flamingo page states this is done "analogously to GPT-3"): you interleave a few support (image, text) or (video, text) examples, then the query visual input, and the model continues as text — with no weight updates. In Flamingo's vocabulary a single in-context support example is a **"shot"**, so "32-shot" means 32 such examples in the prompt.
+
+## How the vault's sources use it
+
+**[GPT-3](../sources/src-gpt-3-2020.md) — few-shot text learning that emerges with scale.** GPT-3's central empirical claim is that in-context few-shot ability **grows steadily with model size**. The GPT-3 page reports that across eight model sizes (125M to 175B parameters), the gap between zero-, one-, and few-shot performance often *widens* with model capacity, which the paper reads as larger models being more proficient meta-learners; a 125M model gains almost nothing from in-context examples, while the 175B model often closes much of the gap to fine-tuned systems. Few-shot GPT-3 sometimes approaches or exceeds fine-tuned state-of-the-art (the GPT-3 page records, for example, TriviaQA few-shot 71.2% and CoQA few-shot 85.0 F1, within 3 points of the human baseline), while clearly struggling on others (the page notes WiC at 49.4%, essentially random chance, and adversarial ANLI). An important caveat the GPT-3 page preserves: the paper itself does not resolve whether few-shot performance reflects *learning a task from scratch at inference* or *recognising a task seen during pre-training* — the page records this as the paper's own open question.
+
+**[Flamingo](../sources/src-flamingo-2022.md) — few-shot learning for vision-language.** Flamingo is titled "a visual language model for few-shot learning." Per the Flamingo page, it connects a frozen pretrained vision encoder and a frozen pretrained large language model (Chinchilla) with two small trainable bridges — a Perceiver Resampler (which maps a variable number of visual features to a fixed 64 visual tokens) and gated [cross-attention](cross-attention.md) layers (GATED XATTN-DENSE) interleaved into the frozen LM. Because it is trained on **interleaved** image-and-text web data, at test time you can string together several (image, answer) examples as a prompt and it generalises to the new task with no retraining. The Flamingo page reports that a single Flamingo model sets a new few-shot state of the art on 16 image/video-language benchmarks with as few as four examples per task, and that using only 32 task-specific examples and a single set of frozen weights, Flamingo also beats the fine-tuned state of the art on 6 of the 16 tasks — described as around 1000× less task-specific training data than the prior state of the art (the Flamingo page also flags a 6-vs-7 internal inconsistency in the paper's own count, with "6 of 16" stated three times). As in GPT-3, the Flamingo page records that larger models give better few-shot performance and that the largest model better exploits larger numbers of shots; Flamingo was trained with up to 5 images per sequence yet at evaluation benefits from up to 32 image/video-text pairs.
+
+## Common confusions
+- **In-context few-shot vs gradient-based few-shot.** This is the single most important distinction for these sources. In the [GPT-3](../sources/src-gpt-3-2020.md) / [Flamingo](../sources/src-flamingo-2022.md) sense, few-shot means demonstrations placed **in the prompt with no weight updates**. The GPT-3 page's own "Common confusions" notes that in most *prior* ML usage, few-shot learning instead adapts *weights* on a few examples (it names meta-learning methods such as MAML as the contrast class) — GPT-3's few-shot is purely in-context, the demonstrations are just text in the prompt.
+- **Few-shot ≠ fine-tuning.** Every headline GPT-3 number is zero-, one-, or few-shot with no gradient updates; the GPT-3 page stresses GPT-3 was never fine-tuned in that paper. For Flamingo, the headline few-shot results likewise involve no weight updates — the Flamingo page notes that its separate Table 2 results *do* fine-tune, and should not be confused with the few-shot results.
+- **Few-shot vs [zero-shot](zero-shot.md).** They sit on the same spectrum, differing only in the number of in-context demonstrations: zero-shot supplies none (instruction only), few-shot supplies a handful. They are not different mechanisms.
+- **"Frozen" ≠ "untrained" (Flamingo).** Flamingo's few-shot works on top of a vision encoder and a language model that are *pretrained* and then frozen; per the Flamingo page only the Perceiver Resampler and gated cross-attention layers are trained. "Few-shot" refers to the inference-time prompting, not to how the bridges were trained.
+- **In-context "learning" may be task recognition.** The GPT-3 page records the paper's explicit position that few-shot performance spans a spectrum from learning a task de novo to recognising one seen during pre-training, and that the paper deliberately does not resolve this.
+
+## Connections
+- [src-gpt-3-2020](../sources/src-gpt-3-2020.md) (introduces) — the zero-/one-/few-shot in-context evaluation protocol for text, with no weight updates, and the finding that few-shot ability grows with model scale.
+- [src-flamingo-2022](../sources/src-flamingo-2022.md) (extends) — carries GPT-3's text-only in-context few-shot paradigm into the multimodal (interleaved image/video-text) setting.
+- [in-context-learning](in-context-learning.md) (builds-on) — the underlying mechanism few-shot learning relies on: adapting from examples in the context window during a forward pass, no weight change.
+- [zero-shot](zero-shot.md) (contrasts-with) — the no-examples end of the same spectrum.
+- [fine-tuning](fine-tuning.md) (contrasts-with) — the weight-updating paradigm few-shot is defined against in both sources.
+- [prompting](prompting.md) (see-also) — the text interface in which few-shot demonstrations are supplied.
+- [cross-attention](cross-attention.md) (see-also) — the bridge by which Flamingo's text stream reads the in-context visual examples.
+
+## Open questions (declared gaps)
+- **Gradient-based few-shot learning is only described, not grounded in depth.** Both sources are about *in-context* few-shot. The contrast with weight-updating few-shot (e.g. meta-learning methods like MAML) is mentioned only as far as the [GPT-3](../sources/src-gpt-3-2020.md) page's "Common confusions" states it; this page does not have a dedicated source that *develops* gradient-based few-shot, so its details are out of scope here.
+- **No general formal definition of few-shot learning.** Each source defines few-shot operationally within its own evaluation setup (K demonstrations in the context, no weight updates). A discipline-wide formal definition, and the broader few-shot-learning literature predating these two papers, is not grounded by these sources.
+- **The learning-vs-recognition question is unresolved.** Whether few-shot performance reflects genuine task learning at inference or recognition of tasks seen in pre-training is, per the GPT-3 page, the paper's own unresolved question — these sources do not settle it.
+- **Sensitivity of in-context few-shot to the demonstrations.** The Flamingo page notes in-context learning is "highly sensitive to various aspects of the demonstrations" and scales poorly beyond the low-data regime; the systematic study of *how* prompt/example choice affects few-shot results is not developed by these two pages.
+- **Few-shot in other vault architectures.** Few-shot or in-context behaviour discussed elsewhere in the vault (e.g. other LLMs or VLMs) is not grounded by *these two* pages; only GPT-3 and Flamingo are the basis here.
+
+## Wiki Log
+
+<details>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+
+- 2026-06-23 — page created at `status: draft` (`/auto-run` item 3). Resolves the [few-shot](few-shot.md) forward-reference from in-context-learning. Source-grounded in brown2020gpt3, alayrac2022flamingo; verbatim blockquotes omitted (paraphrase + wikilink). Adversarial grounding verification (fresh-spawn Opus subagent, distinct evidence path) — see the run audit log.
+- 2026-06-25 — promoted `draft` -> `audit-passed` -> `ai-verified` via the non-source audit path (`paper-audit` v0.7.0, ADR 0010). Source-grounding gate **passed** (grounding-id `e5f2871ad003`) + Gate-3 teaching/coherence **passed** (gate3-id `d76a817700ae`); cross-model **inherited as `provenance-chain`** from the cited `ai-verified` source pages (no genuine GPT pass — honest-labeling). Audited by the Phase-3 ultracode Workflow `wf_4b5448e6-98e`. Report: `_meta/audit-reports/2026-06-25-few-shot-nonsource-audit.md`.
+
+</details>
+

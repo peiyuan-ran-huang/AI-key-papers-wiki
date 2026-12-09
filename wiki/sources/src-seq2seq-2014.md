@@ -1,0 +1,135 @@
+---
+title: "Sequence to sequence learning with neural networks (Seq2Seq)"
+type: source
+tags: [NLP, RNN, LSTM, encoder-decoder, machine-translation]
+created: 2026-11-26
+last_updated: 2026-11-26
+status: draft
+sources: [sutskever2014seq2seq]
+citation_key: sutskever2014seq2seq
+url: "https://papers.nips.cc/paper_files/paper/2014/hash/5a18e133cbf9f257297f410bb7eca942-Abstract.html"
+year: 2014
+venue: "Advances in Neural Information Processing Systems 27 (NIPS 2014)"
+category: nlp
+architecture_family: rnn-lstm
+paradigm: supervised
+task: machine-translation
+key_innovation: "A deep LSTM encodes a variable-length source sentence into a fixed-size vector, and a separate deep LSTM uses that vector to generate a variable-length translation."
+lineage: []
+---
+> **Status: `draft` (has not passed the checks).** AI models wrote this page, and it has not passed the wiki's AI checks. It may contain errors: check anything you rely on against the original source. No human expert has reviewed it. [About page status](../../README.md#page-status)
+
+
+# Sequence to Sequence Learning with Neural Networks (2014)
+
+## TL;DR
+
+Ilya Sutskever, Oriol Vinyals, and Quoc V. Le trained two deep LSTMs end to end on paired English and French sentences. The first compresses the source into a single vector, and the second generates the translation one word at a time. On the WMT’14 English-to-French test set, their best direct system scored **34.81** BLEU against the phrase-based baseline’s **33.30**. A separate experiment scored **36.5** by reranking the baseline’s candidates (§1, Tables 1 and 2).
+
+## 🎓 For the newcomer
+
+- **Intuition.** Read the whole sentence, keep a fixed-size summary, then write the translation from that summary and the words already written. The model learns when to stop by predicting an end-of-sentence token. Reading the English words in reverse brings the start of the source sentence close to the start of the translation in the computation (§2).
+- **Prerequisites.** [Long short-term memory](src-lstm-1997.md) explains the recurrent memory cell. [Embeddings](../concepts/embedding-space.md) explain how words can be represented as vectors. [softmax](../concepts/softmax.md) turns the decoder’s scores into probabilities over its next-word choices.
+- **Analogy.** Consider a clinical registry that reduces a patient’s variable-length visit history to a fixed set of longitudinal features before a downstream model uses them. Both designs make the downstream stage depend on what survives the summary. Here the summary is learned from translation pairs, and the downstream model produces a sequence.
+- **Why it mattered.** An ensemble of the same end-to-end neural architecture handled the variable lengths of both texts and exceeded a mature phrase-based baseline on this benchmark. The fixed-size interface also gives a concrete point of comparison for attention-based translation (§§1–2, 4, Table 1).
+
+## Background
+
+The task maps an ordered source sequence to a target sequence of potentially different length. Word correspondences can be non-monotonic across languages, so the two sequences cannot generally be handled as aligned input–output pairs at each time step. The paper situates its approach alongside Kalchbrenner and Blunsom’s sentence-vector model [18], Cho et al.’s RNN encoder–decoder [5], and Bahdanau et al.’s attention-based translation [2] (§§1, 2, 4).
+
+## Method
+
+**Encoder and decoder (§2, Eq. 1).** A recurrent encoder reads $`(x_1,\ldots,x_T)`$ and represents it by its last hidden state $`v`$. The decoder starts from $`v`$ and models the probability of a target sequence of length $`T'`$ as
+
+```math
+p(y_1,\ldots,y_{T'}\mid x_1,\ldots,x_T)
+= \prod_{t=1}^{T'} p(y_t\mid v,y_1,\ldots,y_{t-1}).
+```
+
+Each factor is a softmax over the target vocabulary. Both sequences use an end-of-sentence token, `<EOS>`. In the experiments, the encoder and decoder are separate LSTMs. Reversing the words in the source at training and test time leaves the target in its original order (§§1–2). The authors hypothesize that the reversal improves optimization by reducing the minimum time lag for some source–target correspondences. They report that the average distance between corresponding words stays unchanged (§3.3).
+
+**Data and training (§§3.1–3.5).** The selected parallel training subset contains **12M sentences**, comprising **304M English words** and **348M French words**. The source and target vocabularies contain **160,000** and **80,000** frequent words, respectively. Other words map to `UNK`. The reported configuration uses **4** layers with **1000** cells at each layer and **1000**-dimensional word embeddings. The paper reports **380M** parameters per model, including **64M** recurrent connections. Training maximizes the mean log probability of the reference translation given its source. The authors use stochastic gradient descent without momentum, a batch size of **128**, and gradient norm clipping at **5**. The learning rate starts at **0.7**, is halved every half epoch after **5** epochs, and training lasts **7.5** epochs.
+
+**Two ways to translate (§3.2, Eq. 2).** Direct decoding uses approximate left-to-right beam search. At each step it extends partial translations with vocabulary words and retains the highest-scoring prefixes up to the beam width. Appending `<EOS>` moves a hypothesis to the completed set. In the rescoring experiment, the phrase-based system supplies a **1000-best** list. Each candidate gets the even average of its original score and its LSTM log probability.
+
+## Results
+
+The paper reports cased BLEU on the tokenized WMT’14 English-to-French test set, labeled `ntst14` in Tables 1 and 2 (§3.6). Higher scores indicate better agreement with the reference translations under this scoring procedure.
+
+**Table 1.** Direct decoding and reported comparisons.
+
+| Method | Test BLEU |
+| --- | ---: |
+| Bahdanau et al. [2] | 28.45 |
+| Phrase-based baseline [29] | 33.30 |
+| Single forward LSTM, beam size 12 | 26.17 |
+| Single reversed LSTM, beam size 12 | 30.59 |
+| Ensemble of 5 reversed LSTMs, beam size 1 | 33.00 |
+| Ensemble of 2 reversed LSTMs, beam size 12 | 33.27 |
+| Ensemble of 5 reversed LSTMs, beam size 2 | 34.50 |
+| Ensemble of 5 reversed LSTMs, beam size 12 | 34.81 |
+
+**Table 2.** SMT comparisons and rescoring the baseline’s 1000-best lists.
+
+| Method | Test BLEU |
+| --- | ---: |
+| Phrase-based baseline [29] | 33.30 |
+| Cho et al. [5] | 34.54 |
+| Prior state of the art [9], under the paper’s scoring procedure | 37.0 |
+| Rescoring with one forward LSTM | 35.61 |
+| Rescoring with one reversed LSTM | 35.85 |
+| Rescoring with 5 reversed LSTMs | 36.5 |
+| Oracle rescoring | ∼45 |
+
+**Reversal and vocabulary.** Section 3.3 reports test perplexity of **5.8** before reversal and **4.7** after reversal, with decoded BLEU of **25.9** and **30.6**, respectively. Table 1 reports its own beam-size-12 pair, **26.17** and **30.59**. The **34.81** direct result includes penalties when the French reference contains words outside the model’s **80,000**-word target vocabulary (§1). Table 3 shows examples of long model translations alongside their references, including model outputs with `UNK` where the references contain proper names.
+
+**Length and representations.** Figure 3 and Table 3 support the authors’ observation that the reversed-source LSTM could translate long sentences in this test set. Figure 2 offers qualitative examples of sentence vectors sensitive to word order and relatively insensitive to changing active voice to passive (§§3.7–3.8). The examples illustrate behavior on selected phrases.
+
+## Figures
+
+[figure-extract-deferred] Raster export deferred. Descriptions draw on captions and identified diagram or plot labels, checked on the guarded PDF renders.
+
+Source: Sutskever et al. (2014), *Sequence to Sequence Learning with Neural Networks*, Figs. 1–3.
+
+- **Fig. 1 (p. 2).** The caption names source `ABC` and target `WXYZ`. The diagram labels show the source-side read order `A`, `B`, `C`, `<EOS>`, and the target-side predictions ending with `<EOS>`. The caption describes source reversal. Section 2 gives the experiment-specific example $`c,b,a\mapsto\alpha,\beta,\gamma`$ for the original source $`a,b,c`$.
+- **Fig. 2 (p. 6).** The caption identifies two-dimensional PCA projections of the LSTM hidden states. The left plot’s labels swap who admires, loves or respects whom. The right plot’s labels include active and passive sentences about giving a card. Section 3.8 interprets the plots as qualitative evidence about word order and voice.
+- **Fig. 3 (p. 7).** Both plots compare LSTM and baseline BLEU. The left axis orders test sentences by length, with ticks labeled by sequence length. The caption reports only a minor degradation on the longest sentences. The right axis orders sentences by average word frequency rank.
+
+## Key innovation
+
+A fixed-dimensional handoff between separate deep LSTMs allows the source and target sequences to have different lengths. Reversing the source words is a second, experimentally important choice: it changes the path from early source words to early target words while preserving the target order (§§2, 3.3).
+
+## Lineage
+
+The paper applies the LSTM architecture of Hochreiter and Schmidhuber [16] and explicitly uses the LSTM formulation from Graves [10] (§§1–2). It describes the Kalchbrenner–Blunsom and Cho encoder–decoder approaches as close relatives and notes that Cho et al. also took the two-RNN strategy (§§1–2, 4). These passages identify architectural ingredients and related designs. The explicit per-work derivation array is empty.
+
+## Connections
+
+- [Uses Long Short-Term Memory](src-lstm-1997.md) as the recurrent architecture (§§1–2).
+- [Contrasts with Bahdanau attention](src-bahdanau-attention-2014.md), which gives the decoder a source-dependent context for each target word. Sutskever et al. discuss this related translation method in §§1 and 4.
+- [Compare the Transformer](src-transformer-2017.md) for a later encoder–decoder with attention over encoder outputs.
+
+## Common confusions
+
+- **Forward and reversed.** Table 1’s labels refer to the order of words read by the source encoder. Target generation proceeds left to right in both configurations (§§2, 3.2–3.3).
+- **Direct decoding and rescoring.** The direct model generates its own candidates. The **36.5** result selects among candidates already proposed by the SMT system (Tables 1–2).
+- **Encoder–decoder and attention.** The name describes division of work between an input reader and an output generator. In this paper, the decoder conditions on a single fixed-size source vector. In [Bahdanau attention](src-bahdanau-attention-2014.md), the decoder forms a separate context for each target word.
+
+## Glossary terms
+
+- **Encoder–decoder** · A model in which one component encodes the input and a second generates the output conditioned on that representation (§2).
+- **Beam search** · Approximate decoding that retains a limited number of partial sequences at each generation step (§3.2).
+- **`<EOS>`** · A special token marking the end of a sentence and completing a decoded hypothesis (§§2, 3.2).
+- **BLEU** · The automatic translation metric used for the paper’s cased, tokenized evaluation (§3.6, ref. [24]).
+
+## Quotes
+
+- “a vector of a fixed dimensionality” (Abstract, p. 1).
+- “the problem’s minimal time lag is greatly reduced” (§3.3, p. 4, line break joined).
+
+## Open Questions
+
+- How much does the reversal benefit depend on the alignment patterns of English and French? The authors offer a time-lag explanation while acknowledging that it is incomplete (§3.3).
+- How much would reversal help a standard RNN? The authors describe this as a conjecture that they did not verify experimentally (§5).
+- In an adaptation to longitudinal clinical data, which aspects of visit order would a fixed-size representation need to preserve for the target task? This is an application question outside the translation experiment.
+
