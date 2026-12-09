@@ -1,6 +1,6 @@
 # AI Key Papers wiki: public reader edition
 
-This is the public reader edition of the AI Key Papers wiki: an export of a private working wiki, taken on 2026-12-09.
+This is the public reader edition of a wiki on papers of modern artificial intelligence: e.g., convolutional networks, Transformers and language models, multimodal models, self-supervised and contrastive learning, generative models (GANs, VAEs, diffusion), reinforcement learning, AI agents, and AI for health and biomedicine, etc. It is an export of a private working wiki, taken on 2026-12-09. The wiki's design draws mainly on Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f); Google Cloud's [Open Knowledge Format (OKF)](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing) is the format it aims to stay exportable to.
 
 ## What this is
 
