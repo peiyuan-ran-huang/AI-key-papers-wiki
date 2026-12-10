@@ -123,6 +123,8 @@ No page in this edition is `canonical`: none has been reviewed by a human expert
 
 </details>
 
+- **Lastly, and perhaps most importantly, the choice of sources is biased.** Every source was screened by hand before it joined the ingest queue, but which sources this wiki includes still depends on my own judgement and taste, my current work focus and learning and research interests, my experience and the circles I move in, how visible a source has been on social media, and even chance. The wiki is therefore not comprehensive, and some readers may consider some of the sources it includes to be of low quality in themselves. These biases are real, so please keep them in mind whenever you use this wiki. Any feedback is welcome as an issue (see Feedback below). Later versions will also provide more tools that let readers freely change their own clone of the wiki to suit their own needs, up to erasing a source from it completely (see Next steps below).
+
 ## Next steps
 
 The wiki is a working project. Planned next steps, in no fixed order (they may change over time):
