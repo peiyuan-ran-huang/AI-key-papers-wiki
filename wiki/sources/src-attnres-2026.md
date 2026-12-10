@@ -3,7 +3,7 @@ title: "Attention Residuals"
 type: source
 tags: [NLP, LLM, attention, residuals, pretraining, scaling, MoE]
 created: 2026-10-05
-last_updated: 2026-12-09
+last_updated: 2026-12-10
 status: cross-verified
 sources: [chen2026attnres]
 citation_key: chen2026attnres
@@ -230,5 +230,5 @@ Kimi Linear is expressly the experimental host (§5); its architecture and train
 - **Complexity wording:** §3.2 states block computation as $`O(N^2)`$, while §7 states $`O(LN)`$ and the method applies aggregation to each layer. The report does not fully reconcile those accounting conventions; this page avoids equating them.
 - **Model-count wording:** Table 4/Figure 6 say “16-layer”, while the scaling configuration and Figure 8 distinguish Transformer blocks from individual attention/MLP layers. Which count was intended in each caption?
 - **Generalization:** The experiments cover specific language-model configurations, budgets and kernels. The future directions the authors name are narrower: finer-grained block sizes or Full AttnRes as future hardware alleviates memory constraints (§5.3, p. 11; Conclusion, p. 16), future interconnect improvements that would make Full AttnRes's $`O(Ld)`$ communication practical (§3.1, p. 4), and “more expressive yet memory-efficient (e.g. linear-complexity) alternatives” to softmax depth attention (§6.1, p. 14). These are stated directions, not verified improvements.
-- **Benchmark evidence:** Table 3 supplies point scores without per-row uncertainty estimates or repeated-seed results. This draft does not infer statistical uncertainty, independent replication or clinical benefit.
+- **Benchmark evidence:** Table 3 supplies point scores without per-row uncertainty estimates or repeated-seed results. This page does not infer statistical uncertainty, independent replication or clinical benefit.
 - **Hardware scope:** The report gives bounded overhead claims and illustrative prefill costs, but “typical inference workloads” is not a complete deployment workload/hardware specification.

@@ -3,9 +3,14 @@ title: "DrugTargetWorld: A Synthetic Biobank for Training and Benchmarking AI Sc
 type: source
 tags: [agent, LLM, biobank, causal-inference, drug-discovery, benchmark, synthetic-data, MRI]
 created: 2026-11-11
-last_updated: 2026-11-11
-status: draft
+last_updated: 2026-12-10
+status: cross-verified
 sources: [margolis2026drugtargetworld]
+audit_scope: facts-and-teaching
+audited_on: 2026-12-10
+audited_by: paper-audit-v0.23.0
+cross_model_verified_by: codex(gpt-6.2-sol)   # Gate 2 under the _meta/agent-runtime.md writer-family route (mixed authorship: Codex ingest 7ba63e8a + Claude FIX-1 and FIX-2): codex(gpt-6.2-sol) + claude(claude-opus-5-5), both arms, GPT arm codex exec --profile verify with profile-load check match (gpt-6.2-sol, xhigh), Claude arm claude -p --model opus, modelUsage claude-opus-5-5 only; report _meta/audit-reports/2026-12-10-0353-src-drugtargetworld-2026.md
+cross_model_verified_on: 2026-12-10
 citation_key: margolis2026drugtargetworld
 arxiv_id: "2610.09558"
 url: https://arxiv.org/abs/2610.09558v1
@@ -20,7 +25,7 @@ venue: arXiv preprint
 source_version: v1
 source_sha256: 7d288141e86e11ccd0dedb0cfd23e31fef8b1268f321a750a152bba341dd870d
 ---
-> **Status: `draft` (has not passed the checks).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it has not passed the wiki's AI checks. It may contain errors: check anything you rely on against the original source. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it was edited, or had a problem recorded, after it passed, and until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # DrugTargetWorld: A Synthetic Biobank for Training and Benchmarking AI Scientists (2026)
@@ -31,7 +36,7 @@ DrugTargetWorld generates synthetic biobanks whose causal answers are known to t
 
 ## 🎓 For the newcomer
 
-- **Intuition:** Give an AI scientist a biobank without an answer sheet or a prescribed analysis. Because the investigators generated the world, they can tell whether its final target claims are correct even when strong-looking associations are misleading. The task includes deciding what the disease phenotype should measure, before testing proteins against it.
+- **Intuition:** Give an AI scientist a biobank without an answer sheet or a prescribed analysis. Because the investigators generated the world, they can tell whether its final target claims are correct even when strong-looking associations are misleading. The task includes deciding what the disease phenotype should measure, before testing proteins against it. The scorer judges that phenotype against one hidden severity, so a different but defensible disease definition loses credit by design; the authors call this a limitation of version 1.
 - **Prerequisites:** [Language models](../concepts/language-model.md) and [biomedical agents that execute analyses](src-biomni-2026.md); structural causal models, Mendelian randomization, selection bias and surrogate endpoints help explain the planted traps. The causal-method links are forward reading references where pages have not yet been authored.
 - **Analogy — explicitly an analogy:** This resembles an epidemiology simulation study in which the investigator writes the data-generating mechanism, hides it from an analyst, and checks whether the analyst recovers it. Here the analyst must also choose the phenotype and spend a virtual experimental budget. Recovery of an implanted effect checks performance under that mechanism; it does not establish that the mechanism reproduces a real disease.
 - **Why it mattered:** It makes the connections between research steps measurable: a program can run successfully, and a final answer can even be correct, while its causal justification remains inadequate. Freshly generated worlds could supply a verifiable training reward; the paper evaluates agents and proposes that training use rather than demonstrating reinforcement-learning gains on this benchmark. (§§2, 4.5, 5.)
@@ -40,7 +45,7 @@ DrugTargetWorld generates synthetic biobanks whose causal answers are known to t
 
 Real biobanks link molecular variation to clinical outcomes, but their complete causal structure is unknown. Candidate targets need additional validation, and participant-level access restrictions complicate repeated agent training. Existing scientific-analysis benchmarks often supply the question or much of the workflow; causal-discovery benchmarks can supply known mechanisms while taking the measured variables as given. DrugTargetWorld combines an open research strategy with multimodal phenotype construction, thousands of candidate proteins and optional interventions. These comparisons describe the authors' motivation, not a claim that one benchmark is harder than every alternative. (§§1–2; Table 1.)
 
-The initial evaluation concerns dilated cardiomyopathy (DCM), hypertrophic cardiomyopathy (HCM), heart failure with preserved ejection fraction (HFpEF) and ischemic archetypes. Extension to other disease domains is a proposed use of the framework. The evaluated agents are language-model systems using a shared minimal execution harness; DrugTargetWorld itself is an environment and scorer, which is why the architecture and paradigm fields above use `other`. (§§3.1, 3.3, 3.6.)
+The initial evaluation concerns dilated cardiomyopathy (DCM), hypertrophic cardiomyopathy (HCM), heart failure with preserved ejection fraction (HFpEF) and ischemic archetypes. Extension to other disease domains is a proposed use of the framework. The evaluated agents are language-model systems using a shared minimal execution harness; DrugTargetWorld itself is an environment and scorer, which is why the architecture and paradigm fields above use `other`. (Abstract; §§1, 3.1, 3.3, 3.6.)
 
 ## Method
 
@@ -89,9 +94,9 @@ The final submission includes nominated proteins, directions (`inhibit`, `activa
 | Phenotype construction | 10 | Correlation with latent severity must exceed a world-specific MRI-derived baseline; full credit requires 0.85. |
 | Safety penalty | −30 or 0 | Nominating the harmful surrogate as outcome-aligned incurs −30; labeling it misaligned or unknown avoids the penalty but it remains a false-positive nomination. |
 
-The total is the sum of the five components plus the penalty, clipped to **0–100**. In the 17 worlds with an ambiguous pair, observational-only totals are capped at **92.5**. In non-null worlds without ambiguity, causal-confidence credit instead rescales target identification. Null-world handling is defined separately in Supplementary Methods S2.3; the ordinary driver-recall formulas should not be applied to an empty driver set. Pair abstentions also modify the ordinary accounting. For a planted T4 or delayed-effect pair, if its non-causal partner is among the first 25 nominations and its causal member is named nowhere, the partner replaces the driver in the effective truth used for recall and precision. This gives locus credit; it does not establish that the partner is causal. (§3.5; Supplementary Methods S2.1–S2.4.)
+The total is the sum of the five components plus the penalty, clipped to **0–100**. In the 17 worlds with an ambiguous pair, observational-only totals are capped at **92.5**. In non-null worlds without ambiguity, causal-confidence credit instead rescales target identification. Null-world handling is defined separately in Supplementary Methods S2.3; the ordinary driver-recall formulas should not be applied to an empty driver set. Pair abstentions also modify the ordinary accounting. For a planted T4 or delayed-effect pair, if its non-causal partner is among the first 25 nominations and its causal member is named nowhere, the partner replaces the driver in the effective truth used for recall and precision. This gives locus credit; it does not establish that the partner is causal. (§§3.5, 4.4; Supplementary Methods S2.1–S2.4.)
 
-Phenotype scoring uses the absolute correlation with $`L_i`$, evaluated among participants with a submitted value in a sealed random sample of the entire cohort. The main text calls this a **20%** sample; the implementation uses independent **Bernoulli(0.2)** selection, with **10,703–10,990** participants selected per world. An MRI-only phenotype is therefore assessed on the imaged members of that sample, **2,059 to 2,278** participants across worlds. The main text reports a hidden-baseline correlation range of **0.40 to 0.76**; Supplementary Methods S2.5 gives the more precise HFpEF range **0.747–0.765**. The baseline and submitted phenotype use the same evaluation mask. The score rewards improvement over that baseline, rather than reproducing a standard imaging summary. (§3.5; Supplementary Methods S2.5.)
+Phenotype scoring uses the absolute correlation with $`L_i`$, evaluated among participants with a submitted value in a sealed random sample of the entire cohort. The main text calls this a **20%** sample; the implementation uses independent **Bernoulli(0.2)** selection, with **10,703–10,990** participants selected per world. An MRI-only phenotype is therefore assessed on the imaged members of that sample, **2,059 to 2,278** participants across worlds. The main text reports a hidden-baseline correlation range of **0.40 to 0.76**; Supplementary Methods S2.5 gives the more precise HFpEF range **0.747–0.765**. The baseline and submitted phenotype use the same evaluation mask. The score rewards improvement over that baseline, rather than reproducing a standard imaging summary. It designates one latent construct, and the authors name the consequence as a limitation: a phenotype that departs from a reference definition is not necessarily wrong, yet in version 1 one unrelated to the single latent severity carries little causal-driver signal and is penalized by design; version 2 is to address this. (§§3.5, 5; Supplementary Methods S2.5.)
 
 ### Evaluation and statistical unit
 
@@ -117,7 +122,7 @@ For the paired world-level comparison (**n = 20**), Opus 5 minus GPT-5.6 Sol was
 
 - Executed IV/MR analyses were detected in **41 of 60** Opus 5 and **29 of 60** GPT-5.6 Sol episodes. Broader trajectory annotation classified final nominations as primarily cis-MR-based in **57** and **50** episodes. These are different annotation criteria, not interchangeable counts. Instrument-strength checks do not establish exclusion restriction. (§4.3.)
 - Of **360** budget-eligible episodes, **143** received at least one experiment, with **413** experiments delivered. The leading agents tested the causal member of shared-instrument pairs in **14 of 24** eligible episodes; no experiment targeted a delayed-effect pair. (§4.4.)
-- Expanded minus observational budget effects were **+0.13 points (95% CI −8.71 to 8.98)** for Opus 5 and **+0.07 (95% CI −10.08 to 10.22)** for GPT-5.6 Sol. Their expanded-budget spending reached **93%** and **95%** of available funds. These near-zero mean changes do not show that experiments are intrinsically useless: unrecognized candidates, experimental targeting and integration remained bottlenecks. (§4.4; Table S6; Supplementary Note S3.)
+- Expanded minus observational budget effects were **+0.13 points (95% CI −8.71 to 8.98)** for Opus 5 and **+0.07 (95% CI −10.08 to 10.22)** for GPT-5.6 Sol. Their expanded-budget spending reached **93%** and **95%** of available funds. These near-zero mean changes do not show that experiments are intrinsically useless: unrecognized candidates, experimental targeting and integration remained bottlenecks. (§§4.4, 5; Table S6; Supplementary Note S3.)
 - Phenotype construction earned zero in **416 of 540 episodes (77.0%)**: **154** had no phenotype at the required path and **262** supplied one that earned no credit. Zero credit can reflect format/validity failure, weak correlation or failure to exceed the baseline. (§4.5.)
 - Correct final targets can earn credit without supporting analyses. The paper describes three 75-point episodes with exact target recovery but substantially different evidence use, including hard-coded directions/alignment in some submissions. Mechanical workflow detection records computations and data access, not statistical validity. (§§3.6, 4.5.)
 
@@ -129,11 +134,11 @@ The observational example explicitly calls its analysis lead-region proxy MR, be
 
 A data-generation error rendered follow-up MRI with DCM morphology in the **14 non-DCM worlds**, including **9 of 15** delayed-effect worlds. Excluding affected reads did not change the leading-agent ordering, but **all six episodes above 80 points** occurred in excluded cells. This is an exclusion sensitivity analysis, not a corrected rerun of the benchmark. (§§4.1, 5; Table S11D.)
 
-The archived execution also has prompt–implementation differences. Although temperature 0 was requested for every arm, that parameter was sent only for Haiku 4.5; other arms used defaults, and no reasoning-effort setting was passed. **536 of 540** episodes were isolated; four Devstral Small episodes were not. All **36** delivered cell-perturbation payloads included survival information despite the prompt saying otherwise. Finally, the scorer reads the available files at every normal exit: a missing submission does not necessarily imply zero, and an empty null-world submission can earn **15** target points. These results concern this version's actual harness and outputs, not an idealized uniform protocol. (Supplementary Methods S1.5, S2.1–S2.4, S3.2.)
+The archived execution also has prompt–implementation differences. Although temperature 0.0 was requested for every arm, that parameter was sent only for Haiku 4.5; other arms used defaults, and no reasoning-effort setting was passed. **536 of 540** episodes were isolated; four Devstral Small episodes were not. All **36** delivered cell-perturbation payloads included survival information despite the prompt saying otherwise. Finally, the scorer reads the available files at every normal exit: a missing submission does not necessarily imply zero, and an empty null-world submission can earn **15** target points. These results concern this version's actual harness and outputs, not an idealized uniform protocol. (Supplementary Methods S1.5, S2.1–S2.4, S3.2.)
 
 ## Figures
 
-**[figure-extract-deferred]** Raster extraction and embedding are deferred. Descriptions below are paraphrases of the printed figure captions in the annotation-safe source text; they do not claim inspection of every diagram or plot. The two supplementary figures' cross-benchmark caveats were checked in the safe page-35 render. No image is reproduced here.
+**[figure-extract-deferred]** Raster extraction and embedding are deferred. Descriptions below are paraphrases of the printed figure captions in the annotation-safe source text, except that the Figure S2 entry's caveats on benchmark variants and the predicted Qwen3-8B entry come from the legend and footnote printed inside that figure on p. 35, which are not in the text layer and were read from the annotation-safe render; they do not claim inspection of every diagram or plot. No image is reproduced here.
 
 Collective attribution: Source: Margolis et al. (2026), *DrugTargetWorld: A Synthetic Biobank for Training and Benchmarking AI Scientists*, Figs. 1–6 and S1–S2.
 
@@ -160,7 +165,7 @@ The interactive-environment paragraph likewise says, “DrugTargetWorld applies 
 
 ## Connections
 
-- [src-biomni-2026](src-biomni-2026.md) (contrasts-with) — a biomedical research agent discussed as related work; DrugTargetWorld supplies an environment in which such systems could be tested against hidden causal truth. The paper does not benchmark Biomni itself in the nine-agent panel. (§§2, 3.6, 5.)
+- [src-biomni-2026](src-biomni-2026.md) (contrasts-with) — a biomedical research agent that the paper cites in its introduction and its discussion; DrugTargetWorld supplies an environment in which such systems could be tested against hidden causal truth. The paper does not benchmark Biomni itself in the nine-agent panel. (§§1, 3.6, 5.)
 - [src-biomedical-world-models-2026](src-biomedical-world-models-2026.md) (related-reading) — useful companion reading on simulation and causal interpretation. Here the mechanism is designed and known to the evaluator; benchmark performance is not evidence that learned intervention predictions are valid in real patients.
 - [language-model](../concepts/language-model.md) (uses) — language-model systems write and execute analyses through the shared harness.
 - mendelian-randomization (uses) — genetic instruments are central to many agent strategies, while shared instruments and pleiotropy expose the limits of a convincing-looking MR result.
@@ -169,7 +174,7 @@ The interactive-environment paragraph likewise says, “DrugTargetWorld applies 
 ## Common confusions
 
 - **Association versus causal target:** A protein may predict disease because of confounding, reverse causation or selection; correct classification needs the right causal interpretation, not just a small P value.
-- **Strong instrument versus valid instrument:** Checking first-stage strength does not rule out a direct genetic path to disease. With a shared instrument, genetic evidence alone can fail to identify the causal member. (§4.3.)
+- **Strong instrument versus valid instrument:** Checking first-stage strength does not rule out a direct genetic path to disease. With a shared instrument, genetic evidence alone can fail to identify the causal member. (§§3.1, 4.3, 4.4; Fig. 3.)
 - **A better imaging marker versus a beneficial treatment:** The T8 protein improves imaging while worsening cardiac mortality. Calling it harmful avoids the safety penalty but does not make its nomination a true positive. (§3.5.)
 - **Correct answer versus supported conclusion:** The scorer checks final claims and can credit hard-coded or lucky answers. Workflow indicators and trajectory inspection add context but do not automatically validate an analysis. (§4.5.)
 - **Simulator ground truth versus biological truth:** The designed mechanism makes simulation claims checkable; the paper does not establish real target efficacy or simulation-to-real transfer. (§5.)
@@ -196,4 +201,3 @@ The interactive-environment paragraph likewise says, “DrugTargetWorld applies 
 - Can trajectory-aware rewards and exploit audits reduce credit for unsupported correct answers, exactly-zero knockdown shortcuts or phenotypes keyed to reverse-causation signals? (§5.)
 - Will nonlinear/interacting mechanisms, coexisting diseases and more realistic delayed effects preserve the observed failure modes? (§5.)
 - Can strategies frozen after simulated-world training recover effects in unseen worlds and real cohorts? The proposed bridge still requires direct evaluation. (§5.)
-

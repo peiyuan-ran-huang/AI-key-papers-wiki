@@ -3,7 +3,7 @@ title: "A foundation model for human-AI collaboration in medical literature mini
 type: source
 tags: [LLM, NLP, instruction-tuning, literature-mining, systematic-review, human-AI-collaboration]
 created: 2026-11-07
-last_updated: 2026-12-09
+last_updated: 2026-12-10
 status: cross-verified
 sources: [wang2025literaturemining]
 audit_scope: facts-and-teaching
@@ -161,9 +161,9 @@ The main idea is to turn existing review–publication–registry links into reu
 
 ## Common confusions
 
-- **Instruction tuning versus prompting.** LEADS is trained on paired examples; at inference, both LEADS and baselines receive prompts. A shared prompt does not mean a shared training history. [Main pp. 11–13; [instruction-tuning](../concepts/instruction-tuning.md), [in-context-learning](../concepts/in-context-learning.md).]
+- **Instruction tuning versus prompting.** LEADS is trained on paired examples; at inference, both LEADS and baselines receive prompts. A shared prompt does not mean a shared training history. In-context learning is a way of prompting, so when the Fig. 4d caption says LEADS performs the four extraction tasks "via in-context learning", it describes how LEADS is used: LEADS processes study documents "based on the definition of the target field and cohorts". The caption says nothing about how LEADS was trained. The caption uses the term in this broad sense, not as the paper's narrower "ICL" prompt arm described under Results: the Methods state that "we applied in-context learning (ICL) and few-shot prompting for study search but not for study screening or data extraction". [Main p. 7, Fig. 4d; Main pp. 11–13; [instruction-tuning](../concepts/instruction-tuning.md), [in-context-learning](../concepts/in-context-learning.md).]
 - **Recall versus precision or completeness.** Recovering reference studies near the top of a ranking does not establish that every relevant study has been found, or that all returned studies are relevant. The paper also notes that original reviews are not exhaustive. [Main p. 5; Extended Fig. 3.]
-- **Eligibility score versus probability.** Averaging the four decision-category scores produces a ranking score; the paper does not establish probability calibration for that score. [Main p. 11, Eq. 3.]
+- **Eligibility score versus probability.** Averaging the criterion scores (one score of 1, 0.5, 0 or −1 per eligibility criterion) produces a ranking score; the paper does not establish probability calibration for that score. [Main p. 11, Eq. 3.]
 - **Text accuracy versus numerical accuracy.** Semantic matching can accept similar text; exact matching asks a different question about numerical fields. The reported numerical trial-result comparison is a counterexample to a blanket claim of superiority on every metric. [Main pp. 7, 13.]
 - **Explanation versus verified reasoning.** The rationale is generated output for expert inspection. In the training-data prompt, overall membership is supplied to the generator; this is different from an independent adjudication of eligibility. [Main p. 11; Extended Figs. 13, 22.]
 - **Expert assistance versus autonomous review.** The pilots include human selection, verification and correction. The authors require expert oversight and identify important review tasks still needing work. [Main pp. 9–10.]

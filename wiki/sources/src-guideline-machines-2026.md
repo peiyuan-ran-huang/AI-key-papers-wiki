@@ -3,7 +3,7 @@ title: "Guideline Machines"
 type: source
 tags: [LLM, guidelines, clinical-decision-support, evidence-synthesis, patient-safety, editorial]
 created: 2026-10-04
-last_updated: 2026-10-19
+last_updated: 2026-12-10
 status: cross-verified
 sources: [kohane2026guideline]
 citation_key: kohane2026guideline
@@ -97,7 +97,7 @@ The editorial distinguishes **safety-oriented reminders** from **guideline gener
 - [src-deepevidence-2026](src-deepevidence-2026.md) (related-topic) — evidence exploration and synthesis connect to the proposed synopsis role; this is a vault thematic link, not a claim that Kohane cited that paper.
 - [src-amie-ddx-2025](src-amie-ddx-2025.md) (related-clinical-task) — differential diagnosis connects to the omission-focused decision-support agenda; diagnostic-task evaluation does not itself establish guideline legitimacy.
 - [src-autonomous-ai-vs-physicians-2026](src-autonomous-ai-vs-physicians-2026.md) (contrasts-in-emphasis) — the later Perspective discusses autonomous and AI-aided clinical performance; this editorial emphasizes harmful omissions, interests and discretionary space. Neither paper is said here to cite the other.
-- [clinical-ai-diagnostic-evaluation](../comparisons/clinical-ai-diagnostic-evaluation.md) (evaluation-context) — the existing draft comparison distinguishes clinical evaluation settings; a guideline-governance argument is not itself one of those clinical performance studies.
+- [clinical-ai-diagnostic-evaluation](../comparisons/clinical-ai-diagnostic-evaluation.md) (evaluation-context) — the existing comparison distinguishes clinical evaluation settings; a guideline-governance argument is not itself one of those clinical performance studies.
 
 ## Common confusions
 

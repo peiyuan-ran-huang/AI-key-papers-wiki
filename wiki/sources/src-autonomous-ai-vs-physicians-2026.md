@@ -3,7 +3,7 @@ title: Will Autonomous AI Exceed AI-Aided Physicians as the Best Medical Care?
 type: source
 tags: [AI, LLM, medicine, clinical-evaluation, human-AI-collaboration]
 created: 2026-10-04
-last_updated: 2026-10-23
+last_updated: 2026-12-10
 status: cross-verified
 sources: [emanuel2026autonomous]
 citation_key: emanuel2026autonomous
@@ -113,7 +113,7 @@ The useful organizing distinction is between **augmentation relative to unaided 
 - [src-amie-ddx-2025](src-amie-ddx-2025.md) (relates-to) — AMIE differential-diagnosis evidence discussed in the McDuff rows; distinguish AI alone from assisted clinicians and note case/information differences.
 - [src-amie-multimodal-2026](src-amie-multimodal-2026.md) (relates-to) — companion reading on a different conversational-AI evaluation; this thematic link does not identify it as the Tu study in the article.
 - [src-llm-physician-reasoning-2026](src-llm-physician-reasoning-2026.md) (relates-to) — the Brodeur comparison helps distinguish newer-model performance from direct comparisons of matched hybrid workflows.
-- [clinical-ai-diagnostic-evaluation](../comparisons/clinical-ai-diagnostic-evaluation.md) (relates-to) — companion comparison of evaluation settings; that page is draft, not a trusted synthesis.
+- [clinical-ai-diagnostic-evaluation](../comparisons/clinical-ai-diagnostic-evaluation.md) (relates-to) — companion comparison of evaluation settings.
 - [src-llm-vs-clinical-ai-2026](src-llm-vs-clinical-ai-2026.md) (relates-to) — companion on comparator choice; model-versus-model benchmarks answer a different question from medical-care workflows.
 
 ## Common confusions

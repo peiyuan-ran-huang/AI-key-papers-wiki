@@ -3,7 +3,7 @@ title: "Flamingo: a visual language model for few-shot learning"
 type: source
 tags: [Flamingo, VLM, multimodal, vision-language, few-shot, in-context-learning, cross-attention, NLP, CV, VQA, captioning]
 created: 2026-06-13
-last_updated: 2026-12-09
+last_updated: 2026-12-10
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-06-21
@@ -206,7 +206,7 @@ A single **visually-conditioned autoregressive VLM** built by **bridging two fro
 - **The 6-vs-7 internal inconsistency.** Intro / Figure 2 / §3.1 say Flamingo beats the fine-tuned SotA on **six** of 16 tasks; the Table 1 caption says **seven**. Which is correct (and which task is the ambiguous seventh)? Reported faithfully above; not resolved here.
 - **Reproducibility.** M3W, LTIP, and VTP are proprietary DeepMind datasets and are not publicly released, which limits exact reproduction (open efforts such as OpenFlamingo substitute public corpora like LAION). How much of Flamingo's edge comes from M3W specifically vs scale?
 - **Frozen vs joint training trade-off.** Freezing avoids catastrophic forgetting and is cheaper, but the paper notes classification lags contrastive models — would a unified/jointly-tuned approach close that gap without losing few-shot generality?
-- **Reciprocal cross-link to [src-blip-2022](src-blip-2022.md)** — done 2026-06-14 (`contrasts-with`, both directions). Reciprocal backlinks to [src-gpt-4v-2023](src-gpt-4v-2023.md) (`led-to`) and [src-llava-2023](src-llava-2023.md) (`contrasts-with`) added 2026-06-21. A dedicated VLM comparison page (encoder-only vs mixture-of-encoder-decoder vs frozen-LLM-bridge vs linear-projection-instruction-tune) has since been written: [the VLM design comparison](../comparisons/vision-language-model-designs.md), now `cross-verified`, which compares CLIP, BLIP, Flamingo and LLaVA. (Recorded as a future TODO here until 2026-08-28.)
+- **Reciprocal cross-link to [src-blip-2022](src-blip-2022.md)** — done 2026-06-14 (`contrasts-with`, both directions). Reciprocal backlinks to [src-gpt-4v-2023](src-gpt-4v-2023.md) (`led-to`) and [src-llava-2023](src-llava-2023.md) (`contrasts-with`) added 2026-06-21. A dedicated VLM comparison page (encoder-only vs mixture-of-encoder-decoder vs frozen-LLM-bridge vs linear-projection-instruction-tune) has since been written: [the VLM design comparison](../comparisons/vision-language-model-designs.md), which compares CLIP, BLIP, Flamingo and LLaVA. (Recorded as a future TODO here until 2026-08-28.)
 
 ## Wiki Log
 

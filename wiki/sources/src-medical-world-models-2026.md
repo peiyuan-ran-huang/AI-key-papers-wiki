@@ -3,7 +3,7 @@ title: "Medical world models: representing medical states, modelling clinical dy
 type: source
 tags: [world-model, clinical-simulation, multimodal, intervention, planning]
 created: 2026-10-17
-last_updated: 2026-10-31
+last_updated: 2026-12-10
 status: cross-verified
 sources: [liu2026medical]
 citation_key: liu2026medical
@@ -27,7 +27,7 @@ cross_model_verified_on: 2026-10-31
 
 > **Reading basis:** arXiv v1, 15 June 2026, 28 pages including Appendix A. The arXiv title, authors and version were checked. This is a conceptual review and roadmap. The `other` architecture classification reflects its functional rather than architectural definition, which spans multiple model families; the `other` paradigm classification reflects its coverage of several learning paradigms (self-supervised, generative, reinforcement learning and causal estimation) without a training paradigm of its own. Neither describes a new implemented architecture.
 >
-> **Companion collection:** a downloaded copy of the [author-linked bibliography](https://github.com/1999kevin/awesome_medical_world_models) was received in the owner's follow-up and sits at `raw/code/awesome_medical_world_models-main/`. Its README matches this paper by title, authors and arXiv identifier. The directory name is retained; the asset manifest binds it to p140 / `liu2026medical` and records every file hash. The README records an update on 12 October 2026, after the paper version, so its later additions are a separately dated reference resource, not claims incorporated into this draft. The archive contains no Git commit metadata; file hashes identify the received snapshot. The local PDF includes Appendix A. See the receipt and scope.
+> **Companion collection:** a downloaded copy of the [author-linked bibliography](https://github.com/1999kevin/awesome_medical_world_models) was received in the owner's follow-up and sits at `raw/code/awesome_medical_world_models-main/`. Its README matches this paper by title, authors and arXiv identifier. The directory name is retained; the asset manifest binds it to p140 / `liu2026medical` and records every file hash. The README records an update on 12 October 2026, after the paper version, so its later additions are a separately dated reference resource, not claims incorporated into this page. The archive contains no Git commit metadata; file hashes identify the received snapshot. The local PDF includes Appendix A. See the receipt and scope.
 
 ## TL;DR
 
@@ -89,7 +89,7 @@ The output is a conceptual taxonomy and roadmap, not a new experimental cohort o
 
 The three capability streams "continue to develop independently" (Figure 2 caption), and Section 6 describes ways to combine them. A system with a strong representation or a realistic trajectory generator can still lack validated intervention comparison. The review recommends trajectory-level evaluation matched to the future space: temporal ordering for events, anatomical consistency and lesion continuity for images, perturbation/mechanistic consistency for biology, and controllability/safety for procedures (§7.2).
 
-**Appendix A** supplies the shared terminology: observations versus patient states; actions and policies; dynamics; rollout; objective/cost; and counterfactual trajectory. Its qualifications include that counterfactual trajectories require causal assumptions beyond ordinary forecasting, that observations are often partial, noisy and irregularly sampled, and that rollouts accumulate uncertainty and model error. This appendix is included in the local PDF and in this draft's interpretation.
+**Appendix A** supplies the shared terminology: observations versus patient states; actions and policies; dynamics; rollout; objective/cost; and counterfactual trajectory. Its qualifications include that counterfactual trajectories require causal assumptions beyond ordinary forecasting, that observations are often partial, noisy and irregularly sampled, and that rollouts accumulate uncertainty and model error. This appendix is included in the local PDF and in this page's interpretation.
 
 ## Figures
 

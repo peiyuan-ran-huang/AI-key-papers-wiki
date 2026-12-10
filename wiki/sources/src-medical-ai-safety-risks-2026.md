@@ -3,7 +3,7 @@ title: "A Classification of Safety Risks in Medical AI"
 type: source
 tags: [health-bio, medical, AI, safety, governance, surveillance, LLM]
 created: 2026-10-05
-last_updated: 2026-12-09
+last_updated: 2026-12-10
 status: cross-verified
 sources: [sheng2026safety]
 citation_key: sheng2026safety
@@ -112,7 +112,7 @@ The contribution is a **deployment-specific safety label with corresponding clin
 
 The authors “adapt the R1–R3 distinction from a decidability-based AI safety taxonomy” (p. 2; typographic hyphenation normalized). This sentence cites a bundle, references 6–9: Sipser, *Introduction to the Theory of Computation*; Li, *A Safety Risk Taxonomy of AI Systems Based on Decidability Theory*; Hopcroft, Motwani and Ullman, *Introduction to Automata Theory, Languages, and Computation*; and Rice, *Classes of Recursively Enumerable Sets and Their Decision Problems*.
 
-The collective warrant is retained in prose. It does not separately predicate this paper's derivation on each referenced work, so `lineage: []` records no individual per-work claim from that bundle. Whether the R1–R3 terminology supplies a narrower named-artifact warrant should be examined in a later audit; this draft does not silently assign the entire bundle to Li alone. These bibliographic titles are transcribed from this paper's reference list; the underlying works were not independently read during this ingest.
+The collective warrant is retained in prose. It does not separately predicate this paper's derivation on each referenced work, so `lineage: []` records no individual per-work claim from that bundle. Whether the R1–R3 terminology supplies a narrower named-artifact warrant should be examined in a later audit; this page does not silently assign the entire bundle to Li alone. These bibliographic titles are transcribed from this paper's reference list; the underlying works were not independently read during this ingest.
 
 DeepDR-LLM is an illustrative clinical system, while the regulatory and governance documents are complementary frameworks discussed by the authors. They are not emitted as individual architectural ancestors. No later descendant is established by the supplied article.
 
@@ -122,7 +122,7 @@ DeepDR-LLM is an illustrative clinical system, while the regulatory and governan
 - clinical-ai-risk-classification (introduces-deployment-labels) — forward reference for the proposed S1–S4 classification.
 - postdeployment-surveillance (motivates) — forward reference for outcome linkage, multiple monitoring windows and intervention authority.
 
-The two forward references above are intentional, uncreated concept pages. These connections organize learning; they do not claim that the linked concept page grounds this draft's scientific content.
+The two forward references above are intentional, uncreated concept pages. These connections organize learning; they do not claim that the linked concept page grounds this page's scientific content.
 
 ## Common confusions
 

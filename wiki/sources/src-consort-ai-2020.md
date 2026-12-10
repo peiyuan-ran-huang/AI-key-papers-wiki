@@ -3,7 +3,7 @@ title: "Reporting guidelines for clinical trial reports for interventions involv
 type: source
 tags: [health-bio, AI, reporting, clinical-trials, consensus, human-ai-interaction, reproducibility]
 created: 2026-11-06
-last_updated: 2026-11-10
+last_updated: 2026-12-10
 status: cross-verified
 sources: [liu2020consortai]
 audit_scope: facts-and-teaching
@@ -22,7 +22,7 @@ lineage: []
 task: reporting-ai-intervention-trials
 venue: "Nature Medicine 26, 1364–1374 (2020), Consensus Statement"
 ---
-> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it was edited, or had a problem recorded, after it passed, and until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # Reporting guidelines for clinical trial reports for interventions involving artificial intelligence: the CONSORT-AI extension (2020)
@@ -150,7 +150,7 @@ The paper's reference list gives the CONSORT 2010 statement itself no entry. Its
 - [src-tripod-ai-2024](src-tripod-ai-2024.md) (contrasts-with) — wiki navigation link, not a claim that this 2020 paper cited the 2024 statement; that page reports its own map of which guideline fits which study type. No succession from TRIPOD-ML to TRIPOD+AI is asserted here.
 - [src-decide-ai-2022](src-decide-ai-2022.md) (contrasts-with) — wiki navigation link; this paper does not name DECIDE-AI. That page reports its own map of evaluation stages and their guidelines.
 
-These links organize learning. The scientific content of this draft is grounded in its own main paper and supplement; the forward targets are not represented as already trusted pages.
+These links organize learning. The scientific content of this page is grounded in its own main paper and supplement; the forward targets are not represented as already trusted pages.
 
 ## Common confusions
 

@@ -3,7 +3,7 @@ title: "The Virtual Tissues foundation model resolves spatial proteomics across 
 type: source
 tags: [VirTues, spatial-proteomics, foundation-model, transformer, self-supervised, cancer, biomarkers]
 created: 2026-09-28
-last_updated: 2026-12-09
+last_updated: 2026-12-10
 status: cross-verified
 sources: [wenckstern2026virtues]
 citation_key: wenckstern2026virtues
@@ -138,7 +138,7 @@ The authors explicitly describe their “virtual tissue” as **extending the vi
 - “Our survival analyses, although supportive, are early proofs of concept” (main PDF p. 9, Discussion; excerpt).
 
 ## Open Questions
-- **Supplementary caption counts.** On SI PDF p. 24, Supplementary Table 4's caption says “seven high-level classes,” but the displayed high-level labels number eight; Table 5's caption says “five,” but six labels are displayed. This draft does not choose a corrected class count; the source itself should be checked when those mappings are used.
+- **Supplementary caption counts.** On SI PDF p. 24, Supplementary Table 4's caption says “seven high-level classes,” but the displayed high-level labels number eight; Table 5's caption says “five,” but six labels are displayed. This page does not choose a corrected class count; the source itself should be checked when those mappings are used.
 - How much of the reported zero-shot transfer persists on markers with weak sequence similarity to the pretraining panel, especially with different tissue processing or imaging protocols (main PDF p. 9; Supplementary Fig. 15; Supplementary Discussion)?
 - Will the response signatures retain predictive value after clinical covariate adjustment, proportional-hazards assessment and prospective external validation (Supplementary Discussion)?
 - Could the marker-identity/panel-harmonization idea help combine spatial assays across epidemiological cohorts, and what assay and patient-level validation would establish comparability? This is an application question, not a result reported by the paper.

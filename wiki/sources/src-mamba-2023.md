@@ -3,7 +3,7 @@ title: "Mamba: Linear-time sequence modeling with selective state spaces"
 type: source
 tags: [NLP, SSM, state-space-model, selective-scan, sequence-modeling, long-context, attention-free, hardware-aware]
 created: 2026-08-03
-last_updated: 2026-08-21
+last_updated: 2026-12-10
 status: cross-verified
 sources: [gu2023mamba]
 citation_key: gu2023mamba
@@ -163,8 +163,6 @@ The same sweep confirms the instrument was discriminating rather than blind: thr
 - [in-context-learning](../concepts/in-context-learning.md) (relates-to) — the Induction Heads task is adopted precisely because it "is surprisingly predictive of the in-context learning ability of LLMs".
 - [zero-shot](../concepts/zero-shot.md) (uses) — Table 3's downstream evaluation is entirely zero-shot.
 - [src-alexnet-2012](src-alexnet-2012.md) (relates-to) — cited in §3.3 as the convolution half of the "hardware-friendly primitives" pairing, not for its vision result.
-
-No vault page currently cites this one, and no vault page carries `gu2023mamba` as a `lineage:` or `sources:` key, so this page is not yet reachable by following the lineage graph inward.
 
 ## Common confusions
 

@@ -3,7 +3,7 @@ title: "Reuse, Don't Recompute: Efficient Large Reasoning Model Inference via Me
 type: source
 tags: [LRM, CoT, agent, memory, retrieval, reasoning, efficiency]
 created: 2026-07-07
-last_updated: 2026-10-06
+last_updated: 2026-12-10
 status: cross-verified
 sources: [patel2025engramr]
 citation_key: patel2025engramr
@@ -191,14 +191,14 @@ The distinctive framing is that **external memory is repurposed as an *efficienc
 ## Lineage
 
 **Builds on**
-- [src-engram-2025](src-engram-2025.md) (builds-on) — **ENGRAM** (ref [16], same authors, arXiv:2511.12960, 2025), the base episodic/semantic/procedural memory-orchestration system for conversational agents; ENGRAM-R "extend[s] the ENGRAM memory architecture into a full efficiency layer for LRMs," changing only the representation/control of the retrieved set. **Re-derived first-hand against §2 on 2026-08-25 and HELD** — the key is warranted three times over in the paper's own words, with the subject *we*, the verb *extend*, and one named work as the object: §3 "**We extend the ENGRAM memory architecture [16] into a full efficiency layer for LRMs**"; §3 again, "A full specification of the original ENGRAM architecture **we extend** is in Appendix A"; and Appendix A.7, "Section 3 of the main paper **extends** the representation and control of the retrieved set … while leaving routing, storage, and retrieval unchanged." *(The sibling [ENGRAM](src-engram-2025.md) page now exists at `cross-verified`; the "forward reference … being ingested in a separate worktree" note this bullet carried until 2026-08-25 had gone stale, which is the worktree cross-reference blind spot — a lane cannot see what other lanes have since merged.)*
+- [src-engram-2025](src-engram-2025.md) (builds-on) — **ENGRAM** (ref [16], same authors, arXiv:2511.12960, 2025), the base episodic/semantic/procedural memory-orchestration system for conversational agents; ENGRAM-R "extend[s] the ENGRAM memory architecture into a full efficiency layer for LRMs," changing only the representation/control of the retrieved set. **Re-derived first-hand against §2 on 2026-08-25 and HELD** — the key is warranted three times over in the paper's own words, with the subject *we*, the verb *extend*, and one named work as the object: §3 "**We extend the ENGRAM memory architecture [16] into a full efficiency layer for LRMs**"; §3 again, "A full specification of the original ENGRAM architecture **we extend** is in Appendix A"; and Appendix A.7, "Section 3 of the main paper **extends** the representation and control of the retrieved set … while leaving routing, storage, and retrieval unchanged." *(The sibling [ENGRAM](src-engram-2025.md) page now exists; the "forward reference … being ingested in a separate worktree" note this bullet carried until 2026-08-25 had gone stale, which is the worktree cross-reference blind spot — a lane cannot see what other lanes have since merged.)*
 - The reasoning paradigm it optimises rather than descends from (not an architectural ancestor — the frontmatter `lineage` lists only ENGRAM): [chain-of-thought](src-cot-2022.md) (ref [19]) and [self-consistency](src-self-consistency-2022.md) (ref [18]), the test-time-scaling methods whose redundant token cost ENGRAM-R targets. It aims to *replace large fractions of* CoT (not restructure or wholly eliminate it); its experimental baseline is Full-Context, not these methods.
 
 **Led to** — (forward-looking, from §6) proposed directions for the "efficient reasoning community": (1) *adaptive budgets and routing* (learn a controller that sets per-query budgets under a global compute cap); (2) *temporal consistency checking* (lightweight solvers that sanity-check card sets before answering); (3) *cross-modal and multilingual memory* (cards admitting visual/tabular anchors).
 
 ## Connections
 
-- [src-engram-2025](src-engram-2025.md) (extends) — the base ENGRAM system this paper directly builds on (same authors; the sibling page exists at `cross-verified`, so this is a resolved link and no longer a forward reference).
+- [src-engram-2025](src-engram-2025.md) (extends) — the base ENGRAM system this paper directly builds on (same authors; the sibling page exists, so this is a resolved link and no longer a forward reference).
 - [src-agent-native-memory-2026](src-agent-native-memory-2026.md) (contrasts-with) — the agent-native-memory benchmarking study shares the exact **LoCoMo + LongMemEval** evaluation ecosystem and studies the same class of memory systems; note ENGRAM-R (Nov 2025) *predates* that study (Jun 2026) and so cannot cite it; the two are vault siblings that share the same benchmark ecosystem.
 - [src-memgpt-2023](src-memgpt-2023.md) (contrasts-with) — MemGPT (ref [15]) is cited in Related Work as a "system-level" memory-as-schedulable-resource proposal; ENGRAM-R instead compresses the *evidence surface* rather than paging tiers.
 - [src-cot-2022](src-cot-2022.md) · [src-self-consistency-2022](src-self-consistency-2022.md) — the CoT and self-consistency test-time-scaling methods whose token cost ENGRAM-R targets.
@@ -246,7 +246,7 @@ The distinctive framing is that **external memory is repurposed as an *efficienc
 - **Abstract's "multi-hop slice" wording (LongMemEval$`_S`$).** The abstract calls the evaluated slice "a multi-hop slice of the LongMemEval benchmark", but LongMemEval has **no** *multi-hop* category — its abilities are information extraction, multi-session, temporal, knowledge-updates, and abstention; *multi-hop* is a **LoCoMo** category. The paper's own §4.1 and Table 2 report the **multi-session + temporal reasoning** categories (which this page's TL;DR, Results, and glossary follow). The abstract's loose "multi-hop" is recorded here as a source imprecision, not adopted.
 - **Table 1 vs Table 5 open-domain / overall judge accuracy.** Same experiment, identical token counts, but **57.2 vs 54.2** (open-domain) and **75.6 vs 74.6** (overall). A source-level inconsistency (verified against the PDF render on both pages); which value is canonical is unresolved.
 - **`gpt-oss-20b` / `gpt-4o-mini` identities.** The backbone (`gpt-oss-20b`, ref [14]) and memory-layer model (`gpt-4o-mini`, cited via ref [13] "GPT-4 technical report") are transcribed verbatim; the OpenAI `gpt-oss` open-weight line post-dates this reader's cutoff.
-- **Reproducibility.** Appendix A.8 links an anonymous code repository (`anonymous.4open.science/r/engram-r-7F5A`); the de-anonymised release and exact `K`-sweep provenance (inherited from the ENGRAM paper) are worth confirming against the sibling [ENGRAM](src-engram-2025.md) page (a resolved link: that page is `cross-verified`).
+- **Reproducibility.** Appendix A.8 links an anonymous code repository (`anonymous.4open.science/r/engram-r-7F5A`); the de-anonymised release and exact `K`-sweep provenance (inherited from the ENGRAM paper) are worth confirming against the sibling [ENGRAM](src-engram-2025.md) page (a resolved link).
 
 ## Wiki Log
 

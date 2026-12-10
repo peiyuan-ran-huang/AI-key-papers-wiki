@@ -3,7 +3,7 @@ title: "AI, health, and health care today and tomorrow: the JAMA Summit report o
 type: source
 tags: [AI, evaluation, implementation, governance, health-bio]
 created: 2026-11-07
-last_updated: 2026-12-09
+last_updated: 2026-12-10
 status: cross-verified
 sources: [angus2025jamasummit]
 audit_scope: facts-and-teaching
@@ -45,7 +45,7 @@ Angus and colleagues report the JAMA Summit's discussion of how AI used by clini
 
 The authors argue that the usual sequence of development, evaluation, regulatory authorization, and monitored dissemination fits AI imperfectly: tools can be flexible, change over time, and have effects that cannot be fully understood before deployment. Evaluation responsibilities and commercial incentives also differ across developers, delivery organizations, payers, regulators, patients, and communities. (Main pp. 1654-1656.)
 
-**Reading boundary.** This draft uses the complete guarded text of the journal PDF, including article information and references, and the complete one-page Supplement. The Supplement contains nonauthor collaborator information, not an additional results dataset. The journal PDF's title, first author, year, and DOI agree with the registered identity. The studies cited by the report have not been independently rechecked here. Its descriptions of regulation, adoption, and initiatives are historical statements made in this 2025 report, not a current legal or market update.
+**Reading boundary.** This page uses the complete guarded text of the journal PDF, including article information and references, and the complete one-page Supplement. The Supplement contains nonauthor collaborator information, not an additional results dataset. The journal PDF's title, first author, year, and DOI agree with the registered identity. The studies cited by the report have not been independently rechecked here. Its descriptions of regulation, adoption, and initiatives are historical statements made in this 2025 report, not a current legal or market update.
 
 ## Method
 
@@ -160,4 +160,4 @@ Angus et al. (2025), main p. 1654, "Defining the Intervention and Context" (sent
 - Which proposed assurance and certification initiatives will prove practical, sustainable, accessible, and capable of establishing the guarantees they offer? (Main p. 1657.)
 - How can a representative learning environment obtain timely data about tool use and workflows while resolving interoperability, proprietary-information, contractual, and resource constraints? (Main p. 1657.)
 - Which incentives would align commercial adoption with health benefit and protect settings serving vulnerable populations? (Main pp. 1657-1658.)
-- How should data rights, ethical oversight, and liability be allocated as AI becomes embedded in care? The report identifies competing positions and unsettled questions; this draft does not resolve them. (Main pp. 1658-1659.)
+- How should data rights, ethical oversight, and liability be allocated as AI becomes embedded in care? The report identifies competing positions and unsettled questions; this page does not resolve them. (Main pp. 1658-1659.)

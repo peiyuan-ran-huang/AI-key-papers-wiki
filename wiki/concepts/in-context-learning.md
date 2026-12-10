@@ -3,7 +3,7 @@ title: "In-context learning"
 type: concept
 tags: [in-context-learning, few-shot, zero-shot, prompting, language-model, multimodal]
 created: 2026-06-23
-last_updated: 2026-09-22
+last_updated: 2026-12-10
 status: cross-verified
 sources: [brown2020gpt3, alayrac2022flamingo, radford2019gpt2]
 audit_scope: facts-and-teaching
@@ -60,7 +60,7 @@ A key empirical finding: the **gap between zero-, one-, and few-shot performance
 ## Open questions (declared gaps — not grounded in the three `sources:`)
 - **No mechanistic explanation is grounded.** Why ICL works (induction heads, implicit Bayesian inference, mesa-optimisation) is post-2020/2022 research outside these three `sources:`; GPT-3 leaves the "learning vs recognising" question open.
 - **Instruction tuning is not formally defined or contrasted by these three pages.** The ICL-vs-instruction-tuning distinction here is drawn from the vault's [instruction-tuning](instruction-tuning.md) page rather than from these `sources:`.
-- **Chain-of-thought prompting** (a major post-GPT-3 ICL development) is not in any of these three `sources:` pages; it now has its own `cross-verified` [src-cot-2022](../sources/src-cot-2022.md) page (referenced by the [GPT-4V](../sources/src-gpt-4v-2023.md) page), outside these three sources.
+- **Chain-of-thought prompting** (a major post-GPT-3 ICL development) is not in any of these three `sources:` pages; it now has its own [src-cot-2022](../sources/src-cot-2022.md) page (referenced by the [GPT-4V](../sources/src-gpt-4v-2023.md) page), outside these three sources.
 - **Failure modes and prompt sensitivity.** [Flamingo](../sources/src-flamingo-2022.md) notes ICL is sensitive to the demonstrations and scales poorly beyond the low-data regime, but a systematic analysis is not grounded here.
 
 ## Wiki Log

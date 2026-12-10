@@ -3,7 +3,7 @@ title: "ReAct: Synergizing reasoning and acting in language models"
 type: source
 tags: [ReAct, LLM, agent, reasoning, tool-use, prompting, in-context-learning, decision-making, NLP]
 created: 2026-07-01
-last_updated: 2026-10-06
+last_updated: 2026-12-10
 status: cross-verified
 sources: [yao2023react]
 citation_key: yao2023react
@@ -135,7 +135,7 @@ The single idea: **augment the action space with language itself** ($`\hat{\math
 - [Language Models as Zero-Shot Planners (Huang et al., 2022a)](src-zero-shot-planners-2022.md) — the LLM-planning/acting root ReAct positions itself against and extends with explicit reasoning.
 - Non-vault ancestors: **Inner Monologue** (Huang et al., 2022b) — the closest prior closed-loop system, "which ReAct builds on", but whose monologue is limited to environment observations; **WebGPT** (Nakano et al., 2021) and **SayCan** (Ahn et al., 2022) — LLM acting/planning without explicit reasoning traces; **STaR** (Zelikman et al., 2022) — the bootstrapping recipe reused for ReAct's fine-tuning.
 
-**Led to.** ReAct is a foundational agent paradigm whose "think→act→observe" loop is the backbone of most later tool-using / web-browsing LLM agents. Two vault pages **use that loop as a component**: [Reflexion](src-reflexion-2023.md) (verbal-RL self-reflection over ReAct-style trajectories) and [LATS](src-lats-2023.md) (tree search unifying reasoning/acting/planning), both `cross-verified`. **The wording was corrected on 2026-08-25 and the correction is the point**: this paragraph called them "direct descendants" that "the vault registers" — a claim read off the counterpart pages' `lineage:` **fields**, which is the circular-warrant shape, and which stopped being true the same day those fields were re-derived. Reflexion "explore[s] various Actor models, **including** Chain of Thought and ReAct" and LATS "follow[s] the ReAct instantiation" — each **uses** ReAct rather than claiming to derive from it, so neither carries `yao2023react` in `lineage:` any longer. The influence is real; *direct descendant* overstated it.
+**Led to.** ReAct is a foundational agent paradigm whose "think→act→observe" loop is the backbone of most later tool-using / web-browsing LLM agents. Two vault pages **use that loop as a component**: [Reflexion](src-reflexion-2023.md) (verbal-RL self-reflection over ReAct-style trajectories) and [LATS](src-lats-2023.md) (tree search unifying reasoning/acting/planning). **The wording was corrected on 2026-08-25 and the correction is the point**: this paragraph called them "direct descendants" that "the vault registers" — a claim read off the counterpart pages' `lineage:` **fields**, which is the circular-warrant shape, and which stopped being true the same day those fields were re-derived. Reflexion "explore[s] various Actor models, **including** Chain of Thought and ReAct" and LATS "follow[s] the ReAct instantiation" — each **uses** ReAct rather than claiming to derive from it, so neither carries `yao2023react` in `lineage:` any longer. The influence is real; *direct descendant* overstated it.
 
 ## Connections
 - [src-cot-2022](src-cot-2022.md) (extends) — reasoning-only CoT.
@@ -175,7 +175,7 @@ The single idea: **augment the action space with language itself** ($`\hat{\math
 - **Decoding.** ReAct's repetitive-thought failure pattern (a frequent reasoning-error mode where the model regenerates its prior thoughts/actions and fails to break the loop) is attributed partly to sub-optimal greedy decoding; better decoding (e.g. beam search) is left to future work (footnote 4). (The higher *overall* reasoning-error rate vs. CoT is attributed to ReAct's structural interleaving constraint, not to decoding — see `## Results`.)
 - **Better/more fine-tuning data.** Initial fine-tuning is promising; learning from more high-quality human annotations is flagged as the way to close the large gap to supervised SoTA.
 - **Scaling + RL.** Multi-task training and combining ReAct with complementary paradigms like reinforcement learning are proposed as routes to stronger agents.
-- **Vault follow-ups.** How do the `cross-verified` pages [Reflexion](src-reflexion-2023.md) and [LATS](src-lats-2023.md) **use** this loop? (A future comparison/concept page could trace this.) *Reworded 2026-08-25 with the `## Lineage` paragraph above: both use ReAct as an interchangeable component rather than deriving from it, so neither is a descendant in the `lineage:` sense.*
+- **Vault follow-ups.** How do the pages [Reflexion](src-reflexion-2023.md) and [LATS](src-lats-2023.md) **use** this loop? (A future comparison/concept page could trace this.) *Reworded 2026-08-25 with the `## Lineage` paragraph above: both use ReAct as an interchangeable component rather than deriving from it, so neither is a descendant in the `lineage:` sense.*
 
 ## Wiki Log
 

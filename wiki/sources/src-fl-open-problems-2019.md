@@ -3,7 +3,7 @@ title: "Advances and open problems in federated learning"
 type: source
 tags: [federated-learning, privacy, optimization, fairness, distributed-learning]
 created: 2026-10-17
-last_updated: 2026-10-23
+last_updated: 2026-12-10
 status: cross-verified
 sources: [kairouz2021advances]
 citation_key: kairouz2021advances
@@ -102,7 +102,7 @@ The appendix's EMNIST description gives **671,585 images**, **62 classes** and *
 
 ## Figures
 
-[figure-extract-deferred] Raster extraction is deliberately deferred for this draft's conceptual diagrams. The descriptions below paraphrase the printed **captions**, not a visual interpretation of unviewed captures. No image or in-figure label is reproduced.
+[figure-extract-deferred] Raster extraction is deliberately deferred for this page's conceptual diagrams. The descriptions below paraphrase the printed **captions**, not a visual interpretation of unviewed captures. No image or in-figure label is reproduced.
 
 Collective attribution: Kairouz et al. (2021), *Advances and Open Problems in Federated Learning*, arXiv v3, Figures 1–3.
 
@@ -162,4 +162,4 @@ The contribution is the **joint framing of an FL system**: optimization and comm
 - Which defenses remain effective when individual client updates cannot be inspected? (§5.3)
 - How can fairness be assessed without sensitive attributes, and how do privacy mechanisms change minority-group performance? (§6)
 - How can realistic availability patterns be measured and represented in simulation, then corrected without merely optimizing round throughput? (§7.2)
-- **Source-completeness boundary:** the local file contains Appendix A. No separate supplement link was displayed on the checked arXiv abstract or accessible publisher abstract on 17 October 2026. Publisher full text was access-restricted, so content equivalence to the 210-page journal version, whose pagination this file does not share, and any publisher-only supplements remain unverified; obtain the VOR through the [DOI landing page](https://doi.org/10.1561/2200000083) if needed. This draft describes the explicitly identified [arXiv v3](https://arxiv.org/abs/1912.04977v3).
+- **Source-completeness boundary:** the local file contains Appendix A. No separate supplement link was displayed on the checked arXiv abstract or accessible publisher abstract on 17 October 2026. Publisher full text was access-restricted, so content equivalence to the 210-page journal version, whose pagination this file does not share, and any publisher-only supplements remain unverified; obtain the VOR through the [DOI landing page](https://doi.org/10.1561/2200000083) if needed. This page describes the explicitly identified [arXiv v3](https://arxiv.org/abs/1912.04977v3).

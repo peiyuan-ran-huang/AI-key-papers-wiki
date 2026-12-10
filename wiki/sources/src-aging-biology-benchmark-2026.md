@@ -3,7 +3,7 @@ title: "An open benchmark and language models for AI in aging biology"
 type: source
 tags: [LLM, aging, benchmark, multi-omics, fine-tuning, clinical-prediction, agent]
 created: 2026-11-08
-last_updated: 2026-12-09
+last_updated: 2026-12-10
 status: cross-verified
 sources: [zhavoronkov2026agingbenchmark]
 audit_scope: facts-and-teaching
@@ -129,11 +129,11 @@ Longevity Claw wraps L-Qwen3.5-9B with aging-research tools. For the illustrativ
 
 The authors report overlap with an earlier PandaOmics target set: 12 genes among 300 targets (2.4-fold enrichment, Fisher's exact p = 0.004), 7 among 150 druggable targets (2.8-fold, p = 0.012), and CXCL12/ADAMTS14 among 9 experimentally validated targets (5.6-fold, p = 0.045), using a 19,969-gene background. These are the paper's comparisons with prior work, not new experiments validating the generated list. KDM1A's frequency of five of six runs is also present in Table S11 (A176/J176). The authors explicitly warn that the overlap can be inflated and that the generated target scores were not experimentally validated.
 
-### Source inconsistencies retained in this draft
+### Source inconsistencies retained in this page
 
 - **Rank uncertainty:** Figure 2B's caption says task resampling; the Results say prompt-level bootstrap and STAR Methods specify paired item-level resampling within tasks. Table S5 labels CI bounds without resolving the unit. The intervals above are quoted as reported, not independently reconstructed.
 - **Aggregation robustness:** Figure S1's caption says "all pairs agree at r >= 0.86, and the top and bottom of the table are unchanged", while the Results say the 12 schemes "were highly correlated (Spearman ρ > 0.89)". In Table S5 the leader changes under the prompt-weighted rule, and the bottom-ranked model differs across schemes.
-- **Generation metrics:** Table S8 reports Olink L-LFM2-2.6B mean Jaccard 0.168, broadly matching the main text's 0.17. Table S6's Olink generation row instead reports 0.353 and a 0.08 frequency baseline, whereas the Results describe a near-zero frequency-complement baseline. This draft does not choose an unexplained reconciled estimate or use generation as proof of age-specific inference.
+- **Generation metrics:** Table S8 reports Olink L-LFM2-2.6B mean Jaccard 0.168, broadly matching the main text's 0.17. Table S6's Olink generation row instead reports 0.353 and a 0.08 frequency baseline, whereas the Results describe a near-zero frequency-complement baseline. This page does not choose an unexplained reconciled estimate or use generation as proof of age-specific inference.
 - **Regression precision/value differences:** Table S7 reports the L-Qwen3.5-9B DNAm core regression comparison at MAE 12.92, while Table S6 gives 12.96 for the named best-model result. The difference is retained as unresolved rather than repaired by rounding.
 - **Representation descriptions:** Figure 5's caption describes Olink regression as lacking a static feature set; the Methods and regression discussion describe a fixed consensus panel. Figure S8 says approximately 397 shown proteins, while the Methods describe selection of 400. The comparator interpretation above follows the explicitly matched-feature analysis while retaining these discrepancies.
 - **Chronology:** The discussion calls KDM1A validation subsequent, but reference 48 is dated 2023 and this article is dated 2026. No prospective discovery chronology is inferred.
@@ -166,7 +166,7 @@ The paper combines a measurement-grounded, cross-domain evaluation suite with a 
 
 ## Lineage
 
-`lineage: []` records that no per-work conceptual derivation warrant was identified in this reading; it does not mean that the models were trained from scratch or that predecessors are absent from the vault. Qwen3, Qwen3.5 and LFM2 are instantiated base models; LoRA and MMAI Gym are used training components/frameworks; the specialist clocks and other evaluated systems are comparators. Their roles are described in Method and Connections rather than converted into per-work derivation claims. No downstream influence claim is made from this single paper.
+`lineage: []` records that no per-work conceptual derivation warrant was identified in this reading; it does not mean that the models were trained from scratch or that predecessors are absent from the vault. The STAR Methods say that "Our biggest L-LLM, L-Qwen3.5-9B, was built by LoRA fine-tuning Qwen3.5-9B" (p.e4) and that "After training, the adapters were merged into the base model weights to produce the final checkpoint" (p.e5): a named base model fine-tuned with LoRA is a constituent of the resulting model, so the p.e4 sentence emits no Qwen3.5 key, as the owner ruled on 2026-12-09 (ADR 0024, § Applied case, 2026-12-09 (second)). Qwen3, Qwen3.5 and LFM2 are instantiated base models; LoRA and MMAI Gym are used training components/frameworks; the specialist clocks and other evaluated systems are comparators. Their roles are described in Method and Connections rather than converted into per-work derivation claims. No downstream influence claim is made from this single paper.
 
 ## Connections
 

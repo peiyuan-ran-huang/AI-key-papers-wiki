@@ -3,7 +3,7 @@ title: "Sentence-BERT: sentence embeddings using siamese BERT-networks (SBERT)"
 type: source
 tags: [NLP, BERT, transformer, sentence-embedding, semantic-search, siamese, triplet, STS, retrieval, fine-tuning]
 created: 2026-08-19
-last_updated: 2026-10-21
+last_updated: 2026-12-10
 status: cross-verified   # Gate 1 `passed` at audit #4 (0 Critical / 0 Major / 7 raw Minors -> 4 deduped, seven fresh-spawn Opus theme-rounds); Gate 2 CLEAN by an independent model family over the region FIX-3 edited (69 atoms, 0 mismatches, 0 unverifiable), the full 385-atom sweep having discharged on 2026-08-19 with an atom-roster set difference proving FIX-3 added zero atoms; Gate 3 `passed` (0 Critical / 0 Major / 1 Minor). Four Gate-1 audits and three fix passes reached this. The five carried Minors are accuracy-neutral and are recorded in `wiki/log.md`; Minors do not block promotion.
 audit_scope: facts-and-teaching
 audited_on: 2026-08-21
@@ -313,7 +313,7 @@ A third contribution is a negative result: **averaging BERT's output layer, or t
 - [src-transformer-2017](src-transformer-2017.md) (related-to) — reached **transitively**, through BERT, and not a `lineage:` entry (that field is empty since 2026-10-21). BERT is described in §2 as "a pre-trained transformer network (Vaswani et al., 2017)"; the attention layers SBERT inherits are this architecture's.
 
 **Led to**
-Stated narrowly, from a page this vault already holds rather than from the wider literature. **[src-zero-shot-planners-2022](src-zero-shot-planners-2022.md) (led-to)** — that page (`cross-verified`) adopts this paper's recipe as a working component: its default Translation LM is a Sentence-RoBERTa built on the "Sentence-BERT objective, Reimers & Gurevych 2019", and it reports a measured effect, finding no significant difference across its BERT and RoBERTa variants while averaged GloVe embeddings perform significantly worse. That is SBERT used as an off-the-shelf similarity encoder by later work, which is the claim this arm exists to make.
+Stated narrowly, from a page this vault already holds rather than from the wider literature. **[src-zero-shot-planners-2022](src-zero-shot-planners-2022.md) (led-to)** — that page adopts this paper's recipe as a working component: its default Translation LM is a Sentence-RoBERTa built on the "Sentence-BERT objective, Reimers & Gurevych 2019", and it reports a measured effect, finding no significant difference across its BERT and RoBERTa variants while averaged GloVe embeddings perform significantly worse. That is SBERT used as an off-the-shelf similarity encoder by later work, which is the claim this arm exists to make.
 
 No broader "led to" claim is asserted here. Establishing what a 2019 paper led to in general is a claim about the later literature that this page's source cannot ground, and the reciprocal backlink is owed by the citing page, not by this one.
 

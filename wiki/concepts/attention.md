@@ -3,7 +3,7 @@ title: "Attention"
 type: concept
 tags: [attention, self-attention, cross-attention, transformer, NLP, CV, softmax]
 created: 2026-06-23
-last_updated: 2026-09-22
+last_updated: 2026-12-10
 status: cross-verified
 sources: [vaswani2017attention, dosovitskiy2021vit, devlin2019bert, bahdanau2015neural]
 audit_scope: facts-and-teaching
@@ -74,7 +74,7 @@ The four source pages exhibit attention in different settings, all the same unde
 - [src-bert-2018](../sources/src-bert-2018.md) (see-also) — bidirectional self-attention for language understanding.
 
 ## Open questions (declared gaps — not grounded in the four `sources:`)
-- **A full pre-Transformer history of attention — narrowed, not closed.** One predecessor is now grounded first-hand instead of by attribution: [Bahdanau attention](../sources/src-bahdanau-attention-2014.md) has its own `cross-verified` page and is a `sources:` entry here. The gap that remains is the rest of it — these sources still provide no standalone account of attention's origins, its variants, or its earlier uses beyond that one paper, so a general "history of attention" is **still not grounded here**.
+- **A full pre-Transformer history of attention — narrowed, not closed.** One predecessor is now grounded first-hand instead of by attribution: [Bahdanau attention](../sources/src-bahdanau-attention-2014.md) has its own page and is a `sources:` entry here. The gap that remains is the rest of it — these sources still provide no standalone account of attention's origins, its variants, or its earlier uses beyond that one paper, so a general "history of attention" is **still not grounded here**.
 - **Attention variants outside these pages.** Additive attention is mentioned by the Transformer page only as a contrast; other variants (e.g. local/sparse/axial attention patterns, which the ViT page mentions in passing as prior vision work but does not document in detail) are not grounded by these four pages.
 - **The `[[self-attention]]` vs `[[cross-attention]]` split.** This page treats both as specialisations of attention; each now has its own dedicated concept page ([self-attention](self-attention.md), [cross-attention](cross-attention.md)) that develops it further.
 - **Attention in generative / diffusion / other multimodal models** (e.g. the conditioning attention in latent diffusion, or attention inside other architectures in the vault) is exhibited on those pages but not grounded by *these four* sources.

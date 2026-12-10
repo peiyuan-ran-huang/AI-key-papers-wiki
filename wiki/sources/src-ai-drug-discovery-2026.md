@@ -3,7 +3,7 @@ title: "Artificial intelligence in drug discovery — what it is, where we stand
 type: source
 tags: [AI, ML, drug-discovery, clinical-translation, predictive-validity, benchmarking, biological-data]
 created: 2026-10-04
-last_updated: 2026-12-09
+last_updated: 2026-12-10
 status: cross-verified
 sources: [bender2026drugdiscovery]
 citation_key: bender2026drugdiscovery
@@ -28,8 +28,6 @@ task: drug-discovery-methodology
 
 
 # Artificial intelligence in drug discovery — what it is, where we stand and the path forward (2026)
-
-> **Status: cross-verified.** Cleared Gates 1–3 (AI-side audit).
 
 ## TL;DR
 
@@ -166,7 +164,7 @@ The article's contribution is a clinically oriented evaluation framework: judge 
 
 ## Lineage
 
-`lineage: []` withholds formal per-work derivation keys for the relationships below. The cited data are inputs, and the earlier calculations and diagrams are reused illustrative components. Where the wording does not separate an idea's origin from a component being reused, the conservative empty array does not settle that ambiguity; the explicit relationships are retained for later audit:
+`lineage: []` withholds formal per-work derivation keys for the relationships below. The cited data are inputs, and the earlier calculations and diagrams are reused illustrative components. Where the wording does not separate an idea's origin from a component being reused, the conservative empty array does not settle that ambiguity; the explicit relationships are retained:
 
 - Figure 1a is identified as a corrected calculation of the one in the authors' reference 22, Bender and Cortés-Ciriano's 2021 Part 1 article. The earlier calculation is the explicit predecessor of this illustration; whether that correction warrants an idea-source key rather than a reused-component relationship remains a draft interpretation question.
 - Figure 1b uses previously reported data from reference 27; those data are an input to the calculation.

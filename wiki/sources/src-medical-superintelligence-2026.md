@@ -3,7 +3,7 @@ title: "Medical superintelligence: foundations and aspirations"
 type: source
 tags: [AI, health-bio, medical-intelligence, clinical-reasoning, longitudinal-context, coordination, human-values, evaluation]
 created: 2026-11-07
-last_updated: 2026-12-09
+last_updated: 2026-12-10
 status: cross-verified
 sources: [liu2026medicalsuperintelligence]
 audit_scope: facts-and-teaching
@@ -23,7 +23,7 @@ lineage: []
 task: conceptual-framework-for-medical-intelligence-and-evaluation
 venue: "BMJ Digital Health & AI 2(1):e000395, published 22 October 2026; Discussion article."
 ---
-> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it was edited, or had a problem recorded, after it passed, and until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # Medical superintelligence: foundations and aspirations (2026)
@@ -71,7 +71,7 @@ Evaluation should include realistic continuous patient trajectories, meaningful 
 
 The conclusion distinguishes **underlying intelligence**, **readiness for safe and effective deployment**, and **evidence that deployment improves care**. A capability may exist before legal, economic or institutional deployment is feasible; current deployment barriers also do not define the limits of intelligence. The authors suggest that frontier AI capabilities may enable workflows, roles and models of care that do not yet exist, that their implications may become clear only through experimentation, carefully evaluated deployment and longer-term co-evolution of healthcare practices and systems, and that realising the full benefits of AI technologies may require broader restructuring of healthcare. These possibilities remain qualified aspirations (p. 5).
 
-**Source and interests.** This draft uses the journal PDF, whose complete text and five annotation-safe page renders were inspected. No appendix, table, figure or separate supplementary-material instruction was identified within that PDF; publisher-side supplementary completeness has not been independently established. The article discloses Microsoft salary support for employed authors, no additional funding, and competing interests including Microsoft employment and other financial relationships (p. 5). These disclosures contextualise the perspective and do not themselves resolve its claims.
+**Source and interests.** This page uses the journal PDF, whose complete text and five annotation-safe page renders were inspected. No appendix, table, figure or separate supplementary-material instruction was identified within that PDF; publisher-side supplementary completeness has not been independently established. The article discloses Microsoft salary support for employed authors, no additional funding, and competing interests including Microsoft employment and other financial relationships (p. 5). These disclosures contextualise the perspective and do not themselves resolve its claims.
 
 ## Figures
 

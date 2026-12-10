@@ -3,7 +3,7 @@ title: "Generative modeling via drifting"
 type: source
 tags: [generative, drifting, transformer, kernel, image-generation, robotics]
 created: 2026-10-05
-last_updated: 2026-10-20
+last_updated: 2026-12-10
 status: cross-verified
 sources: [deng2026drifting]
 citation_key: deng2026drifting
@@ -32,7 +32,7 @@ cross_model_verified_on: 2026-10-20
 
 Drifting Models train a generator by moving its current outputs toward a frozen, drifted target computed from real and generated samples. Iteration occurs in training; generation uses a single network evaluation. The supplied report obtains FID **1.54** in latent space and **1.61** in pixel space on class-conditional ImageNet **256×256**, but small drift alone is not a general guarantee of matching the data distribution. (Abstract; §§3, 5–6.)
 
-Source: Mingyang Deng, He Li, Tianhong Li, Yilun Du and Kaiming He. The printed affiliations are MIT for Deng, both Li authors and He, and Harvard University for Du; these are affiliations, not institutional endorsements. The supplied **28-page v2** is dated **6 February 2026**; arXiv records v1 on **4 February 2026**. [Canonical record](https://arxiv.org/abs/2602.04770) and the [author project page](https://lambertae.github.io/projects/drifting/) matched title, byline, identifier and year at ingest. Local original: src-drifting-2026.pdf, SHA-256 `4c6de150102edf01fdde787a2bc6d20962cd2021769db09e41c4ac7fb4ab852f`. This draft covers the entire supplied PDF, including references and Appendices A–C. Local inventory lists no separate supplement; the linked code/demo is not treated as independently ingested evidence.
+Source: Mingyang Deng, He Li, Tianhong Li, Yilun Du and Kaiming He. The printed affiliations are MIT for Deng, both Li authors and He, and Harvard University for Du; these are affiliations, not institutional endorsements. The supplied **28-page v2** is dated **6 February 2026**; arXiv records v1 on **4 February 2026**. [Canonical record](https://arxiv.org/abs/2602.04770) and the [author project page](https://lambertae.github.io/projects/drifting/) matched title, byline, identifier and year at ingest. Local original: src-drifting-2026.pdf, SHA-256 `4c6de150102edf01fdde787a2bc6d20962cd2021769db09e41c4ac7fb4ab852f`. This page covers the entire supplied PDF, including references and Appendices A–C. Local inventory lists no separate supplement; the linked code/demo is not treated as independently ingested evidence.
 
 ## 🎓 For the newcomer
 

@@ -3,7 +3,7 @@ title: "Advancing cancer detection and treatment using longitudinal routine clin
 type: source
 tags: [oncoformer, cancer, EHR, transformer, multimodal, self-supervised, risk-prediction, health-bio]
 created: 2026-09-27
-last_updated: 2026-09-27
+last_updated: 2026-12-10
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-09-27
@@ -101,7 +101,7 @@ The paper's main contribution is a **shared, longitudinal, multimodal representa
 - **Adapted, not recorded as a key:** the paper states that "The study design and specific criteria for defining the high-risk cohort were adapted from the methodology established in our previous work.92" (Wang et al., 2025, [LifeClock/EHRFormer](src-ehrformer-lifeclock-2025.md); STAR Methods, p. e1). The prospective pilot's design therefore derives from that work. It is not recorded as a `lineage` key because what was taken is the cohort-eligibility criteria themselves, which the pilot applies in modified form, not an idea that Oncoformer's model develops.
 - **Collective claim, not recorded as keys:** "Our work builds upon and extends a rich body of previous work leveraging computational models for cancer prediction," exemplified by refs 30 (pan-cancer EHR risk stratification), 60, 71 and 72 (specific malignancies), and 47, 48 and 73 (multimodal models adding pathology or omics) (Discussion, p. 6005). The derivation is claimed for that body of work as a whole and for no named member individually, so no single work is recorded as an ancestor.
 - **Components and benchmarks:** DINOv2, ViT, BERT, Med-BERT and Delphi are named as components or benchmarks; those roles alone do not warrant `lineage` entries (STAR Methods, pp. e2–e3; Results, p. 6000).
-- **Led to:** no later paper is claimed here; this 2026 draft does not infer descendants.
+- **Led to:** no later paper is claimed here; this page does not infer descendants.
 
 ## Connections
 

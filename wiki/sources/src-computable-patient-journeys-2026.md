@@ -3,7 +3,7 @@ title: "Computable longitudinal patient journeys from structured and unstructure
 type: source
 tags: [EHR, NLP, LLM, knowledge-graph, clinical-information-extraction, longitudinal-data, health-bio]
 created: 2026-10-17
-last_updated: 2026-10-31
+last_updated: 2026-12-10
 status: cross-verified
 sources: [kim2026patientjourneys]
 citation_key: kim2026patientjourneys
@@ -130,7 +130,7 @@ The Code availability statement distinguishes released validation and clinical-a
 
 ## Figures
 
-[figure-extract-deferred] No figure images are embedded in this draft. The inventory below is based on the paper's figure captions; annotation-safe full-page renders of the main figures and Extended Data were also inspected during ingest. Figure crops may be added later. Source for this inventory: Kim et al. (2026), *Computable longitudinal patient journeys from structured and unstructured EHR data*.
+[figure-extract-deferred] No figure images are embedded in this page. The inventory below is based on the paper's figure captions; annotation-safe full-page renders of the main figures and Extended Data were also inspected during ingest. Figure crops may be added later. Source for this inventory: Kim et al. (2026), *Computable longitudinal patient journeys from structured and unstructured EHR data*.
 
 - **Fig. 1:** Cohort selection, baseline assessment and the separate weight and HbA1c analytic cohorts.
 - **Fig. 2:** Taxonomies of medication-switching reasons, structured-only versus enriched patient graphs, and a reconstructed patient journey. Its example graphs illustrate representation, not a population-wide validation estimate.
@@ -195,4 +195,4 @@ The central idea is to preserve **evidence, temporal context and semantic relati
 - How sensitive are clinical trajectories to informative discontinuation and encounter-dependent measurement, beyond the reported persistence-gap analyses?
 - What prospective validation would be needed before using the reconstructed trajectories for clinical decisions rather than exploratory research?
 - How closely could an independent team reproduce the full workflow when the production extraction and graph-construction platform remain proprietary?
-- Which implementation details resolve the Azure fine-tuning terminology noted above? This draft retains the source's explicit provider-interface limitation.
+- Which implementation details resolve the Azure fine-tuning terminology noted above? This page retains the source's explicit provider-interface limitation.

@@ -3,7 +3,7 @@ title: "Scalable diffusion models with transformers (DiT)"
 type: source
 tags: [diffusion, transformer, generative, ViT, latent-diffusion, image-generation, scalability, CV]
 created: 2026-06-19
-last_updated: 2026-12-09
+last_updated: 2026-12-10
 status: cross-verified
 sources: [peebles2023dit]
 citation_key: peebles2023dit
@@ -212,7 +212,7 @@ Show that the **convolutional U-Net is not a necessary ingredient of a diffusion
 - A **U-Net vs transformer diffusion backbone** comparison page ([LDM](src-stable-diffusion-2022.md) vs DiT, on the *same* latent-diffusion setup) is the natural next synthesis. DiT reuses LDM's VAE and latent setup and compares itself with published LDM and ADM results, but it trains no U-Net, so a matched U-Net-versus-transformer comparison is not in the paper and stays open.
 - DiT's compute-scaling law (Gflops↔FID, −0.93) parallels the language-model and ViT scaling laws — a cross-cutting **scaling-laws** concept page (kaplan/hoffmann-style, plus DiT) would situate it.
 - The paper conditions only on ImageNet class labels; the leap to **text-to-image DiTs** (PixArt-α, SD3) and **video** (Sora) is what made DiT historically pivotal. Track those as they are (or are not) ingested.
-- `src-vit-2020` (ViT) is the architecture DiT is made of (a constituent under `_meta/decisions/0024` Q1, so not a `lineage` key since 2026-10-22); it is now **`cross-verified`** (ingested), so the `[[src-vit-2020]]` connection links here resolve, and the ViT page's `led-to → DiT` edge, confirmed with the Transformer / DDPM / LDM reciprocals at the 2026-06-20 Gate-3, is stale since this page's 2026-10-22 withdrawal of the key: the DDPM and LDM pages now type DiT `relates-to`, while the ViT page still types it `led-to` (see `## Knowledge Conflict`). **[Resolved 2026-06-22 — 2nd-order reciprocity drain 4/4: the `lineage:` key was also normalised `vit2020` → ViT's `citation_key` `dosovitskiy2021vit` (frontmatter + the prose meta-reference in `## Lineage`).]**
+- `src-vit-2020` (ViT) is the architecture DiT is made of (a constituent under `_meta/decisions/0024` Q1, so not a `lineage` key since 2026-10-22); it is now ingested, so the `[[src-vit-2020]]` connection links here resolve, and the ViT page's `led-to → DiT` edge, confirmed with the Transformer / DDPM / LDM reciprocals at the 2026-06-20 Gate-3, is stale since this page's 2026-10-22 withdrawal of the key: the DDPM and LDM pages now type DiT `relates-to`, while the ViT page still types it `led-to` (see `## Knowledge Conflict`). **[Resolved 2026-06-22 — 2nd-order reciprocity drain 4/4: the `lineage:` key was also normalised `vit2020` → ViT's `citation_key` `dosovitskiy2021vit` (frontmatter + the prose meta-reference in `## Lineage`).]**
 - **Cross-vault `architecture_family` convention.** This page sets `architecture_family: transformer` (DiT's defining backbone), whereas the sibling diffusion pages ([DDPM](src-ddpm-2020.md), [LDM](src-stable-diffusion-2022.md)) use `diffusion` despite their convolutional U-Net backbones — i.e. they classify by *generative framework* and this page by *backbone network*. Both readings are defensible, and the §2 Enums list mixes framework families (`gan`/`vae`/`diffusion`) with backbone families (`cnn`/`transformer`/`rnn-lstm`), leaving the field's intended semantics ambiguous. A future constitution pass should define what `architecture_family` captures and apply it consistently across the generative pages (this page documents its own choice in `## Common confusions`).
 
 ## Wiki Log

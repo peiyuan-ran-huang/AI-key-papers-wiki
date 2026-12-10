@@ -3,9 +3,14 @@ title: "PubMind: literature-based genetic variant extraction and functional anno
 type: source
 tags: [NLP, LLM, genomics, variant-interpretation, literature-mining, prompting, few-shot]
 created: 2026-11-09
-last_updated: 2026-11-09
-status: draft
+last_updated: 2026-12-10
+status: cross-verified
 sources: [wang2026pubmind]
+audit_scope: facts-and-teaching
+audited_on: 2026-12-09
+audited_by: paper-audit-v0.22.1
+cross_model_verified_by: claude(claude-opus-5-5)   # Gate 2 under the _meta/agent-runtime.md writer-family route (GPT-only authorship: Codex ingest 9b597966, page unchanged since): fresh claude -p --model opus arm, modelUsage claude-opus-5-5 only, no genuine in-scope mismatch, report _meta/audit-reports/2026-12-09-1900-src-pubmind-2026.md
+cross_model_verified_on: 2026-12-09
 citation_key: wang2026pubmind
 doi: "10.1038/s41467-026-76834-4"
 year: 2026
@@ -18,7 +23,7 @@ task: biomedical-information-extraction
 venue: "Nature Communications 17, 9962 (2026)"
 source_sha256: "076230359ecb745ca9d08ba8fe375d2e1c8ac807be0aa15835a27422a8f42619"
 ---
-> **Status: `draft` (has not passed the checks).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it has not passed the wiki's AI checks. It may contain errors: check anything you rely on against the original source. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an Anthropic Claude model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it was edited, or had a problem recorded, after it passed, and until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # PubMind: literature-based genetic variant extraction and functional annotation using large language models (2026)
@@ -44,7 +49,7 @@ The worked examples concern variant interpretation, functional evidence and lite
 
 ### Sources and reading scope
 
-This draft draws on the main article, Supplementary Information, the description of additional supplementary files, Supplementary Data 1-4, and the Source Data workbook. The two workbooks were read as stored cell values; comments, notes and formatting were excluded. Supplementary Data 1-4 is the owner's Excel-converted XLSX replacement of an initially unreadable compound-file container. Its conversion equivalence to the former bytes was not independently established. All four expected sheets are present, and their values were read. Reporting Summary and Peer Review were excluded by owner instruction.
+This page draws on the main article, Supplementary Information, the description of additional supplementary files, Supplementary Data 1-4, and the Source Data workbook. The two workbooks were read as stored cell values; comments, notes and formatting were excluded. Supplementary Data 1-4 is the owner's Excel-converted XLSX replacement of an initially unreadable compound-file container. Its conversion equivalence to the former bytes was not independently established. All four expected sheets are present, and their values were read. Reporting Summary and Peer Review were excluded by owner instruction.
 
 ### Corpus, filtering and extraction
 
@@ -72,7 +77,7 @@ For completeness, the pathogenicity equation is transcribed **as printed** in ma
 \right).
 ```
 
-The accompanying legend defines $`P`$ as pathogenic, $`LP`$ as likely pathogenic, $`B`$ as benign and $`LB`$ as likely benign, whereas the equation itself uses the combined-looking labels $`P/LP`$ and $`P/LB`$. This draft preserves those printed tokens and does not silently replace $`P/LB`$ with $`LB`$, infer an implementation, or interpret the score as a calibrated clinical probability. The paper-level alternative applies the same equation within each paper and then averages across papers. (Main p. 10.)
+The accompanying legend defines $`P`$ as pathogenic, $`LP`$ as likely pathogenic, $`B`$ as benign and $`LB`$ as likely benign, whereas the equation itself uses the combined-looking labels $`P/LP`$ and $`P/LB`$. This page preserves those printed tokens and does not silently replace $`P/LB`$ with $`LB`$, infer an implementation, or interpret the score as a calibrated clinical probability. The paper-level alternative applies the same equation within each paper and then averages across papers. (Main p. 10.)
 
 ### Evaluation design
 
@@ -191,4 +196,3 @@ The distinctive contribution is the integration of inexpensive semantic screenin
 5. **How much complete-association error remains after normalization?** Supplementary Data 3-4 contains missing mappings, split records and an opposite pathogenicity label in the ATP2B1 example. The description references a **Supplementary Table 6**, although the supplied SI contains Tables **1-5**. The qualitative retrieval result must not erase these limitations.
 6. **Which filtering and runtime criteria transfer to a new corpus?** Supplementary Table 4's quantities do not reduce to one universal efficiency ranking, and Table 5 distinguishes estimated workloads from actual runtime. Hardware and input scope should be preserved when planning a replication.
 7. **How faithfully does the converted supplement preserve the original values?** The currently supplied XLSX has the expected sheets, but the replaced earlier container was unavailable for a conversion comparison. Workbook-only formatting highlights and the apparent `CoT4`/prompt-name mismatch in Source Data remain unverified details.
-

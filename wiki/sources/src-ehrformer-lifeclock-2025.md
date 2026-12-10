@@ -3,7 +3,7 @@ title: "A full life cycle biological clock based on routine clinical data and it
 type: source
 tags: [lifeclock, ehrformer, EHR, aging, biological-age, transformer, self-supervised, foundation-model, health-bio, disease-prediction]
 created: 2026-07-03
-last_updated: 2026-08-28
+last_updated: 2026-12-10
 status: cross-verified
 sources: [wang2025lifeclock]
 citation_key: wang2025lifeclock
@@ -128,7 +128,7 @@ Figures are handled **text-first** (consistent with the recent `health-bio`/`age
 
 ## Lineage
 - **Builds on — nothing, and `lineage: []` is the measured answer rather than an empty field.** Both keys were **withdrawn 2026-08-25** (§2; ADR 0019/0021). `vaswani2017attention`: **the paper does not cite Vaswani at all** — zero hits for "vaswani" and for "attention is all you need", case-insensitive, across BOTH the main PDF and the supplement, against a working positive control; the capital-T token "Transformer" occurs three times, and the word occurs 12 times case-insensitively as a whole word; every one of them is the generic architecture term or a third-party title. A key naming a work the source never cites cannot stand. `devlin2019bert`: BERT **is** cited (ref. 58), at exactly one in-text site — "**Similar to a BERT's**⁵⁸ **embedding approach**, our embedding layer employed a dual representation strategy" — which predicates **resemblance**, not derivation. A sweep of every derivation predicate in the paper finds none with a named work as its object. What survives, unchanged, is the description: EHRFormer is a transformer encoder–decoder using multi-head self-attention and causal masking, and the paper models its within-visit examination-encoder embedding on "a BERT's embedding approach" (a dual token + type embedding strategy; the 50%-masked reconstruction is a separate pretraining objective). The self-supervised-pretraining-then-fine-tuning recipe is the foundation-model paradigm brought to structured clinical time-series.
-- **Led to** — As a 2025 Nature Medicine paper, downstream lineage is not yet established in this vault; it sits within the emerging line of **transformer foundation models for EHR / clinical time-series** and the wiki's `health-bio` bridge batch (alongside clinical-LLM and agentic-medicine papers such as [AMIE-DDx](src-amie-ddx-2025.md), [AMIE-Multimodal](src-amie-multimodal-2026.md) and [MARRVEL-MCP](src-marrvel-mcp-2026.md) — **all three now full `cross-verified` vault pages**, called “registered in the queue” here until 2026-08-27).
+- **Led to** — As a 2025 Nature Medicine paper, downstream lineage is not yet established in this vault; it sits within the emerging line of **transformer foundation models for EHR / clinical time-series** and the wiki's `health-bio` bridge batch (alongside clinical-LLM and agentic-medicine papers such as [AMIE-DDx](src-amie-ddx-2025.md), [AMIE-Multimodal](src-amie-multimodal-2026.md) and [MARRVEL-MCP](src-marrvel-mcp-2026.md) — **all three now full vault pages**, called “registered in the queue” here until 2026-08-27).
 
 ## Connections
 - [Transformer](src-transformer-2017.md) — the base architecture (self-attention, encoder–decoder). Contrast: the Transformer processes token sequences for language; EHRFormer processes sequences of *clinical visits*, each visit itself a set of lab/vital features.

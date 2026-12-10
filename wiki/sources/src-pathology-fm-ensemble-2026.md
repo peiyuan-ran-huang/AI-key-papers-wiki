@@ -3,7 +3,7 @@ title: "Ensemble learning of pathology foundation models for precision oncology"
 type: source
 tags: [CV, pathology, foundation-model, ensemble-learning, contrastive-learning, weak-supervision, precision-oncology]
 created: 2026-11-08
-last_updated: 2026-12-09
+last_updated: 2026-12-10
 status: cross-verified
 sources: [luo2026pathologyensemble]
 audit_scope: facts-and-teaching
@@ -129,7 +129,7 @@ The authors state that many results are based on retrospective and single-instit
 - **Momentum:** 0.99 in the conceptual description versus 0.996 to 0.999 in training settings (pp. e3-e4).
 - **Subtyping values:** Table S3 reports BCCC ELF BA 0.9644/0.8603/0.7017, while the main results paragraph reports 0.961/0.871/0.709. They are retained with separate locators; this page does not infer a common run or silently substitute one set for the other.
 - **CRC AUCs:** the main text reports external BRAF AUCs of 0.777/0.842/0.763 for SR1482/MCO/TCGA-CRC; Table S4 reports 0.776/0.843/0.762. The MCO entries above explicitly use Table S4. The source does not establish that every difference is explained by rounding.
-- **Anatomical sites:** the pretraining prose lists soft tissue, while Table S7 lists spleen. The draft retains the reported 20-site total and does not resolve the organ-label difference (p. e2; SI p. 23).
+- **Anatomical sites:** the pretraining prose lists soft tissue, while Table S7 lists spleen. The page retains the reported 20-site total and does not resolve the organ-label difference (p. e2; SI p. 23).
 - **MSKCC regimen counts:** Figure S15 gives 138 ICI-monotherapy and 137 combination-therapy patients; Table S17 gives concurrent chemotherapy Yes 97 and No 178. These source groupings/counts remain unreconciled, so this page does not use them as equivalent denominators.
 
 ## Figures

@@ -3,7 +3,7 @@ title: 'CAMEL: Communicative agents for "Mind" exploration of large language mod
 type: source
 tags: [camel, agent, multi-agent, role-playing, inception-prompting, cooperative-AI, communicative-agents, instruction-following, LLM, synthetic-data]
 created: 2026-07-01
-last_updated: 2026-10-30
+last_updated: 2026-12-10
 status: cross-verified
 sources: [li2023camel]
 citation_key: li2023camel
@@ -227,7 +227,7 @@ Two intertwined ideas the paper is remembered for:
 - "We introduce an end-of-task token, namely, `<CAMEL_TASK_DONE>` … Without doing so, the agents might fall into a chatting loop where they keep on saying 'thank you' to each other or 'goodbye' indefinitely." (§3.2)
 
 ## Open Questions
-- CAMEL fixes the number of role-playing agents at **two**; the framework claims easy extension to $`>2`$ agents via message-passing graphs, but the experiments don't evaluate it — how well does autonomous cooperation scale to larger societies? (Later frameworks like [AutoGen](src-autogen-2023.md)/[MetaGPT](src-metagpt-2023.md) are the natural comparison — both now `cross-verified` in this vault.)
+- CAMEL fixes the number of role-playing agents at **two**; the framework claims easy extension to $`>2`$ agents via message-passing graphs, but the experiments don't evaluate it — how well does autonomous cooperation scale to larger societies? (Later frameworks like [AutoGen](src-autogen-2023.md)/[MetaGPT](src-metagpt-2023.md) are the natural comparison.)
 - The evaluations rest on GPT-4-as-judge and human preference votes, which the paper itself flags as possibly biased or unreliable — it notes **human evaluators in particular may prefer longer answers**. How much of CAMEL's win rate is solution *quality* vs *verbosity/structure*?
 - The generated datasets are model-produced (`gpt-3.5-turbo`/GPT-4), so quality and factuality are bounded by the generator (the paper's own disclaimer). What is the ceiling of "self-generated instruction data → fine-tune → improvement" before it saturates or degrades?
 - **Misuse risk (the paper's own first-listed limitation).** Autonomous role-playing agents can be turned to malicious ends: the paper's **Misalignment** dataset simulates an "evil mind" (a hacker collaborating with an AGI agent to "take control of the world"), and the authors caution that because current LLMs are not fully harmless the framework can be exploited. The `decline … physical/moral/legal` prompt chunk (see `## Method`) is a **mitigation, not a guarantee** — how robust is it, and how should autonomous multi-agent systems be safeguarded? (The paper also notes its study only "touches the tip of the iceberg", that thorough evaluation needs domain experts, and that competitive/adversarial multi-agent settings are left to future work.)

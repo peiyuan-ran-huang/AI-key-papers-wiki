@@ -3,7 +3,7 @@ title: 'AutoGen: Enabling next-gen LLM applications via multi-agent conversation
 type: source
 tags: [autogen, agent, multi-agent, conversable-agents, conversation-programming, LLM, RAG, tool-use, human-in-the-loop, group-chat, framework, code-execution]
 created: 2026-07-03
-last_updated: 2026-12-09
+last_updated: 2026-12-10
 status: cross-verified
 sources: [wu2023autogen]
 citation_key: wu2023autogen
@@ -110,7 +110,7 @@ Two intertwined contributions:
 
 ## Connections
 - [CAMEL](src-camel-2023.md) — `relates-to`; a contemporaneous multi-agent framework AutoGen compares against (Table 1). Contrast: CAMEL is an infrastructure but **static-only** and does **not** natively support tool/code execution or, per AutoGen's Table 1, native human involvement (CAMEL's optional critic agent may itself be a human, but its core role-play framework runs autonomously with no human in the loop after the start); AutoGen, by contrast, supports flexible (static + dynamic) patterns, code execution, and first-class human-in-the-loop. (CAMEL's own page anticipates AutoGen as a later multi-agent framework.)
-- [MetaGPT](src-metagpt-2023.md) — `contrasts-with`; also a multi-agent-conversation framework, but (per AutoGen's Table 1) a **specialized** solution for automatic software development, not a generic infrastructure. (MetaGPT is now `cross-verified` in this vault.)
+- [MetaGPT](src-metagpt-2023.md) — `contrasts-with`; also a multi-agent-conversation framework, but (per AutoGen's Table 1) a **specialized** solution for automatic software development, not a generic infrastructure.
 - [ReAct](src-react-2022.md) — `uses` **(retyped from `builds-on` 2026-08-27; `lineage:` unchanged)**; ReAct prompting is integrated into AutoGen's ALFWorld application (A3), and ReAct/LangChain-ReAct is also a baseline in A1. Contrast: ReAct interleaves reasoning and acting **within a single agent**; AutoGen distributes work across **multiple conversing agents**.
 - [Generative Agents](src-generative-agents-2023.md) — `relates-to`; a contemporaneous multi-agent-LLM system the paper mentions as lower-relevance (behavioural simulation vs AutoGen's task-solving infrastructure).
 - [Chain-of-Thought](src-cot-2022.md) — `relates-to`; single-agent reasoning-prompting context for the agent line AutoGen generalizes.

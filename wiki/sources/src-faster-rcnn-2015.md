@@ -3,7 +3,7 @@ title: "Faster R-CNN: towards real-time object detection with region proposal ne
 type: source
 tags: [CNN, CV, object-detection, anchors]
 created: 2026-06-07
-last_updated: 2026-08-28
+last_updated: 2026-12-10
 status: cross-verified
 sources: [ren2015fasterrcnn]
 audit_scope: facts-and-teaching
@@ -200,7 +200,7 @@ Ablations (same table): unshared RPN+ZF (300) → 58.7; an SS-trained detector t
 ## Open Questions
 
 - Approximate joint training ignores the derivative w.r.t. the proposal coordinates — how much does the non-approximate solution (RoI warping) actually buy, and where?
-- The one-stage emulation loses 4.8 mAP here — did later one-stage detectors close this gap, and by what mechanisms? (cf. [src-yolo-2016](src-yolo-2016.md), which is now a `cross-verified` vault page and is already linked `contrasts-with` above.)
+- The one-stage emulation loses 4.8 mAP here — did later one-stage detectors close this gap, and by what mechanisms? (cf. [src-yolo-2016](src-yolo-2016.md), which is now a vault page and is already linked `contrasts-with` above.)
 - Anchor hyper-parameters are "not carefully chosen" — how far can learned or data-driven anchor shapes improve on the fixed 3×3 grid?
 - The paper notes the loss normalisation ($`N_{cls}`$, $`N_{reg}`$, λ) "is not required and could be simplified" — what do later implementations actually use?
 

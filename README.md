@@ -1,6 +1,6 @@
 # AI Key Papers Wiki: Public Reader Edition
 
-This is the public reader edition of a wiki on papers of modern artificial intelligence (AI): e.g., convolutional networks, Transformers and language models, multimodal models, self-supervised and contrastive learning, generative models (GANs, VAEs, diffusion), reinforcement learning, AI agents, AI4Science, and AI for health and biomedicine. It is an export of a private working wiki, taken on 2026-12-09. The wiki's design draws on Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f); Google Cloud's [Open Knowledge Format (OKF)](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing) is the format it aims to stay exportable to.
+This is the public reader edition of a wiki on papers of modern artificial intelligence (AI): e.g., convolutional networks, Transformers and language models, multimodal models, self-supervised and contrastive learning, generative models (GANs, VAEs, diffusion), reinforcement learning, AI agents, AI4Science, and AI for health and biomedicine. It is an export of a private working wiki, taken on 2026-12-10. The wiki's design draws on Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f); Google Cloud's [Open Knowledge Format (OKF)](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing) is the format it aims to stay exportable to.
 
 ## What this is
 
@@ -62,7 +62,7 @@ To reach `cross-verified`, a source page must pass three checks:
 2. **A separate fact check of every number, identifier and attribution** against the source, by a separately run AI model (the wiki calls it the cross-model check).
 3. **A teaching and consistency check** of the "🎓 For the newcomer" section, of the links, and of agreement with the pages already marked `cross-verified`.
 
-Under the current rule, a page passes when its final audit records no unresolved critical or major problem. Minor problems may remain, and so may claims the checkers could not confirm, which the wiki's rules require to be worded with a hedge. Until 3 October 2026 the rule was looser: a page could pass with up to two major problems outstanding. 89 of the 191 cross-verified pages passed their last audit under that earlier rule, and their banners say so, with the date.
+Under the current rule, a page passes when its final audit records no unresolved critical or major problem. Minor problems may remain, and so may claims the checkers could not confirm, which the wiki's rules require to be worded with a hedge. Until 3 October 2026 the rule was looser: a page could pass with up to two major problems outstanding. 89 of the 193 cross-verified pages passed their last audit under that earlier rule, and their banners say so, with the date.
 
 A concept or comparison page gets no separate fact check of its own. It is audited against the cross-verified source pages it cites, not against the original sources, so it inherits their checks and their limits: for an important claim, follow its citations back to the original sources. It then gets the same teaching and consistency check.
 
@@ -70,12 +70,12 @@ A concept or comparison page gets no separate fact check of its own. It is audit
 <summary>The checks in detail, how problems are graded, which models ran them, and who wrote which page</summary>
 
 1. **The audit.** Several AI reviewers read the page against the source, looking for errors of fact, claims stronger than the source makes, and teaching mistakes. Each critical or major problem they report is then tested by a further reviewer, who uses a different line of evidence to try to show that it is not a real problem.
-2. **The cross-model check.** A separately run AI model is given every number, every identifier (such as an arXiv number or a DOI) and every attribution (who did what, and when) on the page to check against the source. Each cross-verified source page records the model of this check, and its banner names that model's maker: an OpenAI GPT model for 166 of the 171 cross-verified source pages, and an Anthropic Claude model for 5. On 34 of the GPT-labelled pages, the record says that a Claude model ran the same check as well. Under the wiki's current rule, a GPT model checks pages written only by Claude, a Claude model checks pages written only by GPT, and models of both families check pages whose authorship is mixed (Claude and GPT) or unknown. For pages written only by Claude, the rule keeps a fallback in which a separate Claude model checks the page from a different line of evidence; no page in this edition records that fallback. Pages checked before that rule was introduced (21 September 2026) were checked under earlier rules.
+2. **The cross-model check.** A separately run AI model is given every number, every identifier (such as an arXiv number or a DOI) and every attribution (who did what, and when) on the page to check against the source. Each cross-verified source page records the model of this check, and its banner names that model's maker: an OpenAI GPT model for 167 of the 173 cross-verified source pages, and an Anthropic Claude model for 6. On 35 of the GPT-labelled pages, the record says that a Claude model ran the same check as well. Under the wiki's current rule, a GPT model checks pages written only by Claude, a Claude model checks pages written only by GPT, and models of both families check pages whose authorship is mixed (Claude and GPT) or unknown. For pages written only by Claude, the rule keeps a fallback in which a separate Claude model checks the page from a different line of evidence; no page in this edition records that fallback. Pages checked before that rule was introduced (21 September 2026) were checked under earlier rules.
 3. **The teaching and consistency check** covers the "🎓 For the newcomer" section, whether the links lead to the right pages, and whether the page contradicts any page already marked `cross-verified` or `canonical`.
 
 **Grading.** The checks grade each problem as critical, major or minor, and a pass describes the version audited then.
 
-**Who wrote which page.** The wiki keeps no systematic record of which model wrote each page, so this edition gives no proportions. The records of 17 cross-verified source pages say that the draft was written with an OpenAI tool and then revised by a Claude model: 9 records name a GPT model, and 8 name OpenAI's Codex tool without naming a model. For most other pages, before or after 21 September 2026, the records do not show which model family wrote the page, so they cannot show whether the checking model came from a different family than the writer. These records are comments in each page's page details; GitHub's table of page details leaves comments out, so open the page's raw file to read them.
+**Who wrote which page.** The wiki keeps no systematic record of which model wrote each page, so this edition gives no proportions. The records of 18 cross-verified source pages say that the draft was written with an OpenAI tool and then revised by a Claude model: 9 records name a GPT model, and 9 name OpenAI's Codex tool without naming a model. For most other pages, before or after 21 September 2026, the records do not show which model family wrote the page, so they cannot show whether the checking model came from a different family than the writer. These records are comments in each page's page details; GitHub's table of page details leaves comments out, so open the page's raw file to read them.
 
 </details>
 
@@ -95,17 +95,17 @@ Pages by type and status in this edition:
 
 | Page type | `draft` | `audit-passed` | `cross-verified` | `canonical` | `archived` | Total |
 |---|---:|---:|---:|---:|---:|---:|
-| source | 62 | 0 | 171 | 0 | 0 | 233 |
+| source | 60 | 0 | 173 | 0 | 0 | 233 |
 | concept | 1 | 0 | 18 | 0 | 0 | 19 |
 | comparison | 1 | 0 | 2 | 0 | 0 | 3 |
-| **all pages** | **64** | **0** | **191** | **0** | **0** | **255** |
+| **all pages** | **62** | **0** | **193** | **0** | **0** | **255** |
 
 No page in this edition is `canonical`: none has been reviewed by a human expert.
 
 ## Known limitations
 
-- **64 pages are drafts** that have not passed the checks; their banner says so.
-- **Re-checks are pending.** At export, 175 of the 191 cross-verified pages had an open entry in the wiki's re-check queue. For 84 of them, the page was last updated after its last cross-model check; the other 91 were queued because a problem was recorded after the page passed. Some of the recorded problems were rated major. A page keeps its status while its re-check is pending. Each such page's banner says so.
+- **62 pages are drafts** that have not passed the checks; their banner says so.
+- **Re-checks are pending.** At export, 187 of the 193 cross-verified pages had an open entry in the wiki's re-check queue. For 112 of them, the page was last updated after its last cross-model check; the other 75 were queued because a problem was recorded after the page passed. Some of the recorded problems were rated major. A page keeps its status while its re-check is pending. Each such page's banner says so.
 - **AI checking is not human review.** See "How the pages were made" above.
 - **Shared source text.** The writing model and the models that check numbers and attributions mostly work from a machine-made text extract of each source (of the paper's PDF or, for a few sources, of a saved copy of a web page); page images are used to check figures and values the extract may have garbled, and identifiers are checked against outside records. Errors in that extract that no check flags, or mistakes the models share, can go undetected.
 
@@ -118,7 +118,7 @@ No page in this edition is `canonical`: none has been reviewed by a human expert
 - **Contact addresses.** Email addresses printed in the papers are replaced by "(contact address given in the paper)".
 - **Pages not yet written.** References to pages the wiki has not written yet appear as plain text.
 - **The catalog spreadsheet** was taken at an earlier point on 2026-12-09; see "How to read it".
-- **Snapshot.** This edition is an export of a private working wiki on 2026-12-09. The working wiki continues to change; later exports may update this edition.
+- **Snapshot.** This edition is an export of a private working wiki on 2026-12-10. The working wiki continues to change; later exports may update this edition.
 - **Internal references.** Some pages refer to the wiki's working rules and private working files (audit reports, logs, scripts, the source PDFs), which are not part of this edition. References to them are shown as unlinked text, and local file paths as "(local working file)".
 
 </details>
@@ -138,7 +138,7 @@ The wiki is a working project. Planned next steps, in no fixed order (they may c
 - Give the classic pages a plain-language pass, including their Lineage sections and the audit commentary in their text.
 - Write the missing pages that existing pages already point to.
 - Set a policy on how much a page may quote from its source.
-- Invite qualified readers to review pages: a page reviewed and signed off by a qualified human becomes `canonical`.
+- Invite qualified readers to review pages: a page that is already `cross-verified` and that a qualified human has reviewed and signed off becomes `canonical`.
 
 </details>
 
@@ -149,5 +149,5 @@ Comments, corrections and suggestions are very welcome. Please open an issue in 
 ## Copyright and reuse
 
 - **Copyright** in this edition's own text belongs to me, Peiyuan (Ran) Huang, or to my employer, the University of Bristol, as the case may be. All rights reserved. For now, no licence is granted to copy, adapt or redistribute it, beyond the rights to view and fork it that GitHub's Terms of Service give GitHub users. Rights you have under applicable law are not affected. You are welcome to read it and to comment on it; please get in touch before reusing any part of it. A proper licence (e.g., CC BY-NC-SA 4.0) is planned for a later version; the figures, and any quotations, captions or tables taken from the sources, will keep their own terms.
-- **The figures** are not covered by that reservation: each may be reused under the Creative Commons licence named in its caption, and the figures under CC BY-SA, and any adaptation of them, stay under CC BY-SA.
+- **The figures** are not covered by that reservation: each may be reused under the Creative Commons licence named in its caption, and the figures under CC BY-SA, and any adaptation of them that is shared, stay under CC BY-SA.
 - The sources summarised here remain the work of their authors; for publication details and reuse terms, see the original sources. Rights holders who object to any material here can use the Feedback route above; I will review the objection promptly and remove the material where appropriate.

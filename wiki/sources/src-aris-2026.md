@@ -3,7 +3,7 @@ title: 'ARIS: Autonomous Research via Adversarial Multi-Agent Collaboration'
 type: source
 tags: [LLM, agent, research-automation, harness, multi-agent, verification, memory]
 created: 2026-10-04
-last_updated: 2026-10-19
+last_updated: 2026-12-10
 status: cross-verified
 sources: [yang2026aris]
 citation_key: yang2026aris
@@ -114,7 +114,7 @@ The contribution joins durable project state and composable research workflows t
 
 ## Lineage
 
-The related-work discussion says “Aris draws on these ideas” after describing Self-Refine (Madaan et al., 2023), Reflexion (cited here as Shinn et al., 2024), multi-agent debate (Du et al., 2024) and divergent debate (Liang et al., 2024a) (§6). That is a collective motivation from several feedback/debate traditions, retained here without inventing one derivation edge per cited work. §3.2's “Inspired by the principles of scientific writing pedagogy” cites Sainani's course as a principle-level inspiration. Lee's harness taxonomy supplies framing, Karpathy's LLM Wiki motivates persistent research memory, and claw-code is the named substrate of the standalone CLI (§§2, 2.1, 4.4; Appendix D). These roles are kept distinct. `lineage: []` is a conservative draft reading of the complete report and appendices; the boundary between idea-source and an adopted tool/framework can be revisited in scientific audit with the source sentences retained.
+The related-work discussion says “Aris draws on these ideas” after describing Self-Refine (Madaan et al., 2023), Reflexion (cited here as Shinn et al., 2024), multi-agent debate (Du et al., 2024) and divergent debate (Liang et al., 2024a) (§6). That is a collective motivation from several feedback/debate traditions, retained here without inventing one derivation edge per cited work. §3.2's “Inspired by the principles of scientific writing pedagogy” cites Sainani's course as a principle-level inspiration. Lee's harness taxonomy supplies framing, Karpathy's LLM Wiki motivates persistent research memory, and claw-code is the named substrate of the standalone CLI (§§2, 2.1, 4.4; Appendix D). These roles are kept distinct. `lineage: []` is a conservative reading of the complete report and appendices; the boundary between idea-source and an adopted tool/framework can be revisited in scientific audit with the source sentences retained.
 
 ## Connections
 

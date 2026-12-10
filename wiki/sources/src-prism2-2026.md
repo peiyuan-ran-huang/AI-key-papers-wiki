@@ -3,7 +3,7 @@ title: "End-to-end multimodal pathology foundation model with clinical dialogue"
 type: source
 tags: [PRISM2, WSI, VLM, pathology, health-bio]
 created: 2026-09-28
-last_updated: 2026-10-16
+last_updated: 2026-12-10
 status: cross-verified
 sources: [vorontsov2026prism2]
 citation_key: vorontsov2026prism2
@@ -115,7 +115,7 @@ No key is emitted for the other relationships, each for a stated reason:
 - [Attention](../concepts/attention.md) and [cross-attention](../concepts/cross-attention.md) explain how learned latents pool many tile embeddings (main PDF Methods, “Slide encoder”).
 - [Embedding space](../concepts/embedding-space.md) and [transfer learning](../concepts/transfer-learning.md) help distinguish the base, diagnostic and survival representations; the latter two are tuned for different targets (main PDF Results and Methods).
 - [LLaVA](src-llava-2023.md) is cited by the authors as the style of image-token adapter into a language model, an architectural ingredient rather than an asserted ancestry in `lineage:` (main PDF Methods, “LLM decoder”, ref. 48).
-- [Clinical-AI diagnostic evaluation](../comparisons/clinical-ai-diagnostic-evaluation.md) is a draft comparison page; this paper provides another example of why a retrospective benchmark, threshold calibration and clinical workflow evidence answer different questions (main PDF Fig. 3, Discussion and Methods).
+- [Clinical-AI diagnostic evaluation](../comparisons/clinical-ai-diagnostic-evaluation.md) is a comparison page; this paper provides another example of why a retrospective benchmark, threshold calibration and clinical workflow evidence answer different questions (main PDF Fig. 3, Discussion and Methods).
 
 ## Common confusions
 

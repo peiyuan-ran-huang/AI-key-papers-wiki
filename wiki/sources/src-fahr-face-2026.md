@@ -3,7 +3,7 @@ title: "Foundation artificial intelligence models for health recognition by use 
 type: source
 tags: [CV, ViT, self-supervised-learning, foundation-model, ageing, survival, oncology]
 created: 2026-11-07
-last_updated: 2026-12-09
+last_updated: 2026-12-10
 status: cross-verified
 sources: [haugg2026fahrface]
 audit_scope: facts-and-teaching
@@ -90,7 +90,7 @@ In Maastro-RT, a combined Cox model including both biomarkers and adjusting for 
 
 ## Figures
 
-[figure-extract-deferred] Raster extraction is deferred for this draft. No figure images are embedded and no `figures_manifest` is claimed. The inventory below summarizes the source's figure captions; where a numeric plot annotation is used elsewhere, its figure or table locator is given separately. No visual-completeness claim is made.
+[figure-extract-deferred] Raster extraction is deferred for this page. No figure images are embedded and no `figures_manifest` is claimed. The inventory below summarizes the source's figure captions; where a numeric plot annotation is used elsewhere, its figure or table locator is given separately. No visual-completeness claim is made.
 
 Source for all listed figures: Haugg et al. (2026), *Foundation artificial intelligence models for health recognition by use of face photographs (FAHR-Face): a model development and validation study*, main article and supplementary appendix.
 
@@ -105,7 +105,7 @@ Source for all listed figures: Haugg et al. (2026), *Foundation artificial intel
 - **Extended Data Figure 5, pp 17–18:** masked reconstruction of synthetic faces; this is a reconstruction demonstration, not clinical validation.
 - **Extended Data Figure 6, p 19:** age-dataset collection, age distributions, and oversampling.
 
-The appendix also contains **Extended Data Tables 1–5**: cohort characteristics; FAD subgroup Cox analyses; survival-score subgroup Cox analyses; prior FaceAge Cox analyses; and diagnosis grouping by ICD codes. These tables were read for this draft; their complete contents are not reproduced here. The appendix ends with the completed two-page TRIPOD+AI checklist (appendix PDF pp 33–34).
+The appendix also contains **Extended Data Tables 1–5**: cohort characteristics; FAD subgroup Cox analyses; survival-score subgroup Cox analyses; prior FaceAge Cox analyses; and diagnosis grouping by ICD codes. These tables were read for this page; their complete contents are not reproduced here. The appendix ends with the completed two-page TRIPOD+AI checklist (appendix PDF pp 33–34).
 
 ## Key innovation
 
@@ -155,5 +155,5 @@ The contribution is a reusable facial representation adapted to two differently 
 
 - How well do the biomarkers transfer beyond the studied radiotherapy settings, particularly to other diseases, regions, and under-represented groups? The authors identify these as generalisability limits. (Main, p 16.)
 - What standardized capture procedures and governance would be needed, and would prospective use alongside standard prognostic models improve clinical outcomes? The authors call for such work. (Main, p 16.)
-- How should the separately dataset-scaled survival score be transported to a new population? The appendix describes scaling, but this draft makes no claim that an absolute-risk deployment rule has been established. (Appendix, p 6.)
+- How should the separately dataset-scaled survival score be transported to a new population? The appendix describes scaling, but this page makes no claim that an absolute-risk deployment rule has been established. (Appendix, p 6.)
 - The main text states that reporting followed TRIPOD+AI and points to appendix pp 32–33 for the checklist. The supplied appendix contains the completed two-page TRIPOD+AI checklist on its last two PDF pages, after printed p 31. This page has not assessed the checklist's entries and draws no reporting-compliance conclusion from it. (Main, p 7; appendix PDF pp 33–34.)
