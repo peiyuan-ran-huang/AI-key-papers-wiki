@@ -1,10 +1,10 @@
-# AI Key Papers wiki: public reader edition
+# AI Key Papers Wiki: Public Reader Edition
 
-This is the public reader edition of a wiki on papers of modern artificial intelligence: e.g., convolutional networks, Transformers and language models, multimodal models, self-supervised and contrastive learning, generative models (GANs, VAEs, diffusion), reinforcement learning, AI agents, AI4Science, and AI for health and biomedicine, etc. It is an export of a private working wiki, taken on 2026-12-09. The wiki's design draws mainly on Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f); Google Cloud's [Open Knowledge Format (OKF)](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing) is the format it aims to stay exportable to.
+This is the public reader edition of a wiki on papers of modern artificial intelligence (AI): e.g., convolutional networks, Transformers and language models, multimodal models, self-supervised and contrastive learning, generative models (GANs, VAEs, diffusion), reinforcement learning, AI agents, AI4Science, and AI for health and biomedicine. It is an export of a private working wiki, taken on 2026-12-09. The wiki's design draws on Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f); Google Cloud's [Open Knowledge Format (OKF)](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing) is the format it aims to stay exportable to.
 
 ## What this is
 
-A study guide to papers of modern artificial intelligence, written for readers who are not computer scientists. It was set up by an epidemiologist and health data scientist, Dr Peiyuan Huang, to learn these papers well enough to borrow their ideas for research in epidemiology, health data science and health informatics. It is shared with colleagues and peers in the UK to invite comments and corrections.
+A study guide to papers of modern artificial intelligence, written for readers who are not computer scientists. It was initially set up by me, Peiyuan (Ran) Huang, an epidemiologist and health data scientist, to learn these papers well enough to borrow their ideas for research in epidemiology, health data science and health informatics. It is shared with colleagues and peers in the UK to invite comments and corrections.
 
 **AI models wrote every page, and AI models carry out the checks described below (drafts have not passed them). No human expert has reviewed any page.** Treat the pages as a study aid and a starting point for reading the original papers, not as an authority.
 
@@ -36,19 +36,25 @@ The sources are mostly research papers, and a few technical reports, blog posts,
 - A content page starts with a block of page details (title, tags, dates and so on), which GitHub shows as a table, then a status banner. The overview and the index start with an edition note instead.
 - Links between pages are ordinary relative links. A link followed by a word in brackets, such as "src-bert-2018 (builds-on)", is a typed link: the word says how the two pages relate.
 - **vault**: the wiki's working name for itself.
-- **the owner**: the person who runs the wiki, Dr Peiyuan Huang. "The owner's field" is epidemiology and health data science, and an "owner ruling" is the owner's decision on a wiki rule.
+- **the owner**: me, the person who runs the wiki. "The owner's field" is epidemiology and health data science, and an "owner ruling" is my decision on a wiki rule.
 - **Gate 1, Gate 2, Gate 3**: the three checks described under "How the pages were made". The **cross-model check** is the wiki's name for Gate 2.
 - **`codex(...)` and `claude(...)`**: in a page's `cross_model_verified_by` field, the model that ran its cross-model check: `codex(gpt-...)` is an OpenAI GPT model run through OpenAI's Codex tool, `claude(...)` an Anthropic Claude model.
 - **provenance-chain**: the same field on a concept or comparison page: its claims were checked against the wiki's own cross-verified source pages, whose checks it inherits.
 - **`lineage`**: the list of earlier papers that a paper builds on, by their citation keys.
 - **figure-extract-deferred**: no images were extracted from the paper; its figures are described in text only.
 - **Two years for one paper**: the year in a file name (such as `src-bert-2018`) usually records when the work first appeared, often as a preprint, and can differ from the page's `year` field, the year of the version the page records.
+- **Tier-1 light review** (also "Tier-1 review"): the first review of a draft against eight questions, made when the page is written; "Tier-1 captions", in notes on figures, means something else: captions taken from the main caption field of the tool that extracted the figures.
+- **V-round**: an audit round in which a further reviewer, using a different line of evidence, tries to show that a reported critical or major problem is not real; when that reviewer confirms the problem but disputes how serious it is, a separate severity V-round decides.
+- **`EXTRACTION-SUSPECT`**: a mismatch found by the cross-model check that may come from a fault in the machine-made text extract of the source rather than from the page; the label is only provisional, and the item counts in the page's favour only if a reviewer who has not seen the page reads an image of the source and finds that it agrees with the page; only two listed kinds of extract fault (lost or garbled math symbols, or the rightmost table column shifted down by one row) are handled as extract faults, and any other difference is treated as a possible real error until that check clears it.
+- **stale-reverify**: an entry in the wiki's re-check queue (see "Known limitations") for a page that has already passed all the checks but was changed in substance, or had a confirmed problem found, after it passed, so it is owed a fresh check.
+- **needs-fix**: an audit result: the page has problems that must be fixed before it can pass.
+- **Knowledge Conflict**: a section that records where a page contradicts another wiki page that has already passed all the checks (cross-verified or canonical), instead of silently changing either page to match; "no Knowledge Conflict block" in a page's records means that no such disagreement was found.
 
 </details>
 
 ## How the pages were made: AI disclosure
 
-The pages were written mainly with Anthropic's Claude models and with OpenAI's GPT models or its Codex tool. Some pages were written with one company's tools and revised with the other's. One working session, recorded as running on a DeepSeek model, also edited a few pages; that record says no attestation of the model was claimed. The person who runs the wiki is not an AI specialist and cannot check the pages' facts in depth, which is why the checks below exist.
+The pages were written mainly with Anthropic's Claude models and with OpenAI's GPT models or its Codex tool. Some pages were written with one company's tools and revised with the other's. One working session, recorded as running on a DeepSeek model, also edited a few pages; that record says no attestation of the model was claimed. I am not an AI specialist and cannot check the pages' facts in depth, which is why the checks below exist.
 
 To reach `cross-verified`, a source page must pass three checks:
 
@@ -107,7 +113,7 @@ No page in this edition is `canonical`: none has been reviewed by a human expert
 <summary>More about this edition's limits: drafting-stage wording, changes made by the export, figures, unwritten pages, the snapshot date and internal references</summary>
 
 - **Wording from the drafting stage.** Some pages that have passed the checks still contain wording written while they were drafts, such as "this draft does not claim ...". That wording describes how the page was written. The banner at the top of each page gives its current status.
-- **Changes made by the export.** On the pages, each page's internal working log ("Wiki Log") is folded into a collapsed block; sentences about "fair use" are removed from Figures sections; a title is added to source pages that had none; the `paused_reason` field is dropped from the page details; and each page's "Personal Notes" section, kept for the owner's own notes, is left out. Math is rewritten in the notation GitHub displays, without changing the formulas.
+- **Changes made by the export.** On the pages, each page's internal working log ("Wiki Log") is folded into a collapsed block; sentences about "fair use" are removed from Figures sections; a title is added to source pages that had none; the `paused_reason` field is dropped from the page details; and each page's "Personal Notes" section, kept for my own notes, is left out. Math is rewritten in the notation GitHub displays, without changing the formulas.
 - **Figures.** This edition reproduces 25 figures from 5 papers whose arXiv versions are published under Creative Commons licences (23 of the figures under CC BY 4.0 and 2 under CC BY-SA 4.0); each caption names its source and licence. The other 327 figure references are replaced by a note pointing to the figure in the original paper.
 - **Contact addresses.** Email addresses printed in the papers are replaced by "(contact address given in the paper)".
 - **Pages not yet written.** References to pages the wiki has not written yet appear as plain text.
@@ -119,11 +125,11 @@ No page in this edition is `canonical`: none has been reviewed by a human expert
 
 ## Next steps
 
-The wiki is a working project. Planned next steps, in no fixed order:
+The wiki is a working project. Planned next steps, in no fixed order (they may change over time):
 
 - Audit and cross-verify the remaining drafts, health and biomedicine drafts first; clear the open re-checks; and check the facts of the health pages against the published versions of their papers.
 - Improve the synthesis pages (the concept and comparison pages), aiming to connect AI methods with epidemiology and health data science.
-- Offer skills for readers' everyday use, such as `query`, which answers a question about concepts, comparisons or lineage from the wiki's own pages, with links to those pages and quotations from them, and says what the pages do not cover. It runs today only in the maintainer's private working repository of the wiki, with Claude Code, and is not part of this edition; access for readers is planned, with no date set. For readers who want to build their own wiki, later versions are also planned to include other skills from that repository, such as `intake` (checks new papers' identifiers, looks for duplicates and adds them to the queue of papers waiting to be written up), `ingest` (turns one paper into a draft source page on the wiki's template and gives it a first review against eight questions), `audit` (runs the checks described under "How the pages were made" on one page and reports what it finds, without changing the page), `lint` (checks the whole wiki's structure and consistency, such as missing page fields or identifiers and links that lead nowhere, and reports problems without fixing them) and `erase` (removes one page, with the links to it and the passages that rely on it, while keeping the wiki's history).
+- Offer skills for readers' everyday use, such as `query`, which answers a question about concepts, comparisons or lineage from the wiki's own pages, with links to those pages and quotations from them, and says what the pages do not cover. It runs today only in my private working repository of the wiki, with Claude Code, and is not part of this edition; access for readers is planned, with no date set. For readers who want to build their own wiki, later versions are also planned to include other skills from that repository, such as `intake` (checks new papers' identifiers, looks for duplicates and adds them to the queue of papers waiting to be written up), `ingest` (turns one paper into a draft source page on the wiki's template and gives it a first review against eight questions), `audit` (runs the checks described under "How the pages were made" on one page and reports what it finds, without changing the page), `lint` (checks the whole wiki's structure and consistency, such as missing page fields or identifiers and links that lead nowhere, and reports problems without fixing them) and `erase` (removes one page, with the links to it and the passages that rely on it, while keeping the wiki's history).
 - Keep adding good new papers.
 
 <details>
@@ -138,10 +144,10 @@ The wiki is a working project. Planned next steps, in no fixed order:
 
 ## Feedback
 
-Comments, corrections and suggestions are very welcome. Please open an issue in this repository's GitHub Issues; the correction form asks for the page, the claim and the evidence from the original source. GitHub Issues are public, so please do not post patient-identifiable information or any other personal data. Pull requests will not be merged, because this edition is regenerated from the private working wiki; please send corrections as issues. Readers without a GitHub account may send comments by email to peiyuan.huang@bristol.ac.uk.
+Comments, corrections and suggestions are very welcome. Please open an issue in this repository's GitHub Issues; the correction form asks for the page, the claim and the evidence from the original source. GitHub Issues are public, so please do not post any patient data, other personal data or confidential information. Pull requests will not be merged, because this edition is regenerated from the private working wiki; please send corrections as issues. Readers without a GitHub account may send comments by email to peiyuan.huang@bristol.ac.uk.
 
 ## Copyright and reuse
 
-- **No general licence is granted** to copy, adapt or redistribute the content of this repository. GitHub's Terms of Service let GitHub users view and fork public repositories on GitHub. Rights you have under applicable law are not affected. For any other reuse, please get in touch.
+- **Copyright** in this edition's own text belongs to me, Peiyuan (Ran) Huang, or to my employer, the University of Bristol, as the case may be. All rights reserved. For now, no licence is granted to copy, adapt or redistribute it, beyond the rights to view and fork it that GitHub's Terms of Service give GitHub users. Rights you have under applicable law are not affected. You are welcome to read it and to comment on it; please get in touch before reusing any part of it. A proper licence (e.g., CC BY-NC-SA 4.0) is planned for a later version; the figures, and any quotations, captions or tables taken from the sources, will keep their own terms.
 - **The figures** are not covered by that reservation: each may be reused under the Creative Commons licence named in its caption, and the figures under CC BY-SA, and any adaptation of them, stay under CC BY-SA.
-- The sources summarised here remain the work of their authors; for publication details and reuse terms, see the original sources. Rights holders who object to any material here can use the Feedback route above, and the material will be removed promptly.
+- The sources summarised here remain the work of their authors; for publication details and reuse terms, see the original sources. Rights holders who object to any material here can use the Feedback route above; I will review the objection promptly and remove the material where appropriate.
