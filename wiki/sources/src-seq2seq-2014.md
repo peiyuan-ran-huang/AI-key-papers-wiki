@@ -3,8 +3,8 @@ title: "Sequence to sequence learning with neural networks (Seq2Seq)"
 type: source
 tags: [NLP, RNN, LSTM, encoder-decoder, machine-translation]
 created: 2026-11-26
-last_updated: 2026-11-26
-status: draft
+last_updated: 2026-12-14
+status: cross-verified
 sources: [sutskever2014seq2seq]
 citation_key: sutskever2014seq2seq
 url: "https://papers.nips.cc/paper_files/paper/2014/hash/5a18e133cbf9f257297f410bb7eca942-Abstract.html"
@@ -16,8 +16,13 @@ paradigm: supervised
 task: machine-translation
 key_innovation: "A deep LSTM encodes a variable-length source sentence into a fixed-size vector, and a separate deep LSTM uses that vector to generate a variable-length translation."
 lineage: []
+audit_scope: facts-and-teaching
+audited_on: 2026-12-14
+audited_by: paper-audit-v0.25.0
+cross_model_verified_by: claude(claude-opus-5-5)   # Gate 2 under ADR 0028 and ADR 0032 (GPT-only authorship: Codex ingest 1c459e3a): fresh Claude arm, both chunks CLEAN, report _meta/audit-reports/2026-12-14-0622-src-seq2seq-2014.md
+cross_model_verified_on: 2026-12-14
 ---
-> **Status: `draft` (has not passed the checks).** AI models wrote this page, and it has not passed the wiki's AI checks. It may contain errors: check anything you rely on against the original source. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an Anthropic Claude model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # Sequence to Sequence Learning with Neural Networks (2014)
@@ -132,4 +137,3 @@ The paper applies the LSTM architecture of Hochreiter and Schmidhuber [16] and e
 - How much does the reversal benefit depend on the alignment patterns of English and French? The authors offer a time-lag explanation while acknowledging that it is incomplete (§3.3).
 - How much would reversal help a standard RNN? The authors describe this as a conjecture that they did not verify experimentally (§5).
 - In an adaptation to longitudinal clinical data, which aspects of visit order would a fixed-size representation need to preserve for the target task? This is an application question outside the translation experiment.
-

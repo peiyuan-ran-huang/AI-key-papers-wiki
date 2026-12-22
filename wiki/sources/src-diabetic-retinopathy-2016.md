@@ -3,8 +3,8 @@ title: Development and Validation of a Deep Learning Algorithm for Detection of 
 type: source
 tags: [CNN, CV, diabetic-retinopathy, diagnostic-accuracy, medical-imaging, transfer-learning]
 created: 2026-11-25
-last_updated: 2026-11-25
-status: draft
+last_updated: 2026-12-13
+status: cross-verified
 sources: [gulshan2016retinopathy]
 citation_key: gulshan2016retinopathy
 doi: "10.1001/jama.2016.17216"
@@ -17,8 +17,13 @@ key_innovation: "An image-based CNN for referable diabetic retinopathy evaluated
 lineage: []
 task: image-classification
 venue: JAMA
+audit_scope: facts-and-teaching
+audited_on: 2026-12-13
+audited_by: paper-audit-v0.25.0; claude-opus-5-5 (Claude Code orchestrator)
+cross_model_verified_by: claude(claude-opus-5-5)   # GPT-only authorship (Codex ingest 4609afd4): one fresh Claude arm under the _meta/agent-runtime.md writer-family route
+cross_model_verified_on: 2026-12-13
 ---
-> **Status: `draft` (has not passed the checks).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it has not passed the wiki's AI checks. It may contain errors: check anything you rely on against the original source. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an Anthropic Claude model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # Development and Validation of a Deep Learning Algorithm for Detection of Diabetic Retinopathy in Retinal Fundus Photographs (2016)

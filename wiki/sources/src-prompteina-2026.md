@@ -3,8 +3,8 @@ title: "Designing protein structures from natural language (Prompteina)"
 type: source
 tags: [protein-design, natural-language-conditioning, flow-matching, transformer, multimodal, agent, health-bio]
 created: 2026-11-11
-last_updated: 2026-11-11
-status: draft
+last_updated: 2026-12-21
+status: cross-verified
 sources: [lee2026prompteina]
 citation_key: lee2026prompteina
 arxiv_id: "2610.13917"
@@ -17,8 +17,13 @@ task: text-conditioned-protein-structure-generation
 venue: "arXiv preprint, v2 (13 October 2026)"
 key_innovation: "Prompteina adapts a pretrained all-atom protein generator to natural-language conditioning through global and residue-level text pathways and supervised text-residue alignment."
 lineage: []
+audit_scope: facts-and-teaching
+audited_on: 2026-12-21
+audited_by: "paper-audit-v0.27.0; claude-opus-5"
+cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under ADR 0028 and ADR 0032 (mixed authorship: Codex ingest 5f7134ed + Claude FIX-1, FIX-2 and FIX-3): codex(gpt-6.2-sol) + claude(claude-opus-5), all four chunks of each arm CLEAN, report _meta/audit-reports/2026-12-21-1327-src-prompteina-2026.md
+cross_model_verified_on: 2026-12-21
 ---
-> **Status: `draft` (has not passed the checks).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it has not passed the wiki's AI checks. It may contain errors: check anything you rely on against the original source. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # Designing protein structures from natural language (2026)
@@ -27,7 +32,7 @@ lineage: []
 
 Prompteina turns a natural-language protein specification into an amino-acid sequence and an all-atom structure. It adds text conditioning and text-residue alignment to Complexa, then tests structural control, agent-guided binder design and experimental binding against GM2A. Its strongest evidence is broader control over the evaluated properties plus a prospective binding proof of concept; its computational confidence scores do not establish biological function or clinical benefit (§§2-3; App. I).
 
-**Source and draft boundary.** Joseph Lee and colleagues, arXiv:2610.13917v2, 13 October 2026. The supplied PDF contains the main paper and Appendices A-I (54 physical pages). Annotation-safe text was read completely across the writing session and two read-only source-preparation readers; selected safe renders were inspected, not every graphical element. No separate supplement is required for those appendices. Code, data and weights linked by the authors were not downloaded or executed. This page remains an ingest-only draft awaiting scientific audit and cross-model verification. Locators below refer to this PDF version.
+**Source and page boundary.** Joseph Lee and colleagues, arXiv:2610.13917v2, 13 October 2026. The supplied PDF contains the main paper and Appendices A-I (54 physical pages). Annotation-safe text was read completely across the writing session and two read-only source-preparation readers; selected safe renders were inspected, not every graphical element. No separate supplement is required for those appendices. Code, data and weights linked by the authors were not downloaded or executed. Locators below refer to this PDF version.
 
 ## 🎓 For the newcomer
 
@@ -54,7 +59,7 @@ Caption fidelity is imperfect: an LLM judge's **80-caption** sample gives **97.8
 
 ### Two conditioning pathways and an alignment objective
 
-The inherited Complexa representation combines backbone coordinates with side-chain latents. Its transformer denoiser generates those states, and a frozen VAE decodes them into all-atom coordinates and an amino-acid sequence. The frontmatter's `transformer` classification refers to that denoiser; the full system also contains frozen text encoders and a VAE (§2.2; App. C.1).
+The inherited Complexa representation combines backbone coordinates with side-chain latents. Its transformer denoiser generates those states, and a frozen VAE decodes them into all-atom coordinates and an amino-acid sequence. Generation is trained as partially latent flow matching: the model draws linear interpolants between a training structure and Gaussian noise, and the denoiser predicts the velocity field under the loss App. C.1 writes as $`L_{FM}`$ (App. C; App. C.1, Eq. 5). The frontmatter's `transformer` classification refers to that denoiser; the full system also contains frozen text encoders and a VAE (§2.2; App. C.1).
 
 - **Global conditioning:** a pooled embedding from frozen Qwen3-Embedding-8B enters adaptive layer normalization.
 - **Residue-level conditioning:** protein states query frozen Qwen3-8B text features through cross-attention inserted before protein self-attention. Text supplies the keys and values. A learned, zero-initialized gate controls each cross-attention update (App. C.2-C.5).
@@ -66,17 +71,17 @@ At inference the inputs include a prompt and protein length; binder design addit
 
 ### Binder experiments and their measurements
 
-For the agentic benchmark, Claude Opus 4.6 researches each target and writes **200 specifications per model** across **20 targets**, using only properties each model's interface supports. Baselines include Complexa, RFdiffusion3 and BoltzGen. Complexa is evaluated without agent specifications because its released checkpoint supports no additional input properties (§3.2.2; App. G.3).
+For the agentic benchmark, Claude Opus 4.6 researches each target and writes **200 specifications per model for each of the 20 targets** (**4,000 per model**), using only properties each model's interface supports. The panel is Complexa's 20-target benchmark, drawn from the AlphaProteo and BindCraft targets aggregated by Didi et al. (2026); the authors exclude influenza H1 and the SARS-CoV-2 receptor-binding domain because their own prompt-expansion pipeline returned no usable specifications, and apply that exclusion to every method. Curated hotspots are available for **18** targets, and the non-agentic setting supplies those hotspots (App. G.2.1). Baselines include Complexa, RFdiffusion3 and BoltzGen. Complexa is evaluated without agent specifications because its released checkpoint supports no additional input properties (§3.2.2; App. G.3).
 
-The main binder score is ESMFold2-Fast **ipSAEmin**, a predicted interface-confidence measure. The paper reports an **expected top-k** statistic: it averages each target's mean score among its best k designs, using weights proportional to 1/k, before averaging over targets. It is not the score of the single best binder or an experimentally measured affinity (§3.2.2, Eq. 2).
+The main binder score in the benchmark comparisons is **ipSAEmin** computed from ESMFold2-Fast predictions, a predicted interface-confidence measure; the paper reports that Prompteina's lead persists under AlphaFold3 evaluation, which refolded only the **self** condition (Abramson et al., 2024; Table 23). The paper reports an **expected top-k** statistic: it averages each target's mean score among its best k designs, using weights proportional to 1/k, before averaging over targets. It is not the score of the single best binder or an experimentally measured affinity (§3.2.2, Eq. 2).
 
-Sequence conditions are **self** (the generated sequence), **MPNN** (full ProteinMPNN redesign) and **MPNN-FI** (redesign that preserves generated interface residues). Iterative experiments use **four rounds of 50 designs**, matching the **200-design** i.i.d. budget; later rounds receive prior computational scores (§§3.2.2-3.2.3).
+Sequence conditions are **self** (the generated sequence), **MPNN** (full ProteinMPNN redesign) and **MPNN-FI** (redesign that preserves generated interface residues). Iterative experiments use **four rounds of 50 designs**, matching the **200-design** per-target i.i.d. budget; later rounds receive prior computational scores (§§3.2.2-3.2.3).
 
 ## Results
 
 ### Structural and functional control
 
-Prompteina leads the evaluated text-guided baselines on **15 of 18 structural tasks**. Its interface supports all five evaluated property groups, but specialist controls can still do better: Table 1b reports RFdiffusion ahead on strand and sheet counts. This is benchmark-scoped evidence, not universal superiority (§3.1.1; Tables 1, 11).
+Prompteina leads the six evaluated baselines on **15 of 18 structural tasks**. Its interface supports all five evaluated property groups, but specialist controls can still do better: the three tasks it does not lead all go to property-specific models — Proteina on CATH class (**96.7** against **96.0**) and RFdiffusion on strand (**0.92** against **0.88**) and sheet counts (**0.82** against **0.64**). This is benchmark-scoped evidence, not universal superiority (§3.1.1; Tables 1, 11).
 
 The sequential alignment comparison shows a trade-off, not improvement on every property (Table 10, physical p29):
 
@@ -87,13 +92,13 @@ The sequential alignment comparison shows a trade-off, not improvement on every 
 | Disulfide count (Spearman ρ) | 0.054 | 0.294 |
 | Salt bridge count (Spearman ρ) | 0.566 | 0.663 |
 
-This checkpoint is trained from the preceding checkpoint, separately from Table 8's shared-parent ablations. Both use length-matched evaluation and CFG **w = 2.0**.
+This checkpoint is trained from the preceding checkpoint, separately from Table 8's shared-parent ablations. Both use length-matched evaluation and CFG **w = 2.0**, and the disulfide correlation covers requested counts **1-7** (Table 10 caption).
 
 Functional prompts cover **122 families**. Table 2 selects each model's highest mean across four prompt formats. Prompteina has the highest mean ProTrek sequence and structure similarities, but Appendix F's paired comparison with Pinal leaves both unweighted differences unresolved. With pLDDT weighting, the sequence difference resolves while the structure difference does not. These are embedding-similarity and predicted-confidence evaluations, not assays of the specified functions (§3.1.2; App. F).
 
 ### Interface control and agent-guided design
 
-Across **20 targets**, requested interface residue counts from **8 to 30** track realized counts with **Spearman's ρ = 0.994-1.000** and linear-fit **R² = 0.916-0.996**. This establishes count steering under the reported setup, not that a larger interface always improves experimental binding (§3.2.1; Fig. 8).
+Across **20 targets**, requested interface residue counts from **8 to 30** track **mean** realized counts with **Spearman's ρ = 0.994-1.000** and linear-fit **R² = 0.916-0.996**. This establishes count steering under the reported setup, not that a larger interface always improves experimental binding (§3.2.1; Fig. 8).
 
 Table 3 reports expected top-k ipSAEmin (physical p8; higher is better):
 
@@ -106,23 +111,24 @@ Table 3 reports expected top-k ipSAEmin (physical p8; higher is better):
 | RFdiffusion3 | Yes | 0.237 | 0.559 | 0.454 |
 | RFdiffusion3 | No | 0.251 | 0.563 | 0.469 |
 
-Prompteina leads this aggregate statistic in all three sequence conditions, although it does not lead at every individual design budget under full redesign (App. G.5). Its margin narrows under full redesign, so the table should not be reduced to an unqualified gain from adding an agent. Restricted-input comparisons give **0.455** for fold + shape + interface, **0.364** for fold + shape, and **0.362** for fold only (Table 4). The agent replans under each restricted interface, including its epitope and length choices; this is not otherwise-identical prompt deletion (App. G.8).
+Prompteina leads this aggregate statistic in all three sequence conditions, although it does not lead at every individual design budget under full redesign (App. G.5). Its margin narrows under full redesign, and the per-target decomposition narrows further: under **MPNN** it leads on **12 of 20** targets against Complexa, **10 of 20** against agent-guided BoltzGen, **11 of 20** against BoltzGen without the agent, **14 of 20** against agent-guided RFdiffusion3 and **9 of 20** against RFdiffusion3 without it, a target-level split ranging from 9 to 14 of 20, where the same table gives **13 to 18 of 20** under **self** and **14 to 17 of 20** under **MPNN-FI**; the abstract reports a lead on "at least 13 of 20 targets" and names no sequence condition (Table 22, physical p45; Abstract). The table should not be reduced to an unqualified gain from adding an agent. Restricted-input comparisons give **0.455** for fold + shape + interface, **0.364** for fold + shape, and **0.362** for fold only (Table 4). The agent replans under each restricted interface, including its epitope and length choices; this is not otherwise-identical prompt deletion (App. G.8).
 
 On the hardest **7** targets, iterative optimization's mean top-8 gain over each model's matched-budget i.i.d. generation is **+0.105** for Prompteina and **+0.067** for BoltzGen. The paper's **57% larger** claim refers to this gain comparison, not a binding hit rate or a percentage-point increase in affinity (§3.2.3; Table 30, physical p51).
 
 ### Prospective GM2A experiment
 
-The campaign generates **1,000 designs**, selects **90** for experimental testing, and assays **89** expressed designs by surface plasmon resonance. Adaptyv classifies **nine binders**; **eight** have fitted apparent dissociation constants. **Six sub-micromolar binders** correspond to the paper's **6.7% assay hit rate**, a narrower numerator than all nine classified binders (§3.3; App. I).
+The campaign generates **1,000 designs**, selects **90** for experimental testing, and assays **89** expressed designs by surface plasmon resonance. Candidate ranking used target-normalized interface PAE (`iPAE_target-norm`) rather than ipSAEmin alone: the initial screen kept each thread's top 50 backbones, reducing 1,000 to **250**, and the final 90 were chosen by a standardized combination of that criterion with ipSAEmin, complex pLDDT and complex RMSD (App. I.1, Eq. 16). Adaptyv classifies **nine binders**; **eight** have fitted apparent dissociation constants. **Six sub-micromolar binders** correspond to the paper's **6.7% assay hit rate**, a narrower numerator than all nine classified binders (§3.3; App. I).
 
-The strongest binder's overall apparent **KD is 107.4 nM (95% CI: 80.9-142.5 nM)** in Appendix I.2; the main text and Table 32 summarize it as **107 nM**. The **68.8 nM** value in Figure 1 is the best replicate, not that overall fit. Figure 6's structures are computational predictions, not experimentally determined complex structures. The tested sequences include redesign: Table 32's strongest binder is in the **MPNN** condition, so this experiment does not validate the generator's original sequence for every backbone.
+The strongest binder's overall apparent **KD is 107.4 nM (95% CI: 80.9-142.5 nM)** in Appendix I.2; the main text and Table 32 summarize it as **107 nM**. The **68.8 nM** value in Figure 1 is the best replicate, not that overall fit. Figure 6's structures are computational predictions, not experimentally determined complex structures. The tested sequences include redesign: all **nine** designs that produced measurable binding carry a redesigned sequence (**MPNN 3**, **MPNN-FI 1**, **SolMPNN 4**, **SolMPNN-FI 1**), none the generated sequence, although each backbone's **33** sequence variants included it — so this experiment does not validate the generator's original sequence (Table 32; App. I.1-I.2).
 
 ### Interpretation limits
 
 - Caption quality and text-span matching were assessed on small samples; neither is perfect. The language-conditioning result also depends on rebalancing, the noise schedule and fine-tuning choices (Apps. B-D).
-- Monomer designability uses best-of-eight ProteinMPNN sequence design followed by ESMFold, on a sampled evaluation subset. It is a refolding proxy and does not require the generator's own sequence to realize its backbone (App. E.2).
+- Monomer designability uses best-of-eight ProteinMPNN sequence design followed by ESMFold, the refolding predictor rather than the ESMFold2-Fast used for binder scoring, on a sampled evaluation subset. It is a refolding proxy and does not require the generator's own sequence to realize its backbone (App. E.2).
 - Novelty comparisons use model-specific reference sets and omit Teddymer; Appendix E.3 warns that absolute novelty may be overstated and cross-model comparisons are descriptive.
 - ProTrek similarity is a proxy for functional consistency. Appendix F also notes overlap between this evaluator and Pinal's data-selection/training procedures.
-- Interface-score calibration is not independent of all prior selection and development choices, and it covers only single-chain targets, whereas three benchmark targets contain multiple chains. Neither computational rankings nor the selected single-target GM2A campaign establish a prospective success rate across new targets (Apps. G.4, I.1).
+- The 20-target panel is drawn from the AlphaProteo and BindCraft targets aggregated by prior work, with influenza H1 and the SARS-CoV-2 receptor-binding domain excluded because the authors' own prompt-expansion pipeline returned no usable specifications, so every "20 targets" figure is scoped to that panel. IL-17A and TNF-α remain in it although Complexa excludes them after no evaluated method succeeds within its runtime budget (App. G.2.1).
+- Interface-score calibration is not independent of all prior selection and development choices, and it covers only single-chain targets, whereas three benchmark targets contain multiple chains. The panel on which the GM2A selection criterion was developed, **6,402** designs in **64** groups, itself combines the Appendix G.4 calibration data with **2,221** further designs from Adaptyv ProteinBase. Neither computational rankings nor the selected single-target GM2A campaign establish a prospective success rate across new targets (Apps. G.4, I.1).
 
 ## Figures
 
@@ -131,7 +137,7 @@ The strongest binder's overall apparent **KD is 107.4 nM (95% CI: 80.9-142.5 nM)
 - **Figure 1 (p1):** the natural-language design interface, agentic binder design and experimental GM2A example. Its caption explicitly labels 68.8 nM as the best replicate.
 - **Figure 2 (p3):** annotation curation, caption generation, text-residue alignment and the conditioning/training pipeline.
 - **Figure 3 (p5):** examples of global, residue-specific and combined structural constraints.
-- **Figure 4 (p7):** requested versus realized interface counts and selected TrkA complexes.
+- **Figure 4 (p7):** requested versus mean realized interface counts and selected TrkA complexes.
 - **Figure 5 (p9):** iterative versus i.i.d. improvement for Claudin-1, with planning excerpts and selected designs.
 - **Figure 6 (p9):** six sub-micromolar GM2A binders, the strongest design's prompt and replicate-level SPR sensorgrams.
 - **Figure 7 (p33):** generated monomers superposed with their best-of-eight refolds.
@@ -144,9 +150,9 @@ The contribution is a common language interface for global and residue-level pro
 
 ## Lineage
 
-**Builds on — no keys emitted after the role test (`lineage: []`).** This does not mean that no predecessors are named. The paper says it "builds on the pretrained Complexa model" (§2.2), then describes retaining its representation and initializing from its checkpoint (App. C.1). Complexa is a constituent that is further trained; it is withheld under ADR 0024's ordered constituent test and modified-base-model ruling.
+**Builds on — no keys emitted after the role test (`lineage: []`).** This does not mean that no predecessors are named. The paper says its model "builds on the pretrained Complexa model" (§2.2), that Prompteina "adds text conditioning to Complexa while retaining its partially latent flow-matching representation" (App. C), and that "We initialize Prompteina from a Complexa checkpoint trained first on AFDB monomers and then on PDB and Teddymer complexes" (App. C.1). Those sentences name Complexa's representation and checkpoint as things this model is made of and obtained by using, which is the constituent reading of `_meta/decisions/0024` Q1, so no key is emitted for it.
 
-The text-conditioning discussion individually attributes components to Imagen, SDXL/rectified-flow image work, Stable Diffusion, DiT, PixArt-α and classifier-free guidance (App. A, physical p21). These are described as components that Prompteina adapts and instantiates, not separate ancestors inferred from architectural resemblance. The PixArt-α staged-training procedure is explicitly followed (App. C.6); the supervised alignment head follows token-level supervision in Wang et al. (2024), *TokenCompose* (§2.2). The paper describes these procedures as mechanisms it uses, so they remain ingredients under ADR 0021/0024. Table 10 is a sequential alignment comparison, not a shared-parent ablation. Frozen Qwen encoders, datasets, baselines and evaluation tools stay in method/comparison prose. This withholding is based on their reported roles, not on whether they have vault pages.
+The text-conditioning discussion of App. A (physical p21) attributes components to cited image-generation work: frozen pretrained text encoders (Saharia et al., 2022), combined encoders (Podell et al., 2023; Esser et al., 2024), denoiser cross-attention (Rombach et al., 2022), adaptive layer normalization (Peebles & Xie, 2023) and classifier-free guidance (Ho & Salimans, 2022). In each of those sentences the mechanism or the cited system is the subject and this paper's own work is not, and the one sentence whose subject is the paper, "Prompteina adapts these components to protein structure generation", takes a collective object that names no work individually; so none of them is a derivation claim of this work on a named work. Two loci differ and are grounded separately. App. C.6 says "We follow the staged adaptation used by PixArt-α (Chen et al., 2023)": the paper is the subject and an individually named work the object, and what it follows is a training procedure this paper's own training instantiates, so PixArt-α is an ingredient and emits no key. In §2.2 the alignment head follows "work using segmentation masks for token-level supervision in text-to-image diffusion (Wang et al., 2024)", whose object is a class of work rather than a named work, so no key is emitted on that sentence (`_meta/decisions/0020`). Table 10 is a sequential alignment comparison, not a shared-parent ablation. Frozen Qwen encoders, datasets, baselines and evaluation tools stay in method/comparison prose. This withholding is based on their reported roles, not on whether they have vault pages.
 
 **Led to.** No later descendant is established by this source snapshot; no forward derivation edge is asserted.
 
@@ -156,15 +162,19 @@ The text-conditioning discussion individually attributes components to Imagen, S
 - [fine-tuning](../concepts/fine-tuning.md) (uses) — conditioning warmup, continual pretraining and alignment fine-tuning have distinct trainable/frozen components.
 - [src-dit-2023](src-dit-2023.md) (relates-to) — the paper attributes pooled conditioning through adaptive layer normalization to DiT; this is a component connection, not an emitted lineage key.
 - [src-stable-diffusion-2022](src-stable-diffusion-2022.md) (relates-to) — Appendix A attributes denoiser cross-attention for text conditioning to this image-generation work.
+- [src-esmfold-2023](src-esmfold-2023.md) (relates-to) — background on single-sequence ESMFold structure prediction, the family whose names this paper uses for different jobs: plain ESMFold for refolding, ESMFold2-Fast for binder-interface scoring, and ESMFold2 in the Appendix G.4 calibration.
+- [src-alphafold3-2024](src-alphafold3-2024.md) (relates-to) — the paper re-scores the **self** condition of the binder comparison under AlphaFold3 and reports that Prompteina's lead persists (Table 23); that page describes AlphaFold3's own chain-pair interface confidence score, ipTM.
 - [src-alphafold2-2021](src-alphafold2-2021.md) (relates-to) — structure prediction provides background for understanding predicted structures and confidence; the predicted-structure database is a training source, distinct from prospective binding evidence.
 
 ## Common confusions
 
 - **Protein generation versus protein prediction.** Prompteina designs sequence and structure from a requested specification. Subsequent folding/prediction models evaluate a candidate; that evaluation is not an experiment (§§2-3).
 - **Global versus residue-level text conditioning.** The pooled embedding broadcasts information, whereas cross-attention uses per-token text features. Their combination and explicit alignment supervision are distinct mechanisms (§2.2; Apps. C-D).
+- **Structure predictors under near-identical names.** Plain ESMFold refolds designed sequences for monomer designability, while ESMFold2-Fast produces the ipSAEmin binder-interface scores; the Appendix G.4 calibration also runs ESMFold2 (Candido et al., 2026), AlphaFold2 and AlphaFold3, and AlphaFold3 re-scores the **self** condition of the binder comparison (§3.2.2; Apps. E.2, G.4; Table 23).
 - **Interface confidence versus affinity.** ipSAEmin is computational; apparent KD is fitted from binding assays. Higher interface confidence is not a measured improvement in affinity (§§3.2-3.3).
 - **A functional description versus demonstrated function.** Similarity to a functional prompt is weaker evidence than a functional assay; the experimental demonstration here is binding to GM2A (App. F; §3.3).
 - **Top-k confidence versus hit rate.** The expected top-k statistic aggregates ranked scores; 6.7% uses six sub-micromolar binders among 89 assayed designs. These quantities have different denominators and meanings.
+- **Flow matching versus denoising diffusion.** Prompteina inherits Complexa's partially latent flow-matching objective, which interpolates linearly between data and noise and predicts a velocity field (App. C.1, Eq. 5). The paper nevertheless calls the network a denoiser throughout and draws its text-conditioning components from text-to-image diffusion work (App. A), so the diffusion papers this page links relate to the conditioning machinery rather than to the training objective.
 - **Text-conditioned generation versus an LLM writing amino acids.** The language encoders supply conditioning to a separate structure generator; the research agent writes specifications (§§2.2, 3.2.2).
 
 ## Glossary terms
@@ -173,7 +183,7 @@ The text-conditioning discussion individually attributes components to Imagen, S
 - **All-atom generation:** generation decoded into atom coordinates together with amino-acid identity, rather than only a backbone (§2.2; App. C.1).
 - **Text-residue alignment:** supervision marking which description tokens correspond to particular residues (§2.2).
 - **Classifier-free guidance:** changing text-conditioning strength by combining conditional and unconditional predictions (App. C.7).
-- **ipSAEmin:** the paper's predicted binder-target interface-confidence score (§3.2.2; App. G.4).
+- **ipSAEmin:** the predicted binder-target interface-confidence score this paper uses throughout its binder-design experiments; the paper cites Shanehsazzadeh (2026) where it describes the score, and reports the score continuously rather than classifying designs with a fitted cutoff (§3.2.2; App. G.4). The GM2A campaign ranked its own candidates on a different criterion (App. I.1).
 - **MPNN-FI:** ProteinMPNN redesign that fixes interface residues (§3.2.2).
 - **Apparent KD:** a dissociation constant fitted from the reported binding assay, distinct from a predicted interface score (App. I.2).
 
@@ -188,4 +198,3 @@ The text-conditioning discussion individually attributes components to Imagen, S
 - Will computational interface improvements yield stronger or more frequent experimentally confirmed binding across diverse targets under a prospectively fixed selection protocol? GM2A is one selected proof of concept (Apps. G, I).
 - How can caption faithfulness and residue-text mapping improve without sacrificing architectural control, which falls in the sequential alignment comparison (Apps. B, D)?
 - The source labels the No-β comparator as uniform sampling over chains in App. C.6 and uniform cluster sampling in App. D. It also expands SAP differently in Apps. B.2 and E. These wording discrepancies are preserved as unresolved; this page does not use them to reconstruct an unreported implementation.
-

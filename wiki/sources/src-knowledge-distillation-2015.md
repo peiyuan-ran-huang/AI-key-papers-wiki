@@ -1,10 +1,10 @@
 ---
 title: "Distilling the Knowledge in a Neural Network"
 type: source
-tags: [CV, ASR, distillation, model-compression, soft-targets, ensembles]
+tags: [CV, ASR, knowledge-distillation, model-compression, soft-targets, ensembles]
 created: 2026-11-28
-last_updated: 2026-11-28
-status: draft
+last_updated: 2026-12-17
+status: cross-verified
 sources: [hinton2015distilling]
 citation_key: hinton2015distilling
 arxiv_id: "1503.02531"
@@ -12,41 +12,47 @@ year: 2015
 category: cv
 architecture_family: other
 paradigm: supervised
-venue: arXiv preprint, v1
+task: image-classification; speech-recognition
+venue: NIPS 2014 Deep Learning Workshop; arXiv preprint, v1
 key_innovation: "Train a student on the teacher's class probabilities using the same elevated softmax temperature during transfer."
 lineage: [bucila2006compression]
+audit_scope: facts-and-teaching
+audited_on: 2026-12-17
+audited_by: paper-audit-v0.25.0
+cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under ADR 0028 and ADR 0032 (mixed authorship: Codex ingest 81c9251a + Claude FIX-1): codex(gpt-6.2-sol) + claude(claude-opus-5-5), all two chunks CLEAN, report _meta/audit-reports/2026-12-17-0345-src-knowledge-distillation-2015.md
+cross_model_verified_on: 2026-12-17
 ---
-> **Status: `draft` (has not passed the checks).** AI models wrote this page, and it has not passed the wiki's AI checks. It may contain errors: check anything you rely on against the original source. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # Distilling the Knowledge in a Neural Network (2015)
 
 ## TL;DR
 
-Hinton, Vinyals and Dean train a single model to match a stronger model's class probabilities. An elevated softmax temperature makes the relative probabilities of less likely classes matter more during training. In the speech experiment, one distilled acoustic model recovers most of a ten-model ensemble's frame-accuracy gain and matches its reported word error rate at the printed precision (Sections 1–4.1, Table 1).
+Hinton, Vinyals and Dean train a single model to match a stronger model's class probabilities, a transfer they call “distillation”. An elevated softmax temperature makes the relative probabilities of less likely classes matter more during training. In the speech experiment, one distilled acoustic model recovers most of a ten-model ensemble's frame-accuracy gain and matches its reported word error rate at the printed precision (Sections 1–4.1, Table 1).
 
 ## 🎓 For the newcomer
 
-- **Intuition.** A digit label tells the student which class is correct. A teacher's probabilities also tell it which other digits this particular image resembles. The student practices reproducing that distribution during training and predicts on its own after deployment (Sections 1–2).
-- **Prerequisites.** [Softmax](../concepts/softmax.md) converts scores into probabilities. [Dropout](../concepts/dropout.md) is how the authors regularized their large MNIST teacher.
+- **Intuition.** A digit label tells the student which class is correct. A teacher's probabilities also tell it which other digits this particular image resembles. The student practices reproducing that distribution during training and predicts on its own after deployment (Sections 1–2). This page says teacher and student, the common names today. The paper calls the first the cumbersome model and the second the small or distilled model.
+- **Prerequisites.** [Softmax](../concepts/softmax.md) converts scores into probabilities. [Dropout](../concepts/dropout.md), together with weight constraints, regularized the authors' large MNIST teacher, whose input images were also jittered (Section 3).
 - **Analogy.** Imagine fitting a short clinical risk score to the probabilities for several diagnoses from a panel of risk models. Those probabilities carry more of the panel's ranking than a single diagnosis code does. This analogy describes the transfer of predictions, without assuming that the probabilities are calibrated or that they identify causal effects.
 - **Why it mattered.** The method gives a way to spend the compute needed for an ensemble during training and deploy one network. It also shows how to blend the teacher's predictions with the observed labels when those labels are available (Sections 2 and 4.1).
 
 ## Background
 
-The paper separates learning from substantial data and compute from serving predictions within a deployment budget. Sections 1–2 credit Bucilă, Caruana and Niculescu-Mizil's model compression [1] with transferring an ensemble's learned function into a smaller network. Hinton et al. discuss squared-error logit matching as the motivating comparison and study how probability matching changes with temperature.
+The paper separates learning from substantial data and compute from serving predictions within a deployment budget. The Abstract and Section 1 credit Bucilă, Caruana and Niculescu-Mizil's model compression [1] with transferring an ensemble's learned function into a smaller network. In that earlier work the small model is trained to reproduce the large model's logits, the inputs to its final softmax, by minimizing the squared difference between the two sets (Section 1). Hinton et al. instead raise the softmax temperature and match the resulting probabilities. They show that logit matching is a special case of this approach (Sections 1 and 2.1).
 
-The source is the nine-page arXiv v1 preprint dated 9 March 2015. Section and page locators refer to the supplied PDF. The arXiv record lists this version's full text and TeX source. No separate scholarly supplement was identified on the arXiv or Google Research records.
+The source is the nine-page arXiv v1 preprint dated 9 March 2015. Section and page locators refer to the supplied PDF. The arXiv record lists this version's full text and TeX source, and its comment reads “NIPS 2014 Deep Learning Workshop”. Google Research lists the paper under the NIPS Deep Learning and Representation Learning Workshop (2015). No separate scholarly supplement was identified on the arXiv or Google Research records.
 
 ## Method
 
 **Soft targets (Sections 1–2, pp. 2–3).** For student logit $`z_i`$ in class $`i`$, compute $`q_i=\exp(z_i/T)\big/\sum_j\exp(z_j/T)`$ (Eq. 1). The teacher generates soft targets $`p_i`$ with an elevated $`T`$ and the student uses that same $`T`$ when matching them. The deployed student uses $`T=1`$. The transfer inputs can come from the original training set or a separate set, including unlabeled inputs. For an ensemble, Section 1 describes arithmetic or geometric averaging of the predictive distributions.
 
-**Training objective (Section 2, p. 3).** The soft-target loss is cross-entropy between the teacher's probabilities and the student's probabilities at the shared elevated $`T`$. Where true labels are available, the paper adds a weighted hard-label cross-entropy from the same student logits at $`T=1`$. It multiplies the soft contribution by $`T^2`$ when combining the two to keep their relative gradient contributions roughly stable as $`T`$ varies.
+**Training objective (Section 2, p. 3).** The soft-target loss is cross-entropy between the teacher's probabilities and the student's probabilities at the shared elevated $`T`$. Where true labels are available, the paper adds a weighted hard-label cross-entropy from the same student logits at $`T=1`$. The authors found that the best results generally came from a considerably lower weight on this hard-label term. The paper multiplies the soft contribution by $`T^2`$ when combining the two to keep their relative gradient contributions roughly stable as $`T`$ varies.
 
 **Relation to matching logits (Section 2.1, p. 3).** The soft-target gradient is $`\partial C/\partial z_i=(q_i-p_i)/T`$ (Eq. 2). For temperature high relative to the logit magnitudes (Eq. 3), and with the teacher logits $`v_i`$ and student logits $`z_i`$ each centered within the transfer example, $`\partial C/\partial z_i\approx (z_i-v_i)/(NT^2)`$ (Eq. 4), where $`N`$ is the number of classes. Squared-error matching of those centered logits follows in this limit. The paper notes that lower temperatures put less weight on matching logits far below the mean.
 
-**Separately trained specialists (Sections 5.1–5.5 and 7, pp. 5–8).** JFT contains 100 million labeled images with 15,000 labels in the paper's account. The procedure in Section 5.3 clusters the columns of the covariance matrix of generalist predictions with online K-means. Each specialist starts from the generalist's weights. Half of its training examples come from its class subset and half are sampled from the rest. Classes outside its subset share a dustbin class. The authors describe increasing the dustbin logit by the log of the oversampling ratio to correct the biased sampling. The generalist's top $`n`$ classes determine the active specialists by class overlap ($`n=1`$ in the experiments). For an image, the system fits a full distribution $`q`$ by minimizing $`\mathrm{KL}(p^g,q)+\sum_{m\in A_k}\mathrm{KL}(p^m,q)`$ (Eq. 5). Each specialist term compares distributions after summing the appropriate masses in $`q`$ into that specialist's dustbin. The authors parameterize $`q`$ with a $`T=1`$ softmax and optimize its logits by gradient descent for each image (p. 7). Section 7 summarizes subset definition in terms of a confusion matrix, while Section 5.3 explicitly describes how the reported grouping was obtained.
+**Separately trained specialists (Sections 5.1–5.5 and 7, pp. 5–8).** JFT contains 100 million labeled images with 15,000 labels in the paper's account. The procedure in Section 5.3 clusters the columns of the covariance matrix of generalist predictions with online K-means. Each specialist starts from the generalist's weights. Half of its training examples come from its class subset and half are sampled from the rest. Classes outside its subset share a dustbin class. The authors describe increasing the dustbin logit by the log of the oversampling ratio to correct the biased sampling. The generalist's top $`n`$ classes determine the active specialists by class overlap ($`n=1`$ in the experiments). For an image, the system fits a full distribution $`q`$ by minimizing $`\mathrm{KL}(p^g,q)+\sum_{m\in A_k}\mathrm{KL}(p^m,q)`$ (Eq. 5). Each specialist term compares distributions after summing the appropriate masses in $`q`$ into that specialist's dustbin. The authors parameterize $`q`$ with a $`T=1`$ softmax and optimize its logits by gradient descent for each image (p. 7). Section 7 summarizes subset definition in terms of a confusion matrix, while Section 5.3 explicitly describes how the reported grouping was obtained. The authors name overfitting as the main problem with specialists of this kind (Section 5). Section 6.1 adds that making a specialist a lot smaller does not solve it, because the helpful transfer from modeling the other classes would be lost.
 
 ## Results
 
@@ -62,7 +68,7 @@ With all digit-3 examples removed from the transfer set, the student made **206 
 | 10xEnsemble | 61.1% | 10.7% |
 | Distilled Single model | 60.8% | 10.7% |
 
-The authors report that the distilled model transfers **more than 80%** of the ensemble's frame-accuracy gain. Section 4 calls the baseline WER a development-set result. Section 4.1 refers to WER on a **23K-word test set**. The table gives its values without separate WER split labels, so the split descriptions are retained as printed.
+The authors report that the distilled model transfers **more than 80%** of the ensemble's frame-accuracy gain. Section 4 gives the baseline frame accuracy of 58.9% and the baseline WER of 10.9% as development-set results, while Tables 1 and 5 head the same frame accuracy as test accuracy. Section 4.1 refers to WER on a **23K-word test set**, and Table 1 prints no split label for WER, so the split descriptions are retained as printed. Section 4.1 also says that the ensemble improves WER less than frame accuracy, because the training objective differs from WER, and that the distilled model keeps this WER improvement.
 
 **JFT specialists (Sections 5.3–5.5, pp. 6–7).** The ensemble includes the generalist and **61** specialists, each covering **300** classes plus its dustbin. Table 2 illustrates the covariance-derived clusters with examples of celebrations, bridges and car models. For Table 3, the caption identifies the JFT development set, while the column headers and discussion use test terminology. Conditional accuracy restricts both examples and predictions to specialist classes. The text reports a **4.4%** relative top-1 improvement overall. Table 4 describes the JFT test set and bins examples by how many specialists cover their correct class.
 
@@ -85,7 +91,7 @@ The authors report that the distilled model transfers **more than 80%** of the e
 | 9 | 4706 | +208 | +16.6% |
 | 10 or more | 9082 | +324 | +14.1% |
 
-**Data restriction (Section 6, Table 5, pp. 7–8).** The 3% runs used about 20M examples. The hard-target run used early stopping, while the soft-target run converged to **57.0%** test frame accuracy without it. The teacher supplying those soft targets was trained on the full training set.
+**Data restriction (Section 6, Table 5, pp. 7–8).** This experiment returns to the speech data and the baseline acoustic model of Section 4. The 3% runs used about 20M examples. The hard-target run used early stopping, while the soft-target run converged to **57.0%** test frame accuracy without it. The teacher supplying those soft targets was trained on the full training set.
 
 | System & training set (Table 5, p. 8) | Train frame accuracy | Test frame accuracy |
 |---|---:|---:|
@@ -98,18 +104,18 @@ The authors report that the distilled model transfers **more than 80%** of the e
 
 ## Key innovation
 
-The paper treats the teacher's distribution on each transfer example as additional supervision. Adjusting temperature changes which class distinctions the student is encouraged to preserve. The hard-label objective allows it to learn from observed labels at the same time (Sections 1–2.1).
+Distillation, as the paper names its method, treats the teacher's distribution on each transfer example as additional supervision. Adjusting temperature changes which class distinctions the student is encouraged to preserve. The hard-label objective allows it to learn from observed labels at the same time (Sections 1–2.1).
 
 ## Lineage
 
-- bucila2006compression (builds-on) — *Model Compression* (Bucilă, Caruana and Niculescu-Mizil, 2006), the work [1] the authors explicitly credit for the compression strategy they develop further (Abstract and Section 1). [Author-hosted paper](https://www.cs.cornell.edu/~caruana/compression.kdd06.pdf)
+- bucila2006compression (builds-on) — *Model Compression* (Bucilă, Caruana and Niculescu-Mizil, 2006), the work [1] the authors explicitly credit for the compression strategy they develop further (Abstract and Section 1). The Abstract says “we develop this approach further using a different compression technique”. The difference is the raised softmax temperature, where the earlier work matches logits directly (Section 1). [Author-hosted paper](https://www.cs.cornell.edu/~caruana/compression.kdd06.pdf)
 
 ## Connections
 
 - **Uses** [Softmax](../concepts/softmax.md) for the temperature-dependent output distribution (Eq. 1).
 - **Uses** [Dropout](../concepts/dropout.md) in the MNIST teacher (Section 3).
 - **Related architecture.** Section 5.1 cites [AlexNet](src-alexnet-2012.md) as reference [7] when describing the JFT generalist as a deep CNN.
-- **Compare with** [Sparsely gated mixture of experts](src-moe-2017.md) for learned routing. Hinton et al. compare their specialists with an earlier mixture model [6] in Section 7.
+- **Compare with** [Sparsely gated mixture of experts](src-moe-2017.md) for learned routing. Section 7 compares the specialists with the earlier mixtures of experts of Jacobs et al. (1991) [6]. The difference is set out under Common confusions.
 
 ## Common confusions
 
@@ -117,9 +123,14 @@ The paper treats the teacher's distribution on each transfer example as addition
 - **Temperature and logit matching.** The approximation to squared-error logit matching requires high temperature and teacher and student logits each centered within the transfer case (Section 2.1). See [Softmax](../concepts/softmax.md) for the role of class scores.
 - **Ensemble size and student size.** In the speech experiment, the student has the same size as one ensemble member. Deploying one network replaces averaging predictions from ten networks (Sections 4.1 and 8).
 - **Ensembling specialists and distilling them.** Tables 3–4 evaluate inference with specialists. Section 8 states that distilling the specialists' knowledge into the generalist had yet to be demonstrated.
+- **Specialist ensembles and mixtures of experts.** In a mixture of experts, a gating network learns which expert should handle each example while the experts themselves are learning. The paper says that this makes training hard to parallelize. Its own specialists get their class subsets first and are then trained independently, so they can be trained rapidly and in parallel, and the generalist's predictions decide which of them run (Abstract and Section 7). [Sparsely gated mixture of experts](src-moe-2017.md) is a later example of learned gating.
+- **Distillation here and self-distillation.** The teacher in this paper is trained before the student learns from it. [DINO](src-dino-2021.md), a later method, has no teacher trained beforehand and builds one from past versions of the student during training.
 
 ## Glossary terms
 
+- **Distillation** — the paper's name for transferring knowledge from a large model, or an ensemble, to a small model by training the small one on the large one's soft targets at the same raised temperature.
+- **Teacher and student** — common names, used on this page, for the paper's cumbersome model and its small or distilled model.
+- **Logit** — the score computed for each class before the final softmax turns the scores into probabilities.
 - **Transfer set** — inputs on which a student learns to match the teacher, with labels optional.
 - **Soft targets** — teacher probabilities over classes for a transfer input.
 - **Temperature** — positive softmax divisor $`T`$. A higher $`T`$ softens probabilities.
@@ -137,4 +148,3 @@ The paper treats the teacher's distribution on each transfer example as addition
 - Do full-output specialists regularized by generalist soft targets overfit less than the dustbin models? Section 6.1 describes this as ongoing work.
 - Can the generalist recover the specialist ensemble's JFT gains after distillation? Section 8 leaves this open.
 - How well would the missing-class MNIST results hold if the bias adjustment were chosen on a separate validation split? Section 3 reports test-set tuning.
-

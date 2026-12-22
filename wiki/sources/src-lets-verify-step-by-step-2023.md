@@ -3,8 +3,8 @@ title: "Let's Verify Step by Step"
 type: source
 tags: [NLP, reasoning, verification, reward-modeling, active-learning]
 created: 2026-11-29
-last_updated: 2026-11-29
-status: draft
+last_updated: 2026-12-20
+status: cross-verified
 sources: [lightman2024verify]
 citation_key: lightman2024verify
 arxiv_id: "2305.20050"
@@ -16,9 +16,14 @@ architecture_family: transformer
 paradigm: supervised
 task: mathematical-reasoning
 key_innovation: "Human judgments of individual reasoning steps trained a verifier that selected correct MATH answers more often than a verifier trained on final answers."
-lineage: [uesato2022solving]
+lineage: []
+audit_scope: facts-and-teaching
+audited_on: 2026-12-17
+audited_by: paper-audit-v0.25.0
+cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under ADR 0028 and ADR 0032 (mixed authorship: Codex ingest 2bad8316 + Claude FIX-1, FIX-2, FIX-3, FIX-4): codex(gpt-6.2-sol) + claude(claude-opus-5-5), all two chunks CLEAN, report _meta/audit-reports/2026-12-17-1825-src-lets-verify-step-by-step-2023.md
+cross_model_verified_on: 2026-12-17
 ---
-> **Status: `draft` (has not passed the checks).** AI models wrote this page, and it has not passed the wiki's AI checks. It may contain errors: check anything you rely on against the original source. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # Let's Verify Step by Step (2024)
@@ -32,7 +37,7 @@ Lightman and colleagues trained a model to judge individual steps in a written m
 - **Intuition.** Suppose two worked solutions arrive at the right answer. One contains a mistake that a later mistake cancels. An answer key gives both full credit. Someone marking the work line by line can point to the first step that goes wrong. The researchers taught a second model to make that judgment, then used it to choose among solutions.
 - **Prerequisites.** A [language model](../concepts/language-model.md) can sample several continuations for one problem. [Fine-tuning](../concepts/fine-tuning.md) teaches the verifier to predict a label from a worked example.
 - **Analogy (epidemiology).** An analyst might reproduce a published risk ratio despite choosing the wrong cohort and making an offsetting error in the event count. Checking eligibility, follow-up and event counts in order reveals where two analyses first diverge. In the paper, the assessors checked mathematical steps. The study did not evaluate epidemiologic analyses.
-- **Why it mattered.** The final test still graded the answer alone. Giving the verifier more precise feedback during training improved its ability to choose a solution under that same test, including when a larger pool contained more plausible mistakes (Sections 2.1 and 3).
+- **Why it mattered.** The final test still graded the answer alone. Under that test, the step-trained verifier's lead over the answer-trained verifier and majority voting widened as the pool of candidates grew (Section 3). The two large verifiers had different training sets, so the authors call them "not ideal for making an apples-to-apples comparison of outcome and process supervision" (Section 2). In a small-scale experiment where the kind of supervision was the only difference between reward models trained on identical datasets, process supervision outperformed both forms of outcome supervision at all data collection scales (Section 4.1, Figure 4a).
 
 ## Background
 
@@ -75,7 +80,7 @@ Training a verifier to locate the first bad step gave it a way to distinguish co
 
 ## Lineage
 
-**Builds on.** Uesato et al. (2022) supplied the experimental comparison between process and outcome feedback. Section 2 explicitly follows that methodology and Section 7.1 identifies the changes in model capability, supervision scale and benchmark. Cobbe et al. (2021) supplied the token-level verifier procedure for the ORM comparison arm (Appendix E). GPT-4 supplies starting weights and MATH supplies the problems (Section 2).
+**Uesato et al. (2022) and Lewkowycz et al. (2022), with no key recorded.** Section 2 opens: "We perform a comparison of outcome and process supervision, following a similar methodology to Uesato et al. (2022)." Section 7.1 calls that study "work closely related to our own" and says: "While our core methodology is very similar, there are three main details that differ." The differences it lists are a more capable model, the more challenging MATH dataset and a much larger quantity of process supervision data. Appendix A says of the paper's math pretraining dataset: "Similar to Lewkowycz et al. (2022) we construct a large-scale dataset of high-quality math-relevant tokens for use in a lightweight pretraining stage, before finetuning on comparably smaller datasets like MATH and PRM800K. This dataset, which we call MathMix, has two main differences compared to the one used to train Minerva. First, it is smaller and more aggressively filtered to high-quality math problem-solving content, and second, it does not explicitly mix in general language data." The owner ruled on 2026-12-20 that these sentences give neither work a `lineage` key. The ground put to the owner, for all the works ruled this way together, was that each is cited as a part, a comparator, data, a class of methods or an evaluation design. On this page's reading, Uesato et al. (2022) is cited for an evaluation design and Lewkowycz et al. (2022) for data. The ruling decides only the sentences recorded for it (`_meta/decisions/0024` § Applied case, 2026-12-20 (second)). Cobbe et al. (2021) supplied the token-level verifier procedure for the ORM comparison arm (Appendix E). GPT-4 supplies the starting weights of the large-scale models; the small-scale base models are similar in design to GPT-4 but were pretrained with roughly 200 times less compute (Section 2.2). MATH supplies the problems (Section 2).
 
 **Led to.** The authors released PRM800K so others could study step supervision with their labels. They identify using the verifier to fine-tune the generator with reinforcement learning as a future experiment (Section 2.1 and the reproducibility statement).
 
@@ -90,11 +95,12 @@ Training a verifier to locate the first bad step gave it a way to distinguish co
 - **Selecting a solution and generating one are different tasks.** Best-of-$`N`$ accuracy credits the chosen candidate. The reported 78.2% required a pool of 1860 solutions for each problem.
 - **Outcome feedback can come from different graders.** Both a final-answer check and a synthetic grader inspecting every step can produce one label for a whole solution. The experiment varied both the source and the granularity of feedback.
 - **A high step score can still miss an error.** In Appendix I, Problem 9, a solution undercounts the ways to exchange two balls of the same color. The verifier accepts the faulty counting argument. The appendix examples illustrate failure modes and do not estimate their prevalence.
+- **Supervising a reward model is not rewarding a policy.** Here, "outcome supervision" and "process supervision" mean the supervision given to the reward model; the authors "do not discuss any supervision the generator would receive from the reward model if trained with RL" (Section 2.1). In [DeepSeek-R1](src-deepseek-r1-2025.md), by contrast, the DeepSeek-R1-Zero model is trained through reinforcement learning with a rule-based reward for accuracy and format; that reward trains the policy itself and does not grade intermediate steps.
 
 ## Glossary terms
 
-- **Process supervision.** Feedback on individual reasoning steps, conditioned on what precedes each step.
-- **Outcome supervision.** One correctness label for an entire solution.
+- **Process supervision.** In this paper, feedback given to the reward model on individual reasoning steps, conditioned on what precedes each step.
+- **Outcome supervision.** In this paper, one correctness label for an entire solution, given to the reward model.
 - **Best-of-$`N`$ search.** Generate $`N`$ candidates and select the one with the highest verifier score.
 - **Convincing wrong-answer solution.** A solution with an incorrect final answer that receives a high score from the current verifier.
 - **Credit assignment.** Determining which part of a sequence was responsible for its success or failure.
@@ -109,4 +115,3 @@ Training a verifier to locate the first bad step gave it a way to distinguish co
 
 - How well does step supervision work when an intermediate step is difficult for a human to verify or when several reasoning paths are defensible? The authors leave generalization beyond mathematics open (Section 6.2).
 - Would iteratively retraining the model that selects examples improve labeling efficiency? The authors observed instability and found no improvement over their small-model selection procedure (Section 4.2).
-

@@ -3,8 +3,8 @@ title: "Exploring Simple Siamese Representation Learning"
 type: source
 tags: [SSL, CV, CNN, self-supervised, representation-learning]
 created: 2026-11-27
-last_updated: 2026-11-27
-status: draft
+last_updated: 2026-12-17
+status: cross-verified
 sources: [chen2021simsiam]
 citation_key: chen2021simsiam
 doi: "10.1109/CVPR46437.2021.01549"
@@ -13,11 +13,16 @@ venue: "CVPR 2021"
 category: vit-ssl
 architecture_family: cnn
 paradigm: self-supervised
-task: image-classification
+task: image-representation-learning
 key_innovation: "A shared encoder learns from two augmented views using a predictor and stop-gradient targets, with no negative pairs or momentum encoder."
 lineage: []
+audit_scope: facts-and-teaching
+audited_on: 2026-12-17
+audited_by: paper-audit-v0.25.0
+cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under ADR 0028 and ADR 0032 (mixed authorship: Codex ingest 387da3d0 + Claude FIX-1): codex(gpt-6.2-sol) + claude(claude-opus-5-5), all two chunks CLEAN, report _meta/audit-reports/2026-12-17-0058-src-simsiam-2021.md
+cross_model_verified_on: 2026-12-17
 ---
-> **Status: `draft` (has not passed the checks).** AI models wrote this page, and it has not passed the wiki's AI checks. It may contain errors: check anything you rely on against the original source. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # Exploring Simple Siamese Representation Learning (2021)
@@ -56,13 +61,13 @@ The loss is averaged across images and can reach a minimum of $`-1`$. Holding $`
 
 **Evaluation.** Pre-training uses the 1000-class ImageNet training images without their class labels. Linear evaluation fits a supervised classifier on frozen ResNet global-average-pooling features and evaluates it on a center $`224\times224`$ validation crop. The primary linear-classifier recipe uses LARS, base learning rate 0.02 with cosine decay for 90 epochs, batch size 4096, momentum 0.9 and weight decay 0. The large batch is part of this linear-classifier recipe. Transfer evaluation instead fine-tunes the detector or segmentation model end to end (§§3, 6.1, Supplement §A).
 
-**Authors' hypothesis.** Section 5 introduces an EM-like alternating formulation with network parameters $`\theta`$ and a separate target $`\eta_x`$ for each image. With fixed targets, a network update can use SGD. With fixed network parameters, minimizing squared error over augmentations assigns $`\eta_x`$ the mean representation across augmentations (Eqs. 5–9). Replacing that expectation with one sampled view and taking one SGD step yields the proposed connection to SimSiam (Eqs. 10–11). The predictor might help approximate the missing average. Section 5.3 leaves the reason that the training avoids collapse as an empirical question.
+**Authors' hypothesis.** Section 5 introduces an EM-like alternating formulation with network parameters $`\theta`$ and a separate target $`\eta_x`$ for each image. With fixed targets, a network update can use SGD. With fixed network parameters, minimizing squared error over augmentations assigns $`\eta_x`$ the mean representation across augmentations (Eqs. 5–9). Replacing that expectation with one sampled view and taking one SGD step yields the proposed connection to SimSiam (Eqs. 10–11). The derivation uses squared error “for the ease of analysis”, which is equivalent to cosine similarity when the vectors are $`\ell_2`$-normalized, and it leaves the predictor out. The authors add as an assumption that the predictor might help approximate the missing average. Section 5.3 says that the hypothesis “does not explain why collapsing is prevented”. It treats the non-collapsing behavior as an empirical observation and the reason for it as an open question, and suggests only briefly that the starting point of the alternating optimization may matter.
 
 ## Results
 
 **Collapse and predictor ablations.** At 100 epochs, toggling only stop-gradient gave ImageNet linear accuracy **67.7±0.1%** with it (mean±SD, 5 trials) and **0.1%** without it (Fig. 2). In the latter run the loss approached $`-1`$ and the normalized output's per-channel standard deviation approached zero. A chance-level score alone cannot diagnose collapse (§4.1 and note 5). Table 1 separates removing the predictor (0.1%, collapse), fixing it at random initialization (1.5%, failure to converge), and learning it at a constant rate (68.1% versus the cosine-decay baseline of 67.7%). The encoder learning-rate schedule is the same across Table 1.
 
-**Other ablations.** At 100 epochs, pre-training batches of 64, 128, 256, 512 and 4096 give 66.1%, 67.3%, 68.1%, 68.1% and 64.0%, respectively (Table 2). Removing all BN layers *in the MLP heads* gives 34.6% without collapse. Hidden-only BN gives 67.4%, the default gives 68.1%, and adding BN to the predictor output makes training unstable (Table 3, §4.4). Replacing cosine similarity with cross-entropy gives 63.2% versus 68.1% without collapsing. The asymmetric loss gives 64.8%, or 67.3% with two sampled pairs per image, versus 68.1% for the symmetric version (§§4.5–4.6).
+**Other ablations.** From §4.3 on, the authors keep the predictor's learning rate constant, so the reference value in these ablations is 68.1% and not the 67.7% of the cosine-decay baseline (§4.2). At 100 epochs, pre-training batches of 64, 128, 256, 512, 1024, 2048 and 4096 give 66.1%, 67.3%, 68.1%, 68.1%, 68.0%, 67.9% and 64.0%, respectively (Table 2). The authors call the differences between 256 and 2048 “at the level of random variations”. They attribute the lower result at 4096 to the standard SGD optimizer, which does not work well when the batch is too large (§4.3). Removing all BN layers *in the MLP heads* gives 34.6% without collapse, in a run that also uses a 10-epoch warmup. Hidden-only BN gives 67.4%, the default gives 68.1%, and adding BN to the predictor output makes training unstable (Table 3, §4.4). Replacing cosine similarity with cross-entropy gives 63.2% versus 68.1% without collapsing. The hyper-parameters were kept unchanged and “may be suboptimal for this variant”. The asymmetric loss gives 64.8%, or 67.3% with two sampled pairs per image, versus 68.1% for the symmetric version (§§4.5–4.6).
 
 **ImageNet comparison.** Linear classification accuracy (%) with ResNet-50 and two $`224\times224`$ pre-training views. The comparator rows are the SimSiam authors' reproductions, and + marks the improved recipes documented in Supplement §C (Table 4, p. 15756).
 
@@ -74,9 +79,9 @@ The loss is averaged across images and can reach a minimum of $`-1`$. Holding $`
 | SwAV (repro.+) | 4096 | 66.5 | 69.1 | 70.7 | 71.8 |
 | SimSiam | 256 | 68.1 | 70.0 | 70.8 | 71.3 |
 
-SimSiam has the highest entry at 100 epochs in this table, while BYOL has the highest entry at 800 epochs. The reproduction changes include 3-layer instead of 2-layer projection heads for SimCLR and SwAV, and a symmetrized loss for MoCo v2. Supplement Table C.1 distinguishes original results from reproduced results.
+SimSiam has the highest entry at 100 epochs in this table, while BYOL has the highest entry at 800 epochs. The authors note that SimSiam gains less from longer training (§6.1): at 800 epochs it is also below MoCo v2 and SwAV. The reproduction changes include 3-layer instead of 2-layer projection heads for SimCLR and SwAV, and a symmetrized loss for MoCo v2. Supplement Table C.1 distinguishes original results from reproduced results.
 
-**Downstream transfer.** Selected AP columns from Table 5 (p. 15756). The self-supervised rows use 200-epoch ImageNet pre-training. The VOC detection results use Faster R-CNN and average 5 trials. COCO detection and instance segmentation use Mask R-CNN with the $`1\times`$ schedule. The SimSiam optimal row uses a pre-training recipe with learning rate 0.5 and weight decay 1e-5. The authors also search the fine-tuning learning rate for each method.
+**Downstream transfer.** Selected rows and AP columns from Table 5 (p. 15756). The rows for training from scratch, SimCLR, BYOL and SwAV are left out here. The self-supervised rows use 200-epoch ImageNet pre-training. The VOC detection results use Faster R-CNN and average 5 trials. VOC 07 is fine-tuned on VOC 2007 trainval and VOC 07+12 on VOC 2007 trainval plus 2012 train. Both are evaluated on the VOC 2007 test set. COCO detection and instance segmentation use Mask R-CNN with the $`1\times`$ schedule, fine-tuned on COCO 2017 train and evaluated on COCO 2017 val. All these models use the C4 backbone. The SimSiam optimal row uses a pre-training recipe with learning rate 0.5 and weight decay 1e-5. The authors also search the fine-tuning learning rate for each method.
 
 | Pre-training | VOC 07 detection AP | VOC 07+12 detection AP | COCO detection AP | COCO mask AP |
 |---|---:|---:|---:|---:|
@@ -85,7 +90,7 @@ SimSiam has the highest entry at 100 epochs in this table, while BYOL has the hi
 | SimSiam, base | 47.0 | 56.4 | 37.9 | 33.2 |
 | SimSiam, optimal | 48.5 | 57.0 | 39.2 | 34.4 |
 
-**Hypothesis experiments and supplement.** In §5.2, the 1-step setting is SimSiam and gives 68.1%. Holding cached targets fixed for 10 or 100 SGD steps, or for one epoch, gives 68.7%, 68.9% and 67.0%, respectively. A separate variant keeps a moving average of per-image targets with coefficient 0.8 and reaches 55.0% without a predictor. Supplement §B reports 65.3%, 67.2%, 67.5% and 68.1% for output dimensions 256, 512, 1024 and 2048, with the predictor hidden width always one quarter of the output width. In the 800-epoch CIFAR-10 comparison using the CIFAR ResNet-18 variant, the linear evaluation values are 91.8% for SimSiam and 91.1% for SimCLR (Supplement §D, Fig. D.1).
+**Hypothesis experiments and supplement.** In §5.2, the 1-step setting is SimSiam and gives 68.1%. Holding cached targets fixed for 10 or 100 SGD steps, or for one epoch, gives 68.7%, 68.9% and 67.0%, respectively. The two variants that score above SimSiam need extra pre-computation. A separate variant keeps a moving average of per-image targets with coefficient 0.8 and reaches 55.0% without a predictor. Supplement §B reports 65.3%, 67.2%, 67.5% and 68.1% for output dimensions 256, 512, 1024 and 2048, with the predictor hidden width always one quarter of the output width. In the 800-epoch CIFAR-10 comparison using the CIFAR ResNet-18 variant, the linear evaluation values are 91.8% for SimSiam and 91.1% for SimCLR (Supplement §D, Fig. D.1).
 
 ## Figures
 
@@ -104,19 +109,22 @@ Use asymmetry in the backward pass while sharing the encoder in the forward pass
 
 ## Lineage
 
-The paper situates SimSiam alongside [BYOL](src-byol-2020.md), [SimCLR](src-simclr-2020.md) and SwAV by describing the removal of a core component from each comparison (§§1, 6.2). The comparisons describe the design relationships. Section 3 explicitly follows BYOL for the symmetric loss, which Section 4.6 tests as an optional recipe component. It also uses the BYOL-style prediction head and the SimCLR-style projection head as components. These specific uses and comparisons leave the per-work idea-source field empty. The paper proposes testing other optimizers for the target subproblem as future work (§6.2).
+The paper relates SimSiam to [BYOL](src-byol-2020.md), [SimCLR](src-simclr-2020.md) and [SwAV](src-swav-2020.md) by removing one core component from each method (§§1, 6.2). It says that the method can be thought of as “BYOL without the momentum encoder”, and likewise as “SimCLR without negative pairs” and “SwAV without online clustering” (§1, p. 15750). These sentences compare the methods. They do not say that SimSiam was derived from any of them. Section 3 follows BYOL for the symmetric loss, which Section 4.6 tests as an optional recipe component. It also uses the BYOL-style prediction head and the SimCLR-style projection head as components. The paper makes no claim to build on a particular earlier work, so no `lineage` key is recorded. The paper proposes testing other optimizers for the target subproblem as future work (§6.2).
 
 ## Connections
 
 - [self-supervised-learning](../concepts/self-supervised-learning.md) (example-of) — the target is generated from another view of the input image.
-- [src-byol-2020](src-byol-2020.md) (contrasts-with) — both train a predictor on positive views. BYOL updates a target encoder by moving average, while SimSiam uses the same encoder weights on both sides.
+- [contrastive-learning](../concepts/contrastive-learning.md) (contrasts-with) — contrastive methods also push apart views of different images. SimSiam's loss uses only views of the same image (§§1–3).
+- [data-augmentation](../concepts/data-augmentation.md) (uses) — random transformations of one image supply the two views.
+- [src-byol-2020](src-byol-2020.md) (contrasts-with) — both train a predictor on positive views. BYOL updates a target encoder by moving average, while SimSiam uses the same encoder weights on both sides. The SimSiam paper also disputes a point: BYOL hypothesized that the momentum encoder is important for avoiding collapse and reported 0.3% accuracy without it, whereas SimSiam's authors find that “the stop-gradient operation is critical” (§2). BYOL's later arXiv v3 reports 66.9% at 300 epochs without the momentum encoder, when the predictor's learning rate is raised tenfold (footnote 3).
 - [src-simclr-2020](src-simclr-2020.md) (contrasts-with) — both use two augmented views. SimCLR also uses negative views.
 - [src-moco-2019](src-moco-2019.md) (contrasts-with) — the MoCo framework uses a queue of negatives and a momentum key encoder.
 - [src-resnet-2015](src-resnet-2015.md) (uses) — the default experiments use a ResNet-50 backbone.
 
 ## Common confusions
 
-- **Stop-gradient and a frozen encoder.** Stop-gradient freezes the target vector for one derivative. A shared encoder is still trained through the prediction path. Linear evaluation freezes the resulting encoder while fitting a separate supervised classifier.
+- **Self-supervised versus contrastive.** SimSiam is self-supervised, and it is compared with contrastive methods such as [SimCLR](src-simclr-2020.md) and [MoCo](src-moco-2019.md). It is not a [contrastive](../concepts/contrastive-learning.md) method itself: its loss has no negative pairs, so nothing in it pushes different images apart. The paper calls its underlying optimization problem “different from the contrastive learning problem” (§6.2).
+- **Stop-gradient and a frozen encoder.** Stop-gradient freezes the target vector for one derivative. A shared encoder is still trained through the prediction path. Linear evaluation then freezes the backbone and fits a separate supervised classifier on its pooled features, taken before the projection MLP. The paper counts that MLP as part of the encoder $`f`$, while SimCLR uses “encoder” for the part before the projection head only ([SimCLR](src-simclr-2020.md)).
 - **SGD momentum and a momentum encoder.** Here SGD momentum affects parameter updates. A momentum encoder holds a separate set of weights updated by averaging. SimSiam uses SGD momentum in its training recipe.
 - **Low loss and useful features.** The collapsed run reaches the loss minimum because its representations match for every view. Output dispersion and evaluation on held-out images address different aspects of representation quality.
 - **A successful ablation and a universal guarantee.** Figure 2 isolates stop-gradient with the authors' settings. The alternating formulation in §5 describes a candidate optimization problem and leaves collapse avoidance open.
@@ -137,7 +145,6 @@ The paper situates SimSiam alongside [BYOL](src-byol-2020.md), [SimCLR](src-simc
 
 ## Open Questions
 
-- What properties of the optimizer, initialization and input transformations determine whether the fixed-target update avoids collapse (§5.3)?
+- What properties of the optimizer and the initialization determine whether the fixed-target update avoids collapse (§5.3)? Section 5.3 does not discuss whether the input transformations also matter.
 - Can a different optimizer for the $`\eta`$ subproblem give useful smoother targets while preserving the simple shared-encoder setup (§6.2)?
 - In a health-imaging transfer study, which paired transformations would preserve the clinical feature of interest? This is an application question prompted by the method. The paper reports natural-image experiments.
-

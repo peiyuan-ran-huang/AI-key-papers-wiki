@@ -3,8 +3,8 @@ title: "MedRSI: Recursive Self-Improvement for Medical Agents via Clinically Ali
 type: source
 tags: [medical-agents, recursive-self-improvement, tool-use, glaucoma, echocardiography, clinical-evaluation]
 created: 2026-11-23
-last_updated: 2026-11-23
-status: draft
+last_updated: 2026-12-11
+status: cross-verified
 sources: [wu2026medrsi]
 citation_key: wu2026medrsi
 arxiv_id: "2609.24838"
@@ -16,8 +16,13 @@ task: medical-diagnosis-and-ejection-fraction-prediction
 venue: "arXiv preprint v1"
 key_innovation: "A medical agent prioritizes errors by potential clinical consequence and admits newly invented tools into its stable toolkit after paired evaluations on subsequent cohorts."
 lineage: []
+audit_scope: facts-and-teaching
+audited_on: 2026-12-10
+audited_by: paper-audit-v0.23.0; claude-code (claude-opus-5-5)
+cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under the _meta/agent-runtime.md writer-family route (mixed authorship: Codex ingest 0410365b + Claude FIX-1 to FIX-3): codex(gpt-6.2-sol) + claude(claude-opus-5-5)
+cross_model_verified_on: 2026-12-10
 ---
-> **Status: `draft` (has not passed the checks).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it has not passed the wiki's AI checks. It may contain errors: check anything you rely on against the original source. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # MedRSI: Recursive Self-Improvement for Medical Agents via Clinically Aligned Self-Evolution (2026)
@@ -37,23 +42,23 @@ MedRSI turns diagnostic failures into proposals for new measurement, prediction 
 
 ## Background
 
-Wu et al. motivate the study with medical agents that coordinate a general reasoning model and specialist clinical tools. MedAgent-Pro is their example of a manually designed clinical toolkit, with tools for segmentation, quantitative measurement and interpretation. MedRSI asks whether a system can develop such capabilities from its own diagnostic errors and keep improving as those capabilities change the evidence available to it. The authors distinguish errors by potential consequences for the clinical pathway and warn that an unstable tool can influence the records used to develop subsequent tools (§1).
+Wu et al. motivate the study with medical agents that coordinate a general reasoning model and specialist clinical tools. MedAgent-Pro is their example of a manually designed clinical toolkit, with tools for segmentation, quantitative measurement and interpretation. MedRSI asks whether a system can develop such capabilities from its own diagnostic errors and keep improving as those capabilities change the evidence available to it. The authors distinguish errors by potential consequences for the clinical pathway and warn that an unstable tool can influence the records used to develop subsequent tools (§§1 and 2.3).
 
 ## Method
 
 **What changes.** The stable agent is $`H_r=(M,P,\mathcal{T}_r^S)`$, where $`M`$ is its multimodal reasoning model, $`P`$ its execution workflow and $`\mathcal{T}_r^S`$ its stable tool registry (Eq. 1). The parameters of $`M`$ and execution rules of $`P`$ are fixed within a trajectory. The agent diagnoses an experience batch with its stable tools and saves its calls, findings and predictions. The evaluator sees the reference labels after predictions are committed. Reflection groups related high-priority errors into hypotheses about missing capabilities. A builder can write a function, compose existing tools or train a task-specific model with permitted development data. Candidate packages record their code, applicable weights, calling interfaces, dependencies and version hashes (§2.1).
 
-**What to improve.** For classification, the error indicator is $`e_i=\mathbf{1}(\hat y_i\ne y_i)`$. A task-specific judge grades potential consequences on the paper's $`s_i`$ scale of 0 through 4, from negligible to critical. MedRSI defines $`c_i=s_i/4`$ and $`q_i=e_i(1+\lambda c_i)`$ (Eqs. 6–9). Examples with inadequate evidence for consequence grading are held out of consequence-based prioritization pending adjudication. Clinicians independently score a calibration set and adjudicate disagreements. The judge configuration is frozen. The selector takes one high-priority representative per failure cluster before giving further slots to that cluster. The default $`\lambda=2`$ adds weight to consequential failures, and $`\lambda=0`$ produces uniform error priority (§2.2).
+**What to improve.** For classification, the error indicator is $`e_i=\mathbf{1}(\hat y_i\ne y_i)`$. A task-specific clinical judge grades potential consequences on the paper's $`s_i`$ scale of 0 through 4, from negligible to critical. The judge is a separately prompted instance of GPT-4o, the model the agents use for reasoning, with the fixed rubric (§3.2). MedRSI defines $`c_i=s_i/4`$ and $`q_i=e_i(1+\lambda c_i)`$ (Eqs. 6–9). Examples with inadequate evidence for consequence grading are held out of consequence-based prioritization pending adjudication. Clinicians independently score a calibration set, adjudicate disagreements and review discrepancies between the judge and the adjudicated references. The paper names weighted κ as the summary of ordinal agreement but reports no κ value. The judge configuration is frozen. The selector takes one high-priority representative per failure cluster before giving further slots to that cluster. The default $`\lambda=2`$ adds weight to consequential failures, and $`\lambda=0`$ produces uniform error priority (§§2.2 and 3.2).
 
 **What to retain.** A positive discovery gain puts a frozen candidate in the experimental pool. In each later eligible trial cohort the evaluator compares the same reference agent with and without the candidate available to its planner. Registration requires both mean paired performance gain $`\overline{\Delta P}(T)>\delta`$ and mean paired clinical-cost change $`\overline{\Delta C}(T)\le 0`$ (Eq. 16). Clinical cost is the mean of $`e_ic_i`$, reported per 100 cases. Performance is balanced accuracy for classification and negative normalized mean absolute error for ejection fraction. The defaults are $`K=3`$ eligible trial cohorts, a $`0.5`$-percentage-point margin for balanced accuracy and $`0.01`$ normalized error units for ejection fraction prediction. The rule is applied to the mean change across cohorts. If the stable registry changes during a candidate trial, the candidate is reevaluated against the updated registry before admission (§§2.2–2.3 and 3.2).
 
-**Evaluation.** The public classification tasks begin with OpenHands v0.20 and use REFUGE2 fundus photographs for glaucoma and MITEA three-dimensional echocardiography for heart disease. The reported final test partitions contain 200 REFUGE2 images and 19 MITEA subjects. The private multimodal glaucoma and contrast echocardiography experiments instead start with the existing MedAgent-Pro toolkit. The default reasoning model is GPT-4o (2024-08-06). The authors separate partitions by patient, and they compute test trajectories retrospectively from frozen checkpoints. They report five seeds and patient-level bootstrap confidence intervals with 2,000 replicates. The final round is the prespecified primary comparison (§§3.1–3.3).
+**Evaluation.** The public classification tasks begin with OpenHands v0.20 and use REFUGE2 fundus photographs for glaucoma and MITEA three-dimensional echocardiography for heart disease. The reported final test partitions contain 200 REFUGE2 images and 19 MITEA subjects. The private multimodal glaucoma and contrast echocardiography experiments instead start with the existing MedAgent-Pro toolkit. The default reasoning model is GPT-4o (2024-08-06). The authors separate partitions by patient, and they compute test trajectories retrospectively from frozen checkpoints. They report five seeds and patient-level bootstrap confidence intervals with 2,000 replicates. The final round is the prespecified primary comparison (§§3.1–3.3 and 3.7).
 
 ## Results
 
 ### Public diagnostic benchmarks
 
-Selected cells from Tables 1–2. Balanced accuracy, F1 and severe error frequency are percentages. Severe errors are errors graded serious or critical among all test cases. Cost is the rubric score per 100 test cases. The balanced accuracy intervals are the reported 95% patient-bootstrap confidence intervals.
+Selected cells from Tables 1–2. Balanced accuracy, F1 and severe error frequency are percentages. Severe errors are errors graded serious or critical among all test cases. Clinical cost is the mean consequence-weighted error per 100 test cases. The balanced accuracy intervals are the reported 95% patient-bootstrap confidence intervals.
 
 | Task | Round | Balanced accuracy (95% CI) | F1 | Clinical cost per 100 cases | Severe errors (%) |
 |---|---:|---:|---:|---:|---:|
@@ -64,7 +69,7 @@ Selected cells from Tables 1–2. Balanced accuracy, F1 and severe error frequen
 
 The MedAgent-Pro balanced accuracies carried over in Table 1 are 90.4% and 77.8% for glaucoma and heart disease, respectively. The separate matched MedAgent-Pro reruns used for paired permutation testing attain 89.6% and 77.1%. The reported round-20 MedRSI comparisons against these reruns give $`P=0.004`$ and $`P=0.011`$, respectively (§§3.2–3.5).
 
-Across the public tasks, a trajectory averages 118 candidate attempts, 41 candidates reaching the experimental pool and 16 registered tools. The study reports 212 accelerator hours and 1.9 billion reasoning tokens per public-task trajectory (§§3.5 and 3.10, Table 7). In the illustrated glaucoma progression, optic cup and disc segmentation registers at round 4 and vertical cup-to-disc ratio measurement at round 5. Coverage of the five prespecified expert-designed capability categories reaches 100% at round 14 (§3.6, Table 3 and Fig. 3). The coverage measure asks whether a registered tool can execute each function on held-out cases.
+Across the public tasks, a trajectory averages 118 candidate attempts, 41 candidates reaching the experimental pool and 16 registered tools. The study reports 212 accelerator hours and 1.9 billion reasoning tokens per public-task trajectory (§§3.5 and 3.10, Table 7). In the illustrated glaucoma progression, optic cup and disc segmentation registers at round 4 and vertical cup-to-disc ratio measurement at round 5 (§3.5, Table 3 and Fig. 3a). Coverage of the five prespecified expert-designed capability categories reaches 100% at round 14 (§3.6 and Fig. 3b). The coverage measure asks whether a registered tool can execute each function on held-out cases.
 
 ### Private clinical tasks
 
@@ -73,7 +78,7 @@ Across the public tasks, a trajectory averages 118 candidate attempts, 41 candid
 | Multimodal glaucoma balanced accuracy (%) (95% CI) | 79.2 (76.4–82.0) | 87.8 (85.3–90.3) | 92.1 (90.2–94.0) |
 | Contrast echocardiography normalized MAE (95% CI) | 0.85 (0.78–0.92) | 0.66 (0.60–0.72) | 0.55 (0.50–0.60) |
 
-In multimodal glaucoma, the held-out partition contains 486 eyes from 312 patients. The agent develops a network with modality masks for combining fundus images, optical coherence tomography and visual fields. The final F1 and AUC are 90.2% and 96.4% (Table 4). On the 96 held-out contrast echocardiography studies, a compound tool translates images for synthetic training augmentation and trains a predictor on real plus synthetic data. At round 12 the mean absolute error is 5.1 ejection-fraction points against the magnetic resonance reference, and 68.8% of predictions are within 5 points (Table 5).
+In multimodal glaucoma, the held-out partition contains 486 eyes from 312 patients. The agent develops a network with modality masks for combining fundus images, optical coherence tomography and visual fields. The final F1 and AUC are 90.2% and 96.4% (Table 4). In contrast echocardiography, a compound tool translates noncontrast training studies into synthetic contrast studies and trains a predictor on real plus synthetic training data; the 96 held-out contrast studies form the test set (§§3.1 and 3.7). At round 12 the mean absolute error is 5.1 ejection-fraction points against the magnetic resonance reference, and 68.8% of predictions are within 5 points (Table 5).
 
 **Source discrepancy.** Sections 3.1 and 3.7 describe training resources of 120 contrast studies and 2,716 noncontrast studies, and §3.7 reports 2,716 synthetic studies. The labels in Figure 4d instead give 318 contrast studies and 2,940 noncontrast or synthetic studies. Figure 4c calls 1,412 eyes a training set, while §3.1 describes them as the full development partition, including discovery and trial eyes. The partition descriptions above follow §§3.1 and 3.7. The conflicting figure labels leave the exact fitting and generation counts unresolved.
 
@@ -123,7 +128,7 @@ OpenHands and MedAgent-Pro are the starting agents in different experiments. Med
 ## Common confusions
 
 - **Medical agent improvement and model training.** The reasoning model's weights and the execution rules stay fixed within a trajectory. Task-specific models can be trained and their callable versions added to the stable registry.
-- **Cost, accuracy and harm.** Balanced accuracy combines sensitivity and specificity. The clinical-cost score weights reference-label errors by judged potential consequence. Actual patient outcomes would require clinical evaluation.
+- **Cost, accuracy and harm.** Balanced accuracy combines sensitivity and specificity. The clinical-cost score weights reference-label errors by judged potential consequence, and the judge is a model instance, not a clinician. The authors state that the effectiveness of MedRSI's two mechanisms, clinical-cost-aware failure prioritization and fast discovery with slow registration, depends on the quality of reference diagnoses, the consistency of consequence scoring and the availability of independent evaluation cohorts (§4). Actual patient outcomes would require clinical evaluation.
 - **Later cohorts and clinical trials.** A tool trial is a paired comparison on subsequent eligible cohorts within the improvement protocol. The checkpoints are frozen before retrospective final test scoring.
 - **Tool quality and end-to-end gain.** Dice evaluates overlap for a segmentation tool. Trial gain evaluates what changes when that tool becomes available to the diagnostic planner.
 
@@ -148,4 +153,3 @@ OpenHands and MedAgent-Pro are the starting agents in different experiments. Med
 - What is the effect of the evolving toolkit on clinician workflow and patient outcomes in prospective evaluation, as called for in §4?
 - Which exact training and synthetic-image counts reconcile the partition descriptions with Figure 4?
 - How should the time and compute required for later-cohort trials be budgeted when qualifying cases are scarce?
-

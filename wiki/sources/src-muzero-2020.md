@@ -3,8 +3,8 @@ title: "Mastering Atari, Go, chess and shogi by planning with a learned model"
 type: source
 tags: [RL, CNN, MCTS, atari, world-model, policy-improvement, self-play]
 created: 2026-11-26
-last_updated: 2026-11-26
-status: draft
+last_updated: 2026-12-16
+status: cross-verified
 sources: [schrittwieser2020muzero]
 citation_key: schrittwieser2020muzero
 doi: "10.1038/s41586-020-03051-4"
@@ -15,9 +15,14 @@ architecture_family: cnn
 paradigm: reinforcement-learning
 task: game-playing
 key_innovation: "Train a recurrently unrolled model to predict the policy, value and reward needed for tree search, and use that search to improve the training targets."
-lineage: [silver2018alphazero]
+lineage: []
+audit_scope: facts-and-teaching
+audited_on: 2026-12-14
+audited_by: paper-audit-v0.25.0
+cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under ADR 0028 and ADR 0032 (mixed authorship: Codex ingest 3a697a2e + Claude FIX-1 to FIX-3): codex(gpt-6.2-sol) + claude(claude-opus-5-5), both CLEAN, report _meta/audit-reports/2026-12-14-0526-src-muzero-2020.md
+cross_model_verified_on: 2026-12-14
 ---
-> **Status: `draft` (has not passed the checks).** AI models wrote this page, and it has not passed the wiki's AI checks. It may contain errors: check anything you rely on against the original source. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # Mastering Atari, Go, chess and shogi by planning with a learned model (2020)
@@ -29,13 +34,13 @@ MuZero learns to search over hypothetical actions using a model that predicts wh
 ## 🎓 For the newcomer
 
 - **Intuition** — Think a few moves ahead with a compact internal representation. The model estimates what an action earns now, which moves are promising next and how well play might end. Search uses those estimates to revise the action choice. The learner then trains on the revised choices and on rewards observed in play.
-- **Prerequisites** — Start with policies and value estimates in [deep reinforcement learning](src-dqn-2013.md), tree search guided by a policy and value network in [AlphaGo](src-alphago-2016.md), and [residual CNNs](src-resnet-2015.md) for the network building blocks.
+- **Prerequisites** — Start with action-value estimates in [deep reinforcement learning](src-dqn-2013.md) (the linked page covers the 2013 preprint; MuZero cites the 2015 *Nature* DQN paper, ref. 39), tree search guided by policy and value networks in [AlphaGo](src-alphago-2016.md), and [residual CNNs](src-resnet-2015.md) for the network building blocks.
 - **Analogy** — In a healthcare planning exercise, a model could summarize a patient's record to compare the immediate costs and later expected outcomes of several follow-up schedules. It could be assessed on those outcomes without reconstructing the full record. This is an analogy for what the learned summaries retain. MuZero's game experiments provide no evidence about the causal effects of clinical decisions.
 - **Why it mattered** — The experiments put learned-model planning into the same benchmark conversation as simulator-based board-game search and model-free Atari agents. The model, search and learning targets form a feedback loop, so a better search policy can become the next training target.
 
 ## Background
 
-Schrittwieser and colleagues published the article in *Nature* in 2020. Search in AlphaZero depends on a simulator for transitions, legal moves at interior nodes and termination during hypothetical play. The paper asks which of those functions a learned model can supply. It places MuZero alongside value-equivalent approaches that learn quantities needed for decisions. It calls value prediction networks (ref. 33) a close precursor and distinguishes their value-only lookahead from MuZero's policy-and-value predictions (pp. 604–606).
+Schrittwieser and colleagues published the article in *Nature* in 2020. Search in AlphaZero depends on a simulator for transitions, legal moves at interior nodes and termination during hypothetical play. The paper asks which of those functions a learned model can supply. It places MuZero alongside value-equivalent approaches that learn quantities needed for decisions. It calls value prediction networks (ref. 33) “perhaps the closest precursor to MuZero” and distinguishes their value-only lookahead from MuZero's policy-and-value predictions (pp. 604–606; the simulator's three roles are listed in Methods, “Comparison to AlphaZero”).
 
 ## Method
 
@@ -49,7 +54,7 @@ At real time $`t`$, track the observation history $`o_1,\ldots,o_t`$. Within a s
 | Dynamics $`g_\theta`$ | $`r^k,s^k=g_\theta(s^{k-1},a^k)`$ | Predict an immediate reward and a successor hidden state for a candidate action. The reported model is deterministic. |
 | Prediction $`f_\theta`$ | $`p^k,v^k=f_\theta(s^k)`$ | Predict an action prior and future cumulative return from the hidden state. |
 
-The three functions share a training objective. A hidden state can support useful search even when it omits details needed to reconstruct the observations. The board-game representation and dynamics use convolutional residual blocks, and the Atari representation downsamples the input before its dynamics operate in latent space. For Atari, the input includes the last 32 RGB frames at 96 × 96 and their corresponding actions. The reward and value heads use transformed categorical targets on a support of 601 integers from −300 to 300 (Methods, “Observation and action encoding” and “Network architecture”).
+The three functions share a training objective. A hidden state can support useful search even when it omits details needed to reconstruct the observations. The board-game representation and dynamics use convolutional residual blocks, and the Atari representation downsamples the input before its dynamics operate in latent space. For Atari, the input includes the last 32 RGB frames at 96 × 96 and their corresponding actions. In Atari, the reward and value heads use transformed categorical targets on a support of 601 integers from −300 to 300; for chess, Go and shogi, rewards and values use the same squared error loss as AlphaZero (Methods, “Observation and action encoding” and “Network architecture”; p. 606).
 
 ### Search and action
 
@@ -69,13 +74,13 @@ Plain MuZero uses $`n=10`$ in Atari. The main schedule uses one million mini-bat
 
 MuZero Reanalyze runs search again over past positions with updated model parameters. The fresh policy is used as the policy target in 80% of training updates, and a recent target network supplies the bootstrap value. In the reported sample-efficiency variant, the return horizon falls to $`n=5`$, the value loss weight is 0.25 against 1.0 for policy and reward, and samples per state rise from 0.1 to 2.0 (Methods, “MuZero Reanalyze”).
 
-The supplement's pseudocode describes the interface between the self-play workers, replay, search and training loop. The environment, network inference and scalar loss include placeholders, so the listing specifies the algorithm at a higher level than an executable reproduction. See the pseudocode and Guide worksheets in the local conversion of the publisher ZIP.
+The supplement's pseudocode describes the interface between the self-play workers, replay, search and training loop. The environment, network inference and scalar loss include placeholders, so the listing specifies the algorithm at a higher level than an executable reproduction. The paper gives the pseudocode as the file pseudocode.py in the Supplementary Information (Methods, “Code availability”).
 
 ## Results
 
 ### Board games and Atari
 
-- **Board games (Fig. 2 and Results, pp. 606–607).** With 800 simulations per move for both players, MuZero reached comparable playing strength to AlphaZero in chess and shogi and slightly exceeded it in Go. The Elo scale is an anchored relative tournament rating. The Atari panels use human-normalized reward and a different comparison agent.
+- **Board games (Fig. 2 and Results, pp. 606–607).** With 800 simulations per move for both players, MuZero reached comparable playing strength to AlphaZero in chess and shogi and slightly exceeded it in Go. That protocol is the Fig. 2 caption's. The Methods describe the Elo ratings as computed from an 800-simulations-per-move tournament between iterations of MuZero during training and a baseline player (Stockfish, Elmo or AlphaZero respectively) using an equivalent search time of 100 ms per move, with the baselines' ratings anchored to publicly available values (Methods, “Evaluation”). The Atari panels use human-normalized reward and a different comparison agent.
 - **Atari (Table 1, p. 607).** The two groups use different frame budgets. The rows retain the printed training times and steps as descriptions of each experiment.
 
 | Frame-budget group | Agent | Median (%) | Mean (%) | Environment frames | Training time | Training steps |
@@ -100,24 +105,24 @@ The Atari Methods describe mean reward over 1,000 episodes per game, with an epi
 | Random no-op starts | Supplementary Table S1 | 243,401.10 | 1,306.58 | 41,317.61 | 3,658.7 |
 | Human starts | Supplementary Table S2 | 230,650.24 | 1,655.88 | 52,363.39 | 1,518.4 |
 
-**Repeatability discrepancy.** Supplementary Fig. S1 describes 10 separate training runs for each displayed game. The publisher's atari_repeatability.json has 10 run IDs for each of Breakout, Gravitar, Q*bert and Seaquest, and 8 IDs for Ms. Pac-Man (1–6, 9 and 10). The file leaves the reason for the two absent IDs and their relationship to the plotted summary unresolved. This count concerns released training runs. Tables S1 and S2 report a separate episode-level evaluation.
+**Repeatability discrepancy.** Supplementary Fig. S1 describes 10 separate training runs for each displayed game. The publisher's atari_repeatability.json has 10 run IDs for each of Breakout, Gravitar, Q*bert and Seaquest, and 8 IDs for Ms. Pac-Man (1–6, 9 and 10). For Ms. Pac-Man, the mean and standard deviation in the table under Fig. S1 (210,060.0 and 15,520.8) match the final values of those 8 released runs (mean 210,059.98, population standard deviation 15,520.76). Seaquest has 10 run IDs, but run 10 has no value at 1,000,000 training steps (its last entry is at 950,000), and the table's Seaquest values (806,233.8 and 330,129.0) match the 9 runs that have one (mean 806,233.80, population standard deviation 330,129.01). These figures were computed for this page from atari_repeatability.json. For both games, the caption's count of 10 runs is the element that disagrees. The released materials do not explain the absent runs. This count concerns released training runs. Tables S1 and S2 report a separate episode-level evaluation.
 
 ### Search and learning ablations
 
 - **Longer search (Fig. 3a–b and Supplementary Fig. S3a–b).** For Go, the reported comparison found comparable performance with the simulator-based search at thinking times up to 10 s, after training with search at about 0.1 s per move. On Atari the mean human-normalized score improved modestly and levelled off around 100 simulations. The authors suggest model inaccuracy may account for the difference in scaling.
-- **Replacing policy improvement with Q-learning (Fig. 3c).** In Ms. Pac-Man, a model-free alternative in the MuZero framework used an action-value head and no search during training or evaluation. It reached a final score comparable to R2D2 and lower than the MCTS-trained version. The proposed explanation about a stronger search-based training signal is the authors' conjecture.
-- **Training search budget and sticky actions (Fig. 3d and Supplementary Figs. S3c–d and S5).** The Ms. Pac-Man training ablation holds evaluation at 50 simulations per move. The authors report effective learning with 6 simulations per move at training, below the 8 actions discussed for that game. S5 compares the default simulator with a 25% sticky-action condition over 5 separate training runs per condition. It addresses deterministic transitions for that game.
+- **Replacing policy improvement with Q-learning (Fig. 3c).** In Ms. Pac-Man, a model-free alternative in the MuZero framework used an action-value head and no search during training or evaluation. The authors report identical results to R2D2, but the variant learned much more slowly than MuZero and converged to a much lower final score. The proposed explanation about a stronger search-based training signal is the authors' conjecture.
+- **Training search budget and sticky actions (Fig. 3d and Supplementary Fig. S5).** The Ms. Pac-Man training ablation holds evaluation at 50 simulations per move. The authors report effective learning with 6 simulations per move at training, below the 8 actions discussed for that game. The paper pairs Fig. 3d with Supplementary Figs. S3c–d, in which a single network trained at a fixed budget (50 simulations per search in Ms. Pac-Man, 800 in Go) is evaluated at different numbers of simulations per search. S5 compares the default simulator with a 25% sticky-action condition over 5 separate training runs per condition. It addresses deterministic transitions for that game.
 
 ## Figures
 
-[figure-extract-deferred] The text descriptions below reference the publisher captions and labels and were checked against annotation-safe page renders.
+[figure-extract-deferred] The text descriptions below reference the publisher captions and labels.
 
-- **Fig. 1 (p. 605)** shows the rollout through hidden states, action selection from root search visits, and joint training using trajectories from replay.
+- **Fig. 1 (p. 605)** shows planning with the learned model in a search tree over hidden states, action selection from root search visits, and joint training with the model unrolled recurrently for $`K`$ steps using trajectories from replay.
 - **Fig. 2 (p. 606)** follows chess, shogi and Go Elo and Atari human-normalized returns through training, with the comparison changing from AlphaZero to R2D2 in the Atari panel.
 - **Fig. 3 (p. 607)** compares Go search time, Atari simulation budgets, a Ms. Pac-Man Q-learning baseline and training with different search budgets.
 - **Supplementary Fig. S1** shows between-run variability for five Atari games. The table below the curves reports mean and standard deviation at the end of training.
-- **Supplementary Fig. S2** collects the model, search, learning rule and loss equations, including separate reward/value targets by setting.
-- **Supplementary Fig. S3** shows evaluation search depths and the gap between search-based action selection and the raw policy. Go shows a larger gap than Ms. Pac-Man.
+- **Supplementary Fig. S2** collects the model, search, learning rule and loss equations, including value targets and value and reward losses that differ between games and general MDPs.
+- **Supplementary Fig. S3** shows evaluation search depths and policy-improvement ablations in Ms. Pac-Man and Go. In Ms. Pac-Man the gap between search and the raw policy network is visible throughout training; the caption reports that in Go the improvement from longer searches is much larger than in Ms. Pac-Man.
 - **Supplementary Fig. S4** shows per-game Atari learning curves with episode-level variability.
 - **Supplementary Fig. S5** compares default and sticky-action Ms. Pac-Man training.
 
@@ -129,22 +134,25 @@ Policy, value and reward are the prediction targets for the same iterable model.
 
 ## Lineage
 
-- **Builds on AlphaZero** (silver2018alphazero, bibliographic reference). On p. 604 the authors state that MuZero builds on AlphaZero's search and policy iteration. The changes let the search use learned dynamics and handle single-agent domains with intermediate rewards. Ref. 5 is David Silver et al., *A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play*, *Science* 362, 1140–1144 (2018). [Journal record](https://doi.org/10.1126/science.aar6404)
+- **AlphaZero: a constituent, no `lineage:` key, by the owner's ruling.** The introduction (p. 604) has two sentences on AlphaZero: “MuZero builds on AlphaZero’s [ref. 5] powerful search and policy iteration algorithms, but incorporates a learned model into the training procedure. MuZero also extends AlphaZero to a broader set of environments, including single agent domains and non-zero rewards at intermediate time steps.” The paper also describes its networks and search as AlphaZero’s: “we started with the network architecture and search choices of AlphaZero [ref. 5]” (Methods, “Hyperparameters”), and the representation function “uses the same convolutional [ref. 34] and residual [ref. 35] architecture as AlphaZero, but with 16 residual blocks instead of 20” (p. 607). The owner ruled on 2026-12-14 that the two introduction sentences, read with the other two, emit no key: AlphaZero is a constituent of MuZero, so `lineage:` carries none. The ruling decides these sentences only (`_meta/decisions/0024` § Applied case, 2026-12-16). Ref. 5 is David Silver et al., *A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play*, *Science* 362, 1140–1144 (2018). [Journal record](https://doi.org/10.1126/science.aar6404)
 - **Led to.** This source does not identify a later paper as a descendant. The **Connections** section gives neighbouring methods and comparison points.
 
 ## Connections
 
-- [AlphaGo](src-alphago-2016.md) — earlier policy/value-guided tree search in Go. The MuZero paper cites it in the motivation and names AlphaZero for the direct extension.
+- [AlphaGo](src-alphago-2016.md) — earlier policy/value-guided tree search in Go. The MuZero paper cites it in the motivation. MuZero's relation to AlphaZero is set out under **Lineage**, and **Common confusions** separates AlphaGo from AlphaGo Zero and AlphaZero.
 - [DQN](src-dqn-2013.md) — model-free Atari control through action values. Fig. 3c compares with R2D2 and with an action-value ablation in the MuZero framework.
-- [Ha and Schmidhuber's World Models](src-world-models-2018.md) — ref. 25, part of the discussion of latent-state prediction. It uses a VAE to encode observations, a probabilistic latent transition model and a separate controller. MuZero's latent training losses target reward, value and policy for search.
+- [Ha and Schmidhuber's Recurrent World Models](src-world-models-2018.md) — ref. 25, part of the discussion of latent-state prediction. The linked page describes its model as a VAE that encodes observations, a probabilistic latent transition model and a separate controller. MuZero's latent training losses target reward, value and policy for search.
 - [ResNet](src-resnet-2015.md) — context for residual network blocks. The MuZero Methods cite the later residual identity-mapping paper (ref. 35) for the block detail.
 
 ## Common confusions
 
-- **Model-free control and learned-model search.** MuZero's policy head could directly rank actions. In the main algorithm, its prior guides a search over transitions imagined by $`g_\theta`$. The raw policy appears as a separate evaluation condition.
+- **Acting from the raw policy and acting from search.** MuZero's policy head could directly rank actions. In the main algorithm, its prior guides a search over transitions imagined by $`g_\theta`$. The raw policy appears as a separate evaluation condition. It is still trained towards search policies, so it is not the paper's model-free comparison, which is the Q-learning variant in Fig. 3c (see Results).
 - **Planning without an internal rules engine and real play.** The real environment still supplies transitions, rewards and root legal actions. Removing the simulator from tree expansion is a narrower claim than learning without interaction or action definitions.
 - **Recurrent dynamics and an LSTM.** Here recurrence means applying the same learned dynamics function to successive state/action pairs. The paper describes convolutional residual blocks for its representation and dynamics.
 - **Training unroll and evaluation depth.** The reported training loss unroll uses $`K=5`$. Evaluation tree depth depends on which nodes search visits and can exceed that horizon. Supplementary Fig. S3a–b plots this difference.
+- **AlphaGo, AlphaGo Zero and AlphaZero.** The linked [AlphaGo](src-alphago-2016.md) page covers the 2016 system, which it describes as using separate policy and value networks, training that starts from human expert games, and leaf evaluation blended with fast rollouts. MuZero's comparisons are with AlphaGo's successors: the Methods contrast MuZero with AlphaGo Zero (ref. 43) and AlphaZero (ref. 5), and the board-game baseline in Fig. 2 is AlphaZero. The paper likens MuZero's prediction function to “the joint policy and value network of AlphaZero” (p. 606).
+- **A simulation in MuZero's search and a rollout.** Here one simulation is one descent of the tree by the PUCT rule, one expansion of a new leaf with one call each to $`g_\theta`$ and $`f_\theta`$, and one backup that bootstraps from the predicted leaf value $`v^l`$; the Methods divide the search into these three stages, with no rollout stage, a rollout here meaning a fast playout to the end of the game (Methods, “Search”). The [AlphaGo](src-alphago-2016.md) page describes simulations whose leaf evaluation also uses a fast rollout to the end of the game. Budgets such as 800, 50 or 6 simulations per move therefore count leaf expansions, not playouts. The [RAP](src-rap-2023.md) and [LATS](src-lats-2023.md) pages use “Simulation” for the phase of their tree search that runs on to a terminal state, a step MuZero's search does not have.
+- **MuZero's learned model and a model of observations.** The paper sets MuZero apart from latent state-space models that reconstruct the observation stream or predict future latent states, an approach that “still focuses the majority of the model capacity on potentially irrelevant detail” (p. 605). MuZero's hidden state has no requirement to reconstruct the observation or to match the true state of the environment; it is trained only to estimate the policy, value function and reward (p. 604). Its dynamics function is deterministic in this paper.
 
 ## Glossary terms
 
@@ -153,7 +161,8 @@ Policy, value and reward are the prediction targets for the same iterable model.
 - **Value target** — the terminal outcome or bootstrapped return $`z_t`$ used to train the value estimate.
 - **PUCT** — tree selection rule coupling estimated value with an exploration bonus based on the policy prior and visit counts.
 - **Reanalysis** — revisiting stored positions and recomputing search targets with an updated model.
-- **Sticky actions** — Atari test condition in which the simulator may repeat the preceding action in place of the selected one.
+- **Simulation** — one selection, expansion and backup pass of MuZero's search, which values its new leaf with the predicted value rather than a playout to the end of the game.
+- **Sticky actions** — Atari environment setting in which, at each time step, there is a 25% chance that the selected action is ignored and the previous action is repeated; Supplementary Fig. S5 trains MuZero with it.
 
 ## Quotes
 
@@ -163,6 +172,5 @@ Policy, value and reward are the prediction targets for the same iterable model.
 ## Open Questions
 
 - Can a shared model train across games or transfer to a new environment without additional training? The reported experiments train one network per game (Methods, “Training”).
-- How do stochastic transitions, continuous action spaces and imperfect information affect the search and learned targets? These extensions are left to future work (Methods, “Comparison to AlphaZero”).
-- Can the missing Ms. Pac-Man entries in the released repeatability file be reconciled with the experimental count reported in Supplementary Fig. S1?
-
+- How do stochastic, continuous, non-stationary or temporally extended environments, imperfect information or general-sum games affect the search and learned targets? The paper leaves these generalizations to future work (Methods, “Comparison to AlphaZero”).
+- Why do the released repeatability data hold 8 Ms. Pac-Man runs (no IDs 7 and 8) and only 9 Seaquest runs that reach 1,000,000 training steps, when Supplementary Fig. S1 reports 10 training runs?

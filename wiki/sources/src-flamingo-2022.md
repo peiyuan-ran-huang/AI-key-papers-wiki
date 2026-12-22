@@ -3,7 +3,7 @@ title: "Flamingo: a visual language model for few-shot learning"
 type: source
 tags: [Flamingo, VLM, multimodal, vision-language, few-shot, in-context-learning, cross-attention, NLP, CV, VQA, captioning]
 created: 2026-06-13
-last_updated: 2026-12-10
+last_updated: 2026-12-22
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-06-21
@@ -22,7 +22,7 @@ venue: "NeurIPS 2022"
 key_innovation: "Bridges a frozen pretrained vision encoder and a frozen pretrained large language model with two trainable components — a Perceiver Resampler that maps variable-size visual features to a fixed 64 visual tokens, and gated cross-attention (GATED XATTN-DENSE) layers interleaved into the frozen LM — yielding a single visually-conditioned autoregressive VLM that ingests arbitrarily interleaved image/video-and-text sequences and sets a new few-shot state of the art across 16 multimodal tasks purely by in-context prompting."
 lineage: [brown2020gpt3, radford2021clip, vaswani2017attention, he2016resnet]
 ---
-> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. It passed its last audit on 2026-06-21, under the wiki's earlier rule, which let a page pass with up to two major problems outstanding; minor problems and claims the checkers could not confirm may also remain. This page has an open re-check: it was edited, or had a problem recorded, after it passed, and until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. It passed its last audit on 2026-06-21, under the wiki's earlier rule, which let a page pass with up to two major problems outstanding; minor problems and claims the checkers could not confirm may also remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # Flamingo: a visual language model for few-shot learning (2022)
@@ -160,7 +160,7 @@ A single **visually-conditioned autoregressive VLM** built by **bridging two fro
 **Builds on:**
 - [src-gpt-3-2020](src-gpt-3-2020.md) (builds-on) — Flamingo explicitly ports GPT-3's **in-context few-shot learning** ("analogously to GPT-3") from text to vision-language.
 - [src-clip-2021](src-clip-2021.md) (builds-on) — the frozen vision encoder is pretrained with CLIP's two-term contrastive loss ("from Radford et al."); contrastive VLMs are the family Flamingo "build[s] and rel[ies] upon … for our vision encoder."
-- [src-transformer-2017](src-transformer-2017.md) (builds-on) — every component (the Chinchilla LM, the Perceiver Resampler, the cross-attention bridges) is a Transformer.
+- [src-transformer-2017](src-transformer-2017.md) (builds-on) — the Chinchilla LM, the Perceiver Resampler and the cross-attention bridges are Transformer components (Appendix A.1.4, Table 4).
 - [src-resnet-2015](src-resnet-2015.md) (builds-on) — the vision encoder is an **NFNet** (Normalizer-Free ResNet, Brock et al. 2021), a direct descendant of ResNet.
 - *Outside the vault:* **Perceiver** (Jaegle et al., 2021 — the resampler design), **NFNet** (Brock et al., 2021 — the vision backbone). *(re-checked 2026-08-23: no vault page under any spelling; control — the same search returns 1 for Chinchilla, which is why it was struck from this list.)*
 - *In the vault, and deliberately UNTYPED:* [src-chinchilla-2022](src-chinchilla-2022.md) — the frozen base LM Flamingo builds on. **The missing verb is the claim, not an omission.** §2's lineage-emission criterion excludes a component the paper instantiates off the shelf “however central”, and Flamingo **uses** a frozen Chinchilla rather than deriving from it — so a typed `builds-on` would assert a derivation the paper never made, and a frontmatter `lineage:` entry would assert the same thing in a different field. Convention 12 makes a plain `[[page]]` always legal, so the page is reachable without asserting anything. **Corrected 2026-08-23**: this bullet previously listed Chinchilla as *outside the vault*, which `src-chinchilla-2022` (`cross-verified`) falsified on 2026-08-21.

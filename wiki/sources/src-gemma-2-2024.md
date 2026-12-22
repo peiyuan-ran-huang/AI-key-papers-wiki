@@ -3,8 +3,8 @@ title: "Gemma 2: Improving Open Language Models at a Practical Size"
 type: source
 tags: [NLP, transformer, language-modeling, knowledge-distillation, attention, instruction-tuning, RLHF]
 created: 2026-11-25
-last_updated: 2026-11-25
-status: draft
+last_updated: 2026-12-11
+status: cross-verified
 sources: [gemmateam2024gemma2]
 citation_key: gemmateam2024gemma2
 arxiv_id: "2408.00118"
@@ -17,8 +17,13 @@ paradigm: generative
 task: language-modeling
 key_innovation: "Train smaller decoder-only language models on a larger teacher's next-token distributions over long token budgets, and release them with a separately trained larger model."
 lineage: []
+audit_scope: facts-and-teaching
+audited_on: 2026-12-11
+audited_by: paper-audit-v0.25.0; claude-opus-5-5 (Claude Code orchestrator)
+cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under the _meta/agent-runtime.md writer-family route (mixed authorship: Codex ingest 44cea232 + Claude FIX-1 to FIX-3): codex(gpt-6.2-sol) + claude(claude-opus-5-5)
+cross_model_verified_on: 2026-12-11
 ---
-> **Status: `draft` (has not passed the checks).** AI models wrote this page, and it has not passed the wiki's AI checks. It may contain errors: check anything you rely on against the original source. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # Gemma 2: Improving Open Language Models at a Practical Size (2024)
@@ -43,7 +48,7 @@ The collective byline is Gemma Team, Google DeepMind (p. 1). The contributor lis
 ## Method
 
 - **Architecture (§2, Tables 1–2, p. 2).** The decoder-only Transformer alternates local sliding-window attention (4096 tokens) and global attention (8192 tokens) across layers. Grouped-query attention (GQA) shares key/value heads across query heads, with $`\mathrm{num\_groups} = 2`$. The models retain RoPE and approximated GeGLU. They apply RMSNorm at the input and output of both attention and feedforward sublayers. Logit soft-capping applies $`\mathrm{logits} \leftarrow \mathrm{soft\_cap} \ast \tanh(\mathrm{logits}/\mathrm{soft\_cap})`$, with $`\mathrm{soft\_cap}`$ set to 50.0 in self-attention and 30.0 in the final layer.
-- **Pre-training data (§3.1, p. 3).** The mixture was primarily English and included web documents, code and scientific articles. The report describes filtering unsafe and sensitive content, evaluation-set decontamination and measures to reduce recitation. It reuses the Gemma 1 and Gemini SentencePiece tokenizer. Table 1 gives the vocabulary size as 256128. Table 2 describes the vocabulary as designed to work across many languages. The technical report focuses on text and code.
+- **Pre-training data (§3.1, p. 3).** The mixture was primarily English and included web documents, code and scientific articles. The report describes filtering unsafe and sensitive content, evaluation-set decontamination and measures to reduce recitation. It reuses the Gemma 1 and Gemini SentencePiece tokenizer. Table 1 gives the vocabulary size as 256128. Table 2 describes the vocabulary as designed to work across many languages, but §3.1 states: "Our models are not multimodal and are not trained specifically for state-of-the-art multilingual capabilities."
 - **Distillation objective (§3.2, p. 3).** For next token $`x`$ given context $`x_c`$, the teacher assigns $`P_T(x \mid x_c)`$ and the student assigns $`P_S(x \mid x_c)`$. The training objective is the cross-entropy with the full teacher distribution as target:
 
 ```math
@@ -96,16 +101,18 @@ The practical advance is the use of long teacher-distilled pre-training runs to 
 
 ## Lineage
 
-**Builds on.** The report presents Gemma 2 as a successor in the Gemma family. It names earlier Gemma models as the comparison for retained design and training choices (§§2–4). Vaswani et al. supply the Transformer architecture family that is instantiated here. The authors describe interleaved attention with citations to Beltagy et al. and Luong et al., use Ainslie et al.'s GQA in the model and implement Hinton et al.'s teacher-distribution approach in pre-training (§§1–3, 5). Those statements describe inherited mechanisms and ingredients of the new recipe.
+**Builds on: no key, by the owner's ruling.** The abstract introduces Gemma 2 as "a new addition to the Gemma family" and says: "In this new version, we apply several known technical modifications to the Transformer architecture, such as interleaving local-global attentions (Beltagy et al., 2020a) and group-query attention (Ainslie et al., 2023)." Section 2 says: "Similar to previous Gemma models (Gemma Team, 2024), the Gemma 2 models are based on a decoder-only transformer architecture (Vaswani et al., 2017)." The owner ruled on 2026-12-11 that these sentences emit no key for the Transformer of Vaswani et al. (2017), and that no key is emitted for the earlier Gemma models (Gemma Team, 2024). The Gemma 1 question was put as a question about the key, with the report's further Gemma 1 sentences shown, so the ruling also covers them: among them "We use the same tokenizer as Gemma 1 and Gemini" (§3.1), "We extended the post-training data from Gemma 1.1 with a mixture of internal and external public data" and "We use a similar RLHF algorithm as Gemma 1.1 (Gemma Team, 2024) but a different reward model" (§4) (`_meta/decisions/0024` § Applied case, 2026-12-11 (second)).
 
-**Led to.** The report releases its models and proposes them as a foundation for follow-on work (§9). Downstream adoption is outside the v3 report's evidence.
+**Works the paper uses (no lineage key).** The paper names further cited works as mechanisms its models or training contain: local sliding-window attention (Beltagy et al.) alternating with global attention (Luong et al.) (§2); grouped-query attention (Ainslie et al.), "We use GQA with num_groups = 2" (§2); and knowledge distillation (Hinton et al., 2015), with which the 2B and 9B models are trained "instead of next token prediction" (abstract). The paper's verbs for these works are "apply", "leverage", "alternate between", "use" and "train ... with" (abstract, §§1–2), and no sentence predicates a derivation of Gemma 2 on any one of them, so they stay in the emission criterion's excluded "merely uses" class (`_meta/constitution/lineage-emission.md`) and none is a `lineage:` key.
+
+**Led to.** The report releases its models and says: "We hope that releasing these models to the community will unlock access to capabilities previously only seen in large-scale LLMs and fuel future waves of research and development" (§9). Downstream adoption is outside the v3 report's evidence.
 
 ## Connections
 
 - [architecture background](src-transformer-2017.md) covers the attention-based family used in Gemma 2's decoder.
 - [src-chinchilla-2022](src-chinchilla-2022.md) (motivates) gives the compute-optimal training comparison behind §1's token-budget framing.
-- [related post-training](src-instructgpt-2022.md) provides context for supervised instruction tuning and RLHF as distinct stages.
-- [src-bge-m3-2024](src-bge-m3-2024.md) (contrasts-with) applies distillation to retrieval representations, with a different student output and evaluation.
+- [related post-training](src-instructgpt-2022.md) provides context for supervised fine-tuning (SFT) and RLHF as distinct stages.
+- [src-bge-m3-2024](src-bge-m3-2024.md) (contrasts-with) uses self-knowledge distillation: the model's integrated dense, lexical (sparse) and multi-vector relevance score teaches each retrieval method's score, rather than a larger model's next-token probabilities teaching smaller models.
 
 ## Common confusions
 
@@ -113,6 +120,7 @@ The practical advance is the use of long teacher-distilled pre-training runs to 
 - **Global attention and context length.** Here the global layers span the configured context of 8192 tokens. The local window limits the attention span in alternating layers. The model still uses causal decoding.
 - **Parameter labels and totals.** Table 2 splits parameter counts into embeddings and other parameters. The smallest model is labelled 2B in the architecture table and 2.6B in Table 18. Use the table's own labels when comparing results.
 - **Preference and factual correctness.** Elo reflects the pairwise ratings in Table 14. The task-specific tests in Tables 15–18 use different outcomes, and clinical or epidemiological use would need its own validation.
+- **Instruction-tuned models and supervised fine-tuning.** In this report the instruction-tuned (IT) models are the output of the whole post-training recipe: supervised fine-tuning (SFT), then RLHF, then averaging of the models obtained (§4). SFT is only the first stage. The pre-trained and IT comparison in Table 17 therefore spans the whole recipe. [instruction-tuning](../concepts/instruction-tuning.md) explains the general idea, and [fine-tuning](../concepts/fine-tuning.md) covers further training of a pre-trained model more broadly.
 
 ## Glossary terms
 
@@ -121,7 +129,7 @@ The practical advance is the use of long teacher-distilled pre-training runs to 
 - **Grouped-query attention.** Attention in which multiple query heads share a key/value head.
 - **Logit soft-capping.** Smoothly limits the range of a model's raw scores with a scaled hyperbolic tangent.
 - **Perplexity.** A predictive measure for held-out tokens. Lower is better on the same evaluation set.
-- **[Instruction tuning](../concepts/fine-tuning.md).** Adapts a pre-trained model's generated responses to instructions.
+- **[Instruction tuning](../concepts/instruction-tuning.md).** Adapts a pre-trained model's generated responses to instructions.
 
 ## Quotes
 

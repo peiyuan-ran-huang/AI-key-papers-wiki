@@ -3,8 +3,8 @@ title: "Recurrent world models facilitate policy evolution"
 type: source
 tags: [RL, RNN, LSTM, VAE, MDN-RNN, CMA-ES, world-model, policy-evolution, latent-dynamics]
 created: 2026-11-26
-last_updated: 2026-11-26
-status: draft
+last_updated: 2026-12-14
+status: cross-verified
 sources: [ha2018worldmodels]
 citation_key: ha2018worldmodels
 url: "https://proceedings.neurips.cc/paper_files/paper/2018/hash/2de5d16682c3c35007e4e92982f1a2ba-Abstract.html"
@@ -16,8 +16,13 @@ paradigm: reinforcement-learning
 task: visual-control
 key_innovation: "A learned stochastic model of latent visual dynamics supplies recurrent features to a small evolved controller and can serve as its training simulator."
 lineage: []
+audit_scope: facts-and-teaching
+audited_on: 2026-12-14
+audited_by: paper-audit-v0.25.0
+cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under ADR 0028 and ADR 0032 (mixed authorship): codex(gpt-6.2-sol) + claude(claude-opus-5-5), both CLEAN, report _meta/audit-reports/2026-12-14-0322-src-world-models-2018.md
+cross_model_verified_on: 2026-12-14
 ---
-> **Status: `draft` (has not passed the checks).** AI models wrote this page, and it has not passed the wiki's AI checks. It may contain errors: check anything you rely on against the original source. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # Recurrent World Models Facilitate Policy Evolution (2018)
@@ -91,7 +96,7 @@ Among the tested temperatures, $`\tau = 1.15`$ gave the highest mean in the orig
 
 ## Figures
 
-[figure-extract-deferred] Captions and plotted labels were checked on guarded renders. No image is reproduced.
+[figure-extract-deferred] No image is reproduced.
 
 Source: Ha and Schmidhuber (2018), *Recurrent World Models Facilitate Policy Evolution*, main Figs. 1–2 and Supplementary Figs. 1–4.
 
@@ -109,7 +114,7 @@ The world model learns the dynamics of compressed observations separately from t
 
 **Builds on.** The introduction says, “We combine several key concepts from a series of papers from 1990–2015 on RNN-based world models and controllers” (§1, p. 2). The grouped references are Schmidhuber’s *Making the world differentiable* [74], *An on-line algorithm for dynamic reinforcement learning and planning in reactive environments* [75], *Reinforcement learning in markovian and non-markovian environments* [78], *A possibility for implementing curiosity and boredom in model-building neural controllers* [76], and *On learning to think* [83]. The introduction attributes the starting point to the series as a whole. The VAE, LSTM and CMA-ES are implemented components. Supplementary §A.3 compares the density head with the handwriting and SketchRNN examples, and §A.5 uses the rollout evaluation approach described in *Evolving Stable Strategies*.
 
-**Later reception.** The [medical world models review](src-medical-world-models-2026.md) cites this work within a group of precedents for thinking about patient states, dynamics and intervention policies.
+**Later reception.** The [medical world models review](src-medical-world-models-2026.md) does not cite this proceedings paper by its title. Its reference list cites Ha and Schmidhuber's arXiv preprint *World models* (2018), a separately titled publication by the same authors. It cites the preprint in grouped citations for the general world-model idea, that an agent learns state transitions and imagines futures to support action selection. The review then maps that idea onto patient-state construction, clinical dynamics modelling and intervention decision support.
 
 ## Connections
 
@@ -123,6 +128,7 @@ The world model learns the dynamics of compressed observations separately from t
 - **Learning dynamics and learning a policy.** Random-policy interactions with the original game supply training data for V and M. In the Doom experiment, the learned simulator supplies the rollouts for training C. Policy transfer is tested on new rollouts in the original game.
 - **A recurrent controller input and explicit planning.** In CarRacing, the recurrent state summarizes past observations and actions. C chooses the current action from this state and the current code in one pass. Hypothetical rollouts are used for simulation and evaluation separately from this per-step action computation.
 - **High virtual reward and successful transfer.** A controller can maximize rewards by visiting trajectories where the learned dynamics are wrong. Measuring reward in the original environment tests whether that policy transfers.
+- **This paper's world model and other uses of the term.** In this paper the world model is the trained pair V and M, learned from random-policy observations; the introduction also calls M alone the agent's “internal world model” (§1). In Doom it stands in for the game while C is trained. [RAP](src-rap-2023.md) uses the term for a frozen language model prompted to predict the next reasoning state, with no dynamics model trained. The [medical world models review](src-medical-world-models-2026.md) gives a functional definition that does not tie a world model to one model family; a trained V and M pair is one way to meet it. These are vault comparisons; this paper discusses neither work.
 
 ## Glossary terms
 
@@ -142,4 +148,3 @@ The world model learns the dynamics of compressed observations separately from t
 - How can a world model recognize when policy search steers it into trajectories poorly covered by its training data (§4.2)?
 - When a standalone VAE discards task-relevant details, how much would reward-aware representation learning help, and what would it cost in reusability (§6)?
 - For environments that random play rarely explores, how could the agent collect useful new experience while retaining past skills (§6)?
-

@@ -3,10 +3,11 @@ title: Semi-Supervised Classification with Graph Convolutional Networks
 type: source
 tags: [CNN, GCN, graph-learning, semi-supervised-learning, node-classification]
 created: 2026-11-27
-last_updated: 2026-11-27
-status: draft
+last_updated: 2026-12-16
+status: cross-verified
 sources: [kipf2017gcn]
 citation_key: kipf2017gcn
+arxiv_id: "1609.02907"
 url: "https://openreview.net/forum?id=SJU4ayYgl"
 year: 2017
 venue: ICLR 2017
@@ -16,8 +17,13 @@ paradigm: other
 task: node-classification
 key_innovation: "A first-order spectral approximation motivates a renormalized graph convolution that learns from node features and their neighbors under sparse label supervision."
 lineage: [bruna2014spectral, defferrard2016convolutional]
+audit_scope: facts-and-teaching
+audited_on: 2026-12-14
+audited_by: paper-audit-v0.25.0
+cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under ADR 0028 and ADR 0032 (mixed authorship: Codex ingest 16dad7b3 + Claude FIX-1, FIX-2): codex(gpt-6.2-sol) + claude(claude-opus-5-5), all six chunks CLEAN, report _meta/audit-reports/2026-12-14-0708-src-gcn-2016.md
+cross_model_verified_on: 2026-12-14
 ---
-> **Status: `draft` (has not passed the checks).** AI models wrote this page, and it has not passed the wiki's AI checks. It may contain errors: check anything you rely on against the original source. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # Semi-Supervised Classification with Graph Convolutional Networks (2017)
@@ -37,9 +43,9 @@ Thomas N. Kipf and Max Welling train a graph convolutional network (GCN) to clas
 
 The paper studies **transductive node classification**. The feature vectors and edges of the graph are available while fitting the model, including those for nodes whose labels are held out. The task is to predict those missing labels on that graph (Sections 1, 3 and 4.2).
 
-Earlier graph-based approaches discussed in Sections 1 and 4.1 encourage nearby predictions to agree through a graph Laplacian penalty or learn graph embeddings as part of a separate pipeline. Kipf and Welling put the graph into the predictor $`f(X,A)`$ and retain a supervised loss on labeled training nodes.
+Earlier graph-based approaches discussed in Sections 1 and 4.1 encourage nearby predictions to agree through a graph Laplacian penalty. Section 4.1 also discusses graph-embedding approaches. For the skip-gram-inspired methods DeepWalk, LINE and node2vec it says that “a multi-step pipeline including random walk generation and semi-supervised training is required where each step has to be optimized separately”, and that Planetoid “alleviates this by injecting label information in the process of learning embeddings.” Kipf and Welling put the graph into the predictor $`f(X,A)`$ and retain a supervised loss on labeled training nodes.
 
-The source is the supplied ICLR 2017 conference PDF, including Appendices A and B. The ICLR year is the publication year. The filename uses the year of the initial preprint. The classification tag follows the document and knowledge-graph entity tasks among the vault's available categories. The paper describes the architecture as a graph-structured variant of a CNN and the learning paradigm as semi-supervised.
+The source is the supplied ICLR 2017 conference PDF, including Appendices A and B. The ICLR year is the publication year. The method is a graph-learning method, not a language model: its main benchmark experiments classify documents in citation networks and entities in a knowledge graph (Section 5.1, Table 1). The page's `nlp` category is a navigation filing for those document-classification and knowledge-graph tasks, not a description of the method. The abstract describes the model as “based on an efficient variant of convolutional neural networks which operate directly on graphs”, and Section 1 frames the problem as graph-based semi-supervised learning.
 
 ## Method
 
@@ -49,7 +55,7 @@ The source is the supplied ICLR 2017 conference PDF, including Appendices A and 
 H^{(l+1)}=\sigma\left(\tilde D^{-1/2}\tilde A\tilde D^{-1/2}H^{(l)}W^{(l)}\right).
 ```
 
-The added self-edge lets each node contribute its own features. The normalization uses degrees at both endpoints. $`W^{(l)}`$ is a trainable matrix shared across the nodes at layer $`l`$. The same adjacency structure is reused across layers.
+The added self-connections ($`I_N`$) give each node an edge to itself, so its own features enter the sum. The normalization uses degrees at both endpoints. $`W^{(l)}`$ is a trainable matrix shared across the nodes at layer $`l`$. The same adjacency structure is reused across layers.
 
 **Spectral motivation (Sections 2.1–2.2).** A spectral filter scales the coefficients of a graph signal in the eigenvector basis of the normalized Laplacian $`L=I_N-D^{-1/2}AD^{-1/2}`$. A truncated Chebyshev expansion replaces the eigenvector-based computation with a polynomial in the rescaled Laplacian (Eq. 5). The paper takes $`K=1`$, approximates $`\lambda_{\max}\approx 2`$, and ties the two scalar coefficients as $`\theta=\theta'_0=-\theta'_1`$. This gives $`\theta(I_N+D^{-1/2}AD^{-1/2})x`$ (Eq. 7). It then replaces the operator in parentheses with $`\tilde D^{-1/2}\tilde A\tilde D^{-1/2}`$ to alleviate instability when layers are stacked. This last step is the paper's renormalization trick. Section 2.2 reports filtering complexity $`O(|\mathcal E|FC)`$ for $`C`$ input channels and $`F`$ output channels.
 
@@ -63,7 +69,7 @@ Z=f(X,A)=\operatorname{softmax}\left(\hat A\operatorname{ReLU}(\hat A XW^{(0)})W
 
 The softmax is row-wise and $`\mathcal Y_L`$ indexes labeled training nodes for this loss. The reported implementation uses sparse-dense matrix products and full-batch updates. Every node's input can help form representations, even though the loss uses only the training labels.
 
-**Evaluation protocol (Sections 5.1–5.2).** The citation networks use bag-of-words document features and undirected citation edges, with 20 training labels per class. NELL is converted to an undirected bipartite graph with relation nodes and one training label per class. Table 1 lists 5,414 features for NELL as reported by Yang et al. Section 5.1 describes the authors' expanded representation, with a 61,278-dimensional sparse feature vector per node after adding relation-node indicators. Unless specified otherwise, the two-layer model uses a test set of 1,000 labeled examples and 500 validation labels for hyperparameter selection. The citation-network hyperparameters are chosen on Cora and reused for Citeseer and Pubmed. Section 5.2 reports Adam with learning rate 0.01, a maximum of 200 epochs and early stopping after 10 consecutive epochs without a decrease in validation loss.
+**Evaluation protocol (Sections 5.1–5.2).** The citation networks use bag-of-words document features and undirected citation edges, with 20 training labels per class. NELL is converted to an undirected bipartite graph with relation nodes and one training label per class. Table 1 lists 5,414 features for NELL as reported by Yang et al. Section 5.1 describes the authors' expanded representation, with a 61,278-dimensional sparse feature vector per node after adding relation-node indicators. Unless specified otherwise, the two-layer model uses a test set of 1,000 labeled examples and 500 validation labels for hyperparameter selection. The citation-network hyperparameters are chosen on Cora and reused for Citeseer and Pubmed. Section 6.1 gives dropout 0.5, L2 regularization $`5\cdot10^{-4}`$ and 16 hidden units for Citeseer, Cora and Pubmed, and 0.1, $`1\cdot10^{-5}`$ and 64 for NELL. Section 5.2 reports Adam with learning rate 0.01, a maximum of 200 epochs and early stopping after 10 consecutive epochs without a decrease in validation loss.
 
 ## Results
 
@@ -76,7 +82,7 @@ The softmax is row-wise and $`\mathcal Y_L`$ indexes labeled training nodes for 
 | Pubmed | Citation network | 19,717 | 44,338 | 3 | 500 | 0.003 |
 | NELL | Knowledge graph | 65,755 | 266,144 | 210 | 5,414 | 0.001 |
 
-**Node classification (Table 2).** The values are accuracy in percent. Parentheses hold wall-clock training seconds until convergence. Planetoid* is its best reported variant for each dataset. Section 6.1 attributes accuracy for the baselines other than ICA to Yang et al. The authors ran ICA 100 times with random node orderings, and GCN on the fixed splits 100 times with random weight initializations. For the separate GCN random-split row, the paper reports mean test accuracy and standard error over 10 randomly drawn splits.
+**Node classification (Table 2).** The values are accuracy in percent. Parentheses hold wall-clock training seconds until convergence. Planetoid* is its best reported variant for each dataset. Section 6.1 attributes accuracy for the baselines other than ICA to Yang et al. For ICA the paper reports the mean accuracy of 100 runs with random node orderings, and for GCN on the fixed splits the mean accuracy of 100 runs with random weight initializations. For the separate GCN random-split row, the paper reports mean test accuracy and standard error over 10 randomly drawn splits.
 
 | Method | Citeseer | Cora | Pubmed | NELL |
 |---|---:|---:|---:|---:|
@@ -103,11 +109,11 @@ The GCN has the highest reported accuracy among the fixed-split rows on these fo
 | First-order term only | 68.7 | 80.5 | 77.8 |
 | Multi-layer perceptron | 46.5 | 55.1 | 71.4 |
 
-**Model depth (Appendix B).** The depth study uses 5-fold cross-validation with all labels on Citeseer, Cora and Pubmed. The paper reports its best results with 2 or 3 layers in this study, and describes training difficulty beyond 7 layers without residual connections. The residual variant carries the input of each modified hidden layer past the activation in Eq. 14.
+**Model depth (Appendix B).** The depth study uses 5-fold cross-validation with all labels on Citeseer, Cora and Pubmed, training for 400 epochs on each split without early stopping. The paper reports its best results with 2 or 3 layers in this study, and observes that “for models deeper than 7 layers, training without the use of residual connections can become difficult, as the effective context size for each node increases by the size of its $`K`$th-order neighborhood (for a model with $`K`$ layers) with each additional layer.” It adds that “overfitting can become an issue as the number of parameters increases with model depth.” The residual variant carries the input of each modified hidden layer past the activation in Eq. 14.
 
 ## Figures
 
-[figure-extract-deferred] Descriptions use the captions and the annotation-safe renders. Raster copies are deferred.
+[figure-extract-deferred] Raster copies are deferred.
 
 Source: Kipf and Welling (2017), *Semi-Supervised Classification with Graph Convolutional Networks*, Figs. 1–5.
 
@@ -119,34 +125,42 @@ Source: Kipf and Welling (2017), *Semi-Supervised Classification with Graph Conv
 
 ## Key innovation
 
-Use one shared trainable transformation per layer with degree-normalized aggregation of nearby features on an undirected graph. Adding self-edges before computing the degrees gives the classifier a way to preserve a contribution from each node's own features while stacking local operations.
+Use one shared trainable transformation per layer with degree-normalized aggregation of nearby features on an undirected graph. Adding self-connections before computing the degrees keeps a contribution from each node's own features while stacking local operations. Section 7.2 lists “equal importance of self-connections vs. edges to neighboring nodes” among the assumptions that the Section 2 approximations make implicitly (see *Open Questions*).
 
 ## Lineage
 
-- **Builds on.** Section 4.2 says the method is based on the spectral graph CNN frameworks of Bruna et al. (2014), *Spectral Networks and Locally Connected Networks on Graphs*, and Defferrard et al. (2016), *Convolutional Neural Networks on Graphs with Fast Localized Spectral Filtering*. The named frameworks are the two bibliographic predecessors. Sections 2.1–2.2 explain how the GCN simplifies the localized filter.
-- **Related derivation tools.** Hammond et al. (2011) supply the Chebyshev approximation in Section 2.1. Appendix A interprets the resulting update by replacing the hash step in its presentation of Weisfeiler–Lehman with a trainable differentiable function.
-- **Proposed extensions.** Section 7.2 discusses neighborhood-aware mini-batching and a learnable self-edge weight as directions for extending the approach.
+- **Builds on: Bruna et al. (2014) and Defferrard et al. (2016), by the owner's ruling.** Section 4.2 says: “Our method is based on spectral graph convolutional neural networks, introduced in Bruna et al. (2014) and later extended by Defferrard et al. (2016) with fast localized convolutions.” It adds that “a number of simplifications (see Section 2.2) can be introduced to the original frameworks of Bruna et al. (2014) and Defferrard et al. (2016) that improve scalability and classification performance in large-scale networks.” Section 2.1 says that “Defferrard et al. (2016) use this K-localized convolution to define a convolutional neural network on graphs”, and Section 2.2 builds the GCN layer from that convolution (Eq. 5) by limiting it to $`K=1`$. The owner ruled on 2026-12-16 that both works get a key; the ground put to the owner was that Section 4.2 names both as what the method is based on and says it simplifies the “original frameworks” of both. So `lineage:` carries `bruna2014spectral` and `defferrard2016convolutional`. The ruling decides these sentences only (`_meta/decisions/0024` § Applied case, 2026-12-16). The works are Bruna et al. (2014), *Spectral Networks and Locally Connected Networks on Graphs* (ICLR 2014), and Defferrard et al. (2016), *Convolutional Neural Networks on Graphs with Fast Localized Spectral Filtering* (NIPS 2016).
+- **Related derivation tools.** Section 1 says the propagation rule “can be motivated from a first-order approximation of spectral graph convolutions (Hammond et al., 2011)”, and Section 2 that its form “can be motivated via a first-order approximation of localized spectral filters on graphs (Hammond et al., 2011; Defferrard et al., 2016)” (footnote marker omitted). Section 2.1 credits Hammond et al. with the Chebyshev approximation the derivation uses: “it was suggested in Hammond et al. (2011) that $`g_\theta(\Lambda)`$ can be well-approximated by a truncated expansion in terms of Chebyshev polynomials”. The page reads Hammond et al. as supplying an ingredient of the derivation and gives it no `lineage:` key.
+- **Interpretation, not a derivation.** Footnote 1 offers “an alternative interpretation of this propagation rule based on the Weisfeiler-Lehman algorithm (Weisfeiler & Lehmann, 1968) in Appendix A.” Appendix A replaces the hash function of that algorithm with a trainable differentiable function and concludes: “This—loosely speaking—allows us to interpret our GCN model as a differentiable and parameterized generalization of the 1-dim Weisfeiler-Lehman algorithm on graphs.” The owner ruled on 2026-12-16 that this pair of sentences emits no `lineage:` key; the ground put to the owner was that the paper offers it only as an interpretation after the fact (`_meta/decisions/0024` § Applied case, 2026-12-16).
+- **Proposed extensions.** Section 7.2 discusses neighborhood-aware mini-batching and a learnable self-connection weight as directions for extending the approach.
 
 ## Connections
 
-- [convolution](../concepts/convolution.md) (generalizes) for the shared, local transformation idea. The adjacency matrix supplies the neighborhoods here.
-- [embedding-space](../concepts/embedding-space.md) (illustrates) through the Cora hidden-activation visualization and the karate club node vectors.
+- [convolution](../concepts/convolution.md) for the grid operation whose vocabulary of filters and feature maps the paper borrows (Section 2.2); *Common confusions* sets out how a GCN layer differs from it. The adjacency matrix supplies the neighborhoods here.
+- [embedding-space](../concepts/embedding-space.md) (illustrates) through the Cora hidden-activation visualization (Fig. 1) and the karate club node vectors learned during training (Fig. 4); the Fig. 3 vectors come from an untrained GCN with random weights.
 - [src-adam-2014](src-adam-2014.md) (uses) for optimization in Section 5.2 and Appendices A and B.
-- [uses residual connections in an ablation](src-resnet-2015.md) through the deeper residual variant in Appendix B.
+- [src-resnet-2015](src-resnet-2015.md) (uses) for the residual connections (He et al., 2016) of the model variant in the Appendix B depth study (Eq. 14).
 
 ## Common confusions
 
-- **Node and graph classification.** A node classifier assigns a label to each node of a graph. A graph classifier assigns a label to the graph as a whole. Section 4.2 contrasts these uses.
+- **Node and graph classification.** A node classifier assigns a label to each node of a graph. A graph classifier assigns a label to the graph as a whole. This paper addresses node classification; Section 4.2 mentions graph-level classification only for the related work of Duvenaud et al. (2015).
 - **Features and labels.** The full graph enters the forward pass, and the supervised loss sums over training labels only. In particular, access to the feature vector of a test node is part of the reported transductive setting.
-- **Feature aggregation and label propagation.** This GCN transforms and mixes features in its hidden layers. Section 7.1 distinguishes that from approaches such as ICA that aggregate label information.
-- **Original graph and NELL transformation.** The kernel takes a symmetric adjacency matrix. The NELL preprocessing represents the directed, typed relations using additional nodes and undirected edges.
+- **Feature aggregation and label aggregation.** This GCN transforms and mixes features in its hidden layers. Section 7.1 says that “Propagation of feature information from neighboring nodes in every layer improves classification performance in comparison to methods like ICA (Lu & Getoor, 2003), where only label information is aggregated.” Label propagation (LP, Zhu et al., 2003), a separate Table 2 baseline, is one of the graph Laplacian regularization methods of Section 4.1.
+- **Original graph and NELL transformation.** The paper's framework “is limited to undirected graphs (weighted or unweighted)” (Section 7.2). The NELL preprocessing represents the directed, typed relations using additional nodes and undirected edges.
+- **Graph convolution and grid convolution.** The [convolution](../concepts/convolution.md) page describes grid convolution as learning a small kernel, say 3×3, indexed by position within an ordered pixel window; the MobileNet equation it cites has a kernel of size $`D_K\times D_K\times M\times N`$. A GCN layer has no ordered window. Appendix A's Eq. 12 sums over $`\mathcal N_i`$, the set of neighboring node indices of node $`i`$, scaling each neighbor by a fixed normalization constant $`1/c_{ij}`$ and multiplying every neighbor by the same layer-specific weight matrix $`W^{(l)}`$. Section 4.2 says the model “uses a single weight matrix per layer and deals with varying node degrees through an appropriate normalization of the adjacency matrix”.
+- **Semi-supervised and self-supervised learning.** In this paper's semi-supervised setting, labels are available for a small subset of nodes, and the loss uses only those labels (Eq. 10). [Self-supervised learning](../concepts/self-supervised-learning.md) instead manufactures a supervisory signal from unlabelled data through a pretext task. The paper does not relate its setting to self-supervision; the contrast is drawn here for the reader.
 
 ## Glossary terms
 
 - **Adjacency matrix $`A`$** — the array of edge connections or weights, indexed by pairs of nodes.
+- **Chebyshev expansion** — the truncated polynomial approximation of the filter up to order $`K`$, suggested by Hammond et al. (2011) (Eq. 4).
 - **Degree matrix $`D`$** — diagonal matrix of row sums of the adjacency matrix.
-- **Graph Laplacian** — here $`\Delta=D-A`$ in Eq. 1 and $`L=I_N-D^{-1/2}AD^{-1/2}`$ in Section 2.1.
-- **Renormalization** — the substitution in Section 2.2 that adds self-edges to $`A`$ and recomputes degrees for the symmetric scaling.
+- **Graph Laplacian** — here the unnormalized graph Laplacian $`\Delta=D-A`$ in Eq. 1 and the normalized graph Laplacian $`L=I_N-D^{-1/2}AD^{-1/2}`$ in Section 2.1.
+- **K-localized** — depending only on nodes at most $`K`$ steps from the central node, its $`K`$th-order neighborhood (Section 2.1).
+- **Renormalization** — the substitution in Section 2.2 that adds self-connections to $`A`$ ($`\tilde A=A+I_N`$) and recomputes degrees for the symmetric scaling.
+- **Self-connections** — the identity term $`I_N`$ added to $`A`$: an edge from each node to itself.
+- **Semi-supervised learning** — here, learning on a graph where labels are only available for a small subset of nodes (Section 1).
+- **Spectral graph convolution** — multiplying a graph signal by a filter in the Fourier domain, the eigenvector basis $`U`$ of the normalized Laplacian, where $`U^\top x`$ is the graph Fourier transform of $`x`$ (Eq. 3).
 - **Transductive classification** — predicting held-out node labels on the graph whose structure and features enter fitting.
 
 ## Quotes
@@ -157,7 +171,6 @@ Use one shared trainable transformation per layer with degree-normalized aggrega
 
 ## Open Questions
 
-- Section 7.2 asks how to fit graphs that exceed full-batch memory. An exact mini-batch still needs the relevant multi-hop neighborhood, with its size depending on the depth and connectivity.
-- The reported kernel supports undirected binary or weighted graphs. Section 7.2 identifies direct handling of edge features and edge direction as limitations, and points to NELL's graph transformation as one workaround.
-- Section 7.2 proposes replacing the self-edge term by $`\lambda I_N`$ to tune the relative contribution of a node's own features and its neighbors. Eq. 11 is a proposed alternative to the reported model.
-
+- Section 7.2 names memory as a limitation of full-batch training, whose memory requirement “grows linearly in the size of the dataset”, and says mini-batch stochastic gradient descent “can alleviate this issue”. An exact mini-batch still needs the relevant multi-hop neighborhood, with its size depending on the depth and connectivity.
+- The reported framework supports undirected binary or weighted graphs. Section 7.2 identifies direct handling of edge features and edge direction as limitations, and points to NELL's graph transformation as one workaround.
+- Section 7.2 names two assumptions that the Section 2 approximations make implicitly: “locality (dependence on the $`K`$th-order neighborhood for a GCN with $`K`$ layers) and equal importance of self-connections vs. edges to neighboring nodes.” For the second it says: “For some datasets, however, it might be beneficial to introduce a trade-off parameter λ in the definition of Ã”, giving $`\tilde A=A+\lambda I_N`$, a parameter that “can be learned via gradient descent”. Eq. 11 is a proposed alternative to the reported model.

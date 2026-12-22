@@ -3,8 +3,8 @@ title: Graph Attention Networks
 type: source
 tags: [GNN, attention, self-attention, node-classification]
 created: 2026-11-28
-last_updated: 2026-11-28
-status: draft
+last_updated: 2026-12-20
+status: cross-verified
 sources: [velickovic2018gat]
 citation_key: velickovic2018gat
 url: https://petar-v.com/GAT/
@@ -15,9 +15,14 @@ architecture_family: other
 paradigm: supervised
 task: node-classification
 key_innovation: A graph attentional layer learns feature-dependent weights for aggregating a node's neighbors using a shared attention mechanism restricted by graph connectivity.
-lineage: [bahdanau2015neural, vaswani2017attention]
+lineage: []
+audit_scope: facts-and-teaching
+audited_on: 2026-12-17
+audited_by: paper-audit-v0.25.0
+cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under ADR 0028 and ADR 0032 (mixed authorship: Codex ingest 5b0652b9 + Claude FIX-1, FIX-2, FIX-3, FIX-4): codex(gpt-6.2-sol) + claude(claude-opus-5-5), all two chunks CLEAN, report _meta/audit-reports/2026-12-17-1541-src-gat-2017.md
+cross_model_verified_on: 2026-12-17
 ---
-> **Status: `draft` (has not passed the checks).** AI models wrote this page, and it has not passed the wiki's AI checks. It may contain errors: check anything you rely on against the original source. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # Graph Attention Networks (2018)
@@ -35,9 +40,11 @@ A graph attention network (GAT) learns how much of each neighbor's transformed f
 
 ## Background
 
-Petar Veličković, Guillem Cucurull, Arantxa Casanova, Adriana Romero, Pietro Liò, and Yoshua Bengio published this work at ICLR 2018. The admitted source is the local 12-page conference PDF with the ICLR 2018 publication header. The author project page and the authors' [reference implementation](https://github.com/PetarV-/GAT) corroborate its bibliographic identity. The venue year applies to this edition. The filename retains the initial preprint year. Publisher-byte equivalence is unverified.
+Petar Veličković, Guillem Cucurull, Arantxa Casanova, Adriana Romero, Pietro Liò, and Yoshua Bengio published this work at ICLR 2018. A footnote of the paper links an [example implementation](https://github.com/PetarV-/GAT) (p. 7).
 
-The problem is to share a local operation across nodes whose neighborhoods have different sizes and no fixed ordering (§1). The authors discuss graph spectral filters, spatial aggregation methods and sequence self-attention. They motivate avoiding a global graph eigendecomposition and allowing feature-dependent contributions within a neighborhood (§§1, 2.2).
+The problem is to share a local operation across nodes whose neighborhoods have different sizes and no fixed ordering (§§1, 2.2). The authors discuss graph spectral filters, spatial aggregation methods and sequence self-attention. They motivate avoiding a global graph eigendecomposition and allowing feature-dependent contributions within a neighborhood (§§1, 2.2).
+
+GAT is a graph-learning method, not a language model. Its citation-network benchmarks classify documents whose node features are bag-of-words vectors, and its PPI benchmark uses protein-protein interaction graphs of human tissues (§3.1). The page's `nlp` category is a navigation filing for the document-classification benchmarks, not a description of the method.
 
 ## Method
 
@@ -61,9 +68,9 @@ The experiments use the first-order neighbors and $`i`$ itself as $`\mathcal N_i
 \end{aligned}
 ```
 
-**Experiment settings (§3.3).** The two-layer Cora and Citeseer model uses 8 hidden heads of 8 features each (64 total) with ELU, then one prediction head with softmax. During training, dropout at $`p=0.6`$ applies to both layer inputs and normalized coefficients. L2 regularization uses $`\lambda=0.0005`$. Pubmed uses 8 output heads and $`\lambda=0.001`$, with the other architecture settings carried over. For PPI, the three-layer model uses 4 heads of 256 features each in both hidden layers (1024 features per layer), then 6 heads with 121 features each, averaged before logistic sigmoid. The PPI training uses a batch of 2 graphs and skip connections across the intermediate layer, without L2 regularization or dropout. The models minimize cross-entropy over the training nodes using Adam, with initial learning rate $`0.01`$ for Pubmed and $`0.005`$ for the other datasets. The paper reports early stopping patience of 100 epochs.
+**Experiment settings (§3.3).** The two-layer Cora and Citeseer model uses 8 hidden heads of 8 features each (64 total) with ELU, then one prediction head with softmax. Its architectural hyperparameters were optimized on Cora and reused for Citeseer. During training, dropout at $`p=0.6`$ applies to both layer inputs and normalized coefficients. L2 regularization uses $`\lambda=0.0005`$. Pubmed's training set of 60 examples required slight changes: 8 output heads and $`\lambda=0.001`$, with the other architecture settings carried over. For PPI, the three-layer model uses 4 heads of 256 features each in both hidden layers (1024 features per layer), then 6 heads with 121 features each, averaged before logistic sigmoid. The PPI training uses a batch of 2 graphs and skip connections across the intermediate layer, without L2 regularization or dropout; the authors state that the training sets for this task are sufficiently large and that they found no need to apply either. The models minimize cross-entropy over the training nodes using Adam, with initial learning rate $`0.01`$ for Pubmed and $`0.005`$ for the other datasets. The paper reports early stopping patience of 100 epochs.
 
-**Computational scope (§2.2).** A single head costs $`O(|V|FF'+|E|F')`$ time for $`|V|`$ nodes and $`|E|`$ edges. With fixed feature dimensions, the sparse implementation has storage linear in the counts of nodes and edges. Keeping all neighbors makes the computational footprint vary with the graph. The authors note limitations in sparse batching, redundant work when neighborhoods overlap, and a receptive field bounded by network depth.
+**Computational scope (§2.2).** A single head costs $`O(|V|FF'+|E|F')`$ time for $`|V|`$ nodes and $`|E|`$ edges. The sparse implementation has storage linear in the number of nodes and edges. Using the entire neighborhood comes at the expense of a variable computational footprint, which the authors describe as still on par with methods like GCN. Applying multi-head attention multiplies the storage and parameter requirements by a factor of $`K`$. The authors note further limitations. The tensor framework they used supports sparse matrix multiplication only for rank-2 tensors, which limits batching in the current implementation, especially for datasets with multiple graphs. Depending on the regularity of the graph, GPUs may not offer major benefits over CPUs in these sparse scenarios. The receptive field is upper-bounded by network depth, as for GCN and similar models; the authors add that techniques such as skip connections could extend the depth. Parallelization across all graph edges, especially in a distributed manner, may involve much redundant computation, because neighborhoods often highly overlap in graphs of interest.
 
 ## Results
 
@@ -80,7 +87,7 @@ The experiments use the first-order neighbors and $`i`$ itself as $`\mathcal N_i
 | Validation nodes | 500 | 500 | 500 | 6514 (2 graphs) |
 | Test nodes | 1000 | 1000 | 1000 | 5524 (2 graphs) |
 
-**Transductive classification accuracy (§3.4 and Table 2).** GAT's values are mean ± standard deviation over 100 runs. GCN-64* is the better of the 64-hidden-feature GCN variants tested with ReLU and ELU, with ReLU selected on all three datasets. Several baseline scores come from prior papers. MoNet's Citeseer entry is a dash in the paper.
+**Transductive classification accuracy (§3.4 and Table 2).** GAT's values are mean ± standard deviation over 100 runs. GCN-64* is the better of the 64-hidden-feature GCN variants tested with ReLU and ELU, with ReLU selected on all three datasets. For state-of-the-art techniques, the paper reuses the metrics already reported by Kipf & Welling (2017) and Monti et al. (2016); it also gives a per-node shared MLP classifier that does not use the graph structure. For SemiEmb on Pubmed, see the Knowledge Conflict section. The Chebyshev row is the maximum reported for filter orders $`K=2`$ and $`K=3`$. MoNet's Citeseer entry is a dash in the paper.
 
 | Method | Cora | Citeseer | Pubmed |
 | --- | --- | --- | --- |
@@ -113,7 +120,7 @@ GAT has the highest listed mean accuracy for Cora and Citeseer and ties the high
 | Const-GAT (ours) | 0.934 ± 0.006 |
 | GAT (ours) | 0.973 ± 0.002 |
 
-The PPI control compares learned and uniform weights within the reported GAT architecture. The comparison with GraphSAGE* also involves architecture differences. Figure 2 provides qualitative evidence about the Cora representations. The authors leave interpretation of the learned coefficients to domain-informed follow-up (§3.4).
+The PPI control compares learned and uniform weights within the reported GAT architecture. The authors add GraphSAGE* to evaluate the benefits of aggregating across the entire neighborhood (§3.4). It is a three-layer GraphSAGE-LSTM, so the comparison with GAT also differs in architecture. Figure 2 provides qualitative evidence about the Cora representations. The authors leave interpretation of the learned coefficients to domain-informed follow-up (§3.4).
 
 ## Figures
 
@@ -130,28 +137,29 @@ The layer combines graph-local aggregation with coefficients computed from node 
 
 ## Lineage
 
-- [src-bahdanau-attention-2014](src-bahdanau-attention-2014.md) (builds-on) — §2.1 says the experimental attention setup closely follows Bahdanau et al. (2015). GAT adapts the scoring idea to transformed feature pairs on graph edges.
-- [src-transformer-2017](src-transformer-2017.md) (builds-on) — §1 cites the Transformer demonstration of self-attention as inspiration, and §2.1 connects GAT's use of multiple heads to Vaswani et al. (2017).
+- **Bahdanau et al. (2015), with no key recorded** — §2.1 says: “The particular attentional setup utilized by us closely follows the work of Bahdanau et al. (2015)—but the framework is agnostic to the particular choice of attention mechanism.” The sentence can be read as naming where the scoring setup came from. It can also be read as naming a replaceable part of the layer: the paper's constant-attention control (§3.3; Const-GAT in §3.4) keeps the architecture and replaces the attention mechanism. See [src-bahdanau-attention-2014](src-bahdanau-attention-2014.md).
+- **Vaswani et al. (2017), with no key recorded** — A paragraph of §1 on attention and self-attention cites Bahdanau et al., Gehring et al., Cheng et al., Lin et al. and Vaswani et al., and ends: “However, Vaswani et al. (2017) showed that not only self-attention can improve a method based on RNNs or convolutions, but also that it is sufficient for constructing a powerful model obtaining state-of-the-art performance on the machine translation task.” The next paragraph opens: “Inspired by this recent work, we introduce an attention-based architecture to perform node classification of graph-structured data.” The paper does not say whether “this recent work” means Vaswani et al. alone or the works of the whole paragraph. §2.1 adds: “we have found extending our mechanism to employ multi-head attention to be beneficial, similarly to Vaswani et al. (2017).” See [src-transformer-2017](src-transformer-2017.md).
+- **The owner's ruling on Bahdanau et al. and Vaswani et al.** — The owner ruled on 2026-12-20 that these sentences give neither work a `lineage` key. The ground put to the owner, for all the works ruled this way together, was that each is cited as a part, a comparator, data, a class of methods or an evaluation design. On this page's reading, each supplies a part of the layer: the scoring setup and multi-head attention. The ruling decides only the sentences recorded for it (`_meta/decisions/0024` § Applied case, 2026-12-20 (second)).
 - The authors describe a reformulation of the layer as a particular instance of MoNet (§2.2). GCN and GraphSAGE enter the comparison (§§2.2, 3.2–3.4). The PPI configuration uses skip connections (§3.3).
 
 ## Connections
 
-- [self-attention](../concepts/self-attention.md) — same-input attention restricted to graph neighbors.
+- [self-attention](../concepts/self-attention.md) — GAT applies same-input attention restricted to graph neighbors.
 - [src-gcn-2016](src-gcn-2016.md) (contrasts-with) — graph-normalized aggregation provides a baseline for comparing learned attention coefficients.
 - [src-resnet-2015](src-resnet-2015.md) — cited for the PPI configuration's skip connections.
 
 ## Common confusions
 
-- **GAT and Transformer self-attention.** The reported GAT scorer uses concatenated transformed features and a learned vector, followed by LeakyReLU. Its softmax runs over the allowed neighborhood. The original Transformer's scaled dot-product formula is another choice of score. See [self-attention](../concepts/self-attention.md) and §2.1.
+- **GAT and Transformer self-attention.** The paper calls its layer self-attention (§2.1, §4), but its scorer is not the form that [self-attention](../concepts/self-attention.md) defines, a scaled dot product between queries and keys projected from one sequence. In the paper's experiments, GAT has no query/key/value split and no dot product between a query and a key: its attention mechanism is a single-layer feedforward neural network, a learned vector applied to the concatenated transformed features of the pair and followed by LeakyReLU (§2.1). The paper says its attentional setup closely follows Bahdanau et al. (2015) (§2.1), whose scorer [attention](../concepts/attention.md) describes as a single-layer MLP rather than a scaled dot product; that page also contrasts additive and dot-product attention. GAT's softmax runs over the allowed neighborhood. The authors say that the framework is agnostic to the particular choice of attention mechanism (§2.1). GAT's mask is the graph neighborhood: node $`i`$ attends only to $`j\in\mathcal N_i`$. It is not the decoder mask described on [self-attention](../concepts/self-attention.md), which hides later positions of a sequence.
 - **Transductive and inductive tests.** The citation benchmarks predict labels on nodes whose feature vectors were available during training. The PPI test assesses entire unseen graphs.
 - **Attention coefficients and explanation.** Coefficients determine contributions to a head's weighted sum. Fig. 2 depicts their relative values, and §3.4 leaves their domain interpretation open.
 
 ## Glossary terms
 
 - **Graph neighborhood** — the set of nodes eligible to contribute to a node update, including the node itself in the paper's experiments.
-- **Masked self-attention** — attention among inputs from the same set, with a rule restricting which pairs participate.
+- **Masked self-attention** — attention among inputs from the same set, with a rule restricting which pairs participate. In GAT the rule is the graph neighborhood (§2.1).
 - **Attention head** — an independently parameterized feature transformation and attention computation.
-- **Micro-F1** — F1 calculated from pooled classification counts. The PPI scores in the paper are averaged across runs.
+- **Micro-F1** — F1 calculated from pooled classification counts. In Table 3, the GAT and Const-GAT scores are averages over 10 runs (§3.4).
 
 ## Quotes
 
@@ -159,9 +167,12 @@ The layer combines graph-local aggregation with coefficients computed from node 
 
 — Veličković et al. (2018), §2.1, p. 3.
 
+## Knowledge Conflict
+
+- **SemiEmb on Pubmed.** This page's Table 2 gives 71.7%, as the GAT paper's Table 2 prints it (p. 8), and the paper says it reuses the metrics already reported in Kipf & Welling (2017) and Monti et al. (2016) for state-of-the-art techniques (§3.4). [src-gcn-2016](src-gcn-2016.md) gives the same cell of Kipf & Welling's Table 2 as 71.1. This page keeps the value its source prints.
+
 ## Open Questions
 
 - How could sparse batching handle more graphs while preserving the memory benefits discussed in §2.2?
 - How could the model include edge features or predict graph-level labels, both listed as future directions in §4?
 - For a hypothetical clinical network, which edges and held-out graphs would represent the prediction setting of interest? This transfer question follows from the two evaluation protocols in §3.1.
-

@@ -3,7 +3,7 @@ title: 'General-purpose large language models outperform specialized clinical AI
 type: source
 tags: [health-bio, clinical-AI, LLM, evaluation, benchmark, RAG, reader-study, MedQA, HealthBench]
 created: 2026-07-07
-last_updated: 2026-12-09
+last_updated: 2026-12-22
 status: cross-verified
 sources: [vishwanath2026clinical]
 citation_key: vishwanath2026clinical
@@ -22,7 +22,7 @@ audited_by: paper-audit-v0.10.1
 cross_model_verified_by: codex(gpt-5.6-sol)
 cross_model_verified_on: 2026-08-24
 ---
-> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. It passed its last audit on 2026-08-24, under the wiki's earlier rule, which let a page pass with up to two major problems outstanding; minor problems and claims the checkers could not confirm may also remain. This page has an open re-check: it was edited, or had a problem recorded, after it passed, and until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. It passed its last audit on 2026-08-24, under the wiki's earlier rule, which let a page pass with up to two major problems outstanding; minor problems and claims the checkers could not confirm may also remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # General-purpose large language models outperform specialized clinical AI tools on medical benchmarks (2026)
@@ -147,7 +147,7 @@ Two intertwined contributions: (1) the **real clinical queries (RCQ) benchmark**
 **Led to** *(forward-looking)* — the paper motivates independently constructed evaluation instruments and hospital-specific / institution-grounded LLM evaluation frameworks (refs 13–14) as the path beyond industry-authored benchmarks.
 
 ## Connections
-- [src-llm-physician-reasoning-2026](src-llm-physician-reasoning-2026.md) (relates-to) — a sibling rigorous, physician-baselined evaluation of a frontier reasoning LLM (o1-preview). Both include a blinded real-world/expert comparison and push beyond saturated public benchmarks toward real-world clinical reasoning — but only *this* paper formally designates its blinded clinician benchmark (the RCQ) as the primary evidence over the public benchmarks; the o1 study weights its six reasoning tasks jointly (its blinded emergency-department second-opinion experiment is framed as its most novel piece, not a designated primary).
+- [src-llm-physician-reasoning-2026](src-llm-physician-reasoning-2026.md) (relates-to) — a sibling rigorous, physician-baselined evaluation of OpenAI's o1 series of reasoning LLMs (o1-preview in five experiments, plain o1 in the emergency-department one). Both include a blinded real-world/expert comparison and push beyond saturated public benchmarks toward real-world clinical reasoning — but only *this* paper formally designates its blinded clinician benchmark (the RCQ) as the primary evidence over the public benchmarks; the o1 study weights its six reasoning tasks jointly (its blinded emergency-department second-opinion experiment is framed as its most novel piece, not a designated primary).
 - [src-amie-ddx-2025](src-amie-ddx-2025.md) (contrasts-with) — AMIE is a *purpose-built* (PaLM 2-fine-tuned) clinical LLM that **did** beat unassisted generalist physicians at differential diagnosis; this paper instead finds general-purpose frontier LLMs beat *commercial specialized* clinical tools, a productive tension about whether domain-specific adaptation still pays.
 - [src-amie-multimodal-2026](src-amie-multimodal-2026.md) (relates-to) — the multimodal AMIE line, another strand of purpose-built conversational diagnostic AI (built as an inference-time system orchestrating a *frozen* general model, rather than a fine-tuned one like AMIE-DDx).
 - [language-model](../concepts/language-model.md), [prompting](../concepts/prompting.md), [in-context-learning](../concepts/in-context-learning.md), [fine-tuning](../concepts/fine-tuning.md) — the underlying concepts these systems rely on.

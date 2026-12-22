@@ -3,8 +3,8 @@ title: "Dream-RSI: Recursive Self-Improvement through Evolving Worlds"
 type: source
 tags: [recursive-self-improvement, exploration, replay, lasso, kernel-optimization, agent-harness]
 created: 2026-11-24
-last_updated: 2026-11-24
-status: draft
+last_updated: 2026-12-10
+status: cross-verified
 sources: [zheng2026dreamrsi]
 citation_key: zheng2026dreamrsi
 arxiv_id: "2609.14858"
@@ -16,8 +16,13 @@ task: exploration-policy-optimization
 venue: "arXiv preprint v2"
 key_innovation: "Completed discovery trees become replay simulators for evaluating and improving the policy that allocates future discovery attempts."
 lineage: []
+audit_scope: facts-and-teaching
+audited_on: 2026-12-10
+audited_by: paper-audit-v0.23.0; claude-code (claude-opus-5-5)
+cross_model_verified_by: claude(claude-opus-5-5)
+cross_model_verified_on: 2026-12-10
 ---
-> **Status: `draft` (has not passed the checks).** AI models wrote this page, and it has not passed the wiki's AI checks. It may contain errors: check anything you rely on against the original source. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an Anthropic Claude model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # Dream-RSI: Recursive Self-Improvement through Evolving Worlds (2026)
@@ -118,4 +123,3 @@ A completed search contributes both its best candidate and the evidence needed t
 - In which tasks does scoring on a larger replay pool improve future search enough to justify the policy-development time and added online calls?
 - How would a matched fixed-policy harness run change the attribution of the benchmark gains?
 - Can replay logs from one set of computational research tasks help allocate search effort on genuinely held-out tasks?
-

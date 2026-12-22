@@ -3,8 +3,8 @@ title: "Scalable and accurate deep learning with electronic health records"
 type: source
 tags: [EHR, FHIR, LSTM, clinical-prediction, longitudinal-data, attention, ensembling]
 created: 2026-11-25
-last_updated: 2026-11-25
-status: draft
+last_updated: 2026-12-13
+status: cross-verified
 sources: [rajkomar2018ehr]
 citation_key: rajkomar2018ehr
 doi: "10.1038/s41746-018-0029-1"
@@ -15,9 +15,14 @@ paradigm: supervised
 task: inpatient-outcome-prediction
 venue: "npj Digital Medicine 1:18"
 key_innovation: "A shared time-ordered FHIR representation lets an ensemble learn from longitudinal hospital records for multiple prediction tasks."
-lineage: [bahdanau2015neural]
+lineage: []
+audit_scope: facts-and-teaching
+audited_on: 2026-12-11
+audited_by: paper-audit-v0.25.0; claude-opus-5-5 (Claude Code orchestrator)
+cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under the _meta/agent-runtime.md writer-family route (mixed authorship: Codex ingest 3b2e1990 + Claude FIX-1): codex(gpt-6.2-sol) + claude(claude-opus-5-5)
+cross_model_verified_on: 2026-12-11
 ---
-> **Status: `draft` (has not passed the checks).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it has not passed the wiki's AI checks. It may contain errors: check anything you rely on against the original source. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # Scalable and accurate deep learning with electronic health records (2018)
@@ -29,7 +34,7 @@ Rajkomar and colleagues mapped longitudinal electronic health records (EHRs) int
 ## 🎓 For the newcomer
 
 - **Intuition.** Imagine opening a patient's chart at a specified time and laying out everything available so far in time order. The model learns which combinations of events carry predictive information for different outcomes.
-- **Prerequisites.** [attention](../concepts/attention.md) explains learned weighting. [TRIPOD+AI](src-tripod-ai-2024.md) gives reporting context for evaluating clinical prediction models.
+- **Prerequisites.** [attention](../concepts/attention.md) explains weights that are computed afresh for each input and used to pool it, the mechanism of the feedforward TANN. [TRIPOD+AI](src-tripod-ai-2024.md) gives reporting context for evaluating clinical prediction models.
 - **Analogy.** In an epidemiological register, you might put each person's encounter, prescription and lab records into a common event format before assembling their history. FHIR does a similar job here. The models learn how to use that history for prediction from observed outcomes.
 - **Why it mattered.** The study tested whether one representation of hospital records could support several outcomes and prediction times. It compared the ensemble with linear models given the broader feature set, which helps put the comparison with clinical scores in context (main pp. 2, 4–5 and Supplement §5).
 
@@ -103,7 +108,7 @@ Supplemental Table 1 (p. 12) adds logistic regression baselines that use the bro
 | Prolonged stay at 24 h, simple | 0.83 (0.82–0.84) | 0.81 (0.80–0.82) |
 | Prolonged stay at 24 h, enhanced | 0.85 (0.84–0.85) | 0.83 (0.83–0.84) |
 
-**Source discrepancies.** The abstract calls 216,221 the number of adult patients. The Results identify that count as hospitalizations and give a separate patient count. The abstract also reports across-site AUROC ranges of 0.93–0.94 for mortality and 0.75–0.76 for readmission. The results table above uses Main Table 2, corroborated at the primary time points by Supplemental Table 1. Both tables give Hospital B's prolonged-stay interval at 24 h as 0.85–0.86. The Results prose on p. 2 gives 0.84–0.86.
+**Source discrepancies.** The abstract calls 216,221 the number of adult patients. The Results identify that count as hospitalizations and give a separate patient count. The abstract also reports across-site AUROC ranges of 0.93–0.94 for mortality and 0.75–0.76 for readmission. The results table above uses Main Table 2, corroborated at the primary time points by Supplemental Table 1. Both tables give Hospital B's prolonged-stay interval at 24 h as 0.85–0.86. The Results prose on p. 2 gives 0.84–0.86. The discharge-diagnosis metric is called frequency-weighted AUROC in the abstract, weighted AUROC in Main Table 2 and macro-weighted-AUROC in the Methods (main pp. 1, 4 and 8).
 
 ## Figures
 
@@ -124,20 +129,21 @@ A common time-ordered representation supports different downstream outcomes and 
 
 ## Lineage
 
-- [src-bahdanau-attention-2014](src-bahdanau-attention-2014.md) (builds-on). Supplement §4 cites Bahdanau, Cho and Bengio as inspiration for the feedforward model's attribution mechanism (Supplement ref. 8 and main ref. 83). Rajkomar et al. score EHR token embeddings using time-to-prediction functions and pool them for an outcome prediction (Supplement §3).
+- **Attention mechanism: no key for Bahdanau et al., by the owner's ruling.** Supplement §4 says: “Inspired by recent results in natural language processing8, the feed-forward models implement an attention mechanism identifying the locations in a sequence of variables which may have played a significant role in affecting the prediction” (Supplement p. 9). Its ref. 8 is Bahdanau, Cho and Bengio (arXiv 1409.0473, [src-bahdanau-attention-2014](src-bahdanau-attention-2014.md)), which the article also cites as main ref. 83 for its attribution mechanisms (main p. 8). The owner ruled on 2026-12-12 that this sentence emits no key for that work, on the ground, given by the recommendation the owner adopted, of two earlier “inspired by” no-key rulings (p189 and p164), so `lineage:` carries none. The ruling decides this sentence only (`_meta/decisions/0024` § Applied case, 2026-12-13 (second)). Rajkomar et al. score EHR token embeddings using time-to-prediction functions and pool them for an outcome prediction (Supplement §3).
 - Hochreiter and Schmidhuber's LSTM is the recurrent component used in one ensemble member (main p. 8, ref. 80 and Supplement ref. 3). FHIR is the representation standard adopted by the authors (main p. 6, ref. 75).
 
 ## Connections
 
-- [attention](../concepts/attention.md) describes learned weights over inputs, the operation used by the feedforward TANN.
+- [attention](../concepts/attention.md) describes weights computed afresh for each input and used to pool it. The feedforward TANN computes such weights as a softmax over time-dependent scores of each token embedding (Supplement §3, Eqs. 2–3).
 - [src-computable-patient-journeys-2026](src-computable-patient-journeys-2026.md) offers a related use of structured data and notes in longitudinal EHRs, using patient-centered knowledge graphs for information extraction and analysis.
 - [src-tripod-ai-2024](src-tripod-ai-2024.md) provides a later reporting framework for specifying prediction targets, datasets and evaluation.
 
 ## Common confusions
 
-- **FHIR structure and semantic harmonization.** FHIR provides consistent containers. A site can still retain its local codes, units or documentation workflows inside those containers, subject to the mapping exceptions above.
+- **FHIR structure and semantic harmonization.** FHIR provides consistent containers. A site can still retain its local codes and terminologies inside those containers, since the authors imported the data without harmonizing them to a standard terminology, subject to the mapping exceptions above (Supplement §1).
 - **Two-site replication and transportability.** Development, validation and test sets came from within each site. How well a fitted model transfers to a new site remains open.
 - **Discrimination and clinical benefit.** AUROC measures ranking. Calibration curves address agreement between predicted and observed risks. The Discussion calls for prospective trials to establish benefit to care.
+- **Attention weights and learned feature weights.** Supplement §4 names two attribution mechanisms. The feedforward models use an [attention](../concepts/attention.md) mechanism whose weights are recomputed for each patient sequence. The Weighted LSTM instead learns a nonnegative weight for each feature, trained jointly with the model (Supplement §§3–4). The authors use both to perform attribution.
 - **Attribution and causal effects.** The timeline highlights model-weighted inputs from illustrative modality-specific models. The effect of changing a highlighted feature is a separate causal question. The authors caution that differences between the two hospital populations preclude attributing their AUROC differences to whether notes were available (main p. 5).
 
 ## Glossary terms
@@ -158,4 +164,3 @@ A common time-ordered representation supports different downstream outcomes and 
 - How much do clinical notes add when assessed within the same population and at the same prediction cutoff?
 - How should models trained at one institution be adapted and evaluated at a different institution?
 - What changes in clinical decisions or outcomes arise when the predictions are used prospectively?
-

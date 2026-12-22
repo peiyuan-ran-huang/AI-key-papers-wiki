@@ -3,8 +3,8 @@ title: "Self-Supervised Learning from Images with a Joint-Embedding Predictive A
 type: source
 tags: [I-JEPA, JEPA, ViT, CV, SSL, masked-image-modeling, pretraining]
 created: 2026-11-28
-last_updated: 2026-11-28
-status: draft
+last_updated: 2026-12-20
+status: cross-verified
 sources: [assran2023ijepa]
 citation_key: assran2023ijepa
 doi: "10.1109/CVPR52729.2023.01499"
@@ -16,15 +16,20 @@ task: visual representation learning
 venue: "CVPR 2023"
 key_innovation: "Predict learned patch representations for multiple large target blocks from a single spatially distributed context, using a moving-average target encoder."
 lineage: [lecun2022path]
+audit_scope: facts-and-teaching
+audited_on: 2026-12-17
+audited_by: paper-audit-v0.25.0
+cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under ADR 0028 and ADR 0032 (mixed authorship: Codex ingest ae261aad + Claude FIX-2): codex(gpt-6.2-sol) + claude(claude-opus-5-5), all six chunks CLEAN, report _meta/audit-reports/2026-12-17-0507-src-ijepa-2023.md
+cross_model_verified_on: 2026-12-17
 ---
-> **Status: `draft` (has not passed the checks).** AI models wrote this page, and it has not passed the wiki's AI checks. It may contain errors: check anything you rely on against the original source. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture (2023)
 
 ## TL;DR
 
-I-JEPA learns visual features by showing an encoder part of an image and asking a predictor to estimate the learned features of several hidden regions. The masking recipe pairs relatively large target blocks with a context spread across the image. The reported frozen-feature results include image classification, object counting, and depth prediction.
+I-JEPA learns visual features by showing an encoder part of an image and asking a predictor to estimate the learned features of several hidden regions. It needs no hand-crafted view augmentations during pretraining. The masking recipe pairs relatively large target blocks with a context spread across the image. The reported frozen-feature results include image classification, object counting, and depth prediction.
 
 ## 🎓 For the newcomer
 
@@ -37,9 +42,9 @@ I-JEPA learns visual features by showing an encoder part of an image and asking 
 
 **Edition.** Assran et al., CVPR 2023, pp. 15619–15629. This page follows the CVF open-access accepted paper and the separate six-page CVF supplement (§§A–E). [CVF proceedings](https://openaccess.thecvf.com/content/CVPR2023/html/Assran_Self-Supervised_Learning_From_Images_With_a_Joint-Embedding_Predictive_Architecture_CVPR_2023_paper.html) · [IEEE publication](https://ieeexplore.ieee.org/abstract/document/10205476)
 
-The paper distinguishes three families (§§1–2 and Fig. 2). Joint-embedding architectures place compatible inputs close together in embedding space, often by aligning hand-crafted transformations of one image. Generative architectures reconstruct an input signal. A joint-embedding predictive architecture predicts the embedding of a compatible target, conditional on information such as its position.
+The paper distinguishes three families (§§1–2 and Fig. 2). Joint-embedding architectures learn similar embeddings for compatible inputs and dissimilar embeddings for incompatible ones, typically by aligning hand-crafted transformations of one image. Generative architectures reconstruct an input signal. A joint-embedding predictive architecture predicts the embedding of a compatible target, conditional on information such as its position. The paper names representation collapse as the main challenge of joint-embedding architectures and as a concern for the predictive kind too. Collapse means that the encoder gives a constant output whatever the input (§2).
 
-[MAE](src-mae-2021.md) illustrates masked pixel reconstruction. The paper identifies data2vec and Context Autoencoders as its closest comparators and discusses DINO, MSN, and iBOT as methods using view augmentations (§4). I-JEPA uses a single masked context and learned targets drawn from the same image.
+[MAE](src-mae-2021.md) illustrates masked pixel reconstruction. The paper identifies data2vec and Context Autoencoders as its closest comparators and discusses DINO, MSN, and iBOT as methods based on joint-embedding architectures that rely on hand-crafted view augmentations (§4). I-JEPA uses a single masked context and learned targets drawn from the same image.
 
 ## Method
 
@@ -49,18 +54,16 @@ The paper distinguishes three families (§§1–2 and Fig. 2). Joint-embedding a
 4. **Loss and updates.** The displayed equation in §3 averages the block losses, each a sum of squared distances over the target patches.
 
 ```math
-\frac{1}{M}\sum_{i=1}^{M}D(\hat{s}_y(i),s_y(i))
-=\frac{1}{M}\sum_{i=1}^{M}\sum_{j\in B_i}
-\lVert\hat{s}_{y_j}-s_{y_j}\rVert_2^2.
+\frac{1}{M}\sum_{i=1}^{M}D(\hat{s}_y(i),s_y(i)) =\frac{1}{M}\sum_{i=1}^{M}\sum_{j\in B_i} \lVert\hat{s}_{y_j}-s_{y_j}\rVert_2^2.
 ```
 
-Gradient optimization trains $`\theta`$ and $`\phi`$. The target weights $`\bar\theta`$ start at $`\theta`$ and are updated by an exponential moving average of $`\theta`$. The momentum increases linearly from $`0.996`$ to $`1.0`$ (supplement §A.1).
+Gradient optimization trains $`\theta`$ and $`\phi`$. The target weights $`\bar\theta`$ start at $`\theta`$ and are updated by an exponential moving average of $`\theta`$. The momentum increases linearly from $`0.996`$ to $`1.0`$ (supplement §A.1). Two statements in the paper bear on why the two encoders are kept different. The authors “leverage an asymmetric architecture between the x- and y-encoders to avoid representation collapse” (§2). They also say that a moving-average target encoder has proven essential for training joint-embedding architectures with Vision Transformers, and that they find the same for I-JEPA (§3). Supplement §B lists a momentum encoder among the architectural constraints that joint-embedding methods use to avoid collapse.
 
 5. **Implementation and readouts.** The two encoders are standard ViTs. The default predictor has width 384 and the same number of attention heads as the context encoder. Its depth is 6 for ViT-B/16, 12 for ViT-L/16, ViT-H/16 and ViT-H/14, and 16 for ViT-G/16. AdamW uses a default batch size of 2048, a 15-epoch ramp from $`10^{-4}`$ to $`10^{-3}`$, cosine decay to $`10^{-6}`$, and weight decay that rises from 0.04 to 0.4 (§A.1). Global evaluation features come from average-pooled target-encoder patch outputs. The model is pretrained without a class token. For the transfer probes, §A.2 selects between the last layer and the concatenation of the last 4 layers, each average-pooled for I-JEPA, and tests a linear head with or without preceding batch normalization.
 
 ## Results
 
-**ImageNet classification.** Table 1 uses a frozen encoder and a linear classifier trained with the full ImageNet-1K training set. Table 2 uses 1% of labels and reports fine-tuning or linear probing, whichever works best for each method. The ViT-H/16 marked 448 uses $`448\times448`$ pretraining images. Top-1 is accuracy in percent. The epochs below are pretraining epochs.
+**ImageNet classification.** Table 1 uses a frozen encoder and a linear classifier trained with the full ImageNet-1K training set. Table 2 uses 1% of labels and reports fine-tuning or linear probing, whichever works best for each method. The ViT-H/16 marked 448 uses $`448\times448`$ pretraining images. The other I-JEPA models are trained at $`224\times224`$ (§5), so the step from ViT-H/14 to this model also changes the input resolution. The paper's tables separate methods without view augmentations (here data2vec, MAE, CAE and I-JEPA) from methods that use extra ones (here DINO, iBOT and MSN). Top-1 is accuracy in percent. The epochs below are pretraining epochs.
 
 | Source and protocol | Method | Encoder | Epochs | Top-1 |
 | --- | --- | --- | ---: | ---: |
@@ -99,7 +102,7 @@ The tested I-JEPA model scores above DINO on CIFAR100 and Places205, below DINO 
 | IN22k | ViT-H/14 | 89.5 | 57.8 | 50.5 | 88.6 | 75.0 |
 | IN22k | ViT-G/16 | 89.5 | 59.1 | 55.3 | 86.7 | 73.0 |
 
-For ViT-H/14, the Table 5 caption specifies 300 IN1k epochs versus the equivalent of 900 IN1K epochs on IN22k. Place205 decreases in the larger-data comparison. On IN22k, ViT-G/16 improves Place205 and INat18 but scores below ViT-H/14 on both Clevr probes. The caption's final sentence gives a 600-equivalent-epoch schedule for **ViT-H/16**, which is absent from the table's architecture column. That sentence supplies no unambiguous schedule for the **ViT-G/16** row.
+For ViT-H/14, the Table 5 caption specifies 300 IN1k epochs versus the equivalent of 900 IN1K epochs on IN22k. Place205 decreases in the larger-data comparison. On IN22k, ViT-G/16 improves Place205 and INat18 but scores below ViT-H/14 on both Clevr probes. Section 7 notes that ViT-G/16 uses larger input patches, which can be detrimental for the local prediction tasks. The caption's final sentence gives a 600-equivalent-epoch schedule for **ViT-H/16**, which is absent from the table's architecture column. That sentence supplies no unambiguous schedule for the **ViT-G/16** row.
 
 **Masking and target ablations.** Main Table 6 freezes a ViT-B/16 after 300 pretraining epochs and fits a linear probe using 1% of ImageNet-1K labels.
 
@@ -123,7 +126,7 @@ Supplement §C and Tables 8–10 use the same 1%-label linear protocol with a Vi
 - **Table 11, target masking location.** ViT-H/16, 300 epochs, 1%-label linear probe: masking the encoder output scores 67.3 and masking its input scores 56.1. The input-masked variant runs the target encoder separately for each target region.
 - **Table 12, predictor depth.** ViT-L/16, 500 epochs, 1%-label linear probe: 6 layers score 64.0 and 12 layers score 66.9.
 - **Table 13, weight decay.** ViT-L/16, 600 epochs: weight decay increasing from 0.04 to 0.4 gives 69.4 on ImageNet-1% fine-tuning and 77.8 on full-label linear evaluation. Fixed weight decay 0.05 gives 70.7 and 76.4, respectively. The main Table 1 reports 77.5 for the 600-epoch ViT-L/16 linear evaluation. The numbers are kept with their original tables.
-- **Table 14, predictor width.** ViT-L/16, 600 epochs, fine-tuned with 1% labels: widths 384 and 1024 score 70.7 and 68.4, respectively. The accompanying paragraph prints 386 channels for the narrow predictor, while the table, caption, and §A.1 specify 384.
+- **Table 14, predictor width.** ViT-L/16, 600 epochs, fine-tuned with 1% labels: widths 384 and 1024 score 70.7 and 68.4, respectively. The default ViT-L/16 scores 69.4 with 1% labels in main Table 2 and in Table 13, so the 70.7 here differs from it. The paper does not explain the difference. The accompanying paragraph prints 386 channels for the narrow predictor, while the table, caption, and §A.1 specify 384.
 
 ## Figures
 
@@ -133,21 +136,21 @@ Supplement §C and Tables 8–10 use the same 1%-label linear protocol with a Vi
 - **Fig. 2:** Three ways to define self-supervised objectives. The panels show embedding agreement, reconstruction of the signal, and conditional prediction of its embedding.
 - **Fig. 3:** I-JEPA's context encoder, position-conditioned predictor, and moving-average target encoder, with one context and multiple targets.
 - **Fig. 4:** Examples of sampling target blocks, then removing their overlap from the sampled context.
-- **Fig. 5:** ImageNet-1K 1% semi-supervised results versus pretraining GPU hours across I-JEPA, MAE, data2vec, and iBOT.
-- **Fig. 6:** Samples produced by decoding a frozen predictor's output for a specified target region. The caption uses features shared by the samples to illustrate what the predictor retains.
-- **Supplement Figs. 7–8:** Samples decoded from average-pooled target-encoder features of I-JEPA and MSN, respectively. The paper interprets sample variability qualitatively, including differences in object pose and instance count.
+- **Fig. 5:** ImageNet-1K 1% semi-supervised results versus pretraining GPU hours across I-JEPA, MAE, data2vec, and iBOT. The point for I-JEPA ViT-H/14 lies visibly further right here than in Fig. 1, and the paper does not explain the difference.
+- **Fig. 6:** Samples produced by decoding a frozen predictor's output for a specified target region. The caption takes what the samples share as information in the prediction and what varies as information missing from it. The authors read the predictor as capturing positional uncertainty and object parts in the correct pose, and as discarding precise low-level details and background.
+- **Supplement Figs. 7–8:** Samples decoded from average-pooled target-encoder features of I-JEPA (ViT-H/14, Fig. 7) and MSN (ViT-L/7, Fig. 8). The authors read the I-JEPA encoder as capturing objects and their poses while discarding low-level details and background. They report higher variability for MSN, in object pose, object scale and number of instances, in contrast to I-JEPA. These are qualitative readings of two different encoders.
 
-Source: Assran et al. (2023), CVPR open-access accepted paper, Figs. 1–6, and CVF supplement, Figs. 7–8. The supplementary decoder is an RCDM generative diffusion model trained for 300,000 iterations to visualize the representations after pretraining (§8 and supplement §E).
+Source: Assran et al. (2023), *Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture*, Figs. 1–6 (CVPR open-access accepted paper) and Figs. 7–8 (CVF supplement). The supplementary decoder is an RCDM generative diffusion model trained for 300,000 iterations to visualize the representations after pretraining (§8 and supplement §E).
 
 ## Key innovation
 
-I-JEPA adapts joint-embedding prediction to images with position-conditioned predictions for several blocks from a single context. The target encoder sees the full image before selecting target patch features. The context encoder sees only the remaining visible patches. Tables 6–12 show how the learned features in this setup depend on the target space, the masking geometry, and the predictor.
+I-JEPA adapts joint-embedding prediction to images with position-conditioned predictions for several blocks from a single context. The target encoder sees the full image, and the target patch features are selected from its output. The context encoder sees only the remaining visible patches. Tables 6–12 show how the learned features in this setup depend on the target space, the masking geometry, and the predictor.
 
 ## Lineage
 
-**Builds on** — Yann LeCun's 2022 proposal (ref. [47], bibliographic key **lecun2022path**). Sections 1–2 cite the general JEPA design and describe I-JEPA as its image-masking instantiation. [*A Path Towards Autonomous Machine Intelligence*, v0.9.2](https://openreview.net/pdf/315d43ba26f55357a84cec9a7ed15a6610094f79.pdf)
+**The joint-embedding predictive architecture** is the work of ref. [47], Yann LeCun's *A Path Towards Autonomous Machine Intelligence*, version 0.9.2 (2022). The paper says “we introduce a joint-embedding predictive architecture [47] for images (I-JEPA)” (main §1) and “Our proposed I-JEPA provides an instantiation of this architecture in the context of images using masking” (main §2). I-JEPA builds on that work by the owner's ruling of 2026-12-20, and `lineage:` carries `lecun2022path`. The ground put to the owner was that the paper names one work as what inspired a design of its own, or calls its model an instantiation of that work's architecture. The ruling decides these sentences only (`_meta/decisions/0024` § Applied case, 2026-12-20).
 
-The paper implements the encoders and predictor with ViTs (ref. [28]). Sections 2–4 use MAE, data2vec and Context Autoencoders to explain architectural similarities and compare pretraining objectives. Supplement §A.1 credits the prior moving-average and schedule practice collectively.
+The paper implements the encoders and predictor with ViTs (ref. [28]). Section 3 calls the encoder/predictor architecture “reminiscent of” MAE (ref. [35]) and names the difference: I-JEPA predicts in representation space. Section 4 names data2vec (ref. [7]) and Context Autoencoders as the closest work. That section prints ref. [24] for Context Autoencoders, while the reference list and Table 1 give them as ref. [21]. These are comparisons. Supplement §A.1 cites earlier practice in groups: the moving average “[3, 17, 22, 34, 36, 60]”, and the momentum and weight-decay schedules “following [3, 17]”, which are MSN and DINO.
 
 ## Connections
 
@@ -158,16 +161,20 @@ The paper implements the encoders and predictor with ViTs (ref. [28]). Sections 
 
 ## Common confusions
 
+- **Joint-embedding, generative and joint-embedding predictive architectures.** In this paper DINO, MSN and iBOT belong to the joint-embedding family, which makes the embeddings of several views agree. MAE is generative and reconstructs the pixels of hidden patches. I-JEPA predicts the embeddings of hidden blocks from a visible block and their positions, so its target lies in representation space. The page on [src-platonic-representation-jepa-2026](src-platonic-representation-jepa-2026.md) uses “JEPA” in a wider sense that also covers methods aligning two views directly.
+- **Predicting embeddings vs [contrastive learning](../concepts/contrastive-learning.md).** Supplement §B calls I-JEPA non-contrastive. Its loss is the squared distance between predicted and target embeddings, with no term that pushes apart the embeddings of other images or patches.
 - **Masking the target-encoder input vs output.** The default gives the entire image to the target encoder and uses only the outputs at target locations. The context branch receives the context after overlap removal. Supplement Table 11 studies changing where target masking occurs.
 - **Avoiding view augmentations vs avoiding all image transformations.** The paper's claim covers the extra hand-crafted views used in pretraining. The I-JEPA training task still uses masking. The transfer and fine-tuning recipes specify their own augmentations ([data-augmentation](../concepts/data-augmentation.md) and supplement §§A.2 and D).
 - **Non-generative pretraining vs generative visualization.** The I-JEPA predictor estimates feature vectors. A separate diffusion model learns to decode the already-trained model's outputs for the figures (§8; supplement §E).
-- **The two 1% protocols.** The main benchmark (Table 2) permits fine-tuning or linear probing. The masking studies (main Tables 6–7 and supplement Tables 8–12) use frozen-feature linear evaluation. The weight-decay and width studies report 1%-label fine-tuning.
+- **The two 1% protocols.** The main benchmark (Table 2) permits fine-tuning or linear probing. The studies of masking, prediction target and predictor depth (main Tables 6–7 and supplement Tables 8–12) use frozen-feature linear evaluation. The weight-decay and width studies report 1%-label fine-tuning.
 
 ## Glossary terms
 
-- **Joint-embedding prediction** — prediction of a target embedding given a compatible input embedding and a conditioning variable.
+- **Joint-embedding architecture (JEA)** — a model trained so that compatible inputs get similar embeddings and incompatible inputs dissimilar ones.
+- **Joint-embedding predictive architecture (JEPA)** — a model that predicts the embedding of one signal from the embedding of a compatible one, given a conditioning variable such as position.
+- **Representation collapse** — the failure in which an encoder gives a constant output regardless of the input.
 - **Context block** — the sampled input region after dropping target-overlapping patches.
-- **Target block** — the patch outputs selected from the target encoder at locations specified by one mask.
+- **Target block** — a sampled image region whose embeddings are to be predicted. The targets are the target-encoder outputs at its patches.
 - **Exponential moving average** — the update that mixes the preceding target-encoder weights with the current learned context-encoder weights.
 - **Linear probe** — a fitted linear readout on frozen learned features.
 
@@ -182,4 +189,3 @@ The paper implements the encoders and predictor with ViTs (ref. [28]). Sections 
 - How much of the transfer change in Table 5 is attributable to dataset composition, training exposure, and patch size under matched conditions?
 - Which target sizes and context policies would transfer to image domains with smaller objects or different spatial structure?
 - How much of the structure shown by RCDM sampling generalizes to quantitative localization tasks with controlled decoders?
-

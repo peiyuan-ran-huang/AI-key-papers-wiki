@@ -3,8 +3,8 @@ title: Accurate structure prediction of biomolecular interactions with AlphaFold
 type: source
 tags: [diffusion, protein-structure, structural-biology, RNA, DNA, MSA]
 created: 2026-11-29
-last_updated: 2026-11-29
-status: draft
+last_updated: 2026-12-20
+status: cross-verified
 sources: [abramson2024alphafold3]
 citation_key: abramson2024alphafold3
 doi: 10.1038/s41586-024-07487-w
@@ -16,8 +16,13 @@ paradigm: generative
 task: biomolecular-complex-structure-prediction
 key_innovation: "A single model learns relationships among the components of a molecular complex and uses them to denoise atomic coordinates into a joint structure."
 lineage: [jumper2021alphafold]
+audit_scope: facts-and-teaching
+audited_on: 2026-12-18
+audited_by: paper-audit-v0.25.0
+cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under ADR 0028 and ADR 0032 (mixed authorship: Codex ingest 6a50a9da + Claude FIX-1, FIX-2, FIX-3): codex(gpt-6.2-sol) + claude(claude-opus-5-5), all six (two text chunks and one figure chunk per arm) chunks CLEAN, report _meta/audit-reports/2026-12-18-0006-src-alphafold3-2024.md
+cross_model_verified_on: 2026-12-18
 ---
-> **Status: `draft` (has not passed the checks).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it has not passed the wiki's AI checks. It may contain errors: check anything you rely on against the original source. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # Accurate structure prediction of biomolecular interactions with AlphaFold 3 (2024)
@@ -41,13 +46,13 @@ AlphaFold 2 represented each amino acid with a local frame and side-chain rotati
 
 **From molecules to tokens.** A standard amino acid or nucleotide contributes one token. Ligands and modified residues are represented atom by atom. Each token has its own feature vector, and each token pair has a vector that represents their relationship. A short multiple sequence alignment (MSA) module transfers evolutionary information into the pair representation. The 48-block Pairformer then updates the pair and single representations. Its single-token attention uses the pair information, and the MSA itself does not travel through those 48 blocks. (Figs. 1d and 2a, SI §§2.6, 3.3 and 3.6.)
 
-**From relationships to coordinates.** During training, the diffusion module sees a structure with noise added to its atomic positions and learns to recover the positions. Large displacements emphasize the overall arrangement. Small ones emphasize local geometry. At inference, repeated denoising generates a set of coordinates conditioned on the trunk's representations. AF3 uses experimental PDB structures and distillation targets. In particular, training on AlphaFold-Multimer predictions helped reduce spurious structure in disordered protein regions. The coordinate generator dispenses with AF2's protein-specific frames. The aligned-error confidence head still uses local frames, and fine-tuning includes a bond-length term for covalently attached ligands and glycans. (Article pp. 495–496, Extended Data Fig. 1 and SI §§2.5, 3.7.1, 4.3.2 and 7.)
+**From relationships to coordinates.** During training, the diffusion module sees a structure with noise added to its atomic positions and learns to recover the positions. Large displacements emphasize the overall arrangement. Small ones emphasize local geometry. At inference, repeated denoising generates a set of coordinates conditioned on the trunk's representations. AF3 uses experimental PDB structures and distillation targets. In particular, training on AlphaFold-Multimer predictions helped reduce spurious structure in disordered protein regions. The coordinate generator dispenses with AF2's protein-specific frames. The aligned-error confidence head still uses local frames. For the main model, fine-tuning means later training stages of the same model, each initialized from the previous stage's weights (SI §5.2), rather than adapting a pretrained model to a downstream task as in [fine-tuning](../concepts/fine-tuning.md); these stages include a bond-length term for covalently attached ligands and glycans. The paper also uses the word for the pocket-informed variant: the authors fine-tuned a 30 September 2019 cut-off AF3 model with an additional token feature specifying pocket–ligand pairs (Methods). (Article pp. 495–496, Extended Data Fig. 1 and SI §§2.5, 3.7.1, 4.3.2, 5.2 and 7.)
 
 **Assessing an individual prediction.** A short diffusion rollout during training gives the confidence head an actual predicted structure to score. At inference its outputs distinguish local reliability, estimated per atom relative to polymer neighbours (pLDDT), from uncertainty in the relative placement of two tokens (predicted aligned error, PAE). For comparing candidate interfaces the paper also uses a chain-pair confidence score, ipTM. The authors assess whether these scores track structural agreement with experiment. Their ligand pLDDT target excludes distances internal to the ligand. (Fig. 4 and SI §§4.1–4.3 and 5.9.)
 
 ## Results
 
-**What was tested.** The recent-PDB set contained 8,856 complexes released from 1 May 2022 to 12 January 2023 after resolution, experimental-method and size filters. Each analysis used its own subset. For clustered means, the authors averaged scores within a cluster before averaging across clusters. The standard structural training cutoff was 30 September 2021. The separate PoseBusters model used 30 September 2019 to keep the benchmark structures out of training. The PoseBusters comparison distinguishes AF3's default input from methods supplied with the pocket or bound protein structure. (Methods, SI §§6.1–6.5 and Extended Data Fig. 4.)
+**What was tested.** The recent-PDB set contained 8,856 complexes released from 1 May 2022 to 12 January 2023 after resolution, experimental-method and size filters. Each analysis used its own subset. For clustered means, the authors averaged scores within a cluster before averaging across clusters. The standard structural training cutoff was 30 September 2021. The separate PoseBusters model used 30 September 2019 to keep the benchmark structures out of training (p. 497 and the Methods PoseBusters paragraph; other passages give 30 September 2021, see A source discrepancy below). The PoseBusters comparison distinguishes AF3's default input from methods supplied with the pocket or bound protein structure. (Methods, SI §§6.1–6.5 and Extended Data Fig. 4.)
 
 **Selected results from Extended Data Table 1.** Parentheses give the authors' 95% confidence intervals. The ligand endpoint is the percentage of predictions with pocket-aligned ligand RMSD < 2 Å. Interface LDDT and RNA LDDT are scores on a 0–100 scale. DockQ rows give the percentage of interfaces scoring > 0.23.
 
@@ -61,15 +66,15 @@ AlphaFold 2 represented each amino acid with a local frame and side-chain rotati
 | All protein–protein, DockQ success | 1,064 interface clusters | 76.6% (74.0–78.9) | AlphaFold-Multimer v.2.3, 67.5% (64.7–70.1) |
 | Protein–antibody, DockQ success | 65 interface clusters | 62.9% (51.4–73.5) | AlphaFold-Multimer v.2.3, 29.6% (19.6–40.4) |
 
-PoseBusters v2 removed targets affected by crystal contacts. The AF3 figures in the table use the model without a specified pocket. For the separately trained pocket-informed variant, the corresponding AF3 percentages were 90.2% (87.0–92.8) on v1 and 93.2% (89.8–95.7) on v2. A pose can meet the distance threshold and still have incorrect chemistry. Extended Data Fig. 4e separates geometrical success from passing the PoseBusters validity checks. For v1, Fig. 1c reports $`P = 2.27 \times 10^{-13}`$ for the AF3–Vina comparison (two-sided Fisher's exact test).
+PoseBusters v2 removed targets affected by crystal contacts. The AF3 figures in the table use the model without a specified pocket. For the pocket-informed variant, fine-tuned from a 30 September 2019 cut-off AF3 model (Methods), the corresponding AF3 percentages were 90.2% (87.0–92.8) on v1 and 93.2% (89.8–95.7) on v2. A pose can meet the distance threshold and still have incorrect chemistry. Extended Data Fig. 4e separates geometrical success from passing the PoseBusters validity checks. For v1, Fig. 1c reports $`P = 2.27 \times 10^{-13}`$ for the AF3–Vina comparison (two-sided Fisher's exact test).
 
 **Reading across tasks.** The protein–nucleic acid comparison was restricted to systems below 1,000 residues and with one nucleic acid type, to match RoseTTAFold2NA's scope. The authors report ten available CASP15 RNA targets. The table's common comparison uses eight, and the authors withheld significance tests for this small RNA set. Most Fig. 1c results use the top confidence-ranked sample from five model seeds with five diffusion samples per AF3 seed. The protein–antibody comparison used 1,000 model seeds for each model. Its percentage describes the ranked result at that sampling budget. (Fig. 1c caption, pp. 496–497 and SI §6.5.)
 
-**A source discrepancy.** On p. 497 the prose gives all-quality glycan success as 46.1% for single-residue glycans (167 clusters) and 42.1% for multi-residue glycans (131 clusters). Extended Data Table 1 prints 46.0% and 42.4% for those same denominators. The high-quality single-residue result is a separate row with 28 clusters. Both all-quality readings are retained here. The separate archive of benchmark outputs is outside this draft's evidence scope.
+**A source discrepancy.** On p. 497 the prose gives all-quality glycan success as 46.1% for single-residue glycans (167 clusters) and 42.1% for multi-residue glycans (131 clusters). Extended Data Table 1 prints 46.0% and 42.4% for those same denominators. The high-quality single-residue result is a separate row with 28 clusters. Both all-quality readings are retained here. For the PoseBusters model's training cut-off, p. 497 and the Methods PoseBusters paragraph give 30 September 2019, whereas the Methods training-regime paragraph and SI §5.2 give 30 September 2021.
 
 ## Figures
 
-[figure-extract-deferred] The figure descriptions use the admitted captions and panel labels. The result cells above were read from the rendered Extended Data table. Source for all figures and the table is Abramson et al. (2024), *Accurate structure prediction of biomolecular interactions with AlphaFold 3*, article and SI.
+[figure-extract-deferred] Source for all figures and the table is Abramson et al. (2024), *Accurate structure prediction of biomolecular interactions with AlphaFold 3*, article and SI.
 
 - **Figs. 1–2.** Figure 1 places predictions, benchmark comparisons and the flow of information through AF3 side by side. Figure 2 separates Pairformer, coordinate denoising, confidence training and the learning curves. Local and interface accuracy reach the figure's marked fraction of their initial-training maximum at different times.
 - **Fig. 3.** Six selected structures illustrate the range of the model. In the human ribosomal example, SI §8.1 says the individual chains have high sequence identity to training examples, while their combination is novel. This is a different test from predicting unfamiliar individual chains.
@@ -79,15 +84,19 @@ PoseBusters v2 removed targets affected by crystal contacts. The AF3 figures in 
 
 ## Key innovation
 
-A joint structure can be learned at two levels of detail. The trunk reasons about relationships among tokens, while the diffusion module places individual atoms. This makes it possible to represent a nucleotide as one unit while reasoning about its neighbours and still predict the coordinates of its atoms alongside those of a ligand. The same flexibility allows errors in bond geometry and handedness, which have to be checked against separate criteria.
+A joint structure can be learned at two levels of detail. The trunk reasons about relationships among tokens, while the diffusion module places individual atoms. This makes it possible to represent a nucleotide as one unit while reasoning about its neighbours and still predict the coordinates of its atoms alongside those of a ligand.
 
 ## Lineage
 
-**Builds on** [AlphaFold 2](src-alphafold2-2021.md). The authors explicitly describe AF3 as an evolution of AF2's architecture and training procedure (p. 493 and SI §3). Pairformer changes what the trunk carries between blocks, and diffusion replaces the earlier structure module. SI §3.7.1 separately credits Karras et al. (2022) for the diffusion training methodology used with changes to the loss. AlphaFold-Multimer v.2.3 supplies distillation structures and serves as a comparator. The paper establishes no downstream successor.
+**Builds on: AlphaFold 2 (Jumper et al., 2021; `jumper2021alphafold`), by the owner's ruling.** Of AF3's higher performance, in all but one category, than strong methods that specialize in just the given task, the article states: "This is achieved by a substantial evolution of the AF2 architecture and training procedure (Fig. 1d)" (p. 493), and the SI states: "The model architecture is broadly based on AlphaFold 2; however, we made a number of changes to enable the model to predict a wider range of molecules than proteins and also to further increase the accuracy in protein structure predictions." (SI §3). The same descriptions name parts of AF3 as carried over from AF2: "The pair processing and the number of blocks (48) is largely unchanged from AF2." (p. 494) and "each amino acid residue corresponds to one token as in AlphaFold 2" (SI §3). They also name what AF3 replaces: the pairformer "replaces the evoformer of AF2", and the new diffusion module "replaces the structure module of AF2" (p. 494). The owner ruled on 2026-12-20 that these sentences give a `lineage` key for Jumper et al. (2021), the [AlphaFold 2](src-alphafold2-2021.md) paper. The ground put to the owner was that the paper says it improves on, extends or evolves its own named predecessor. The ruling decides these sentences only (`_meta/decisions/0024` § Applied case, 2026-12-20).
+
+**Karras et al. (2022), with no key recorded.** SI §3.7.1 states: "Our diffusion training methodology largely follows [29]. With some notable differences, mostly to the loss." Reference [29] is Karras, Aittala, Aila and Laine (2022), "Elucidating the Design Space of Diffusion-Based Generative Models". The owner ruled on 2026-12-20 that this sentence gives that work no `lineage` key. The ground put to the owner, for all the works ruled this way together, was that each is cited as a part, a comparator, data, a class of methods or an evaluation design. On this page's reading, the work supplies a part, the diffusion training methodology. The ruling decides only the sentences recorded for it (`_meta/decisions/0024` § Applied case, 2026-12-20).
+
+AlphaFold-Multimer v.2.3 supplies distillation structures and serves as a comparator. The paper establishes no downstream successor.
 
 ## Connections
 
-- [AlphaFold 2](src-alphafold2-2021.md) explains the pair representation and why backbone frames were a natural output for a protein-only model.
+- [src-alphafold2-2021](src-alphafold2-2021.md) (builds-on): AlphaFold 2, whose architecture and training procedure the paper says AF3 substantially evolves (p. 493; see `## Lineage`). The linked page explains the pair representation and why backbone frames were a natural output for a protein-only model.
 - [Denoising diffusion probabilistic models](src-ddpm-2020.md) gives a companion example of learning by reversing corruption. Here the object being denoised is a set of atomic positions conditioned on specified molecules.
 - [Attention](../concepts/attention.md) explains how information at other tokens contributes to a token update. Pairformer uses pair features to bias that update.
 
@@ -118,4 +127,3 @@ A joint structure can be learned at two levels of detail. The trunk reasons abou
 
 - How well does an interface confidence score transfer to a collection of candidate pairs that includes genuine non-binders? The evaluation here starts with observed complexes.
 - Which measurements could test whether a set of predicted structures covers the relevant conformations in solution, particularly when the bound and unbound structures differ?
-

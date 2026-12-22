@@ -3,8 +3,8 @@ title: "Exploring large language models for knowledge graph completion"
 type: source
 tags: [NLP, LLM, knowledge-graphs, instruction-tuning]
 created: 2026-11-25
-last_updated: 2026-11-25
-status: draft
+last_updated: 2026-12-11
+status: cross-verified
 sources: [yao2025kgcompletion]
 citation_key: yao2025kgcompletion
 arxiv_id: "2308.13916"
@@ -16,8 +16,13 @@ paradigm: supervised
 task: knowledge-graph-completion
 key_innovation: "KG-LLM turns graph-completion tasks into factual question-and-answer pairs for instruction-tuning language models."
 lineage: []
+audit_scope: facts-and-teaching
+audited_on: 2026-12-10
+audited_by: paper-audit-v0.23.0; claude-code (claude-opus-5-5)
+cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under the _meta/agent-runtime.md writer-family route (mixed authorship: Codex ingest 0935db7c + Claude FIX-1 and FIX-2): codex(gpt-6.2-sol) + claude(claude-opus-5-5)
+cross_model_verified_on: 2026-12-10
 ---
-> **Status: `draft` (has not passed the checks).** AI models wrote this page, and it has not passed the wiki's AI checks. It may contain errors: check anything you rely on against the original source. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # Exploring large language models for knowledge graph completion (2025)
@@ -33,13 +38,13 @@ KG-LLM converts knowledge graph triples into questions and expected text respons
 - **Intuition** — A knowledge graph stores facts as links between named things. Turn a missing or questionable link into a short question the model can answer in words. Teaching the model with worked examples helps it give answers in the expected form (Section III, Fig. 1).
 - **Prerequisites** — [Prompting](../concepts/prompting.md) turns the graph task into a question. [Instruction tuning](../concepts/instruction-tuning.md) adapts a pretrained model with example questions and responses.
 - **Analogy** — In an epidemiology data dictionary, a concept might have a recorded link to a clinical coding category. Asking a model to suggest a missing category is analogous to predicting a missing entity. Checking whether a proposed concept–category link belongs in the dictionary is analogous to triple classification. The suggested link still calls for checking against the authoritative dictionary.
-- **Why it mattered** — The study tested whether the same question-and-answer setup could handle several graph-completion tasks and showed how much the answer depends on the dataset, the target being predicted and the evaluation rule (Sections III–IV).
+- **Why it mattered** — The authors present the work, to the best of their knowledge, as the first study to systematically investigate large language models for knowledge graph completion tasks. They report state-of-the-art results in triple classification and relation prediction, and find that fine-tuning relatively smaller models (e.g., LLaMA-7B, ChatGLM-6B) can outperform recent ChatGPT and GPT-4; their ChatGPT and GPT-4 comparisons use the 100-example subsets (Section I, p. 1; Section IV.A, p. 2).
 
 ## Background
 
 A knowledge graph is a multi-relational graph whose entities are nodes and whose relations are edges. The paper writes an edge as a triple $`(h, r, t)`$, with head entity $`h`$, relation $`r`$ and tail entity $`t`$. Knowledge graph completion asks about the plausibility of triples missing from the graph (Section I, p. 1).
 
-The paper describes conventional embedding models as relying largely on the graph's observed structure. It places KG-LLM alongside approaches that use textual entity descriptions, including KG-BERT [13], and earlier sequence-to-sequence formulations KGT5 [30] and KG-S2S [31] (Sections I–II, pp. 1–2).
+The paper describes most knowledge graph embedding models as relying solely on structural information from observed triples (Section I), and the structure-based methods it reviews as using only the structural information found in triples (Section II.A). It places KG-LLM alongside approaches that use textual entity descriptions, including KG-BERT [13], and earlier sequence-to-sequence formulations KGT5 [30] and KG-S2S [31] (Sections I–II, pp. 1–2).
 
 ## Method
 
@@ -96,9 +101,9 @@ The paper applies one instruction-tuning approach to three kinds of graph-comple
 
 ## Lineage
 
-**Builds on.** The authors say “Our study is inspired by these works” about the three studies in references [32]–[34] (Section II.B, p. 2), namely LambdaKG, *Large language models for knowledge graph construction and reasoning*, and KICGPT. This is a collective attribution. Section II.A discusses KGT5 and KG-S2S as earlier sequence-to-sequence formulations. Section III.B uses LLaMA and ChatGLM as backbones. Section IV.A reports using the same entity and relation descriptions as KG-BERT [13].
+**Builds on.** The authors say “Our study is inspired by these works” about the three studies in references [32]–[34] (Section II.B, p. 2), namely LambdaKG, *Llms for knowledge graph construction and reasoning: Recent capabilities and future opportunities*, and KICGPT. This is a collective attribution. Section II.A discusses KGT5 and KG-S2S as earlier sequence-to-sequence formulations. Section III.B uses LLaMA and ChatGLM as backbones. Section IV.A reports using the same entity and relation descriptions as KG-BERT [13].
 
-**Led to.** Section II.B identifies the follow-on work by Liu et al. [35], which incorporated structural information from embeddings during instruction tuning and focused on link prediction.
+**Led to.** Section II.B identifies the follow-on work by Liu et al. [35], which incorporated structural information from knowledge graph embeddings during instruction fine-tuning. The authors add that [35] “only focused on the link prediction task, while we also explored the tasks of triple classification and relation classification.”
 
 ## Connections
 
@@ -127,4 +132,3 @@ The paper applies one instruction-tuning approach to three kinds of graph-comple
 
 - The authors propose first selecting the top $`n`$ candidate entities with a structural method such as TransE and then ranking them with an LLM (Section V, p. 4). How much does this improve over the neighbor-conditioned model on the same splits?
 - Wiki question prompted by Section IV.B. How often would an answer containing the label words change classification under a scorer that checked the full meaning of the response?
-

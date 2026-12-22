@@ -3,8 +3,8 @@ title: "TabPFN: A transformer that solves small tabular classification problems 
 type: source
 tags: [PFN, SCM, transformer, tabular-data, supervised-classification, bayesian-prediction, in-context-learning]
 created: 2026-11-25
-last_updated: 2026-11-25
-status: draft
+last_updated: 2026-12-13
+status: cross-verified
 sources: [hollmann2023tabpfn]
 citation_key: hollmann2023tabpfn
 url: "https://iclr.cc/virtual/2023/poster/12113"
@@ -15,9 +15,14 @@ paradigm: supervised
 task: tabular-classification
 venue: ICLR 2023
 key_innovation: "TabPFN prior-fits a Transformer on a mixture of synthetic tabular tasks so it can approximate class posterior predictive probabilities for a new dataset from its labeled rows in context."
-lineage: [muller2022pfn]
+lineage: []
+audit_scope: facts-and-teaching
+audited_on: 2026-12-12
+audited_by: paper-audit-v0.25.0; claude-opus-5-5 (Claude Code orchestrator)
+cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under the _meta/agent-runtime.md writer-family route (mixed authorship: Codex ingest cf0ba1fa + Claude FIX-1..3): codex(gpt-6.2-sol) + claude(claude-opus-5-5)
+cross_model_verified_on: 2026-12-12
 ---
-> **Status: `draft` (has not passed the checks).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it has not passed the wiki's AI checks. It may contain errors: check anything you rely on against the original source. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # TabPFN: A Transformer That Solves Small Tabular Classification Problems in a Second (2023)
@@ -35,7 +40,7 @@ Hollmann, Müller, Eggensperger and Hutter train TabPFN offline on synthetic cla
 
 ## Background
 
-The paper contrasts dataset-specific fitting and hyperparameter search in boosted trees and AutoML with learning an inference procedure in advance. It extends the Prior-Data Fitted Network (PFN) work of Müller et al. (2022), including their small balanced binary tabular demonstration. TabPFN expands the class of tasks by changing the prior, the feature encoder and attention mask, and by supporting imbalanced multiclass labels (§§1–3 and Appendix C.2.6).
+The paper contrasts dataset-specific fitting and hyperparameter search in boosted trees and AutoML with learning an inference procedure in advance. It extends the Prior-Data Fitted Network (PFN) work of Müller et al. (2022), whose tabular demonstration was binary classification on tiny, balanced datasets with 30 training examples. TabPFN scales this up to small datasets with up to 1 000 data points and up to 10 classes, including imbalance. The new prior and zero-padding for datasets with different numbers of features widen the class of tasks, while slight changes to the attention masks shorten inference (§§1–3 and Appendix C.2.6).
 
 **Source and scope.** The analytical source is the owner-supplied ICLR 2023 conference PDF, raw/papers/src-tabpfn-2023.pdf, including Appendices A–F. Its title and byline match the [ICLR paper record](https://iclr.cc/virtual/2023/poster/12113). The vault places this general tabular method in its health and biomedicine group because small structured datasets are relevant there. The experiments reported here evaluate predictive performance on public tabular benchmarks. Appendix B.5 links to the authors’ separate [per-dataset plots](https://github.com/automl/TabPFNResults/blob/main/individual_plots.pdf). The results below use the admitted conference PDF.
 
@@ -96,7 +101,7 @@ At use time, $`q_\theta`$ approximates the predictive distribution for the simul
 
 Both SCM-containing variants have higher mean AUC and lower mean cross-entropy than BNN alone. The mixture has the higher mean AUC and pure SCM has the lower mean cross-entropy. The final model uses the mixture.
 
-**Additional evaluation and limits (Appendices A, B.3, B.5 and F).** The paper reports a meta-validation set of 150 datasets used to guide prior development and 149 evaluated after removing flags. Fig. 13 labels the groups as 65 numerical datasets without missing values and 84 other datasets. The abstract and introduction report 67 additional datasets without giving the same partition. These counts are retained with their own locators. The length extrapolation study used 18 larger OpenML-AutoML datasets, with up to 5 000 training rows and 5 000 test rows per split (§5.2 and Appendix F.4). The study shows a gain beyond the 1024 synthetic dataset size within that evaluated range. The fitted model is capped at 100 features and 10 classes, and attention among training rows remains quadratic in their count. Appendix B.3 reports sensitivity to adding uninformative columns and mild sensitivity to random feature-space rotations in its qualitative comparisons.
+**Additional evaluation and limits (Appendices A, B.3, B.5 and F).** The paper reports a meta-validation set of 150 datasets used to guide prior development and 149 evaluated after removing flags. Fig. 13 labels the groups as 65 numerical datasets without missing values and 84 other datasets. The abstract reports “an additional 67 small numerical datasets from OpenML” and the introduction “an additional 67 datasets from OpenML”, so the abstract's numerical count (67) differs from the 65 numerical datasets that Fig. 13 labels. These counts are retained with their own locators. The length extrapolation study used 18 larger OpenML-AutoML datasets, with up to 5 000 training rows and 5 000 test rows per split (§5.2 and Appendix F.4). The study shows a gain beyond the 1024 synthetic dataset size within that evaluated range. The fitted model is capped at 100 features and 10 classes, and attention among training rows remains quadratic in their count. Appendix B.3 reports sensitivity to adding uninformative columns and mild sensitivity to random feature-space rotations in its qualitative comparisons.
 
 ## Figures
 
@@ -134,7 +139,7 @@ TabPFN adapts PFN prior-fitting to small tables. It specifies inductive bias thr
 
 ## Lineage
 
-- **Builds on** src-pfn-2022 (builds-on) — Müller et al., *Transformers Can Do Bayesian Inference* (ICLR 2022). In §§1 and 3 the authors explicitly build on PFNs and modify the original architecture and task prior. Algorithm 1 attributes the prior-fitting procedure to this work. This is a bibliographic forward reference. [ICLR 2022 listing](https://iclr.cc/Downloads/2022)
+- **The original PFN of Müller et al. (2022): a constituent, no key, by the owner's ruling.** §1 says: “Our method builds on Prior-Data Fitted Networks (PFNs; Müller et al., 2022; see Section 2)” (p. 1). The paper also writes: “We modify the original PFN architecture (Müller et al., 2022) in two ways” (§3, p. 3); “We also consider a BNN prior as introduced by Müller et al. (2022)” (§4.4, p. 6); “Algorithm 1 describes the training method proposed by Müller et al. (2022) for PFNs” (Appendix D, p. 28); and “The original PFN architecture (Müller et al., 2022) uses a single multi-head self-attention module”, which the authors replaced (Appendix E.2, p. 28). The cited work is Müller, Hollmann, Arango, Grabocka and Hutter, *Transformers Can Do Bayesian Inference* (ICLR 2022; src-pfn-2022, a page the vault has not written yet). The owner ruled on 2026-12-12 that the original PFN architecture and training method of Müller et al. (2022) are a constituent of TabPFN, on the ground, given by the recommendation the owner adopted, that TabPFN modifies that architecture. So the §1 sentence, read with the §3 sentence and Algorithm 1, emits no key for that work, and `lineage:` carries none. The ruling decides these sentences only (`_meta/decisions/0024` § Applied case, 2026-12-13). [OpenReview record, as the paper's reference gives it](https://openreview.net/forum?id=KSugKcbNf9)
 - **Led to** — the follow-up by Hollmann et al. (Nature, 2025) cites the conference paper as reference 23 and reports a later model for classification and regression. [Follow-up article](https://doi.org/10.1038/s41586-024-08328-6)
 
 ## Connections
@@ -170,4 +175,3 @@ TabPFN adapts PFN prior-fitting to small tables. It specifies inductive bias thr
 - Which changes to the prior would improve results under informative missingness, high-cardinality categorical variables or mostly irrelevant columns?
 - How do runtime, discrimination and calibration change on a temporally or geographically external clinical validation cohort?
 - How far can models with different attention mechanisms extend inference beyond the small-dataset regime studied here?
-

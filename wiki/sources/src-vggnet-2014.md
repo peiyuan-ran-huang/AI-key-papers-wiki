@@ -3,7 +3,7 @@ title: "Very deep convolutional networks for large-scale image recognition (VGGN
 type: source
 tags: [CNN, CV, image-classification, depth, small-filters, transfer-learning]
 created: 2026-06-06
-last_updated: 2026-10-15
+last_updated: 2026-12-22
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-06-16
@@ -22,7 +22,7 @@ venue: "ICLR 2015 (International Conference on Learning Representations); arXiv:
 key_innovation: "A controlled evaluation of network depth that holds the rest of the design fixed apart from two deliberate comparisons (A-LRN adds LRN at unchanged depth; C and D are both 16 layers but substitute three 1×1 for 3×3), using very small 3×3 convolution filters throughout, showing that pushing depth to 16–19 weight layers yields significant improvement over prior-art configurations — the basis of the 'VGG' team's ILSVRC-2014 entry that won the localisation track (25.3% error) and took 2nd place in classification (7.3% top-5 test error)."
 lineage: [lecun1989zipcode]
 ---
-> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. It passed its last audit on 2026-06-16, under the wiki's earlier rule, which let a page pass with up to two major problems outstanding; minor problems and claims the checkers could not confirm may also remain. This page has an open re-check: it was edited, or had a problem recorded, after it passed, and until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. It passed its last audit on 2026-06-16, under the wiki's earlier rule, which let a page pass with up to two major problems outstanding; minor problems and claims the checkers could not confirm may also remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # Very Deep Convolutional Networks for Large-Scale Image Recognition (2015)
@@ -48,7 +48,7 @@ ConvNets had "recently enjoyed a great success in large-scale image and video re
 ## Method
 **Generic architecture (§2.1).** Training input: fixed-size **224×224 RGB** image. "The only preprocessing we do is subtracting the mean RGB value, computed on the training set, from each pixel" (note: a single mean RGB triple — *not* AlexNet's per-pixel mean image; see Common confusions). Convolutions: **3×3** receptive fields throughout ("the smallest size to capture the notion of left/right, up/down, center"), stride 1, padding 1 (spatial resolution preserved); configuration C additionally uses **1×1** filters ("a linear transformation of the input channels (followed by non-linearity)"). Spatial pooling: **five max-pooling layers** (2×2 window, stride 2) following *some* of the conv layers. The conv stack is followed by three fully-connected layers — 4096, 4096, then 1000-way — and a final soft-max; the FC configuration is identical in all networks. All hidden layers use ReLU. **None of the networks (except one) contain Local Response Normalisation**: "such normalisation does not improve the performance on the ILSVRC dataset, but leads to increased memory consumption and computation time" (§2.1) — *this is the source verification of the LRN-abandonment context note on the [AlexNet](src-alexnet-2012.md) page.*
 
-**The configuration ladder (§2.2, Table 1).** Six configurations, differing **principally** in depth — with two documented exceptions: **A-LRN** differs from A by adding an LRN layer rather than by depth, and **C and D are both 16 weight layers**, differing in whether the three extra layers are 1×1 or 3×3 (Table 1). Conv widths start at 64 and double after each max-pool, capped at 512; conv widths start at 64 and double after each max-pool, capped at 512:
+**The configuration ladder (§2.2, Table 1).** Six configurations, differing **principally** in depth — with two documented exceptions: **A-LRN** differs from A by adding an LRN layer rather than by depth, and **C and D are both 16 weight layers**, differing in whether the three extra layers are 1×1 or 3×3 (Table 1). Conv widths start at 64 and double after each max-pool, capped at 512:
 
 | Config | Weight layers | Distinguishing content |
 |---|---|---|

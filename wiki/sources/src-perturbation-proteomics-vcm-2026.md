@@ -3,8 +3,8 @@ title: "An operational perturbation proteomics-based virtual cell model"
 type: source
 tags: [virtual-cell, proteomics, neural-ODE, drug-response, transfer-learning, cancer]
 created: 2026-11-08
-last_updated: 2026-12-09
-status: draft
+last_updated: 2026-12-21
+status: cross-verified
 sources: [sun2026perturbationvcm]
 citation_key: sun2026perturbationvcm
 doi: "10.1038/s41586-026-11001-9"
@@ -15,8 +15,13 @@ architecture_family: hybrid
 paradigm: supervised
 key_innovation: "Jointly learn perturbation-conditioned proteomic trajectories and drug-response predictions from time-resolved protein measurements, then transfer the learned model to additional compounds and patient-derived settings."
 lineage: []
+audit_scope: facts-and-teaching
+audited_on: 2026-12-21
+audited_by: paper-audit-v0.27.0; claude-opus-5
+cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under ADR 0028 and ADR 0032 (mixed authorship: Codex ingest c482fa91 + Claude FIX-1 to FIX-4): codex(gpt-6.2-sol) + claude(claude-opus-5), four chunks per arm, Opus 5 route ADR 0039, report _meta/audit-reports/2026-12-21-0620-src-perturbation-proteomics-vcm-2026.md
+cross_model_verified_on: 2026-12-21
 ---
-> **Status: `draft` (has not passed the checks).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it has not passed the wiki's AI checks. It may contain errors: check anything you rely on against the original source. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # An operational perturbation proteomics-based virtual cell model (2026)

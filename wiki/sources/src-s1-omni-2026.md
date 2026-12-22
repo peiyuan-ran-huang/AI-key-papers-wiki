@@ -3,7 +3,7 @@ title: "S1-Omni: A unified multimodal reasoning model for scientific understandi
 type: source
 tags: [multimodal, VLM, AI4S, scientific-reasoning, molecules, materials, proteins, spectra, scientific-images, ADMET, medical-imaging, diffusion]
 created: 2026-09-25
-last_updated: 2026-11-02
+last_updated: 2026-12-16
 status: cross-verified
 sources: [zhao2026s1omni]
 audit_scope: facts-and-teaching
@@ -22,7 +22,7 @@ lineage: []
 task: multi-task-scientific-prediction-and-generation
 venue: "arXiv preprint arXiv:2607.15686v1 (cs.AI), submitted 17 Jul 2026; the in-hand PDF is v1, and v1 is the only version listed (arXiv abs page and export API, fetched 2026-09-25). The arXiv record carries no journal_ref and no journal DOI (only the arXiv-assigned DataCite DOI 10.48550/arXiv.2607.15686, not written as `doi`); Crossref returned no matching title and OpenAlex returns only the arXiv preprint, so no version of record was found. The PDF byline is organisational ('ScienceOne AI', 'Wenge AI'); the Author Contributions section lists 10 core contributors and 12 contributors, 'listed alphabetically by given name within each group'. The arXiv metadata lists the same 22 names in that order, so `citation_key` uses the first-listed name (Jiahao Zhao), which reflects alphabetical order, not a lead-author role."
 ---
-> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it was edited, or had a problem recorded, after it passed, and until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # S1-Omni: A Unified Multimodal Reasoning Model for Scientific Understanding, Prediction, and Generation (2026)
@@ -219,4 +219,3 @@ Tables 1–31 are not images; the ones used are transcribed or summarised in `##
 - **Which training recipe is the released model?** §3.3 describes two stages with the backbone frozen in stage 2, but the property ablation reports that "The 140k Stage-3 setting", in which the backbone is also updated, "gives the best chemical and material regression results". The page did not find a statement of whether the main model uses it.
 - **Uncertainty and replication (the page's own question).** No intervals or repeated runs are reported, several specialist numbers are taken as reported in other papers, and two image benchmarks are scored by LLM judges; how many of the small margins (for example the TM-score gain) would survive a repeated-run analysis is not tested.
 - **Health-data relevance (the page's own question, not the paper's).** The ADMET, binding-site and medical-image results suggest uses in drug-safety screening and imaging pipelines, but all evaluations are on public benchmarks with 2D slices for volumetric data; performance on local clinical data, and calibration of the numeric outputs, are not tested in the paper.
-

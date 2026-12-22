@@ -3,8 +3,8 @@ title: Long Short-Term Memory
 type: source
 tags: [RNN, LSTM, vanishing-gradient, sequence-learning]
 created: 2026-11-26
-last_updated: 2026-11-26
-status: draft
+last_updated: 2026-12-20
+status: cross-verified
 sources: [hochreiter1997lstm]
 citation_key: hochreiter1997lstm
 doi: "10.1162/neco.1997.9.8.1735"
@@ -16,15 +16,20 @@ paradigm: supervised
 task: sequence-prediction
 key_innovation: "A fixed unit-weight recurrence carries error through each memory cell under an architecture-specific gradient truncation, while learned input and output gates control access to the state."
 lineage: []
+audit_scope: facts-and-teaching
+audited_on: 2026-12-20
+audited_by: paper-audit-v0.25.0
+cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under ADR 0028 and ADR 0032 (mixed authorship: Codex ingest 989a725c + Claude FIX-1 to FIX-7): codex(gpt-6.2-sol) + claude(claude-opus-5-5), all three chunks CLEAN, report _meta/audit-reports/2026-12-20-2340-src-lstm-1997.md
+cross_model_verified_on: 2026-12-20
 ---
-> **Status: `draft` (has not passed the checks).** AI models wrote this page, and it has not passed the wiki's AI checks. It may contain errors: check anything you rely on against the original source. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # Long Short-Term Memory (1997)
 
 ## TL;DR
 
-Sepp Hochreiter and Juergen Schmidhuber designed a recurrent network that can learn from a target observed long after a relevant input. A fixed self-connection carries training error through a memory cell under their truncated update rule, while learned gates control what enters the cell and when its state affects other units. On a synthetic distractor task, the network learned with a minimum delay of $`q+1`$ steps at $`q=1000`$ (§5.2.3, pp. 1755–1757).
+Sepp Hochreiter and Juergen Schmidhuber designed a recurrent network that can learn from a target observed long after a relevant input. A fixed self-connection carries the error signal through a memory cell under their truncated update rule, while learned gates control what enters the cell and when its state affects other units. On a synthetic distractor task, the network learned with a minimum delay of $`q+1`$ steps at $`q=1000`$ (§5.2.3, pp. 1755–1757).
 
 ## 🎓 For the newcomer
 
@@ -41,7 +46,7 @@ An ordinary recurrent network stores recent events in its activations. Long-term
 
 **Constant error carousel (CEC).** For the isolated self-connected unit $`j`$, the authors require $`f'_j(net_j(t))w_{jj}=1.0`$. They implement this using an identity activation and a fixed self-connection $`w_{jj}=1.0`$. With no additional input, the activation carries forward unchanged. For the full network, the authors analyze the retained cell-state gradient path under their truncation rule (§3.2, Appendix A.2).
 
-**Memory cell and read/write gates.** The input gate $`in_j`$ scales the transformed candidate input $`g(net_{c_j}(t))`$. The output gate $`out_j`$ scales the exposed state after transformation by $`h`$. In the notation of §4.1 (p. 1744), $`y^{in_j}(t)`$ and $`y^{out_j}(t)`$ are the respective gate activations:
+**Memory cell and read/write gates.** The input gate $`in_j`$ scales the transformed candidate input $`g(net_{c_j}(t))`$. The output gate $`out_j`$ scales the exposed state after transformation by $`h`$. In the notation of §4.1 (pp. 1743–1744), $`y^{in_j}(t)`$ and $`y^{out_j}(t)`$ are the respective gate activations:
 
 ```math
 s_{c_j}(0)=0,\qquad s_{c_j}(t)=s_{c_j}(t-1)+y^{in_j}(t)g(net_{c_j}(t)),\quad t>0.
@@ -55,7 +60,7 @@ A block can share its input and output gates across several cells (§4.4, Append
 
 **Truncated learning rule.** The authors use a variant of real-time recurrent learning (RTRL). They truncate propagation into earlier unit activations through the net inputs of the cells and their gates, while errors at those inputs still contribute to updates of the incoming weights. The internal state-to-state derivative retained by this calculation is $`1`$ (Appendix A.2, equations A.28 and A.33). The output gate and $`h'`$ can scale the error on entry to the CEC, and differentiated write terms can scale it on exit. The intervening factors equal $`1`$ (equation A.39). Error contributions arriving at different times can add inside the same cell (§§4.2, 4.5).
 
-**Implementation and limits.** Appendix A.1 carries forward the most recent partial derivatives of cell states with respect to weights into the cell and its input gate (equations A.23 and A.25). Update complexity is $`O(W)`$ per time step for $`W`$ weights, and storage is $`O(W)`$ independent of sequence length (equation A.27 and following text, p. 1774). Repeated writes can still drive the state to a region where $`h'`$ is small. The authors use negative initial input-gate biases to mitigate early drift and negative initial output-gate biases in selected experiments to discourage premature use of cells (§§4.7–4.8).
+**Implementation and limits.** Appendix A.1 carries forward the most recent partial derivatives of cell states with respect to weights into the cell and its input gate (equations A.23 and A.25). Update complexity is $`O(W)`$ per time step for $`W`$ weights, and storage is $`O(W)`$ independent of sequence length (equation A.27 and following text, p. 1774). If a cell's inputs are mostly positive or mostly negative, its internal state tends to drift toward a region where $`h'`$ is small (§4.8). The authors use negative initial input-gate biases to mitigate early drift and negative initial output-gate biases in selected experiments against what §4.7 calls the “abuse problem”, in which cells are misused early in learning, for example as bias cells (§§4.7–4.8).
 
 ## Results
 
@@ -72,7 +77,7 @@ All six experiments use artificial sequences and online learning. Experiment 1 p
 | Two-net sequence chunker (CH) | 33 | 32,400 |
 | LSTM | 100 | 5,040 |
 
-A separate hierarchical chunker could solve task 2a quickly, according to the authors. In task 2b, the intervening symbols are randomized to remove the local regularities. LSTM succeeded in all 18 trials at $`p=100`$, after a mean of 5680 presentations. In task 2c the relevant symbol occurs second, and a trigger cues the final-symbol prediction after random distractors. Success required final prediction errors below 0.2 on both output units across 10,000 successive random sequences. The rows below are selected from Table 3, with means of 20 trials per setting.
+A separate hierarchical chunker could also always solve task 2a quickly, according to the authors. In task 2b, the intervening symbols are randomized to remove the local regularities. LSTM succeeded in all 18 trials at $`p=100`$, after a mean of 5680 presentations. In task 2c the relevant symbol occurs second, and a trigger cues the final-symbol prediction after random distractors. Success required final prediction errors below 0.2 on both output units across 10,000 successive random sequences. The rows below are selected from Table 3, with means of 20 trials per setting.
 
 | $`q`$ (time lag −1) | $`p`$ (available distractor symbols) | Weights | Success after (training sequences) |
 |---:|---:|---:|---:|
@@ -82,7 +87,7 @@ A separate hierarchical chunker could solve task 2a quickly, according to the au
 
 The last two rows hold $`q`$ fixed. The setting with fewer available symbols presents each distinct distractor more often and trains more slowly in sequence presentations. Table 3's lag convention is explicit in §5.2.3. Table 10 prints $`q`$ in its summary lag column for task 2c.
 
-**Experiment 3, signal and noise on the same channel (§5.3, Tables 4–6).** Task 3a uses early class-defining values and later Gaussian noise. The authors report that random weight guessing solved this simple task faster than LSTM. Task 3b also perturbs the early signal. Task 3c adds noise to real-valued targets, so minimizing squared error calls for predicting the conditional mean. Table 6 (p. 1760) gives the following averages over 10 trials on a post-training test set of 2560 sequences at minimum sequence length $`T=100`$. Here $`N`$ is the number of information-bearing elements at the start.
+**Experiment 3, signal and noise on the same channel (§5.3, Tables 4–6).** Task 3a uses early class-defining values and later Gaussian noise. The authors report that random weight guessing solved this simple task faster than LSTM. Task 3b also perturbs the early signal. Task 3c adds noise to real-valued targets, so minimizing squared error calls for predicting the conditional mean. Table 6 (p. 1760) gives the following averages over 10 trials at minimum sequence length $`T=100`$: the number of training sequences until the stopping criterion was met, and the fraction misclassified on an additional post-training test set of 2560 sequences. Here $`N`$ is the number of information-bearing elements at the start.
 
 | $`N`$ | Sequences to stopping criterion | Fraction misclassified | Average difference to mean |
 |---:|---:|---:|---:|
@@ -101,20 +106,20 @@ The last two rows hold $`q`$ fixed. The setting with fewer available symbols pre
 | 6a, temporal order of two symbols (Table 9) | 1 out of 2560 | 31,390 |
 | 6b, temporal order of three symbols (Table 9) | 2 out of 2560 | 571,100 |
 
-In experiment 5, $`n_{seq}`$ sets the threshold for the number of sequences with absolute error above 0.04 among the 2000 most recent training sequences. Under the stricter threshold the model takes longer to reach the criterion and makes fewer test errors. In experiment 6, the paper describes learned solutions that encode the second symbol differently according to the first stored symbol (§5.6, pp. 1764–1765).
+In experiment 5, $`n_{seq}`$ sets the threshold for the number of sequences with absolute error above 0.04 among the 2000 most recent training sequences. Under the stricter threshold the model takes longer to reach the criterion and makes fewer test errors. In experiment 6a, the paper describes learned solutions that encode the second symbol differently according to the first stored symbol (§5.6, pp. 1764–1765).
 
-**Source discrepancies and experimental scope.** Section 5.1.5 says LSTM always learns the embedded grammar, while Table 1 records two failures and reports two rows at 97%. The draft uses the table values. In Table 10's legend the ranges attached to $`h1`$ and $`g2`$ are reversed relative to Appendix A.1 and the experiment-specific descriptions such as §§5.1.4 and 5.2.3. Table 11 describes task 2a as having “no test set,” while §5.2.1 describes 10,000 post-training draws from the same two available strings. Those draws assess the success criterion on the two templates. The paper's quantitative claims refer to these synthetic setups. Section 6.1 identifies strongly delayed XOR and precise step counting as difficult cases.
+**Source discrepancies and experimental scope.** Section 5.1.5 says LSTM always learns the embedded grammar, while Table 1 records two failures and reports two rows at 97%. This page uses the table values. In Table 10's legend the ranges attached to $`h1`$ and $`g2`$ are reversed relative to Appendix A.1 and the experiment-specific descriptions such as §§5.1.4 and 5.2.3. Table 11 describes task 2a as having “no test set,” while §5.2.1 describes 10,000 post-training draws from the same two available strings. Those draws assess the success criterion on the two templates. The paper's quantitative claims refer to these synthetic setups. Section 6.1 lists four limitations. The truncated algorithm will not easily solve problems like strongly delayed XOR, where storing only one of the inputs does not reduce the expected error. Each memory cell block needs two additional gate units, although this does not increase the number of weights by more than a factor of 9 relative to standard recurrent nets, and the experiments use comparable weight numbers. Because of the constant error flow through the CECs, LSTM generally runs into problems similar to those of a feedforward net seeing the entire input at once: tasks such as the 500-step parity problem can be solved quickly by random weight guessing but not by truncated LSTM with small weight initializations. The authors add that this feedforward-like behaviour is also why LSTM so clearly outperforms previous approaches on many nontrivial tasks with significant search spaces. Like all gradient-based approaches, LSTM suffers from a practical inability to count discrete time steps precisely: if it matters whether a signal occurred 99 or 100 steps ago, an additional counting mechanism seems necessary, whereas distinctions such as 3 versus 11 steps pose no problem (pp. 1766–1767).
 
 ## Figures
 
-[figure-extract-deferred] Figures 1–4 are described from the journal captions and identified in-figure labels checked against annotation-safe page renders.
+[figure-extract-deferred] Figures 1–4 are described from the journal captions and the in-figure labels.
 
 - **Figure 1 (p. 1744).** The caption identifies the memory cell and the gate units and describes the one-step recurrent feedback of weight 1.0. Inside the drawing, the labels $`g`$ and $`h`$ identify the input and output transformations. The recurrent loop carries a separate 1.0 label.
-- **Figure 2 (p. 1745).** The caption identifies the architecture for experiment 6a with eight input units, four output units and two blocks of size 2. The in-figure labels mark the input and output gates beside each block. The caption distinguishes the modifiable forward connections shown in the drawing from the smaller set of paths retained for backpropagation.
+- **Figure 2 (p. 1745).** The caption identifies the architecture for experiment 6a with eight input units, four output units and two blocks of size 2. The in-figure labels mark the input and output gates beside each block. The caption says the example assumes dense connectivity and, for simplicity, shows the outgoing weights of only one type of unit per layer. All the connections shown are modifiable, but under the truncated update rule error flows back only through connections to output units and through the fixed self-connections within cell blocks, which are not drawn.
 - **Figure 3 (p. 1751).** The caption identifies the Reber grammar transition diagram. The edge labels are symbols emitted along a path. The drawing marks entry with B and exit with E.
 - **Figure 4 (p. 1751).** The caption identifies the embedded Reber grammar and says each box is a copy of the original grammar. The visible T and P labels flank the upper and lower boxes, respectively. The branch-specific symbol must match on both sides of the embedded grammar.
 
-Source — Hochreiter and Schmidhuber (1997), *Long Short-Term Memory*, Figs. 1–4.
+Source: Hochreiter and Schmidhuber (1997), *Long Short-Term Memory*, Figs. 1–4 (this attribution covers every figure above).
 
 ## Key innovation
 
@@ -122,21 +127,23 @@ Combining an additive state recurrence with a fixed self-connection and learned 
 
 ## Lineage
 
-**Builds on.** Hochreiter's 1991 thesis supplies the analysis of the training problem reviewed in §3.1. The authors develop their own CEC in §3.2 and equip it with gates in §4. Section 4.5 says, “We use a variant of RTRL (e.g., Robinson & Fallside, 1987)”. The citation identifies an example of the family of learning rules, leaving the specific origin of the LSTM update unspecified. Section 4.5 compares the truncation with truncated BPTT, and §4.6 compares the derivative storage with Mozer's focused recurrent backpropagation. The acknowledgments identify the 1995 technical report as a previous version of this work.
+**Builds on** — **no work, as a derivation claim.** `lineage: []` records that the paper makes no claim deriving its own contribution from an individually named prior work; the cited works have the roles below. Hochreiter's 1991 thesis supplies the analysis of the training problem that §3.1 reviews: it is the problem analysis, not a method the paper extends. Section 3.1.5 adds a “slightly extended vanishing error analysis”; this page classifies that extension as part of the problem analysis, not as a derivation of the LSTM method, and so records no key for Hochreiter (1991). The authors develop their own CEC in §3.2 and equip it with gates in §4; §3.2.1 notes the CEC's similarity to Mozer's fixed time constant system (1992), a similarity rather than a derivation. Section 1 names the algorithm as “real-time recurrent learning (RTRL; Robinson & Fallside, 1987)”, and §4.5 says, “We use a variant of RTRL (e.g., Robinson & Fallside, 1987) that takes into account the altered, multiplicative dynamics caused by input and output gates.” Section 4.5 thus describes the paper's learning algorithm as a variant of RTRL. This page classifies RTRL as a constituent of that algorithm, an existing training algorithm that the paper uses and adapts to its gates, and so records no key for Robinson & Fallside (1987). That classification, like the one for Hochreiter (1991), is this page's own under the vault's lineage criterion, not a statement the paper makes. Section 4.5 compares the truncation with truncated BPTT, and §4.6 compares the derivative storage with Mozer's focused recurrent backpropagation. The acknowledgments identify the 1995 technical report as a previous version of this work.
 
 **Led to.** In later work, Gers, Schmidhuber and Cummins modified LSTM for continual prediction by introducing a learned forget gate that can reset the state. This is follow-up context from the successor paper. [Gers et al. (2000), Neural Computation](https://doi.org/10.1162/089976600300015015)
 
 ## Connections
 
 - [src-transformer-2017](src-transformer-2017.md) (contrasts-with) — LSTM processes a sequence through recurrent state updates. The Transformer relates positions using attention, with a different computation path across the sequence.
-- [structural analogy](src-resnet-2015.md) — both offer an explicit additive route that carries an identity term. The LSTM route runs across sequence time inside a memory cell. The ResNet shortcut runs across network depth.
+- [src-resnet-2015](src-resnet-2015.md) (relates-to) — a structural analogy drawn by this page, not by the 1997 paper: both offer an explicit additive route that carries an identity term. The LSTM route runs across sequence time inside a memory cell. The ResNet shortcut runs across network depth.
 
 ## Common confusions
 
 - **Cell state and cell output.** The input gate scales the new contribution to the internal state. The output gate controls how much of the transformed state is visible, so closing that gate does not erase the state (§4.1).
 - **Original cell and forget-gated LSTM.** The state in the 1997 equation carries forward with coefficient $`1`$. The learned forget gate that multiplies the previous state belongs to a later extension. Input gating controls the new write, as shown in the forward equations above.
+- **The 1997 cell and later gated units.** A recurrent unit with gates is not necessarily an LSTM. [src-bahdanau-attention-2014](src-bahdanau-attention-2014.md) records one that is not: its recurrent unit is a gated hidden unit with update and reset gates, which, as that page reports, its paper calls similar to the LSTM unit and says LSTM units could replace. The 1997 memory cell has an input gate and an output gate (§4.1). This is a vault comparison; the 1997 paper discusses none of this later work.
 - **Constant error flow and constant state.** The gradient component on the CEC follows a unit derivative under truncation. The state itself can change when a write is made. Gate and activation factors at the ends of the path can attenuate credit assignment (§§4.5, 4.8, Appendix A.2).
 - **Delayed target and long test sequence.** The experiment design requires a meaningful minimum delay between an informative input and the teacher signal during training. A long test string alone would not establish this property (§5, pp. 1748–1750).
+- **The paper's short-term and long-term memory, and the vault's other senses.** The paper says recurrent networks can store “representations of recent input events in the form of activations (short-term memory, as opposed to long-term memory embodied by slowly changing weights)” (§1). In those terms the memory cell keeps a short-term, activation-held memory across long time lags, while the weights remain the long-term memory; the paper does not gloss its own name, so this reading of “long short-term memory” is this page's. Other vault pages use the words in other senses. [src-memorybank-2023](src-memorybank-2023.md) and [src-mem0-2025](src-mem0-2025.md) use “long-term memory” for a store kept outside a language model that persists beyond its context window, without changing the model's weights. [src-llm-memory-survey-2026](src-llm-memory-survey-2026.md) uses short-term and long-term as a persistence axis, how long information can influence an answer, on which some recurrent states count as long-term. This is a vault comparison; the 1997 paper discusses none of these works.
 
 ## Glossary terms
 
@@ -145,11 +152,11 @@ Combining an additive state recurrence with a fixed self-connection and learned 
 - **Input gate** — learned multiplicative control over the candidate state update.
 - **Output gate** — learned multiplicative control over the exposed, transformed cell state.
 - **Minimal time lag** — shortest relevant interval before the corresponding teacher signal in a specified task.
-- **State drift** — accumulated writes can move an internal state toward a region with low readout derivative.
+- **State drift** — when a cell's inputs are mostly positive or mostly negative, its internal state can drift toward a region with low readout derivative (§4.8).
 
 ## Quotes
 
-> “no need to store activation values observed during sequence processing” — §4.6, p. 1747.
+> “no need to store activation values observed during sequence processing in a stack with potentially unlimited size” — §4.6, p. 1747.
 
 > “Only within memory cells, are errors propagated back through previous internal states” — §4.5, p. 1746.
 
@@ -157,5 +164,4 @@ Combining an additive state recurrence with a fixed self-connection and learned 
 
 - What happens on real sequences with noisy, irregular observation times? The authors propose time-series prediction, music composition and speech processing as applications to test (§7). For longitudinal health prediction, an analogous question is whether useful events can be retained across irregular visits while performance is validated on an independent cohort.
 - Which architectures or training signals help when the first stored observation does not reduce expected loss until a distant second observation arrives? The strongly delayed XOR example marks this limitation of the truncated rule (§6.1).
-- How should a model represent elapsed time when an application needs precise timing? Section 6.1 distinguishes coarse recency from counting exact steps.
-
+- How should a model represent elapsed time when an application needs precise timing? Section 6.1 distinguishes coarse recency, which poses no special problem, from counting exact steps, which it treats as a practical limitation of gradient-based learning that may need an additional counting mechanism.

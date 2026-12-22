@@ -3,8 +3,8 @@ title: "AlphaGenome Atlas: in silico mutagenesis of the entire human genome impr
 type: source
 tags: [genomics, noncoding-variants, variant-prioritization, splicing, rare-variant-association]
 created: 2026-11-23
-last_updated: 2026-11-23
-status: draft
+last_updated: 2026-12-11
+status: cross-verified
 sources: [cheng2026alphagenomeatlas]
 citation_key: cheng2026alphagenomeatlas
 doi: "10.64898/2026.09.16.26363192"
@@ -16,9 +16,14 @@ architecture_family: other
 paradigm: supervised
 task: genomic-variant-prioritization
 key_innovation: "Precomputed human variant-effect predictions support both a compact, interpretable variant ranking and a cell-type- and assay-specific regulatory motif map."
-lineage: [korsakova2025shiftaugmentation, ha2016hypernetworks]
+lineage: []
+audit_scope: facts-and-teaching
+audited_on: 2026-12-10
+audited_by: paper-audit-v0.23.0; claude-code (claude-opus-5-5)
+cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under the _meta/agent-runtime.md writer-family route (mixed authorship: Codex ingest b61b0665 + Claude FIX-1 to FIX-3): codex(gpt-6.2-sol) + claude(claude-opus-5-5)
+cross_model_verified_on: 2026-12-10
 ---
-> **Status: `draft` (has not passed the checks).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it has not passed the wiki's AI checks. It may contain errors: check anything you rely on against the original source. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # AlphaGenome Atlas: in silico mutagenesis of the entire human genome improves prioritization and interpretation of non-coding variants (2026)
@@ -44,7 +49,7 @@ Non-coding variants can alter when, where or how a gene is expressed. Regional a
 
 **Precomputation.** The authors report scoring all ~9 billion single-nucleotide variants (SNVs) relative to the hg38 reference and >100 million observed insertions and deletions (indels). This coverage excludes reference positions marked `N` and alternate-to-alternate substitutions. For SNVs, inference reuses the reference prediction within a 128 bp window embedded in a 1 Mb context. For indels, shift augmentation aligns the downstream representations for the reference/alternate comparison. Assay-specific reductions summarize predicted changes into scalar scores (pp. 3–4, 18–20 and Table S1).
 
-**AVI training.** AVI takes 18 inputs. Ten summarize AlphaGenome scores by modality, four describe coding effects, two describe evolutionary conservation and two indicate indel type. The gnomAD v4.1 ancestry-group maximum filtering allele frequency supplies proxy classes. The Methods define proxy impactful variants as `FAF95_GRPMAX < 0.001` and proxy neutral variants as `FAF95_GRPMAX ≥ 0.001 and < 0.999`. The training sets balance these classes within SNV trinucleotide-context or indel-length strata. Clinical and experimental comparisons exclude overlaps with AVI training and validation positions for every method. Overlap with comparator training sets remains possible (pp. 20–23 and 27).
+**AVI training.** AVI takes 18 inputs. Ten summarize AlphaGenome scores by modality, four describe coding effects, two describe evolutionary conservation and two indicate indel type. The gnomAD v4.1 ancestry-group maximum filtering allele frequency supplies proxy classes. The Methods define proxy impactful variants as `FAF95_GRPMAX < 0.001` and proxy neutral variants as `FAF95_GRPMAX ≥ 0.001 and < 0.999`. The training sets balance these classes within SNV trinucleotide-context or indel-length strata. Clinical and experimental comparisons exclude overlaps with AVI training and validation positions for every method. Overlap with comparator training sets remains possible (pp. 20–23 and 27–28).
 
 **AVI architecture and interpretation.** A linear model, a variant-conditioned linear hypernetwork and an indel-type offset contribute to the output logit. The hypernetwork generates weights and a bias from the variant's features. The final ensemble averages six logits. PHRED scaling expresses rank relative to the distribution of hg38 SNV scores. PHRED 20 corresponds to the top 1% of that distribution. The authors use expected gradients with an all-zero feature reference for SHAP attribution of the raw logit relative to its reference value. The raw-logit attribution and the PHRED rank describe different quantities (Fig. 1B–D, Fig. S2, Fig. S7C and pp. 24–26).
 
@@ -56,20 +61,20 @@ Non-coding variants can alter when, where or how a gene is expressed. Regional a
 
 | Published evaluation | AVI | Comparator | Locator |
 | --- | ---: | --- | --- |
-| ClinVar intronic SNVs, AUPRC | 0.76 | GPN-Star-V 0.44 | Fig. 2A, p. 5 |
-| ClinVar synonymous SNVs, AUPRC | 0.57 | CADD v1.7 0.35 | Fig. 2A, p. 5 |
-| ClinVar 5′ UTR SNVs, AUPRC | 0.26 | GPN-Star-V 0.27 | Fig. 2A, p. 5 |
-| TraitGym non-coding Mendelian variants, AUPRC | 0.76 | GPN-Star-M 0.77 | Fig. 2B, p. 5 |
+| ClinVar intronic SNVs, AUPRC | 0.76 | GPN-Star-V 0.44 | p. 5; Fig. 2A, p. 6 |
+| ClinVar synonymous SNVs, AUPRC | 0.57 | CADD v1.7 0.35 | p. 5; Fig. 2A, p. 6 |
+| ClinVar 5′ UTR SNVs, AUPRC | 0.26 | GPN-Star-V 0.27 | p. 5; Fig. 2A, p. 6 |
+| TraitGym non-coding Mendelian variants, AUPRC | 0.76 | GPN-Star-M 0.77 | p. 5; Fig. 2B, p. 6 |
 
 - **Rare disease.** In a GREGoR proband with epileptic encephalopathy, the authors ranked `chr9:128225994:G>A` first by AVI among candidate de novo variants. AlphaGenome predicted a cryptic acceptor and a 13 amino acid in-frame extension of the brain-specific DNM1 exon 10a. The authors combined the model finding with previous cases and reporter evidence to recommend a Likely Pathogenic classification for this variant (pp. 7–9, Table S4). The supplied Data S1 record 666 lists `mean_alt_3ss_rate` as `0.762393` and `frame_status` as `in-frame` for the matching `hg38_variant`. These fields describe the reporter assay.
 - **Circulating proteins.** The authors tested 2,028 proteins in up to 54,189 UK Biobank participants. The comparison of the combined Atlas and baseline annotations with the baseline alone yielded a 22% increase in discovery of conditionally independent rare non-coding aggregates. After additional conditioning on rare single-variant pQTLs, 177/241 (73%) of the aggregates that remained significant were discovered using Atlas features. These figures describe different comparisons. The UK Biobank analysis used an earlier internal Atlas release because of platform downtime (pp. 8, 10–11 and 41, and the Supplementary Note).
-- **Complex traits.** For height, body-mass index and glycated haemoglobin, the authors report 43 conditionally independent non-coding aggregates after additional adjustment for phenotype-associated rare variants. They used AlphaGenome-derived scores for this analysis. Among the 25/31 associations with sufficient variant counts for testing in All of Us v8, 4 replicated at nominal significance and none met the Bonferroni threshold (p. 12 and Fig. S10C).
+- **Complex traits.** For height, body-mass index and glycated haemoglobin, the authors report 43 conditionally independent non-coding aggregates after additional adjustment for phenotype-associated rare variants (p. 12 and Fig. S10C). They used only AlphaGenome-derived scores for this analysis, not yet AVI. Among the 25/31 associations with sufficient variant counts for testing in All of Us v8, 4 replicated at nominal significance and none met the Bonferroni threshold (p. 12). As for the circulating protein analysis, the authors state that they will repeat the complex-trait analyses once access to the UK Biobank Research Analysis Platform is restored, and that for complex traits they could not measure the impact of including the AVI score as a feature (Fig. S10 caption, p. 62).
 
 **Supplement coverage.** The manuscript includes the Supplementary Note, Figs. S1–S15 and Tables S1–S6. The contents of the two supplied files align with the roles described for Data S1 and S2 on p. 77. Publisher-byte equivalence is unverified. Data S1 (`media-1.csv`) was read in full. Its stored `active` labels warrant care. For example, logical record 181 stores `active=True` and `coherence=0.328358`, while p. 44 describes a minimum coherence of `0.5` for active calls. The relationship between that record and the published rule remains unresolved. Data S2 (`media-2.xlsx`) passed complete machine validation. Semantic reading covered the descriptions, units, headers and first two data rows of `DataS2.1` (Atlas-only protein aggregate results), `DataS2.2` (protein aggregate results with a rare-single-variant adjustment column), and `DataS2.3` (complex trait results, including replication fields). Rows 6 onward in each sheet were outside that semantic scope. The numerical discovery and replication summaries above come from the manuscript. The standalone PMC supplement PDF and interactive Data S3 were outside the supplied evidence set.
 
 ## Figures
 
-[figure-extract-deferred] Figure descriptions use the published captions. This draft includes no raster captures.
+[figure-extract-deferred] Figure descriptions use the published captions. This page includes no raster captures.
 
 Source: Cheng et al. (2026), *AlphaGenome Atlas: in silico mutagenesis of the entire human genome improves prioritization and interpretation of non-coding variants*, medRxiv v1, Figs. 1–6 and S1–S15.
 
@@ -97,13 +102,15 @@ Source: Cheng et al. (2026), *AlphaGenome Atlas: in silico mutagenesis of the en
 
 ## Key innovation
 
-An allele-specific prediction store links three tasks that otherwise require separate evidence searches. AVI prioritizes a variant, its feature attribution points to a modelled readout, and the Atlas tracks and motif maps supply a candidate molecular explanation in a particular cell type.
+An allele-specific prediction store links three tasks that otherwise require separate evidence searches. AVI prioritizes a variant. When its score is driven by an AlphaGenome feature, the feature attribution points to a modelled readout, and the Atlas tracks and motif maps supply a candidate molecular explanation in a particular cell type (p. 3). The Discussion notes that the conservation features improved AVI's performance but may obscure the molecular interpretation of variants for which conservation is the predominant feature (p. 18).
 
 ## Lineage
 
-- **Builds on** shift augmentation for indel scoring. The Methods identify a departure from reference 11 for coarse-resolution heads and describe how the Atlas handles the longer-indel bin boundary (p. 20 and Fig. S1). [Korsakova et al., bioRxiv](https://www.biorxiv.org/content/10.1101/2025.04.07.647656v1).
-- **Builds on** HyperNetworks for AVI's variant-conditioned weight generation. The architecture description cites reference 81 and specifies that the same primary feature vector participates in generating the weights and in the target linear prediction (p. 24 and Fig. S2). [Ha et al., arXiv](https://arxiv.org/abs/1609.09106).
-- The earlier AlphaGenome model supplies the Atlas predictions and the AVI input features. CADD appears as the style of score motivating the prioritization design and as an external comparator. The Introduction cites refs. 6–7 together for the CADD framework (p. 2). The rare-variant analyses use the published conditional analysis from reference 49 with additional Atlas-derived annotations (pp. 10 and 42). [Avsec et al., Nature](https://doi.org/10.1038/s41586-025-10014-0), [Hawkes et al., Nature Genetics](https://doi.org/10.1038/s41588-025-02095-4).
+- **Uses** shift augmentation for indel scoring, with no `lineage:` key. The paper scores indels "using a shift augmentation strategy (11)" (p. 3) and, for indels smaller than the coarse-resolution bin, states "we match the method of (11)" (p. 20), so the paper names reference 11's method as part of its indel scorer rather than as the origin of its own work. The Methods also identify a departure from reference 11 for coarse-resolution heads and describe how the Atlas handles the longer-indel bin boundary (p. 20 and Fig. S1). [Korsakova et al., bioRxiv](https://www.biorxiv.org/content/10.1101/2025.04.07.647656v1).
+- **Uses** a hypernetwork as one component of AVI, with no `lineage:` key. The Methods state that "The model architecture consisted of three components summed together to produce the output logit: (1) a linear model, (2) a linear hypernetwork (81), and (3) an indel embedding used as an indel-specific offset" (p. 24), so reference 81 is named as part of AVI rather than as the origin of the paper's own work. The architecture description specifies that the same primary feature vector participates in generating the weights and in the target linear prediction (p. 24 and Fig. S2). [Ha et al., arXiv](https://arxiv.org/abs/1609.09106).
+- **Uses** the earlier AlphaGenome model, with no `lineage:` key. The Methods scale in silico mutagenesis "using the AlphaGenome distilled model (9)" and state that "The variant scoring methodology and the default set of variant scorers are the same as those described in Avsec et al. (9)" (p. 18). [Avsec et al., Nature](https://doi.org/10.1038/s41586-025-10014-0).
+- **CADD (refs. 6 and 7), with no `lineage:` key, by owner ruling.** The Introduction states that "supervised frameworks like Combined Annotation-Dependent Depletion (CADD) (6, 7) aggregate disparate annotations into unified impact scores by using allele frequencies as a proxy for negative selection", and that precomputing the Atlas would allow "augmenting non-coding performance of a CADD-style variant prioritization model by leveraging AlphaGenome predictions as input features" (p. 2). The owner ruled on 2026-12-10 that the second sentence emits no `kircher2014cadd` key, on the ground that "CADD-style" names a class of supervised prioritization model and that the paper uses CADD itself only as a comparator (`_meta/decisions/0024` § Applied case, 2026-12-10). Elsewhere the paper uses CADD v1.7 as a comparator (Fig. 2A and pp. 26 and 40).
+- **Uses** the methods of reference 49 for the rare-variant analyses, with no `lineage:` key. The protein analysis applies "the rare-variant aggregate (per-variant minor-allele-frequency (MAF) < 0.1%) association pipeline described in (49)" (pp. 8 and 10), and the Methods state "We followed the same methodology as (49) to identify conditionally independent aggregate tests" (p. 42). [Hawkes et al., Nature Genetics](https://doi.org/10.1038/s41588-025-02095-4).
 
 ## Connections
 
@@ -114,9 +121,10 @@ An allele-specific prediction store links three tasks that otherwise require sep
 ## Common confusions
 
 - **AlphaGenome, Atlas and AVI.** AlphaGenome predicts molecular readouts from sequence. Atlas packages variant-effect predictions and motif maps. AVI is the supervised score used to prioritize variants within that resource.
-- **Relative rank and clinical classification.** AVI PHRED scores encode relative ordering. The paper's case interpretation also draws on prior reports and experimental evidence. The Discussion limits AVI and Atlas to research use.
+- **Relative rank and clinical classification.** AVI PHRED scores encode relative ordering. The paper's case interpretation also draws on prior reports and experimental evidence. The Discussion calls Atlas and AVI research tools that can only be part of the evidence chain leading to a clinical diagnosis, and the Data Availability statement provides the predictions for research purposes only (pp. 18 and 46).
+- **Proxy labels and pathogenicity.** AVI is not trained on clinical pathogenic or benign labels. Its training classes come from allele frequency in gnomAD: "These are proxy labels during training, meaning that the model is trained to assign higher scores for variants with lower allele frequency on average" (Fig. 1C caption, p. 4). ClinVar pathogenic and benign variants serve as evaluation benchmarks (p. 5).
 - **Attribution and mechanism.** A SHAP contribution explains the scoring model's output. A motif or tissue-specific track can suggest a hypothesis for follow-up. Molecular perturbation and association evidence answer separate questions.
-- **Cis regulation and assay coverage.** AlphaGenome directly models local regulation encoded in the input sequence. Trans-acting effects fall outside that scope. The Discussion also identifies uneven cell-type coverage and incomplete coverage of non-polyadenylated RNAs (pp. 17–18).
+- **Cis regulation and assay coverage.** Because AlphaGenome is trained to capture cis-regulatory grammar, the Discussion states that it "does not directly model trans-acting mechanisms such as changes in TF expression" (p. 18). The Discussion also lists gaps in AlphaGenome's training data: standard poly(A)-selected RNA-seq excludes non-polyadenylated non-coding RNAs, "many relevant cell types remain absent", and the distribution of cell types profiled across different assay modalities is uneven (pp. 17–18).
 
 ## Glossary terms
 
@@ -129,7 +137,7 @@ An allele-specific prediction store links three tasks that otherwise require sep
 
 ## Quotes
 
-- “part of the evidence chain leading to clinical diagnoses” (Discussion, p. 18).
+- “can only act as part of the evidence chain leading to clinical diagnoses, and are not sufficient evidence on their own” (Discussion, p. 18).
 - “prefer ranking metrics over hard cutoffs where possible” (AVI feature attributions, p. 15).
 
 ## Open Questions

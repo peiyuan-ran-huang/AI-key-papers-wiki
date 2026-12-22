@@ -3,8 +3,8 @@ title: "Exploring Super-agent Design: Towards a More Autonomous Agent System"
 type: source
 tags: [agent, LLM, event-driven, multi-agent, context-management]
 created: 2026-11-24
-last_updated: 2026-11-24
-status: draft
+last_updated: 2026-12-21
+status: cross-verified
 sources: [qiao2026superagent]
 citation_key: qiao2026superagent
 url: https://x.com/DeepSeekHarness/status/2116857257245987236
@@ -14,20 +14,25 @@ architecture_family: other
 paradigm: other
 key_innovation: "A persistent Router preserves continuity across channels while task-isolated Workers execute concurrently and receive follow-up events through subscriptions."
 lineage: []
-task: agent orchestration
+task: agent-orchestration
 venue: DeepSeek Harness design article on X
 author: Yujia Qiao
 source_manifest_sha256: 8767d2ce46eb6815874bf2fefae08ad0478e85a0db7cffbe5a959ebac464bf3c
 source_extract_sha256: 2fb315362c5ee541e5c0c4eb9264b08caf1a4948eae7fb0ef176eeaebcdc0d83
+audit_scope: facts-and-teaching
+audited_on: 2026-12-21
+audited_by: paper-audit-v0.26.0
+cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under ADR 0031 § 2026-12-20 audit addendum p187, approval 13 and ADR 0032 (mixed authorship: Codex ingest 586bad7a + Claude pre-audit step FIX-0, FIX-1 and FIX-2): codex(gpt-6.2-sol) + claude(claude-opus-5-5), all two chunks CLEAN, report _meta/audit-reports/2026-12-21-0140-src-dsh-superagent-2026.md
+cross_model_verified_on: 2026-12-21
 ---
-> **Status: `draft` (has not passed the checks).** AI models wrote this page, and it has not passed the wiki's AI checks. It may contain errors: check anything you rely on against the original source. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # Exploring Super-agent Design: Towards a More Autonomous Agent System (2026)
 
-The DeepSeek Harness account published this English machine translation of a Chinese article. The acknowledgements credit Yujia Qiao with implementing the system and writing the article, and describe it as shared work by the DeepSeek Harness team (L182:C56178, L182:C133891). The year follows the timestamp encoded in the English post's status ID. The exact publication date of the underlying article remains unverified. [Twitter's Snowflake implementation](https://raw.githubusercontent.com/twitter-archive/snowflake/snowflake-2010/src/main/scala/com/twitter/service/snowflake/IdWorker.scala)
+The DeepSeek Harness account published this English machine translation of a Chinese article. The acknowledgements credit Yujia Qiao with implementing the system and writing the article, and say that the article is based on shared work by the DeepSeek Harness team (L182:C56178, L182:C133891). The year 2026 is derived from the English post's status ID, 2116857257245987236, whose encoded timestamp is 2026-11-01 11:37:54 UTC. The decoding follows [Twitter's Snowflake implementation](https://raw.githubusercontent.com/twitter-archive/snowflake/snowflake-2010/src/main/scala/com/twitter/service/snowflake/IdWorker.scala). The exact publication date of the underlying article remains unverified.
 
-This draft uses the owner-supplied browser capture admitted in ADR 0031. `L…:C…` locators use the capture's 1-based HTML line and 0-based column. Publisher-response byte equivalence and HTTP status remain unverified.
+This page uses the owner-supplied browser capture admitted in ADR 0031. `L…:C…` locators use the capture's 1-based HTML line and 0-based column. The capture is a page saved from a browser, so it does not establish the bytes or the HTTP status of the publisher's own response.
 
 ## TL;DR
 
@@ -48,26 +53,26 @@ The design aims for continuous interaction across work channels, productive conc
 
 ### Two logical layers
 
-The long-lived Router keeps global context, dispatches tasks and handles all external communication. Each Worker has an isolated context and execution tools dedicated to its task. It reports key conclusions to the Router. The design permits a layer to contain more than one session. The team used a single long-lived LLM session for its Router and considers moving some Router logic into code. Events that queue during one inference turn can be batched in the next (§2, L182:C67561–C76569).
+The long-lived Router keeps global context, dispatches tasks and handles all external communication. Each Worker has an isolated context and a full set of execution tools, and is dedicated to a single task. It reports key conclusions to the Router (§3.2, L182:C86471). The design permits a layer to contain more than one session, and a Worker can be an Agent Team itself. The team used a single long-lived LLM session for its Router and says that, together with subscription, pass-through and Chain of Recall, it is already enough for a team of its current size. The article adds that some of the Router layer's logic may not need an LLM at all. Events that queue during one inference turn are processed together in the next. This lowers the amortized inference time per decision up to a point, which depends on the context length and on how many Triggers (events from the environment, such as messages or CI results) the model can handle accurately in one turn (§2, L182:C67561–C76569).
 
 ### Triggers, subscriptions and recall
 
 - **Filtering**. Deterministic admission policies screen the event stream. Candidate events that need semantic judgement go to a model applying prompted policies (§3.1, L182:C79742–C82568).
-- **Routing**. Related Triggers form a Thread. The Router cold-starts new work and coordinates across tasks. Code passes follow-up Triggers directly to the Workers subscribed to a Thread. Subscriptions are many-to-many. The Router can see events while only evaluating and dispatching unsubscribed ones (§3.2, L182:C82951–C86471).
-- **Context**. Inline & Spill places likely useful context in the prompt and leaves references to other material. Chain of Recall uses IDs of related Triggers, Threads and Workers as links. Recalling one object exposes summaries and IDs for the next hop (§3.3, L182:C87347–C92831).
+- **Routing**. Consecutive events on the same GitHub pull request, IM topic or email chain form a Thread. The Router cold-starts new work and coordinates across tasks. Code passes follow-up Triggers directly to the Workers subscribed to a Thread. Subscriptions are many-to-many. The Router can still see every event, but it only evaluates and dispatches new events that have no subscriber yet (§3.2, L182:C82951–C86471).
+- **Context**. Inline puts information likely to be needed soon directly into the context window. Spill keeps full information outside the window when it exceeds the budget or is rarely used, and leaves only a reference or summary in the window. Chain of Recall uses IDs of related Triggers, Threads and Workers as links. Recalling one object exposes summaries and IDs for the next hop (§3.3, L182:C87347–C92831).
 - **Acting ahead**. The design proposes spending background compute on work that environmental signals suggest may be useful. The system surfaces results when they prove useful (§3.4, L182:C93270–C95064).
 
 ### Interaction, execution and recovery
 
 - **Full-duplex interaction**. An asynchronous `start()` returns a `Started` notice while a tool runs. Completion arrives as a new event, and `stop()` can end a background command. New input can be handled after the current inference step. The article says that DeepSeek Harness had implemented this asynchronous mechanism and had yet to enable it by default. The Router adjusts reply detail to the communication channel (§4, L182:C95525–C101435).
-- **Compute, state and execution environments**. Elastic containers can run the loop while persistent storage retains session state. Separate endpoints keep their own execution environments and expose on-demand execution. The proposed arrangement accommodates personal machines and cloud environments (§5, L182:C102197–C108693).
-- **Watchdog**. A separately scheduled session checks infrastructure health and uses model judgement to assess Worker progress or goal drift. It can retry transient failures and assist maintainers in diagnosing faults (§6, L182:C109175–C110955).
+- **Compute, state and execution environments**. Elastic containers can run the loop while persistent storage retains session state. Separate endpoints keep their own execution environments and expose on-demand execution. The proposed arrangement accommodates personal machines and cloud environments (§5, L182:C102197–C108693). It implicitly assumes that the cloud and the endpoints trust each other (§8.4, L182:C129905).
+- **Watchdog**. A separately scheduled session checks infrastructure health and uses model judgement to assess Worker progress or goal drift. It fixes anomalies promptly and keeps rechecking transient external failures until they are resolved. Maintainers can ask it in natural language why something failed (§6, L182:C109175–C110955).
 
 ## Results
 
 ### Scheduling ablation (§7.1)
 
-Four designs ran on a stream of group chat and GitHub CI messages. Each run included about 300 messages and about 20 work requests. Each design ran 5 times. The task tool simulated coding work by consuming time, so the outcome measures scheduling and coordination. Completion time runs from work request to result message (L182:C112336, L182:C119020).
+Four designs ran on a stream of group chat and GitHub CI messages. Each run had about 300 messages, of which about 20 were work requests. Each design ran 5 times. The task tool simulated coding work by consuming time, so the outcome measures scheduling and coordination. Completion time runs from work request to result message (L182:C112336, L182:C119020).
 
 | Design | Task completion time p50 / p95 (min) | Cache-read tokens per run (all sessions) |
 | --- | --- | --- |
@@ -76,35 +81,41 @@ Four designs ran on a stream of group chat and GitHub CI messages. Each run incl
 | Single Session with Subagent tool, neutral prompt | 20.4/29.5 | 6.1M |
 | Single Session with Subagent tool, delegation prompt | 13.8/29.0 | 10.8M |
 
-Table transcribed from L182:C115376–C118293. The neutral prompt delegated in none of the 5 runs. The delegation-first prompt delegated in 4 of the 5 runs. The two-level design used more cache-read tokens than either single-session comparator. Removing pass-through yielded similar completion times, about 30% more Router decisions per run and about 37% more total cache-read tokens for this workload (L182:C119252–C120471).
+Table transcribed from L182:C115376–C118293. The neutral prompt delegated in none of the 5 runs. The delegation-first prompt delegated in 4 of the 5 runs. The two-level design used more cache-read tokens than either single-session comparator. Removing pass-through yielded similar completion times, about 30% more Router decisions per run and about 37% more total cache-read tokens for this workload (L182:C119252–C120471). The caption of Figure 12 says that message intervals and work durations were scaled by 1/4 and that model call times were not scaled (L182:C114892). The table and its note do not mention a scaling (L182:C115376–C119020).
 
 ### Router batching (§7.2)
 
 The test used a real Router model and mock Worker models. As the arrival rate of Triggers requiring a decision rose from about 1 to about 40 per minute, average batch size rose from 1.0 to 2.8 and time per request rose from 2.5 s to 3.9 s. Amortized inference time per decision fell from 6.4 s to 1.6 s. One decision can require several model requests, so the two timing measures have different denominators (L182:C121305–C122742).
 
-The article describes these tests as indicative. They used synthetic workloads and simplified environments. The measurements address routing and scheduling under the stated conditions, with coding quality and production-scale reliability left open (L182:C111531, L182:C112336, L182:C123803–C125645).
+### Limits stated in the article (§§7–8)
+
+- **Experiments**. They use synthetic workloads and simplified environments. The article adds that “parts of the setup could be more rigorous, so the results below are indicative only” (§7, L182:C111531). The end-to-end experiment measures scheduling and coordination, not the ability to execute individual tasks (§7.1, L182:C112336).
+- **Scale**. The system can stay relatively simple largely because the team has, at this stage, simplified both the engineering design and the scenarios it supports. When and how finely to shard the Router layer, and when peer Workers should communicate directly, still need testing (§§8–8.1, L182:C123803–C124736).
+- **Memory**. The Router layer with Chain of Recall mainly handles retrieval of recent tasks and session history. Once the system has run for months or longer, long-term memory becomes the main bottleneck (§8.1, L182:C125645).
+- **Context boundaries**. The article discusses a single Super-agent instance and assumes that all information within its scope is gathered in one global context (§8.3, L182:C128243). How agents that share no underlying context can communicate and collaborate securely and reliably still has to be worked out (§8.3, L182:C128806).
+- **Security and privacy**. Unless these are handled well, a Super-agent “can only work within a very small, trusted scope” (§8.4, L182:C129548). If a server-side intrusion or a prompt injection compromises the cloud-hosted Agent Loop, every endpoint device connected to it could be taken over (§8.4, L182:C129905). Credentials can leak even if the cloud is never compromised (§8.4, L182:C130555).
 
 ## Figures
 
-[figure-extract-deferred] Raster embedding is deferred. All 13 caption-to-JPEG pairs are in the draft-only archive. The descriptions below use the source captions. The two experiment images were also viewed through their validated raster paths.
+[figure-extract-deferred] Raster embedding is deferred. All 13 caption-to-JPEG pairs are in the pinned archive. The descriptions below use the source captions.
 
 | Figure | Caption-based description | Capture locator |
 | --- | --- | --- |
 | 1 | One task continues across an IM discussion and a GitHub pull request review. | L182:C60443 |
-| 2 | A group-chat report leads to an unsolicited pull request in the team's example. | L182:C61061 |
+| 2 | The agent monitors a public group chat, finds a bug without being @-mentioned and opens a pull request to fix it. | L182:C61061 |
 | 3 | Architecture overview aligned to sections 2–6. | L182:C65789 |
 | 4 | The Router handles coordination and interaction while isolated Workers execute concurrently. | L182:C68640 |
 | 5 | Programmatic filtering precedes semantic judgement. | L182:C82568 |
 | 6 | Consecutive Triggers within the same work conversation constitute a Thread. | L182:C84338 |
 | 7 | The Router dispatches the initial event and follow-ups pass straight to the subscribed Worker. | L182:C86189 |
 | 8 | Recall expands through the IDs of related objects. | L182:C92015 |
-| 9 | The system opens a pull request in the background while a group discusses the problem. | L182:C95064 |
+| 9 | The Super-agent has already opened a pull request with a fix in the background while the group is still discussing a solution. | L182:C95064 |
 | 10 | An asynchronous loop accepts new messages while its tools run. | L182:C97780 |
 | 11 | The Agent Loop reaches separate execution environments on demand and persists state separately. | L182:C108693 |
 | 12 | Cumulative arrivals and completions across the four designs, mean of 5 runs. Message intervals and work durations were scaled by 1/4. Model call times kept their original scale. | L182:C114892 |
 | 13 | Batch size, request time and amortized decision time at different Trigger arrival rates. | L182:C122507 |
 
-Figure attribution. Yujia Qiao, *Exploring Super-agent Design: Towards a More Autonomous Agent System*, English translation published by DeepSeek Harness on X.
+Source: Yujia Qiao (2026), *Exploring Super-agent Design: Towards a More Autonomous Agent System*, Figs 1–13, English translation published by DeepSeek Harness on X.
 
 ## Key innovation
 
@@ -112,37 +123,46 @@ The architecture makes task isolation a system choice. A Router preserves the sh
 
 ## Lineage
 
-The article draws on classic computing ideas including fast and slow paths, caching, speculative execution and compute–storage separation. It names Anthropic's *Decoupling the brain from the hands* as a parallel design aimed at a different deployment setting (§5.2, L182:C106384). The article adapts the conventional ReAct loop and discusses the architectural relationship at the method level.
+This page records no individual predecessor.
+
+- **Computing ideas**. The article says that “this design applies classic engineering ideas from computer systems to building agent systems” (§9, L182:C131246). It borrows fast and slow paths, caching, speculative execution and compute-storage separation (L182:C79742, L182:C88039, L182:C93270, L182:C102197). It names no individual work as the source of these ideas.
+- **ReAct loop**. The article replaces time-consuming command and tool calls with asynchronous `start()` and `stop()` calls, “turning the loop into an asynchronous ReAct loop” (§4.1, L182:C98068). The classic ReAct loop is the part of the design that is changed here. The article's text cites no ReAct paper.
+- **Anthropic's *Decoupling the brain from the hands***. The article says that this piece “takes the same approach”, with a stateless harness and execution environments connected on demand, and that the difference is the target scenario (§5.2, L182:C106384). That describes a parallel design, not a source.
+- **DeepSeek Harness**. The team's internal Super-agent instance is “built on these ideas and on DeepSeek Harness” (§9, L182:C131246) and “runs on DeepSeek Harness” (§1, L182:C59615). This page reads DeepSeek Harness as the software that the instance runs on, not as a predecessor of the design.
 
 ## Connections
 
-- [Related method — ReAct](src-react-2022.md). Its interleaving of reasoning and actions describes a task loop. Qiao considers how to schedule asynchronous tools and many such loops at the system level.
-- [Related design — MemGPT](src-memgpt-2023.md). Both use ideas from computing to manage limited context. Here Chain of Recall follows explicit references among work objects and sessions.
+- [Related method — ReAct](src-react-2022.md). Its interleaving of reasoning and actions describes a task loop. Qiao considers how to schedule asynchronous tools and many such loops at the system level. The article itself compares the classic ReAct loop with an asynchronous one (§4.1, L182:C96900–C98068). The link to the ReAct paper is this page's own.
+- [Related design — MemGPT](src-memgpt-2023.md). Both use ideas from computing to manage limited context. Here Chain of Recall follows explicit references among work objects and sessions. The comparison is this page's own, and the article does not mention MemGPT.
+- [Contrasting design — MetaGPT](src-metagpt-2023.md). There, five role-specialized agents pass structured outputs along an assembly line for one software project. Here, the Router dispatches separate tasks to isolated Workers. MetaGPT's agents subscribe by role to messages in a shared pool, whereas Workers subscribe to Threads of environmental events. The comparison is this page's own, and the article does not mention MetaGPT.
 
 ## Common confusions
 
+- **Super-agent vs Agent Team**. An Agent Team usually breaks one complex task into steps and coordinates the roles that work on them. In a Super-agent, the Router layer only dispatches tasks and tracks how they relate at a high level, and “does not break down individual tasks” (§2.1, L182:C70920). The two can be combined, because a Worker can be an Agent Team itself (§2.2, L182:C76569).
 - **Router vs Worker**. The Router dispatches and owns external communication. Workers execute individual tasks in isolated contexts and send back conclusions.
+- **Worker vs subagent**. In the single-session designs that the article tested, the model decides whether to delegate work to a subagent. In the two-level design the Router does not execute work itself, and each Worker receives only messages from the Threads it subscribes to (§7.1, L182:C119252). A Worker can itself create subagents (§2.2, L182:C76569).
 - **Request time vs decision time**. A request is one model call. A routing decision can span several calls, and a call can process several queued Triggers.
-- **Design article vs reference implementation**. The article describes architectural ideas, reports preliminary tests and gives internal examples. The released prototype implements parts of the design and has its own scope (L182:C56387, L182:C133097). [Publisher's prototype README](https://raw.githubusercontent.com/deepseek-ai/dsh-superagent-prototype/main/README.md)
+- **Design article vs prototype**. The article discusses architectural ideas and “is not an introduction to existing features of DeepSeek Harness” (L182:C56387). Parts of the design are implemented in the plugin dsh-superagent-prototype, which is “only a prototype for validating the technical approach, not an official DeepSeek product” (L182:C133097). The article also mentions an internal Super-agent instance, which it says is already running continuously (§9, L182:C131246).
 
 ## Glossary terms
 
+- **Super-agent**. An agent, with its system architecture, that is one continuous entity, keeps its context across sessions and works on several complex tasks at once without the tasks interfering with each other (L182:C59049).
 - **Trigger**. A semi-structured environmental event, such as a review comment or a CI result.
-- **Thread**. A stream of related Triggers that Workers can subscribe to.
+- **Thread**. A stream of consecutive events on the same GitHub pull request, IM topic or email chain (§3.2, L182:C83543). Workers can subscribe to it.
 - **Pass-through**. Direct routing of follow-up events to subscribed Workers.
-- **Inline & Spill**. Put likely useful data in the prompt and retain references to other material outside it.
+- **Inline & Spill**. Put information likely to be needed soon in the context window. Keep content that exceeds the budget or is rarely used outside it, and leave a reference or summary in the window.
 - **Chain of Recall**. Multi-hop context retrieval by following IDs embedded in recalled work objects.
 - **Watchdog**. An independent control loop for infrastructure failures and stalled or drifting tasks.
 
 ## Quotes
 
-- “The experiments use synthetic workloads and simplified environments” (§7, L182:C111531).
-- “A decision can span several LLM requests” (§7.2, L182:C121305).
+- “The experiments use synthetic workloads and simplified environments, and parts of the setup could be more rigorous, so the results below are indicative only.” (§7, L182:C111531)
+- “A decision can span several LLM requests, because the Router may reason over several steps or recall context through tool calls before it dispatches, so the time per decision can exceed the time per request.” (§7.2, L182:C121305)
 
 ## Open Questions
 
 - What workload and task coupling justify sharding the Router, and how much continuity does sharding cost?
-- How should separate agent instances collaborate across distinct permissions and context boundaries?
-- How should maintainers test longer-term recall and security across environments, and how do they let users intervene during work?
-- The browser archive is approved for draft reading. A later formal audit needs separately applicable source and disclosure authority.
-
+- How should separate agent instances collaborate across distinct permissions and context boundaries (§8.3, L182:C128806)?
+- How can the system keep long-term memory once it has run for months or longer (§8.1, L182:C125645)?
+- How can an agent use an endpoint's credentials without ever seeing them, while still recalling context from many different environments (§8.4, L182:C130555)?
+- How can users intervene step by step on key details without losing the efficiency of autonomous background work (§8.2, L182:C127085)?
