@@ -3,7 +3,7 @@ title: "Outrageously large neural networks: the sparsely-gated mixture-of-expert
 type: source
 tags: [MoE, LSTM, NLP, conditional-computation, sparsity, gating, scaling, machine-translation, language-modeling]
 created: 2026-08-03
-last_updated: 2026-12-10
+last_updated: 2026-12-23
 status: cross-verified   # Gate 1 `passed` at audit #11 (0 Critical / 0 Major / 8 Minor deduped, seven fresh-spawn Opus theme-rounds); Gate 2 discharged by an independent model family (83 atoms, 77 source-verified, 6 excluded by construction, 0 genuine mismatches); Gate 3 `passed` (0 Critical / 0 Major / 1 Minor). Eleven Gate-1 audits and ten fix passes reached this. The carried Minors are all accuracy-neutral and are recorded in `wiki/log.md`; Minors do not block promotion.
 audit_scope: facts-and-teaching
 audited_on: 2026-08-19
@@ -286,6 +286,7 @@ A note on what is deliberately **not** in `lineage:`. [src-bahdanau-attention-20
 - [softmax](../concepts/softmax.md) (uses) — under **Noisy Top-K Gating** (§2.1) the gating network is a softmax over expert scores, with the top-k mask applied *before* the softmax. That ordering is not universal across this paper's models. The single-language-pair translation models — the ones behind the 40.56 En→Fr and 26.03 En→De BLEU quoted under *Results* — instead "use the strictly-balanced gating function described in Appendix F", where the softmax runs *first* (15) and a sparse mask is applied to its output and renormalised (16); and that mask is not a top-k mask at all, but keeps the top `m = k|X|/n` values *per expert across the batch*, so each example is routed to an *average* of `k` experts (see *Common confusions* #1).
 - [attention](../concepts/attention.md) (related-to) — used by the translation models; Appendix G replaces GNMT's additive attention function with a cheaper multiplicative-in-tanh variant.
 - [language-model](../concepts/language-model.md) (applies-to) — two of the four experimental sections are language modeling.
+- [mixture-of-experts](../concepts/mixture-of-experts.md) (see-also) — the concept page on models that use only a few of their parts for each input.
 
 ## Common confusions
 

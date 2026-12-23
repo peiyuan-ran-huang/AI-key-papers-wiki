@@ -86,11 +86,11 @@ Grounded reading of the two pages: the precise method relationship is **`contras
 ## Connections
 - [src-dall-e-2021](../sources/src-dall-e-2021.md) (contrasts-with) — the discrete-token + autoregressive-transformer design; two-stage but with a dVAE codebook and a GPT-style prior.
 - [src-stable-diffusion-2022](../sources/src-stable-diffusion-2022.md) (contrasts-with) — the continuous-latent + diffusion design; keeps the two-stage autoencoder idea but swaps the prior for diffusion and conditions by cross-attention. (This page realises the `contrasts-with` link the LDM page already carries to DALL-E.)
-- [src-clip-2021](../sources/src-clip-2021.md) (builds-on) — CLIP is DALL-E's sample **reranker** (and, later, Stable Diffusion's text encoder — context beyond LDM's own paper).
+- [src-clip-2021](../sources/src-clip-2021.md) (uses) — CLIP is DALL-E's sample **reranker** (and, later, Stable Diffusion's text encoder — context beyond LDM's own paper).
 - [src-u-net-2015](../sources/src-u-net-2015.md) (relates-to) — the U-Net is LDM's diffusion **denoiser** (an instantiation, the *merely uses* class of `_meta/decisions/0019`, which the LDM page also types `relates-to`).
 - [src-gan-2014](../sources/src-gan-2014.md) (contrasts-with) — the adversarial text-to-image line DALL-E displaced; and, differently, the **patch-adversarial** loss that trains LDM's autoencoder.
 - [cross-attention](../concepts/cross-attention.md) — the mechanism by which text conditioning enters LDM's U-Net (vs DALL-E's prefix concatenation).
-- [src-vae-2013](../sources/src-vae-2013.md) (builds-on) — **descent applies to DALL-E only.** DALL-E's stage 1 is a *discrete* VAE and its `lineage:` carries `kingma2013vae`. LDM's *KL-regularized* autoencoder is described by its paper only as "similar to a VAE" — a comparison, not a derivation — so that page types its own edge `relates-to` and emits no lineage key.
+- [src-vae-2013](../sources/src-vae-2013.md) (uses) — DALL-E's stage 1 is a *discrete* VAE. LDM's *KL-regularized* autoencoder is described by its paper only as "similar to a VAE" — a comparison, not a derivation — so that page types its own edge `relates-to` and emits no lineage key.
 
 ## Common confusions
 - **Both are "two-stage," but the stages are different objects.** DALL-E: dVAE tokens + autoregressive transformer. LDM: continuous autoencoder + diffusion U-Net. "Two-stage" alone does not tell you which.

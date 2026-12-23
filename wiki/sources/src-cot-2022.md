@@ -3,7 +3,7 @@ title: "Chain-of-thought prompting elicits reasoning in large language models (C
 type: source
 tags: [CoT, chain-of-thought, LLM, NLP, prompting, reasoning, in-context-learning, few-shot, emergent-abilities, arithmetic-reasoning, commonsense-reasoning, symbolic-reasoning]
 created: 2026-06-26
-last_updated: 2026-10-31
+last_updated: 2026-12-23
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-11-03
@@ -182,7 +182,7 @@ Evaluation-set sizes (N): **GSM8K 1,319; SVAMP 1,000; ASDiv 2,096; AQuA 254;** M
 
 **Led to** *(external context, after this paper's first version):*
 - **Self-consistency** (Wang et al., 2022a) — already cited *in this paper* as follow-up: sample many chains of thought and take the majority answer (vs this paper's single greedy chain).
-- Zero-shot CoT ("Let's think step by step", Kojima et al., 2022), Tree-of-Thoughts, ReAct, Least-to-Most, RAP, Generative Agents, and the broader LLM "reasoning/agent" literature; eventually the explicit "reasoning models." *(Not claimed in this paper.)*
+- Zero-shot CoT ("Let's think step by step", Kojima et al., 2022), Tree-of-Thoughts, ReAct, Least-to-Most, RAP, and the broader LLM "reasoning/agent" literature; eventually the explicit "reasoning models." *(Not claimed in this paper.)*
 
 ## Connections
 - [src-gpt-3-2020](src-gpt-3-2020.md) (uses) — CoT augments the few-shot prompting paradigm Brown et al. (2020) popularized and uses it as its baseline; a GPT-3 175B model is also one of the five evaluated, via the `text-davinci-002` engine, which the paper says "presumably" corresponds to an InstructGPT model, not Brown et al.'s original base model (see Common confusions). No `lineage:` key is warranted (see ## Lineage).
@@ -193,7 +193,7 @@ Evaluation-set sizes (N): **GSM8K 1,319; SVAMP 1,000; ASDiv 2,096; AQuA 254;** M
 - [src-tot-2023](src-tot-2023.md) (led-to) — Tree of Thoughts, later work not cited in this paper, which records this paper in its `lineage:`. *(External context.)*
 - [src-react-2022](src-react-2022.md) (led-to) — ReAct, later work not cited in this paper, which records this paper in its `lineage:`. *(External context.)*
 - [src-rap-2023](src-rap-2023.md) (led-to) — RAP (reasoning via planning), later work not cited in this paper, which records this paper in its `lineage:`. *(External context.)*
-- [src-generative-agents-2023](src-generative-agents-2023.md) (led-to) — Generative Agents, later work not cited in this paper, which records this paper in its `lineage:`. *(External context.)*
+- [src-generative-agents-2023](src-generative-agents-2023.md) (contrasts-with) — Generative Agents, later work not cited in this paper. *(External context.)*
 - [fine-tuning](../concepts/fine-tuning.md) (contrasts-with) — CoT deliberately uses **no** fine-tuning ("No language models were finetuned in the process of writing this paper"); it is the prompting alternative to rationale-fine-tuning (Cobbe et al., 2021).
 - [language-model](../concepts/language-model.md) (builds-on) — the substrate is a large pretrained language model whose next-token generation produces the reasoning chain.
 - [src-transformer-2017](src-transformer-2017.md) (relates-to) — every model used is a transformer LLM (see Common confusions re: `architecture_family`). No `lineage:` key is warranted: this paper does not cite Vaswani et al. (2017), whose name has no hit in the annotation-safe extract. The architectural relation is real vault context — chain-of-thought prompting is run on transformer LMs — but it is not a claim of this source.

@@ -10,10 +10,10 @@ A study guide to papers of modern artificial intelligence, written for readers w
 
 **Not medical advice.** The pages summarise research for study. They are not medical advice or clinical guidance and must not be used for decisions about the care of patients.
 
-The edition holds 275 content pages, plus an overview and an index:
+The edition holds 283 content pages, plus an overview and an index:
 
 - **source pages** (235), in `wiki/sources/`, one per source, each with a "🎓 For the newcomer" section that explains the work in plain language;
-- **concept, comparison and lineage pages** (40), in `wiki/concepts/`, `wiki/comparisons/` and `wiki/lineages/`, which explain ideas that run across papers (attention, contrastive learning, and so on), compare related methods, and trace which works build on which earlier ones.
+- **concept, comparison and lineage pages** (48), in `wiki/concepts/`, `wiki/comparisons/` and `wiki/lineages/`, which explain ideas that run across papers (attention, contrastive learning, and so on), compare related methods, and trace which works build on which earlier ones.
 
 
 
@@ -26,7 +26,7 @@ The sources are mostly research papers, and a few technical reports, blog posts,
 
 ## How to read it
 
-- Start with [`wiki/overview.md`](wiki/overview.md): every page by topic, health and biomedicine first, and a reading path through the 36 classic papers. [`wiki/index.md`](wiki/index.md) lists the same pages as one table with category, year, type and status.
+- Start with [`wiki/overview.md`](wiki/overview.md): what the wiki holds, a reading path through the 36 classic papers, the synthesis pages by theme, and what is not covered yet; below that, every page by topic, health and biomedicine first. [`wiki/index.md`](wiki/index.md) lists the same pages as one table with category, year, type and status.
 - On a source page, read "TL;DR", "🎓 For the newcomer" and "Key innovation" first. The rest (method, results, lineage, figures, quotes) is reference material.
 - [`docs/source-literature-catalog-2026-12-23.xlsx`](docs/source-literature-catalog-2026-12-23.xlsx) is a spreadsheet of the sources: titles, authors, identifiers and links. It was taken at an earlier point on 2026-12-23; if its status column ever differs from a content page's own banner, the banner is right.
 
@@ -62,7 +62,7 @@ To reach `cross-verified`, a source page must pass three checks:
 2. **A separate fact check of every number, identifier and attribution** against the source, by a separately run AI model (the wiki calls it the cross-model check).
 3. **A teaching and consistency check** of the "🎓 For the newcomer" section, of the links, and of agreement with the pages already marked `cross-verified`.
 
-Under the current rule, a page passes when its final audit records no unresolved critical or major problem. Minor problems may remain, and so may claims the checkers could not confirm, which the wiki's rules require to be worded with a hedge. Until 3 October 2026 the rule was looser: a page could pass with up to two major problems outstanding. 91 of the 275 cross-verified pages passed their last audit under that earlier rule, and their banners say so, with the date.
+Under the current rule, a page passes when its final audit records no unresolved critical or major problem. Minor problems may remain, and so may claims the checkers could not confirm, which the wiki's rules require to be worded with a hedge. Until 3 October 2026 the rule was looser: a page could pass with up to two major problems outstanding. 91 of the 283 cross-verified pages passed their last audit under that earlier rule, and their banners say so, with the date.
 
 A concept, comparison or lineage page gets no separate fact check of its own. It is audited against the cross-verified source pages it cites, not against the original sources, so it inherits their checks and their limits: for an important claim, follow its citations back to the original sources. It then gets the same teaching and consistency check.
 
@@ -98,17 +98,17 @@ Pages by type and status in this edition:
 | Page type | `draft` | `audit-passed` | `cross-verified` | `canonical` | `archived` | Total |
 |---|---:|---:|---:|---:|---:|---:|
 | source | 0 | 0 | 235 | 0 | 0 | 235 |
-| concept | 0 | 0 | 33 | 0 | 0 | 33 |
-| comparison | 0 | 0 | 6 | 0 | 0 | 6 |
-| lineage | 0 | 0 | 1 | 0 | 0 | 1 |
-| **all pages** | **0** | **0** | **275** | **0** | **0** | **275** |
+| concept | 0 | 0 | 39 | 0 | 0 | 39 |
+| comparison | 0 | 0 | 7 | 0 | 0 | 7 |
+| lineage | 0 | 0 | 2 | 0 | 0 | 2 |
+| **all pages** | **0** | **0** | **283** | **0** | **0** | **283** |
 
 No page in this edition is `canonical`: none has been reviewed by a human expert.
 
 ## Known limitations
 
 - **Drafts.** A draft is a page that has not passed the checks, and its banner says so. Number of drafts in this edition: 0.
-- **Re-checks are pending.** At export, 270 of the 275 cross-verified pages had an open entry in the wiki's re-check queue. For 156 of them, the page was last updated after its last cross-model check; most of the other 114 were queued for minor problems that remained when they passed, and the rest because a problem was recorded later or a page they draw on was changed. Some of the recorded problems were rated major. A page keeps its status while its re-check is pending. Each such page's banner says so.
+- **Re-checks are pending.** At export, 278 of the 283 cross-verified pages had an open entry in the wiki's re-check queue. For 165 of them, the page was last updated after its last cross-model check; most of the other 113 were queued for minor problems that remained when they passed, and the rest because a problem was recorded later or a page they draw on was changed. Some of the recorded problems were rated major. A page keeps its status while its re-check is pending. Each such page's banner says so.
 - **AI checking is not human review.** See "How the pages were made" above.
 - **Shared source text.** The writing model and the models that check numbers and attributions mostly work from a machine-made text extract of each source (of the paper's PDF or, for a few sources, of a saved copy of a web page); page images are used to check figures and values the extract may have garbled, and identifiers are checked against outside records. Errors in that extract that no check flags, or mistakes the models share, can go undetected.
 

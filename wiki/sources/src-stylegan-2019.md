@@ -263,7 +263,7 @@ Redesign the **generator** (only) so the latent is injected as **per-layer style
 - Is the FID-vs-disentanglement training trade-off (Appendix D — FID keeps improving while path lengths rise, i.e. a more entangled representation) unavoidable, or can shorter path lengths be encouraged without hurting FID convergence? The authors explicitly leave this open.
 - The "blob" / texture-sticking artifacts of StyleGAN are not discussed here (they were diagnosed and fixed in StyleGAN2 by replacing AdaIN with weight demodulation) — track when StyleGAN2 is ingested.
 - StyleGAN's contribution to *controllable* synthesis remains to be situated among GAN, VAE and diffusion models; the comparison page [gan-vs-vae-vs-diffusion](../comparisons/gan-vs-vae-vs-diffusion.md) ([src-gan-2014](src-gan-2014.md), [src-vae-2013](src-vae-2013.md), [src-ddpm-2020](src-ddpm-2020.md)) compares the families.
-- Concept pages for **AdaIN / instance normalization** and **FID** would let the forward links here resolve.
+- Concept pages for **AdaIN / instance normalization** (which [normalization](../concepts/normalization.md) covers in part) and **FID** would let the forward links here resolve.
 
 ## Wiki Log
 

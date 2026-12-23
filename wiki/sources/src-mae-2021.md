@@ -3,7 +3,7 @@ title: "Masked autoencoders are scalable vision learners (MAE)"
 type: source
 tags: [MAE, ViT, SSL, self-supervised, transformer, autoencoder, CV, pretraining]
 created: 2026-06-21
-last_updated: 2026-10-06
+last_updated: 2026-12-23
 status: cross-verified
 sources: [he2021mae]
 citation_key: he2021mae
@@ -14,7 +14,7 @@ architecture_family: transformer
 paradigm: self-supervised
 task: self-supervised representation learning
 key_innovation: "An asymmetric encoder-decoder masked autoencoder that masks a high ratio (~75%) of image patches and reconstructs the missing pixels — the encoder processes only the visible ~25% of patches (no mask tokens) — enabling efficient (3x+) self-supervised pre-training of large ViTs whose representations transfer better than supervised pre-training."
-lineage: [dosovitskiy2021vit, devlin2019bert]
+lineage: []
 audit_scope: facts-and-teaching
 audited_on: 2026-06-22
 audited_by: paper-audit-v0.6.0
@@ -31,10 +31,10 @@ MAE is a simple, scalable **self-supervised** method for vision: mask a large ra
 
 ## 🎓 For the newcomer
 
-- **Intuition.** Borrow the trick that made [BERT](src-bert-2018.md) work in language — hide part of the input and train the model to fill it back in — and apply it to images. MAE hides ~75% of the image's patches and asks the network to paint back the missing pixels. To make this efficient, MAE's encoder *only looks at the visible patches* and never wastes compute on the blanks; a small, separate decoder does the actual filling-in (and is thrown away afterward — only the encoder is kept for downstream tasks). The surprise: hiding *most* of the image (not 15% as in BERT) is what makes the task hard enough to force real understanding, because images are so spatially redundant that filling small gaps would be trivial.
+- **Intuition.** Do for images what [BERT](src-bert-2018.md) does for language: hide part of the input and train the model to fill it back in. MAE hides ~75% of the image's patches and asks the network to paint back the missing pixels. To make this efficient, MAE's encoder *only looks at the visible patches* and never wastes compute on the blanks; a small, separate decoder does the actual filling-in (and is thrown away afterward — only the encoder is kept for downstream tasks). The surprise: hiding *most* of the image (not 15% as in BERT) is what makes the task hard enough to force real understanding, because images are so spatially redundant that filling small gaps would be trivial.
 - **Prerequisites.**
   - [src-vit-2020](src-vit-2020.md) — the Vision Transformer; MAE's encoder *is* a ViT (patchify → linear-embed → Transformer blocks), just applied to a subset of patches.
-  - [src-bert-2018](src-bert-2018.md) — BERT's masked-language-modeling ("mask-and-predict", loss only on masked tokens) is the direct conceptual ancestor.
+  - [src-bert-2018](src-bert-2018.md) — BERT's masked-language-modeling ("mask-and-predict", loss only on masked tokens) is the language-side counterpart that the paper compares itself with.
   - [attention](../concepts/attention.md) — self-attention, the operation inside every Transformer block.
   - *self-supervised learning* — learning useful representations from unlabeled data via a "pretext" task (here, reconstruction); the alternative to supervised pre-training on labels.
   - *denoising autoencoder* — the classical family (corrupt the input, learn to restore it) that MAE is a modern, masking-based instance of.
@@ -159,12 +159,12 @@ Pre-train self-supervised on **ImageNet-1K (IN1K)**, then evaluate by (i) end-to
 Two coupled designs make masked-image modeling both *effective* and *efficient*: (1) a **very high masking ratio (75%)** that turns reconstruction into a task demanding holistic understanding (defeating image redundancy); and (2) an **asymmetric encoder-decoder** where the heavy encoder processes only the visible patches (no mask tokens) and a lightweight, discard-after-pre-training decoder handles the full set. Together they let large ViTs be self-supervised on ImageNet-1K alone, faster than contrastive methods and with representations that transfer better than supervised pre-training.
 
 ## Lineage
-- **Builds on**: [src-vit-2020](src-vit-2020.md) (builds-on) (the encoder is a ViT, applied to visible patches; MAE inherits patchify + Transformer-block design); [src-bert-2018](src-bert-2018.md) (builds-on) (masked autoencoding — mask a portion and predict it, loss only on masked tokens — explicitly "similar to BERT"). Also a modern, masking-based **denoising autoencoder** (Vincent et al., 2008/2010).
+- **Builds on**: `lineage:` is empty, because the paper has no sentence saying that its method builds on one named work. It uses the [ViT](src-vit-2020.md) as a part, with its patchify + Transformer-block design: "Our encoder is a ViT [16] but applied only on visible, unmasked patches" (p. 3). It compares itself with [BERT](src-bert-2018.md), whose masked autoencoding also masks a portion and predicts it: the loss only on masked patches is "similar to BERT [14]", the high masking ratio is "in contrast with BERT [14]" (both p. 4). Also a modern, masking-based **denoising autoencoder** (Vincent et al., 2008/2010), in the paper's words "a form of denoising autoencoding, but different from the classical DAE in numerous ways" (p. 3).
 - **Led to**: masked-image-modeling successors (SimMIM, MixMAE, VideoMAE, AudioMAE, multimodal MAE) — not yet in vault. Established (alongside BEiT) the generative/reconstructive branch of vision self-supervision as a peer to the contrastive branch.
 
 ## Connections
-- [src-vit-2020](src-vit-2020.md) (builds-on) — MAE's encoder is a ViT; MAE is the self-supervised pre-training of a ViT that the original ViT paper only previewed (its preliminary masked-patch experiment).
-- [src-bert-2018](src-bert-2018.md) (builds-on) — the mask-and-predict pretext + loss-on-masked-only come from BERT.
+- [src-vit-2020](src-vit-2020.md) (uses) — MAE's encoder is a ViT; MAE is the self-supervised pre-training of a ViT that the original ViT paper only previewed (its preliminary masked-patch experiment).
+- [src-bert-2018](src-bert-2018.md) (relates-to) — the mask-and-predict pretext + loss-on-masked-only are shared with BERT ("similar to BERT [14]").
 - [attention](../concepts/attention.md) — self-attention, inside both encoder and decoder Transformer blocks.
 - [src-simclr-2020](src-simclr-2020.md) (contrasts-with) — SimCLR is *contrastive* self-supervision (needs heavy augmentation + view pairs); MAE is *generative/reconstructive* (minimal augmentation, no negatives). The two SSL paradigms; MAE trades lower linear-probing for better fine-tuning/transfer.
 - [src-moco-2019](src-moco-2019.md) (contrasts-with) — the MoCo contrastive family; MAE benchmarks extensively against the later **MoCo v3** (which has higher linear-probing but loses on partial-fine-tuning/transfer).

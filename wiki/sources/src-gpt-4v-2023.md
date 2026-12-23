@@ -3,7 +3,7 @@ title: "The dawn of LMMs: preliminary explorations with GPT-4V(ision)"
 type: source
 tags: [LMM, multimodal, GPT, VLM, vision-language, prompting, evaluation]
 created: 2026-06-16
-last_updated: 2026-12-20
+last_updated: 2026-12-23
 status: cross-verified
 sources: [yang2023dawn]
 citation_key: yang2023dawn
@@ -198,15 +198,6 @@ Two contributions, one conceptual and one technical:
 - "GPT-4V's unprecedented ability in processing arbitrarily interleaved multimodal inputs and the genericity of its capabilities together make GPT-4V a powerful multimodal generalist system." (Abstract)
 - "Based on this observation, we propose a novel model interaction method named 'visual referring prompting.' The core idea is to directly edit image pixel space to draw visual pointers or scene texts as human referring instructions, as highlighted in Figure 50." (§5, p. 66)
 - "Finally, we acknowledge that the model under our study is solely the product of OpenAI's innovative work, and they should be fully credited for its development." (Abstract)
-
-## Knowledge Conflict
-
-**This page contradicts two statements about the GPT-4V report on one trusted (`cross-verified`) page, and the source supports this page.** [src-flamingo-2022](src-flamingo-2022.md) says the report "leans heavily on Flamingo's **interleaved image-text** formulation" and that "Flamingo's interleaved image/video-text-sequence formulation is a direct ancestor". This page says the report names no single work as the origin of interleaved image-text inputs: §2.3 (p. 11), which introduces them, carries no citation; p. 16 says "[e]xisting models usually have implicit constraints on how interleaved image-text inputs should be formatted", without citing one; and Flamingo [7] appears only inside multi-reference bundles, including "in-context few-shot learning [23, 125, 7]" (p. 16) and "multimodal models [125, 7, 55, 42, 151], where query inputs are formatted image-text pairs" (p. 19). A later sentence (p. 99) does pair interleaved inputs with a citation: it says the ability to process interleaved image-text pairs lets GPT-4V reference prior medical scans, "which is shown to be critical in medical professionals' diagnosing processes [15]". [15] is cited for that clinical point, not as the source of interleaved inputs. The repair of the Flamingo page is tracked in its open queue row q0147 (reason merged 2026-10-14). Retire this block once that page's body (L166, L172) no longer carries the two statements. The same page also repeats the first claim in its append-only Wiki Log (L216), which is not edited, and records a `led-to` backlink to this page (L210), which the same repair should review.
-
-| Trusted page | Line | Statement contradicted |
-|---|---|---|
-| [src-flamingo-2022](src-flamingo-2022.md) | 166 | "GPT-4V (2023) lists Flamingo in its `lineage:` and leans heavily on Flamingo's **interleaved image-text** formulation." The `lineage:` clause is vault state, false since 2026-10-14; the "leans heavily" clause is a claim about the report that the report does not make. |
-| [src-flamingo-2022](src-flamingo-2022.md) | 172 | GPT-4V "lists Flamingo in its `lineage:` and names it the source of "the interleaved image-text idea this report leans on heavily"; Flamingo's interleaved image/video-text-sequence formulation is a direct ancestor." The quoted phrase was this page's own former wording, not the report's; the report draws no such link. |
 
 ## Open Questions
 - How much of the showcased behaviour reproduces on the public GPT-4V versus the "early version" the authors had, and under standard (non-tuned) prompts?

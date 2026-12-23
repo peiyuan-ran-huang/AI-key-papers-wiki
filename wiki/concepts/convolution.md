@@ -3,7 +3,7 @@ title: "Convolution"
 type: concept
 tags: [convolution, CNN, CV, receptive-field, efficiency]
 created: 2026-08-29
-last_updated: 2026-08-29
+last_updated: 2026-12-23
 status: cross-verified
 sources: [krizhevsky2012imagenet, simonyan2015vgg, szegedy2014googlenet, ioffe2015batchnorm, he2016resnet, ronneberger2015unet, ren2015fasterrcnn, howard2017mobilenet, tan2019efficientnet]
 audit_scope: facts-and-teaching
@@ -26,7 +26,7 @@ A convolution slides a learned kernel over a feature map and produces a new one.
 ## 🎓 For the newcomer
 
 - **Intuition.** A fully-connected layer lets every output look at every input, which for a 224×224×3 image is an enormous number of weights. A convolution instead learns a small kernel — say 3×3 — and applies that same kernel across the image, so what it learns is a *local pattern detector*. (That the kernel does not vary with position is visible in [MobileNet](../sources/src-mobilenet-2017.md)'s equation, whose kernel carries no output-position index; **no page here states the property in words** — see *Open questions*.) [AlexNet](../sources/src-alexnet-2012.md) states the assumption this bakes in: convolutional networks supply "strong and mostly correct assumptions about the nature of images (namely, stationarity of statistics and locality of pixel dependencies)," and so need "far fewer connections and parameters than similarly sized standard feedforward networks."
-- **Prerequisites.** cnn (the architecture family built from these layers); receptive-field (how much of the input one unit ends up seeing); relu (the nonlinearity most of these papers put after a convolution — [EfficientNet](../sources/src-efficientnet-2019.md) instead records a "SiLU (Swish-1) activation"); pooling (the other spatial operation, which convolutions can partly replace); batch-normalization via [BatchNorm](../sources/src-batchnorm-2015.md) (which normalises convolutional layers in a way convolution's own structure dictates).
+- **Prerequisites.** cnn (the architecture family built from these layers); receptive-field (how much of the input one unit ends up seeing); relu (the nonlinearity most of these papers put after a convolution — [EfficientNet](../sources/src-efficientnet-2019.md) instead records a "SiLU (Swish-1) activation"); pooling (the other spatial operation, which convolutions can partly replace); [batch normalization](normalization.md) via [BatchNorm](../sources/src-batchnorm-2015.md) (which normalises convolutional layers in a way convolution's own structure dictates).
 - **Analogy** (it *illuminates*, it is **not** an identity, and it is **this page's own**, not any source's). A convolution is like applying one standard measuring instrument at every point on a map rather than designing a separate instrument per location: you commit to the instrument being the right one everywhere, and in exchange you carry one instrument instead of thousands. *(Analogy only: none of the nine pages describes convolution this way, no page states the weight-sharing property this analogy leans on — see* Open questions *— and the analogy says nothing about how the kernel is learned.)*
 - **Why it matters.** Nearly every design move on these nine pages is a response to what a convolution costs. [MobileNet](../sources/src-mobilenet-2017.md) measures where that cost actually lands: in its network, 1×1 convolutions hold **95%** of the computation time and **75%** of the parameters. Design moves that look unrelated — [VGGNet](../sources/src-vggnet-2014.md)'s uniform 3×3 stacks, [GoogLeNet](../sources/src-googlenet-2014.md)'s 1×1 reductions, [ResNet](../sources/src-resnet-2015.md)'s bottleneck blocks — can be read as buying accuracy against that same budget (again this page's reading, not any paper's framing).
 
@@ -128,7 +128,8 @@ What no page here supplies is an account of *why* one operation serves all of th
 - [src-faster-rcnn-2015](../sources/src-faster-rcnn-2015.md) (uses) — effective receptive fields (171 px ZF, 228 px VGG), total stride 16 px, and 1×1 convolutions implementing FC layers.
 - [src-batchnorm-2015](../sources/src-batchnorm-2015.md) (contrasts-with) — normalising a convolutional layer per feature map, and the one cost measurement that runs against VGGNet's filter arithmetic.
 - [src-efficientnet-2019](../sources/src-efficientnet-2019.md) (uses) — how a convolution's FLOPs scale with depth, width and resolution.
-- receptive-field (see-also) · cnn (see-also) · pooling (see-also) · relu (see-also) · batch-normalization (see-also) · [dropout](dropout.md) (see-also) — supporting concept pages; several are forward references to pages not yet written, which §5b item 5 permits.
+- receptive-field (see-also) · cnn (see-also) · pooling (see-also) · relu (see-also) · [normalization](normalization.md) (see-also) · [dropout](dropout.md) (see-also) — supporting concept pages; several are forward references to pages not yet written, which §5b item 5 permits.
+- [image-network-designs](../comparisons/image-network-designs.md) (see-also) — a comparison of nine image networks, from AlexNet to Swin.
 
 ## Open questions (declared gaps — not grounded in the nine `sources:`)
 

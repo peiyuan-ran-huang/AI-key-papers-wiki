@@ -3,7 +3,7 @@ title: "Data augmentation"
 type: concept
 tags: [data-augmentation, CV, CNN, SSL, contrastive, self-supervised, regularization]
 created: 2026-06-23
-last_updated: 2026-07-15
+last_updated: 2026-12-23
 status: cross-verified
 sources: [chen2020simclr, krizhevsky2012imagenet, he2021mae]
 audit_scope: facts-and-teaching
@@ -78,7 +78,7 @@ So in SimCLR, augmentation is not a side technique — it is the mechanism that 
 
 ## Open questions (declared gaps — not grounded in the three `sources:`)
 - **No standalone formal taxonomy.** None of the three pages gives a general, dedicated definition or taxonomy of data augmentation; each defines the transforms within its own architecture. A boxed general definition is therefore not grounded by a single source here.
-- **Augmentation in NLP / other modalities.** These three sources are all vision papers; data augmentation in language, audio, or other modalities is not grounded here. ([MAE](../sources/src-mae-2021.md) mentions BERT-style masking as its conceptual ancestor, but BERT's text masking is not the subject of these pages.)
+- **Augmentation in NLP / other modalities.** These three sources are all vision papers; data augmentation in language, audio, or other modalities is not grounded here. ([MAE](../sources/src-mae-2021.md) compares its masking with BERT's, but BERT's text masking is not the subject of these pages.)
 - **Learned / automated augmentation policies.** [SimCLR](../sources/src-simclr-2020.md) reports that AutoAugment did *not* beat its simple strong crop+colour policy, but the AutoAugment / RandAugment line of learned augmentation policies is not itself described by these sources.
 - **The "masking = augmentation" equivalence** is asserted only as the MAE page's own ablation observation ("random masking *mainly performs* the role of augmentation"); whether masking is *formally* a kind of augmentation, versus a distinct generative pretext, is not settled by these three sources and is treated here as illustrative.
 - **Augmentation for non-natural images.** Whether SimCLR/AlexNet-style colour/crop augmentations transfer to domains where colour or intensity is itself diagnostic (e.g. medical imaging — flagged on the SimCLR page's health-research bridge) is a domain-specific open question, not answered by these sources.

@@ -3,7 +3,7 @@ title: "Going deeper with convolutions (GoogLeNet / Inception)"
 type: source
 tags: [CNN, CV, image-classification, object-detection, inception, multi-scale, efficiency]
 created: 2026-06-06
-last_updated: 2026-11-10
+last_updated: 2026-12-23
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-11-10
@@ -211,7 +211,7 @@ Single-model detection (Table 5): Trimps-Soushen 31.6%, Berkeley Vision 34.5%, U
 - How much do the auxiliary classifiers actually contribute? The paper states the expected mechanisms (gradient signal, regularisation) but reports no ablation isolating them.
 - The 7-model ensemble was trained "with the same initialization (even with the same initial weights, mainly because of an oversight)" — how much ensemble diversity was lost, and would proper random restarts have improved 6.67%?
 - Table 1's "ops" column sums to roughly the stated 1.5-billion multiply-add budget — a vault maintenance pass could verify the per-row arithmetic once a concepts page on compute accounting exists.
-- GoogLeNet kept LRN (Figure 3) the same year VGG abandoned it; when LRN actually vanished from practice is a thread for a future normalization concept page (the [BatchNorm](src-batchnorm-2015.md) paper removed Local Response Normalization from its own Inception variant).
+- GoogLeNet kept LRN (Figure 3) the same year VGG abandoned it; when LRN actually vanished from practice is an open thread; see also [normalization](../concepts/normalization.md) (the [BatchNorm](src-batchnorm-2015.md) paper removed Local Response Normalization from its own Inception variant).
 
 ## Wiki Log
 

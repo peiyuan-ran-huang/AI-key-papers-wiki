@@ -249,9 +249,11 @@ Every content page of this edition, one row each, from the pages' own details: s
 | [convolution](concepts/convolution.md) | Convolution |  |  | concept | cross-verified |
 | [cross-attention](concepts/cross-attention.md) | Cross-attention |  |  | concept | cross-verified |
 | [data-augmentation](concepts/data-augmentation.md) | Data augmentation |  |  | concept | cross-verified |
+| [diffusion-process](concepts/diffusion-process.md) | Diffusion process: making new data by learning to remove noise, step by step |  |  | concept | cross-verified |
 | [dropout](concepts/dropout.md) | Dropout |  |  | concept | cross-verified |
 | [ehr-foundation-model](concepts/ehr-foundation-model.md) | EHR foundation model |  |  | concept | cross-verified |
 | [embedding-space](concepts/embedding-space.md) | Embedding space |  |  | concept | cross-verified |
+| [encoder-decoder](concepts/encoder-decoder.md) | Encoder and decoder: one part reads the input, the other produces the output |  |  | concept | cross-verified |
 | [federated-learning](concepts/federated-learning.md) | Federated learning |  |  | concept | cross-verified |
 | [few-shot](concepts/few-shot.md) | Few-shot learning |  |  | concept | cross-verified |
 | [fine-tuning](concepts/fine-tuning.md) | Fine-tuning |  |  | concept | cross-verified |
@@ -260,15 +262,19 @@ Every content page of this edition, one row each, from the pages' own details: s
 | [language-model](concepts/language-model.md) | Language model |  |  | concept | cross-verified |
 | [llm-assisted-evidence-synthesis](concepts/llm-assisted-evidence-synthesis.md) | LLM-assisted evidence synthesis |  |  | concept | cross-verified |
 | [medical-imaging-ai](concepts/medical-imaging-ai.md) | Medical-imaging AI: from task classifiers to foundation models and vision-language models |  |  | concept | cross-verified |
+| [mixture-of-experts](concepts/mixture-of-experts.md) | Mixture of experts: a model that uses only part of itself for each input |  |  | concept | cross-verified |
+| [normalization](concepts/normalization.md) | Normalisation: rescaling the numbers inside a network |  |  | concept | cross-verified |
 | [preference-optimisation](concepts/preference-optimisation.md) | Preference optimisation: training a language model towards what people prefer |  |  | concept | cross-verified |
 | [prompting](concepts/prompting.md) | Prompting |  |  | concept | cross-verified |
 | [llm-reasoning](concepts/llm-reasoning.md) | Reasoning in large language models: one chain, many attempts, training with rewards |  |  | concept | cross-verified |
+| [residual-connection](concepts/residual-connection.md) | Residual connection: adding a block's input back to its output |  |  | concept | cross-verified |
 | [scaling-laws](concepts/scaling-laws.md) | Scaling laws: how to split a computing budget between model size and data |  |  | concept | cross-verified |
 | [self-attention](concepts/self-attention.md) | Self-attention |  |  | concept | cross-verified |
 | [self-supervised-learning](concepts/self-supervised-learning.md) | Self-supervised learning |  |  | concept | cross-verified |
 | [single-cell-foundation-model](concepts/single-cell-foundation-model.md) | Single-cell foundation models and the idea of a virtual cell |  |  | concept | cross-verified |
 | [softmax](concepts/softmax.md) | Softmax |  |  | concept | cross-verified |
 | [text-embedding-and-retrieval](concepts/text-embedding-and-retrieval.md) | Text embedding and retrieval: from text to vectors to grounded answers |  |  | concept | cross-verified |
+| [tokenization](concepts/tokenization.md) | Tokenization: how text, images and patient records are cut into the pieces that a model reads |  |  | concept | cross-verified |
 | [tool-use](concepts/tool-use.md) | Tool use: how language models call outside programs |  |  | concept | cross-verified |
 | [transfer-learning](concepts/transfer-learning.md) | Transfer learning |  |  | concept | cross-verified |
 | [vision-language-pretraining](concepts/vision-language-pretraining.md) | Vision-language pretraining (VLP) |  |  | concept | cross-verified |
@@ -276,8 +282,10 @@ Every content page of this edition, one row each, from the pages' own details: s
 | [zero-shot](concepts/zero-shot.md) | Zero-shot learning |  |  | concept | cross-verified |
 | [clinical-ai-diagnostic-evaluation](comparisons/clinical-ai-diagnostic-evaluation.md) | Clinical-AI diagnostic evaluation: reader studies, virtual OSCE, curated benchmarks, and real-world queries |  |  | comparison | cross-verified |
 | [gan-vs-vae-vs-diffusion](comparisons/gan-vs-vae-vs-diffusion.md) | GAN, VAE and diffusion: three families of generative image models |  |  | comparison | cross-verified |
+| [image-network-designs](comparisons/image-network-designs.md) | Image network designs: from AlexNet to Swin |  |  | comparison | cross-verified |
 | [medical-agent-evaluation](comparisons/medical-agent-evaluation.md) | Medical agent evaluation: simulated consultations, virtual records and stepwise diagnosis |  |  | comparison | cross-verified |
 | [ai-reporting-guidelines](comparisons/ai-reporting-guidelines.md) | Reporting guidelines for medical-AI studies: SPIRIT-AI, CONSORT-AI, DECIDE-AI, TRIPOD+AI and TRIPOD-LLM |  |  | comparison | cross-verified |
 | [two-stage-text-to-image-generation](comparisons/two-stage-text-to-image-generation.md) | Two-stage text-to-image generation: discrete autoregressive tokens (DALL-E) vs latent diffusion (LDM / Stable Diffusion) |  |  | comparison | cross-verified |
 | [vision-language-model-designs](comparisons/vision-language-model-designs.md) | Vision-language model designs: dual-encoder vs jointly-trained mixture vs frozen-LLM bridge |  |  | comparison | cross-verified |
+| [llm-agent-lineage](lineages/llm-agent-lineage.md) | Lineage of language-model agents: which works say that they build on which |  |  | lineage | cross-verified |
 | [transformer-lineage](lineages/transformer-lineage.md) | Transformer lineage: which works say that they build on which |  |  | lineage | cross-verified |

@@ -3,7 +3,7 @@ title: "ReAct: Synergizing reasoning and acting in language models"
 type: source
 tags: [ReAct, LLM, agent, reasoning, tool-use, prompting, in-context-learning, decision-making, NLP]
 created: 2026-07-01
-last_updated: 2026-12-10
+last_updated: 2026-12-23
 status: cross-verified
 sources: [yao2023react]
 citation_key: yao2023react
@@ -175,7 +175,7 @@ The single idea: **augment the action space with language itself** ($`\hat{\math
 - **Decoding.** ReAct's repetitive-thought failure pattern (a frequent reasoning-error mode where the model regenerates its prior thoughts/actions and fails to break the loop) is attributed partly to sub-optimal greedy decoding; better decoding (e.g. beam search) is left to future work (footnote 4). (The higher *overall* reasoning-error rate vs. CoT is attributed to ReAct's structural interleaving constraint, not to decoding — see `## Results`.)
 - **Better/more fine-tuning data.** Initial fine-tuning is promising; learning from more high-quality human annotations is flagged as the way to close the large gap to supervised SoTA.
 - **Scaling + RL.** Multi-task training and combining ReAct with complementary paradigms like reinforcement learning are proposed as routes to stronger agents.
-- **Vault follow-ups.** How do the pages [Reflexion](src-reflexion-2023.md) and [LATS](src-lats-2023.md) **use** this loop? (A future comparison/concept page could trace this.) *Reworded 2026-08-25 with the `## Lineage` paragraph above: both use ReAct as an interchangeable component rather than deriving from it, so neither is a descendant in the `lineage:` sense.*
+- **Vault follow-ups.** How do the pages [Reflexion](src-reflexion-2023.md) and [LATS](src-lats-2023.md) **use** this loop? (See [llm-agent-lineage](../lineages/llm-agent-lineage.md).) *Reworded 2026-08-25 with the `## Lineage` paragraph above: both use ReAct as an interchangeable component rather than deriving from it, so neither is a descendant in the `lineage:` sense.*
 
 ## Wiki Log
 

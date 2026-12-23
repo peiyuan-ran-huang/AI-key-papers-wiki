@@ -3,7 +3,7 @@ title: "Reporting guidelines for clinical trial reports for interventions involv
 type: source
 tags: [health-bio, AI, reporting, clinical-trials, consensus, human-ai-interaction, reproducibility]
 created: 2026-11-06
-last_updated: 2026-12-10
+last_updated: 2026-12-23
 status: cross-verified
 sources: [liu2020consortai]
 audit_scope: facts-and-teaching
@@ -44,7 +44,7 @@ CONSORT-AI adds **14 items** to the existing CONSORT 2010 guidance for reporting
 
 ## Background
 
-CONSORT 2010 provides a **25-item** checklist of the minimum reporting content applicable to all RCTs. The paper argues that AI interventions introduce additional reporting problems: dependence on input data and the deployment environment, software updates, human–AI interactions, and errors that may be hard to anticipate or detect. These affect whether readers can understand, critically appraise and reproduce a clinical evaluation (pp. 1364–1365, 1369–1371).
+CONSORT 2010 provides a **25-item** checklist of the minimum reporting content applicable to all RCTs. The paper argues that AI interventions introduce additional reporting problems: dependence on input data and the deployment environment, software updates, human–AI interactions, and errors that may be hard to anticipate or detect. These affect whether readers can understand, critically appraise and reproduce a clinical evaluation (pp. 1364–1365, 1369–1371). *(Context beyond this source: the parent statement now has a 2025 edition, the CONSORT 2025 statement (Hopewell et al., 2025, BMJ 389, e081123, [PubMed](https://pubmed.ncbi.nlm.nih.gov/40228833/), [DOI](https://doi.org/10.1136/bmj-2024-081123)); a PubMed title search on 2026-12-23 found no newer edition of CONSORT-AI itself, and [Reporting guidelines for medical-AI studies](../comparisons/ai-reporting-guidelines.md) compares CONSORT-AI with the other AI reporting guidelines in this wiki.)*
 
 An **AI intervention** is a health intervention relying on an AI/ML component to serve its purpose (Box 1). The object of the report is therefore more than the model alone. The same AI intervention “could theoretically be replacing, augmenting or adjudicating components of clinical decision-making”; the report should state which use and users were evaluated in the trial (p. 1369).
 

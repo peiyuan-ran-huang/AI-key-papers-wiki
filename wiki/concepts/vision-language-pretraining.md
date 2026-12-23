@@ -3,7 +3,7 @@ title: "Vision-language pretraining (VLP)"
 type: concept
 tags: [vision-language-pretraining, VLP, VLM, multimodal, pretraining, contrastive, generative]
 created: 2026-06-23
-last_updated: 2026-07-22
+last_updated: 2026-12-23
 status: cross-verified
 sources: [radford2021clip, li2022blip, alayrac2022flamingo, liu2023llava]
 audit_scope: facts-and-teaching
@@ -71,7 +71,7 @@ This is why adding a decoder (BLIP) or a pretrained-LM bridge (Flamingo, LLaVA) 
 - **"Frozen" ≠ "untrained"** — Flamingo/LLaVA's frozen vision (and, for Flamingo, language) components are *pretrained*, then held fixed while the bridge (and, for LLaVA, the LLM in Stage 2) is trained.
 
 ## Connections
-- [src-clip-2021](../sources/src-clip-2021.md) (builds-on) — the dual-encoder contrastive first wave; upstream of the other three (each lists CLIP in its lineage).
+- [src-clip-2021](../sources/src-clip-2021.md) (builds-on) — the dual-encoder contrastive first wave; the earliest of the four.
 - [src-blip-2022](../sources/src-blip-2022.md) (builds-on) — the unified mixture (MED) + the CapFilt data-cleaning thesis; the page that explicitly defines "VLP".
 - [src-flamingo-2022](../sources/src-flamingo-2022.md) (builds-on) — the frozen-LLM gated-cross-attention bridge with few-shot in-context adaptation.
 - [src-llava-2023](../sources/src-llava-2023.md) (builds-on) — the frozen-encoder linear-projection bridge with instruction-tuning adaptation.

@@ -3,7 +3,7 @@ title: "Guidelines for clinical trial protocols for interventions involving arti
 type: source
 tags: [health-bio, AI, reporting, protocols, clinical-trials, human-ai-interaction, safety]
 created: 2026-11-06
-last_updated: 2026-11-10
+last_updated: 2026-12-23
 status: cross-verified
 sources: [cruzrivera2020spiritai]
 audit_scope: facts-and-teaching
@@ -44,7 +44,7 @@ SPIRIT-AI adds **15 reporting items—12 extensions and 3 elaborations—to the 
 
 ## Background
 
-A clinical trial protocol records the rationale, methods and conduct planned in advance. It gives funders, ethics committees, regulators, editors, reviewers and the research team a basis for judging and conducting the study. SPIRIT 2013 already provided general minimum reporting guidance; the authors argue that AI creates additional details that can remain inadequately specified under that general checklist (pp. 1351–1352).
+A clinical trial protocol records the rationale, methods and conduct planned in advance. It gives funders, ethics committees, regulators, editors, reviewers and the research team a basis for judging and conducting the study. SPIRIT 2013 already provided general minimum reporting guidance; the authors argue that AI creates additional details that can remain inadequately specified under that general checklist (pp. 1351–1352). *(Context beyond this source: the parent statement now has a 2025 edition, the SPIRIT 2025 statement (Chan et al., 2025, BMJ 389, e081477, [PubMed](https://pubmed.ncbi.nlm.nih.gov/40294953/), [DOI](https://doi.org/10.1136/bmj-2024-081477)); a PubMed title search on 2026-12-23 found no newer edition of SPIRIT-AI itself, and [Reporting guidelines for medical-AI studies](../comparisons/ai-reporting-guidelines.md) compares SPIRIT-AI with the other AI reporting guidelines in this wiki.)*
 
 The motivating literature was dominated by early, in-silico validation, with concerns about reporting and sources of AI-specific bias (p. 1351). The paper therefore extends protocol reporting while retaining the underlying SPIRIT items. It explicitly distinguishes this purpose from prescribing a particular methodological design for AI trials (p. 1360).
 

@@ -192,7 +192,7 @@ A dash means that the source page describes no such step.
 - **Does using a checklist help?** None of the five papers measured whether it improves reporting or patient outcomes. Each source page lists this as a limit or an open question.
 - **What exactly changed from TRIPOD 2015?** The TRIPOD+AI source page names the main themes but gives no item-by-item list of changes.
 - **How should guidelines be combined for a trial of an LLM-based intervention?** The five source pages do not discuss that case.
-- **What is current now?** Each source page describes its paper as published. TRIPOD-LLM is meant to be a living guideline: its authors describe expert-panel meetings every 3 months and ask users to cite the version used. What has changed since publication is not recorded on the source page.
+- **What is current now?** Each source page describes its paper as published. The [SPIRIT-AI](../sources/src-spirit-ai-2020.md) and [CONSORT-AI](../sources/src-consort-ai-2020.md) pages add, as context beyond their papers, that the parent statements now have 2025 editions (SPIRIT 2025 and CONSORT 2025) and that a PubMed title search on 2026-12-23 found no newer edition of either AI extension. TRIPOD-LLM is meant to be a living guideline: its authors describe expert-panel meetings every 3 months and ask users to cite the version used. What has changed since publication is not recorded on the source page.
 
 ## Connections
 

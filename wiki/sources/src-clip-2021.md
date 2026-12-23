@@ -3,7 +3,7 @@ title: "Learning transferable visual models from natural language supervision (C
 type: source
 tags: [CLIP, ViT, CNN, CV, NLP, multimodal, contrastive, zero-shot, pretraining, vision-language]
 created: 2026-06-11
-last_updated: 2026-11-01
+last_updated: 2026-12-23
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-11-01
@@ -35,7 +35,7 @@ CLIP (**C**ontrastive **L**anguage-**I**mage **P**re-training) trains an image e
 
 - **Intuition.** Standard image classifiers are trained to predict one of a fixed list of categories (the 1000 ImageNet classes, say), so recognising anything new means collecting new labels and retraining. CLIP sidesteps the fixed list: it trains **two encoders** — one mapping images, one mapping text, into the same embedding space — so that an image and its true caption land close together while mismatched pairs land far apart. Within each training batch of N pairs, the model must pick the N real pairings out of all N×N possibilities. After pre-training, you can build a classifier **out of words alone**: embed candidate descriptions like "a photo of a dog" for every class, embed the test image, and predict whichever description is most similar. The classifier is *written in natural language* rather than learned from labelled examples — which is why the paper can evaluate the same frozen model on over 30 different datasets with no per-dataset training.
 
-- **Prerequisites** (each links to a concept/glossary page, existing or to be written): [contrastive-learning](../concepts/contrastive-learning.md) (the training objective family), [embedding-space](../concepts/embedding-space.md) (shared vector spaces and cosine similarity), [the Transformer](src-transformer-2017.md) (the text encoder), [ResNet](src-resnet-2015.md) and [the Vision Transformer](src-vit-2020.md) (the two image-encoder families), zero-shot-transfer (evaluation without task-specific training), byte-pair-encoding (text tokenisation), linear-probe (the representation-quality evaluation used throughout).
+- **Prerequisites** (each links to a concept/glossary page, existing or to be written): [contrastive-learning](../concepts/contrastive-learning.md) (the training objective family), [embedding-space](../concepts/embedding-space.md) (shared vector spaces and cosine similarity), [the Transformer](src-transformer-2017.md) (the text encoder), [ResNet](src-resnet-2015.md) and [the Vision Transformer](src-vit-2020.md) (the two image-encoder families), zero-shot-transfer (evaluation without task-specific training), [byte-pair encoding](../concepts/tokenization.md) (text tokenisation), linear-probe (the representation-quality evaluation used throughout).
 
 - **Analogy** (grounded in the owner's field — these *illuminate*, they are **not** identities):
   - *The shared embedding space ≈ a common measurement scale.* Like harmonising two instruments onto one standardised latent scale so scores become directly comparable across cohorts, CLIP calibrates images and text onto one space where "distance between an image and a sentence" is meaningful. **As an analogy** — the "calibration" here is learned end-to-end from 400M noisy pairs, not anchored by a measurement model.

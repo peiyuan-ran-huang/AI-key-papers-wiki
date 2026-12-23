@@ -1,12 +1,124 @@
 > **Public reader edition**, a snapshot of the wiki on 2026-12-23. AI models wrote these pages, and AI models carry out the checks the README describes; drafts have not passed them, and no human expert has reviewed any page. What each page status means: [About page status](../README.md#page-status).
 
-# Overview
+# AI Key Papers: overview
 
-Every content page of this edition, from the pages' own details: the source pages by topic (health and biomedicine first), a reading path through the wiki's starting list of classic papers, and the concept, comparison and lineage pages. Each link gives the page's status; [what each status means](../README.md#page-status).
+> A map of the wiki for a reader who is not a computer scientist. The full list of pages is in `wiki/index.md`. Counts are of 2026-12-23.
 
-## Source pages by topic
+## What the wiki holds
 
-### Health and biomedicine (`health-bio`)
+The wiki explains papers of modern AI, from 2012 on and one from 1997, and their use in health research. It has two kinds of pages.
+
+- **235 source pages.** Each explains one paper or report. The section "For the newcomer" gives the idea in plain words. Start there.
+- **48 synthesis pages.** Each brings several source pages together: 39 concept pages (one idea), 7 comparison pages (several works side by side) and 2 lineage pages (which works say that they build on which).
+
+All pages have passed the wiki's own checks (status `cross-verified`). These checks are made by AI models, not by people, and minor problems may remain. For an important claim, go back to the paper.
+
+| Topic | Source pages |
+|---|---|
+| Health and biology | 93 |
+| Language | 45 |
+| Agents: language models that act in several steps | 38 |
+| Images | 19 |
+| Images without labels, and transformers for images | 12 |
+| Making images and other data | 11 |
+| Images and text together | 9 |
+| Learning by trial and error (reinforcement learning) | 8 |
+
+## A reading path through the 36 starting papers
+
+The wiki began with 36 papers. They fall into six steps. Inside a step the papers are listed by year. The order helps with reading; it does not say that one paper grew out of another. For the Transformer family, see [transformer-lineage](lineages/transformer-lineage.md), which draws an arrow only where a paper says so itself.
+
+1. **Recognising images.** [AlexNet](sources/src-alexnet-2012.md), [VGGNet](sources/src-vggnet-2014.md), [GoogLeNet](sources/src-googlenet-2014.md), [ResNet](sources/src-resnet-2015.md), [Batch normalization](sources/src-batchnorm-2015.md), [MobileNet](sources/src-mobilenet-2017.md), [EfficientNet](sources/src-efficientnet-2019.md). Finding and outlining objects: [U-Net](sources/src-u-net-2015.md), [Faster R-CNN](sources/src-faster-rcnn-2015.md), [YOLO](sources/src-yolo-2016.md). *Short of time: AlexNet and ResNet.*
+2. **Language.** [Transformer](sources/src-transformer-2017.md), [GPT-1](sources/src-gpt-1-2018.md), [BERT](sources/src-bert-2018.md), [GPT-2](sources/src-gpt-2-2019.md), [RoBERTa](sources/src-roberta-2019.md), [T5](sources/src-t5-2019.md), [GPT-3](sources/src-gpt-3-2020.md). *Short of time: Transformer, BERT and GPT-3.*
+3. **Images without labels, and transformers for images.** [MoCo](sources/src-moco-2019.md), [SimCLR](sources/src-simclr-2020.md), [ViT](sources/src-vit-2020.md), [MAE](sources/src-mae-2021.md). *Short of time: SimCLR and ViT.*
+4. **Making images.** [VAE](sources/src-vae-2013.md), [GAN](sources/src-gan-2014.md), [StyleGAN](sources/src-stylegan-2019.md), [DDPM](sources/src-ddpm-2020.md), [Stable Diffusion](sources/src-stable-diffusion-2022.md), [DiT](sources/src-dit-2023.md). *Short of time: GAN and DDPM.*
+5. **Images and text together.** [CLIP](sources/src-clip-2021.md), [DALL-E](sources/src-dall-e-2021.md), [BLIP](sources/src-blip-2022.md), [Flamingo](sources/src-flamingo-2022.md), [LLaVA](sources/src-llava-2023.md), [GPT-4V](sources/src-gpt-4v-2023.md). *Short of time: CLIP and LLaVA.*
+6. **Learning by trial and error.** [DQN](sources/src-dqn-2013.md), [AlphaGo](sources/src-alphago-2016.md), [PPO](sources/src-ppo-2017.md). *Short of time: AlphaGo.*
+
+## The synthesis pages by theme
+
+Each page is listed once, with the question it answers.
+
+**Building blocks of neural networks**
+
+- [convolution](concepts/convolution.md): what does a small sliding filter compute, and what does it cost?
+- [residual-connection](concepts/residual-connection.md): what changes when a group of layers adds to its input instead of replacing it?
+- [normalization](concepts/normalization.md): how are the numbers inside a network put on a common scale, and which numbers are compared with each other?
+- [softmax](concepts/softmax.md): how does a list of scores become a list of probabilities?
+- [dropout](concepts/dropout.md): why switch off parts of a network at random during training?
+- [attention](concepts/attention.md): how does a model look up what matters in its input?
+- [self-attention](concepts/self-attention.md): what if the positions of one sequence look at each other?
+- [cross-attention](concepts/cross-attention.md): how does one stream of information read from another?
+- [embedding-space](concepts/embedding-space.md): what does it mean to turn words or images into lists of numbers?
+- [tokenization](concepts/tokenization.md): how are texts, images and patient records cut into pieces that a model can read?
+- [encoder-decoder](concepts/encoder-decoder.md): what does the reading part of a model do, what does the producing part do, and why do some models have only one?
+- [mixture-of-experts](concepts/mixture-of-experts.md): how can a model hold many more parameters than it uses for one input?
+
+**How models learn**
+
+- [self-supervised-learning](concepts/self-supervised-learning.md): how can data without human labels supply their own training signal?
+- [contrastive-learning](concepts/contrastive-learning.md): what is learned by pulling matching pairs together and pushing others apart?
+- [data-augmentation](concepts/data-augmentation.md): what do cropped or recoloured copies of an image add?
+- [transfer-learning](concepts/transfer-learning.md): how is something learned on one task used again on another?
+- [fine-tuning](concepts/fine-tuning.md): how is a finished model trained further for a task?
+- [scaling-laws](concepts/scaling-laws.md): how is a fixed computing budget best split between a larger model and more text, and why do two papers disagree?
+
+**Language models and how to steer them**
+
+- [language-model](concepts/language-model.md): what does a model that predicts text learn to do?
+- [prompting](concepts/prompting.md): how does the input text alone steer a model?
+- [zero-shot](concepts/zero-shot.md): can a model do a task without any example?
+- [few-shot](concepts/few-shot.md): what do a few examples in the prompt change?
+- [in-context-learning](concepts/in-context-learning.md): how can a model adapt while its weights stay fixed?
+- [instruction-tuning](concepts/instruction-tuning.md): how is a model trained to follow instructions?
+- [preference-optimisation](concepts/preference-optimisation.md): how is a model trained towards the answers that people prefer?
+- [llm-reasoning](concepts/llm-reasoning.md): how is a model made to work through a problem in steps?
+- [text-embedding-and-retrieval](concepts/text-embedding-and-retrieval.md): how are texts found by meaning and used to support an answer?
+- [transformer-lineage](lineages/transformer-lineage.md): which works of the Transformer family say, in their own words, that they build on which?
+
+**Agents**
+
+- [tool-use](concepts/tool-use.md): how does a language model call an outside program, and how is that tested?
+- [agent-memory](concepts/agent-memory.md): how do agents keep information that does not fit into their input?
+- [ai-research-agent](concepts/ai-research-agent.md): which steps of research do such systems carry out, and on what evidence?
+- [world-model](concepts/world-model.md): how can a model predict what happens next, in games and in medicine?
+- [llm-agent-lineage](lineages/llm-agent-lineage.md): which works on reasoning, tools, memory and agents say, in their own words, that they build on which?
+
+**Images, and images with text**
+
+- [image-network-designs](comparisons/image-network-designs.md): what did nine image networks, from AlexNet to Swin, set out to solve, and how do they differ?
+- [diffusion-process](concepts/diffusion-process.md): how does a model make new images by removing noise step by step?
+- [gan-vs-vae-vs-diffusion](comparisons/gan-vs-vae-vs-diffusion.md): how do three families of image generators differ?
+- [two-stage-text-to-image-generation](comparisons/two-stage-text-to-image-generation.md): how do two systems turn a caption into a picture?
+- [vision-language-pretraining](concepts/vision-language-pretraining.md): what does a model learn from pairs of images and texts?
+- [vision-language-model-designs](comparisons/vision-language-model-designs.md): in which ways can an image model and a language model be joined?
+
+**Health and biology**
+
+- [ehr-foundation-model](concepts/ehr-foundation-model.md): what can be learned from many patients' coded health records?
+- [medical-imaging-ai](concepts/medical-imaging-ai.md): in which three ways do computers learn to read medical images?
+- [single-cell-foundation-model](concepts/single-cell-foundation-model.md): what do models of single cells learn, and what is a virtual cell?
+- [federated-learning](concepts/federated-learning.md): how can several centres train one model while the raw data stay with each?
+- [llm-assisted-evidence-synthesis](concepts/llm-assisted-evidence-synthesis.md): which steps of a literature review are language models used for, and how is the result checked?
+- [medical-agent-evaluation](comparisons/medical-agent-evaluation.md): in which test environments are medical agents tried?
+- [clinical-ai-diagnostic-evaluation](comparisons/clinical-ai-diagnostic-evaluation.md): how do four study designs test language models on clinical tasks?
+- [clinical-ai-deployment-and-safety](concepts/clinical-ai-deployment-and-safety.md): what do papers ask for between a good test result and safe use in care?
+- [ai-reporting-guidelines](comparisons/ai-reporting-guidelines.md): which checklist fits which kind of medical-AI study?
+
+## What the map does not cover yet
+
+- **Many source pages stand alone.** 162 of the 235 are used by at least one synthesis page. The other 73 can be read on their own.
+- **Topics without a synthesis page.** Among them: finding objects in images, later self-supervised methods such as BYOL and DINO, game-playing systems such as DQN and AlphaGo, networks for sequences such as the LSTM and Mamba, networks for graphs, systems of several cooperating agents, and models of proteins and genomes.
+- **Only two lineage pages.** The families of image networks and of image generators have none.
+- **No glossary pages.** Terms are explained on the pages that use them.
+
+## The full list of pages
+
+Every content page of this edition, listed by a script from the pages' own details: the source pages by topic (health and biomedicine first), the starting papers once more in a suggested reading order, and the concept, comparison and lineage pages. Each link gives the page's status; [what each status means](../README.md#page-status).
+
+### Source pages by topic
+
+#### Health and biomedicine (`health-bio`)
 
 93 pages: 93 cross-verified.
 
@@ -104,7 +216,7 @@ Every content page of this edition, from the pages' own details: the source page
 - [World models for biomedicine](sources/src-biomedical-world-models-2026.md) (2026, cross-verified)
 - [XunZi, an AI biologist, reveals disease-modifying targets](sources/src-xunzi-2026.md) (2026, cross-verified)
 
-### AI agents (`agent`)
+#### AI agents (`agent`)
 
 38 pages: 38 cross-verified.
 
@@ -147,7 +259,7 @@ Every content page of this edition, from the pages' own details: the source page
 - [Scientific computing in the age of agentic AI: an exploratory field report](sources/src-agentic-scientific-computing-2026.md) (2026, cross-verified)
 - [Towards end-to-end automation of AI research](sources/src-ai-research-automation-2026.md) (2026, cross-verified)
 
-### Natural language processing (`nlp`)
+#### Natural language processing (`nlp`)
 
 45 pages: 45 cross-verified.
 
@@ -197,7 +309,7 @@ Every content page of this edition, from the pages' own details: the source page
 - [Sparks of Weight-Space Programming: LLMs can natively read & write neural network weights](sources/src-weight-space-programming-2026.md) (2026, cross-verified)
 - [The Faiss library](sources/src-faiss-2024.md) (2026, cross-verified)
 
-### Computer vision (`cv`)
+#### Computer vision (`cv`)
 
 19 pages: 19 cross-verified.
 
@@ -221,7 +333,7 @@ Every content page of this edition, from the pages' own details: the source page
 - [Training data-efficient image transformers & distillation through attention](sources/src-deit-2020.md) (2021, cross-verified)
 - [Segment Anything](sources/src-segment-anything-2023.md) (2023, cross-verified)
 
-### Multimodal and vision-language (`multimodal`)
+#### Multimodal and vision-language (`multimodal`)
 
 9 pages: 9 cross-verified.
 
@@ -235,7 +347,7 @@ Every content page of this edition, from the pages' own details: the source page
 - [Kimi K3: Open Frontier Intelligence](sources/src-kimi-k3-2026.md) (2026, cross-verified)
 - [S1-Omni: A unified multimodal reasoning model for scientific understanding, prediction, and generation](sources/src-s1-omni-2026.md) (2026, cross-verified)
 
-### Generative models and diffusion (`generative`)
+#### Generative models and diffusion (`generative`)
 
 11 pages: 11 cross-verified.
 
@@ -251,7 +363,7 @@ Every content page of this edition, from the pages' own details: the source page
 - [Generative modeling via drifting](sources/src-drifting-2026.md) (2026, cross-verified)
 - [Statistical Methods in Generative Artificial Intelligence](sources/src-stats-methods-genai-2026.md) (2026, cross-verified)
 
-### Vision transformers and self-supervised learning (`vit-ssl`)
+#### Vision transformers and self-supervised learning (`vit-ssl`)
 
 12 pages: 12 cross-verified.
 
@@ -268,7 +380,7 @@ Every content page of this edition, from the pages' own details: the source page
 - [DINOv2: Learning Robust Visual Features without Supervision](sources/src-dinov2-2023.md) (2024, cross-verified)
 - [Proving and Improving the Platonic Representation Hypothesis with JEPAs](sources/src-platonic-representation-jepa-2026.md) (2026, cross-verified)
 
-### Reinforcement learning (`rl`)
+#### Reinforcement learning (`rl`)
 
 8 pages: 8 cross-verified.
 
@@ -281,11 +393,11 @@ Every content page of this edition, from the pages' own details: the source page
 - [Genie: Generative Interactive Environments](sources/src-genie-2024.md) (2024, cross-verified)
 - [DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning](sources/src-deepseek-r1-2025.md) (2025, cross-verified)
 
-## A reading path through the classics
+### A reading path through the classics
 
 The wiki began with these papers, grouped by field. Within each field they are listed in a suggested reading order; the order is not a claim that each paper builds on the one before it.
 
-### Computer vision (`cv`)
+#### Computer vision (`cv`)
 
 1. [ImageNet classification with deep convolutional neural networks (AlexNet)](sources/src-alexnet-2012.md) (2012, cross-verified)
 2. [Very deep convolutional networks for large-scale image recognition (VGGNet)](sources/src-vggnet-2014.md) (2015, cross-verified)
@@ -298,7 +410,7 @@ The wiki began with these papers, grouped by field. Within each field they are l
 9. [MobileNets: efficient convolutional neural networks for mobile vision applications](sources/src-mobilenet-2017.md) (2017, cross-verified)
 10. [EfficientNet: rethinking model scaling for convolutional neural networks](sources/src-efficientnet-2019.md) (2019, cross-verified)
 
-### Natural language processing (`nlp`)
+#### Natural language processing (`nlp`)
 
 1. [Attention is all you need (the Transformer)](sources/src-transformer-2017.md) (2017, cross-verified)
 2. [BERT: Pre-training of deep bidirectional transformers for language understanding](sources/src-bert-2018.md) (2019, cross-verified)
@@ -308,7 +420,7 @@ The wiki began with these papers, grouped by field. Within each field they are l
 6. [Exploring the limits of transfer learning with a unified text-to-text transformer (T5)](sources/src-t5-2019.md) (2020, cross-verified)
 7. [Language models are few-shot learners (GPT-3)](sources/src-gpt-3-2020.md) (2020, cross-verified)
 
-### Multimodal and vision-language (`multimodal`)
+#### Multimodal and vision-language (`multimodal`)
 
 1. [Learning transferable visual models from natural language supervision (CLIP)](sources/src-clip-2021.md) (2021, cross-verified)
 2. [Zero-shot text-to-image generation (DALL-E)](sources/src-dall-e-2021.md) (2021, cross-verified)
@@ -317,7 +429,7 @@ The wiki began with these papers, grouped by field. Within each field they are l
 5. [Visual instruction tuning (LLaVA)](sources/src-llava-2023.md) (2023, cross-verified)
 6. [The dawn of LMMs: preliminary explorations with GPT-4V(ision)](sources/src-gpt-4v-2023.md) (2023, cross-verified)
 
-### Generative models and diffusion (`generative`)
+#### Generative models and diffusion (`generative`)
 
 1. [Auto-encoding variational Bayes (the VAE)](sources/src-vae-2013.md) (2013, cross-verified)
 2. [Generative adversarial nets (GAN)](sources/src-gan-2014.md) (2014, cross-verified)
@@ -326,20 +438,20 @@ The wiki began with these papers, grouped by field. Within each field they are l
 5. [High-resolution image synthesis with latent diffusion models (LDM / Stable Diffusion)](sources/src-stable-diffusion-2022.md) (2022, cross-verified)
 6. [Scalable diffusion models with transformers (DiT)](sources/src-dit-2023.md) (2023, cross-verified)
 
-### Vision transformers and self-supervised learning (`vit-ssl`)
+#### Vision transformers and self-supervised learning (`vit-ssl`)
 
 1. [An image is worth 16x16 words: Transformers for image recognition at scale (ViT)](sources/src-vit-2020.md) (2021, cross-verified)
 2. [Masked autoencoders are scalable vision learners (MAE)](sources/src-mae-2021.md) (2021, cross-verified)
 3. [A simple framework for contrastive learning of visual representations (SimCLR)](sources/src-simclr-2020.md) (2020, cross-verified)
 4. [Momentum contrast for unsupervised visual representation learning (MoCo)](sources/src-moco-2019.md) (2020, cross-verified)
 
-### Reinforcement learning (`rl`)
+#### Reinforcement learning (`rl`)
 
 1. [Playing Atari with deep reinforcement learning (DQN)](sources/src-dqn-2013.md) (2013, cross-verified)
 2. [Mastering the game of Go with deep neural networks and tree search (AlphaGo)](sources/src-alphago-2016.md) (2016, cross-verified)
 3. [Proximal policy optimization algorithms (PPO)](sources/src-ppo-2017.md) (2017, cross-verified)
 
-## Concept pages
+### Concept pages
 
 - [Agent memory](concepts/agent-memory.md) (cross-verified)
 - [AI research agents](concepts/ai-research-agent.md) (cross-verified)
@@ -349,9 +461,11 @@ The wiki began with these papers, grouped by field. Within each field they are l
 - [Convolution](concepts/convolution.md) (cross-verified)
 - [Cross-attention](concepts/cross-attention.md) (cross-verified)
 - [Data augmentation](concepts/data-augmentation.md) (cross-verified)
+- [Diffusion process: making new data by learning to remove noise, step by step](concepts/diffusion-process.md) (cross-verified)
 - [Dropout](concepts/dropout.md) (cross-verified)
 - [EHR foundation model](concepts/ehr-foundation-model.md) (cross-verified)
 - [Embedding space](concepts/embedding-space.md) (cross-verified)
+- [Encoder and decoder: one part reads the input, the other produces the output](concepts/encoder-decoder.md) (cross-verified)
 - [Federated learning](concepts/federated-learning.md) (cross-verified)
 - [Few-shot learning](concepts/few-shot.md) (cross-verified)
 - [Fine-tuning](concepts/fine-tuning.md) (cross-verified)
@@ -360,30 +474,36 @@ The wiki began with these papers, grouped by field. Within each field they are l
 - [Language model](concepts/language-model.md) (cross-verified)
 - [LLM-assisted evidence synthesis](concepts/llm-assisted-evidence-synthesis.md) (cross-verified)
 - [Medical-imaging AI: from task classifiers to foundation models and vision-language models](concepts/medical-imaging-ai.md) (cross-verified)
+- [Mixture of experts: a model that uses only part of itself for each input](concepts/mixture-of-experts.md) (cross-verified)
+- [Normalisation: rescaling the numbers inside a network](concepts/normalization.md) (cross-verified)
 - [Preference optimisation: training a language model towards what people prefer](concepts/preference-optimisation.md) (cross-verified)
 - [Prompting](concepts/prompting.md) (cross-verified)
 - [Reasoning in large language models: one chain, many attempts, training with rewards](concepts/llm-reasoning.md) (cross-verified)
+- [Residual connection: adding a block's input back to its output](concepts/residual-connection.md) (cross-verified)
 - [Scaling laws: how to split a computing budget between model size and data](concepts/scaling-laws.md) (cross-verified)
 - [Self-attention](concepts/self-attention.md) (cross-verified)
 - [Self-supervised learning](concepts/self-supervised-learning.md) (cross-verified)
 - [Single-cell foundation models and the idea of a virtual cell](concepts/single-cell-foundation-model.md) (cross-verified)
 - [Softmax](concepts/softmax.md) (cross-verified)
 - [Text embedding and retrieval: from text to vectors to grounded answers](concepts/text-embedding-and-retrieval.md) (cross-verified)
+- [Tokenization: how text, images and patient records are cut into the pieces that a model reads](concepts/tokenization.md) (cross-verified)
 - [Tool use: how language models call outside programs](concepts/tool-use.md) (cross-verified)
 - [Transfer learning](concepts/transfer-learning.md) (cross-verified)
 - [Vision-language pretraining (VLP)](concepts/vision-language-pretraining.md) (cross-verified)
 - [World model](concepts/world-model.md) (cross-verified)
 - [Zero-shot learning](concepts/zero-shot.md) (cross-verified)
 
-## Comparison pages
+### Comparison pages
 
 - [Clinical-AI diagnostic evaluation: reader studies, virtual OSCE, curated benchmarks, and real-world queries](comparisons/clinical-ai-diagnostic-evaluation.md) (cross-verified)
 - [GAN, VAE and diffusion: three families of generative image models](comparisons/gan-vs-vae-vs-diffusion.md) (cross-verified)
+- [Image network designs: from AlexNet to Swin](comparisons/image-network-designs.md) (cross-verified)
 - [Medical agent evaluation: simulated consultations, virtual records and stepwise diagnosis](comparisons/medical-agent-evaluation.md) (cross-verified)
 - [Reporting guidelines for medical-AI studies: SPIRIT-AI, CONSORT-AI, DECIDE-AI, TRIPOD+AI and TRIPOD-LLM](comparisons/ai-reporting-guidelines.md) (cross-verified)
 - [Two-stage text-to-image generation: discrete autoregressive tokens (DALL-E) vs latent diffusion (LDM / Stable Diffusion)](comparisons/two-stage-text-to-image-generation.md) (cross-verified)
 - [Vision-language model designs: dual-encoder vs jointly-trained mixture vs frozen-LLM bridge](comparisons/vision-language-model-designs.md) (cross-verified)
 
-## Lineage pages
+### Lineage pages
 
+- [Lineage of language-model agents: which works say that they build on which](lineages/llm-agent-lineage.md) (cross-verified)
 - [Transformer lineage: which works say that they build on which](lineages/transformer-lineage.md) (cross-verified)
