@@ -12,7 +12,7 @@ year: 2026
 category: agent
 architecture_family: other
 paradigm: other
-key_innovation: "The first focused survey of the emerging *agent skills* paradigm — filesystem-based, on-demand-loaded packages (a SKILL.md instruction file plus optional scripts/resources) that inject procedural expertise into an LLM agent via three-level progressive disclosure — organizing the field along four axes (architecture, acquisition, deployment, security) and contributing an original Skill Trust and Lifecycle Governance Framework (four verification gates G1–G4 → four graduated trust tiers T1–T4) motivated by empirical findings that 26.1% of community-contributed skills contain a security vulnerability."
+key_innovation: "The first focused survey of the emerging agent skills paradigm — filesystem-based, on-demand-loaded packages (a SKILL.md instruction file plus optional scripts/resources) that inject procedural expertise into an LLM agent via three-level progressive disclosure — organizing the field along four axes (architecture, acquisition, deployment, security) and contributing an original Skill Trust and Lifecycle Governance Framework (four verification gates G1–G4 → four graduated trust tiers T1–T4) motivated by empirical findings that 26.1% of community-contributed skills contain a security vulnerability."
 lineage: []
 task: literature-survey
 venue: "arXiv preprint 2602.12430 (in-hand PDF v4, cs.MA, 2 Jun 2026). Two authors: Renjun Xu (ReDiscovery; (contact address given in the paper)) and Yang Yan (Westlake University), both Hangzhou, China. To appear at the ACM CAIS 2026 Workshop AgentSkills (AgentSkills '26, 26 May 2026, San Jose, USA). Companion resource collection at github.com/scienceaix/agentskills. arXiv DOI 10.48550/arXiv.2602.12430."

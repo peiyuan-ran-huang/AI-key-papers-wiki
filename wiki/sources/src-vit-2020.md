@@ -57,19 +57,19 @@ A standard Transformer takes a 1D sequence of token embeddings. To handle a 2D i
 A learnable `[class]` embedding (à la BERT) is prepended to the patch sequence ($`z_0^0 = x_\text{class}`$); the encoder's output at this position, $`z_L^0`$, serves as the image representation $`y`$. Standard **learnable 1D position embeddings** $`E_\text{pos}`$ are added (the paper found no significant gain from 2D-aware position embeddings — Appendix D.4).
 
 ```math
-z_0 = [\,x_\text{class};\, x_p^1 E;\, x_p^2 E;\, \cdots;\, x_p^N E\,] + E_\text{pos}, \quad E \in \mathbb{R}^{(P^2 \cdot C) \times D},\; E_\text{pos} \in \mathbb{R}^{(N+1) \times D} \tag{1}
+z_0 = [\,x_\text{class};\, x_p^1 E;\, x_p^2 E;\, \cdots;\, x_p^N E\,] + E_\text{pos}, \quad E \in \mathbb{R}^{(P^2 \cdot C) \times D},\; E_\text{pos} \in \mathbb{R}^{(N+1) \times D} \qquad (1)
 ```
 
 ```math
-z'_\ell = \text{MSA}(\text{LN}(z_{\ell-1})) + z_{\ell-1}, \qquad \ell = 1 \dots L \tag{2}
+z'_\ell = \text{MSA}(\text{LN}(z_{\ell-1})) + z_{\ell-1}, \qquad \ell = 1 \dots L \qquad (2)
 ```
 
 ```math
-z_\ell = \text{MLP}(\text{LN}(z'_\ell)) + z'_\ell, \qquad \ell = 1 \dots L \tag{3}
+z_\ell = \text{MLP}(\text{LN}(z'_\ell)) + z'_\ell, \qquad \ell = 1 \dots L \qquad (3)
 ```
 
 ```math
-y = \text{LN}(z_L^0) \tag{4}
+y = \text{LN}(z_L^0) \qquad (4)
 ```
 
 ### Encoder
@@ -78,19 +78,19 @@ The encoder is the standard Transformer (Vaswani et al., 2017): $`L`$ alternatin
 Multi-head self-attention (Appendix A) is the usual qkv attention: for an input sequence $`z \in \mathbb{R}^{N \times D}`$,
 
 ```math
-[q, k, v] = z\,U_{qkv}, \quad U_{qkv} \in \mathbb{R}^{D \times 3D_h} \tag{5}
+[q, k, v] = z\,U_{qkv}, \quad U_{qkv} \in \mathbb{R}^{D \times 3D_h} \qquad (5)
 ```
 
 ```math
-A = \text{softmax}\!\left(qk^\top / \sqrt{D_h}\right), \quad A \in \mathbb{R}^{N \times N} \tag{6}
+A = \text{softmax}\!\left(qk^\top / \sqrt{D_h}\right), \quad A \in \mathbb{R}^{N \times N} \qquad (6)
 ```
 
 ```math
-\text{SA}(z) = A\,v \tag{7}
+\text{SA}(z) = A\,v \qquad (7)
 ```
 
 ```math
-\text{MSA}(z) = [\text{SA}_1(z);\, \text{SA}_2(z);\, \cdots;\, \text{SA}_k(z)]\,U_\text{msa}, \quad U_\text{msa} \in \mathbb{R}^{k \cdot D_h \times D} \tag{8}
+\text{MSA}(z) = [\text{SA}_1(z);\, \text{SA}_2(z);\, \cdots;\, \text{SA}_k(z)]\,U_\text{msa}, \quad U_\text{msa} \in \mathbb{R}^{k \cdot D_h \times D} \qquad (8)
 ```
 
 with $`k`$ heads run in parallel; to keep compute constant as $`k`$ changes, $`D_h`$ is typically set to $`D/k`$.

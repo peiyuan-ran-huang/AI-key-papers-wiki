@@ -50,31 +50,31 @@ The core building block has its own lineage: depthwise separable convolutions we
 **Depthwise separable convolution (§3.1).** A standard convolutional layer takes a $`D_F \times D_F \times M`$ feature map $`\mathbf{F}`$ and produces a $`D_F \times D_F \times N`$ feature map $`\mathbf{G}`$ (square maps, stride one and padding assumed), parameterized by a kernel $`\mathbf{K}`$ of size $`D_K \times D_K \times M \times N`$:
 
 ```math
-\mathbf{G}_{k,l,n} = \sum_{i,j,m} \mathbf{K}_{i,j,m,n} \cdot \mathbf{F}_{k+i-1,\, l+j-1,\, m} \tag{1}
+\mathbf{G}_{k,l,n} = \sum_{i,j,m} \mathbf{K}_{i,j,m,n} \cdot \mathbf{F}_{k+i-1,\, l+j-1,\, m} \qquad (1)
 ```
 
 with computational cost
 
 ```math
-D_K \cdot D_K \cdot M \cdot N \cdot D_F \cdot D_F \tag{2}
+D_K \cdot D_K \cdot M \cdot N \cdot D_F \cdot D_F \qquad (2)
 ```
 
 — "the computational cost depends multiplicatively on the number of input channels $`M`$, the number of output channels $`N`$, the kernel size $`D_k \times D_k`$ and the feature map size $`D_F \times D_F`$." Depthwise separable convolution factorizes this into two layers: a **depthwise convolution** applying one filter per input channel,
 
 ```math
-\hat{\mathbf{G}}_{k,l,m} = \sum_{i,j} \hat{\mathbf{K}}_{i,j,m} \cdot \mathbf{F}_{k+i-1,\, l+j-1,\, m} \tag{3}
+\hat{\mathbf{G}}_{k,l,m} = \sum_{i,j} \hat{\mathbf{K}}_{i,j,m} \cdot \mathbf{F}_{k+i-1,\, l+j-1,\, m} \qquad (3)
 ```
 
 (kernel $`\hat{\mathbf{K}}`$ of size $`D_K \times D_K \times M`$; the $`m_{th}`$ filter applied to the $`m_{th}`$ channel) costing
 
 ```math
-D_K \cdot D_K \cdot M \cdot D_F \cdot D_F \tag{4}
+D_K \cdot D_K \cdot M \cdot D_F \cdot D_F \qquad (4)
 ```
 
 — "extremely efficient relative to standard convolution. However it only filters input channels, it does not combine them to create new features" — followed by a **pointwise 1×1 convolution** that linearly combines the depthwise outputs. Together ("originally introduced in [26]"):
 
 ```math
-D_K \cdot D_K \cdot M \cdot D_F \cdot D_F + M \cdot N \cdot D_F \cdot D_F \tag{5}
+D_K \cdot D_K \cdot M \cdot D_F \cdot D_F + M \cdot N \cdot D_F \cdot D_F \qquad (5)
 ```
 
 a reduction of
@@ -125,7 +125,7 @@ a reduction of
 **Width multiplier α (§3.3).** Thins the network uniformly at each layer: input channels $`M \to \alpha M`$, output channels $`N \to \alpha N`$; cost becomes
 
 ```math
-D_K \cdot D_K \cdot \alpha M \cdot D_F \cdot D_F + \alpha M \cdot \alpha N \cdot D_F \cdot D_F \tag{6}
+D_K \cdot D_K \cdot \alpha M \cdot D_F \cdot D_F + \alpha M \cdot \alpha N \cdot D_F \cdot D_F \qquad (6)
 ```
 
 with $`\alpha \in (0, 1]`$, typical settings 1, 0.75, 0.5, 0.25 ($`\alpha = 1`$ is baseline). It reduces computation and parameters "quadratically by roughly $`\alpha^2`$" and "needs to be trained from scratch."
@@ -133,7 +133,7 @@ with $`\alpha \in (0, 1]`$, typical settings 1, 0.75, 0.5, 0.25 ($`\alpha = 1`$ 
 **Resolution multiplier ρ (§3.4).** Applied to the input image (and hence every internal representation), "implicitly set … by setting the input resolution" — 224, 192, 160 or 128; cost becomes
 
 ```math
-D_K \cdot D_K \cdot \alpha M \cdot \rho D_F \cdot \rho D_F + \alpha M \cdot \alpha N \cdot \rho D_F \cdot \rho D_F \tag{7}
+D_K \cdot D_K \cdot \alpha M \cdot \rho D_F \cdot \rho D_F + \alpha M \cdot \alpha N \cdot \rho D_F \cdot \rho D_F \qquad (7)
 ```
 
 reducing computation "by $`\rho^2`$" (parameters unchanged). Worked example (Table 3, cumulative rows, for a layer with $`D_K = 3`$, $`M = 512`$, $`N = 512`$, $`D_F = 14`$): full convolution 462M Mult-Adds / 2.36M params → depthwise separable 52.3 / 0.27 → +α=0.75: 29.6 / 0.15 → +ρ=0.714: 15.1 / 0.15.

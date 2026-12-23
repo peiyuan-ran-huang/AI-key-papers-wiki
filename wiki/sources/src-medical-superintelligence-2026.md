@@ -75,6 +75,7 @@ The conclusion distinguishes **underlying intelligence**, **readiness for safe a
 
 ## Figures
 
+The article has no figures.
 
 ## Key innovation
 

@@ -135,6 +135,8 @@ All development-set numbers are transcribed verbatim from the source tables. (F1
 
 ## Figures
 
+The paper has no numbered figures.
+
 ## Key innovation
 **A controlled demonstration that BERT was undertrained, and a tuned recipe that proves it.** RoBERTa changes no architecture; its contribution is the rigorous isolation of four training factors — (1) more data + bigger batches + longer training, (2) no NSP, (3) full-length sequences, (4) dynamic masking — plus the byte-level BPE, showing their combination lets the plain BERT masked-LM model reach state of the art on GLUE, SQuAD, and RACE and match/exceed XLNet. Two consequences set it apart: it **re-established the masked-LM objective as competitive** with the then-newer permutation/autoregressive objectives (raising the paper's own question of how much of the gap others reported reflected tuning and data rather than the objective itself — while noting those other methods "could also improve with more tuning", footnote 2); and it made **"is the baseline properly tuned?"** a standard methodological check. The supporting practical artefacts are the **CC-NEWS** corpus and the open FAIRSEQ model/code release.
 

@@ -12,7 +12,7 @@ year: 2023
 category: agent
 architecture_family: other
 paradigm: other
-key_innovation: "A reasoning-as-planning framework (RAP) that repurposes a single frozen LLM as *both* a world model (predicting the next reasoning state after an action) *and* a reasoning agent (proposing actions), and guides it with Monte-Carlo Tree Search (MCTS) over a reward function (action likelihood / confidence of the state / LLM self-evaluation / task-specific heuristics) — turning the usual left-to-right chain-of-thought into deliberate look-ahead planning that explores a reasoning tree, balances exploration vs exploitation, and returns a high-reward trace; with a frozen LLaMA-33B it surpasses Chain-of-Thought with GPT-4 on Blocksworld plan generation by a stated 33% relative improvement."
+key_innovation: "A reasoning-as-planning framework (RAP) that repurposes a single frozen LLM as both a world model (predicting the next reasoning state after an action) and a reasoning agent (proposing actions), and guides it with Monte-Carlo Tree Search (MCTS) over a reward function (action likelihood / confidence of the state / LLM self-evaluation / task-specific heuristics) — turning the usual left-to-right chain-of-thought into deliberate look-ahead planning that explores a reasoning tree, balances exploration vs exploitation, and returns a high-reward trace; with a frozen LLaMA-33B it surpasses Chain-of-Thought with GPT-4 on Blocksworld plan generation by a stated 33% relative improvement."
 lineage: [wei2022chain, wang2023selfconsistency]
 task: "llm-reasoning (plan generation, math reasoning, logical inference)"
 venue: "arXiv:2305.14992 (v2, 23 Oct 2023; cs.CL); no publication venue stated in the source PDF"

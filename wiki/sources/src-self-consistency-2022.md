@@ -63,7 +63,7 @@ i.e. "the most 'consistent' answer among the final answer set." A task-dependent
 **Weighted variants (and why majority vote suffices).** One can also *weight* each $`(r_i, a_i)`$ by $`P(r_i, a_i \mid \text{prompt}, \text{question})`$, taken either unnormalized or **length-normalized** (Equation 1, i.e. the exponential of the mean per-token log-probability, following Brown et al., 2020):
 
 ```math
-P(r_i, a_i \mid \text{prompt}, \text{question}) = \exp\!\left( \tfrac{1}{K} \sum_{k=1}^{K} \log P(t_k \mid \text{prompt}, \text{question}, t_1, \dots, t_{k-1}) \right) \tag{1}
+P(r_i, a_i \mid \text{prompt}, \text{question}) = \exp\!\left( \tfrac{1}{K} \sum_{k=1}^{K} \log P(t_k \mid \text{prompt}, \text{question}, t_1, \dots, t_{k-1}) \right) \qquad (1)
 ```
 
 where $`K`$ is the number of tokens in $`(r_i, a_i)`$. The paper finds (Table 1) that the plain **"unweighted sum" (majority vote) yields very similar accuracy to the "normalized weighted sum"** — because the model assigns each generation a similar normalized probability (it "regards those generations as 'similarly likely'", a sign the model is **not well calibrated**). The *un*normalized weighted sum and the "weighted average" variant both do worse. So self-consistency uses the simple majority vote.

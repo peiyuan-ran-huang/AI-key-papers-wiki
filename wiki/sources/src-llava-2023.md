@@ -61,7 +61,7 @@ In total they collect **158K** unique language-image instruction-following sampl
 For an input image $`X_v`$, a **pre-trained, frozen CLIP visual encoder ViT-L/14** produces visual features $`Z_v = g(X_v)`$ (the grid features before and after the last Transformer layer are considered). A **single trainable linear projection matrix $`W`$** converts $`Z_v`$ into language embedding tokens $`H_v`$ that share the dimensionality of the LLM's word-embedding space:
 
 ```math
-H_v = W \cdot Z_v, \quad \text{with } Z_v = g(X_v) \tag{1}
+H_v = W \cdot Z_v, \quad \text{with } Z_v = g(X_v) \qquad (1)
 ```
 
 The LLM is **Vicuna**, denoted $`f_\phi(\cdot)`$ and parameterised by $`\phi`$, "as it has the best instruction following capabilities in language tasks among publicly available checkpoints." The paper stresses that "our simple projection scheme is lightweight, which allows us to iterate data centric experiments quickly," and explicitly contrasts it with "more sophisticated schemes to connect the image and language representations … such as gated cross-attention in [Flamingo](src-flamingo-2022.md) and Q-former in BLIP-2," left as future work.
@@ -70,7 +70,7 @@ The LLM is **Vicuna**, denoted $`f_\phi(\cdot)`$ and parameterised by $`\phi`$, 
 For each image, the multi-turn data $`(X_q^1, X_a^1, \dots, X_q^T, X_a^T)`$ is organised into a single sequence; all answers are the assistant's response. The instruction at turn $`t`$ (Equation 2) is the question $`X_q^t`$, except in the first turn, where the image $`X_v`$ is concatenated with the question in a randomly chosen order (`[X_q^1, X_v]` or `[X_v, X_q^1]`). For a sequence of length $`L`$, the model is trained on the standard autoregressive objective over the assistant's answer tokens $`X_a`$ (Equation 3):
 
 ```math
-p(X_a \mid X_v, X_{\text{instruct}}) = \prod_{i=1}^{L} p_\theta\!\left(x_i \mid X_v,\, X_{\text{instruct},\lt i},\, X_{a,\lt i}\right) \tag{3}
+p(X_a \mid X_v, X_{\text{instruct}}) = \prod_{i=1}^{L} p_\theta\!\left(x_i \mid X_v,\, X_{\text{instruct},\lt i},\, X_{a,\lt i}\right) \qquad (3)
 ```
 
 with the system message set following **Vicuna-v0** and `<STOP> = ###` (Table 2; the loss is computed only on the assistant's answer tokens and stop positions). Training proceeds in **two stages**:

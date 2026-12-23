@@ -60,13 +60,13 @@ Among deep alternatives, OverFeat is a *one-stage, class-specific* sliding-windo
 **Training labels and loss.** Each anchor gets a binary objectness label. Positive: (i) the anchor(s) with the highest IoU with a ground-truth box, *or* (ii) an anchor with IoU > 0.7 with any ground-truth box (condition (i) is kept because "in some rare cases the second condition may find no positive sample"). Negative: IoU < 0.3 with all ground-truth boxes. Anchors that are neither do not contribute. The loss for an image follows Fast R-CNN's multi-task loss:
 
 ```math
-L(\{p_i\},\{t_i\}) = \frac{1}{N_{cls}}\sum_i L_{cls}(p_i, p_i^*) \;+\; \lambda \frac{1}{N_{reg}}\sum_i p_i^* L_{reg}(t_i, t_i^*) \tag{1}
+L(\{p_i\},\{t_i\}) = \frac{1}{N_{cls}}\sum_i L_{cls}(p_i, p_i^*) \;+\; \lambda \frac{1}{N_{reg}}\sum_i p_i^* L_{reg}(t_i, t_i^*) \qquad (1)
 ```
 
 where $`i`$ indexes anchors in a mini-batch, $`p_i`$ is the predicted object probability, $`p_i^*`$ the ground-truth label (1 positive / 0 negative), $`L_{cls}`$ is log loss over two classes, $`L_{reg}(t_i, t_i^*) = R(t_i - t_i^*)`$ with $`R`$ the smooth $`L_1`$ robust loss, and the term $`p_i^* L_{reg}`$ activates regression only for positive anchors. $`N_{cls} = 256`$ (the mini-batch size), $`N_{reg} \sim 2{,}400`$ (anchor locations), and $`\lambda = 10`$ by default so both terms are "roughly equally weighted" (results are insensitive to $`\lambda`$ across two orders of magnitude — Table 9 — and the paper notes this normalisation "is not required and could be simplified"). Box regression uses the parameterisation
 
 ```math
-t_x = (x - x_a)/w_a,\quad t_y = (y - y_a)/h_a,\quad t_w = \log(w/w_a),\quad t_h = \log(h/h_a) \tag{2}
+t_x = (x - x_a)/w_a,\quad t_y = (y - y_a)/h_a,\quad t_w = \log(w/w_a),\quad t_h = \log(h/h_a) \qquad (2)
 ```
 
 (and likewise $`t^*`$ from the ground-truth box), where $`x, y, w, h`$ are the box centre and dimensions, with subscript $`a`$ for the anchor. Unlike prior RoI-based (Region of Interest) regression on arbitrarily-sized pooled features with shared weights, here the features are of fixed spatial size ($`3 \times 3`$) and $`k`$ separate regressors — one per scale/aspect-ratio — do *not* share weights.

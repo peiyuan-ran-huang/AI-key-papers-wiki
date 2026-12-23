@@ -18,7 +18,7 @@ category: nlp
 architecture_family: transformer
 paradigm: reinforcement-learning
 task: instruction-following
-venue: "arXiv:2203.02155 [cs.CL], submitted 4 Mar 2022 (in-hand PDF = v1). The source PDF carries no venue stamp and the arXiv listing shows no journal-ref, so no peer-reviewed venue is asserted here; `queue.yml`'s `venue_hint` records 'NeurIPS 2022' but that was NOT confirmed from the source at ingest."
+venue: "arXiv:2203.02155 [cs.CL], submitted 4 Mar 2022 (in-hand PDF = v1). The source PDF carries no venue stamp and the arXiv listing shows no journal-ref, so no peer-reviewed venue is asserted here; queue.yml's venue_hint records 'NeurIPS 2022' but that was NOT confirmed from the source at ingest."
 key_innovation: "Shows that a comparatively tiny amount of human-preference fine-tuning — supervised demonstrations, then a learned reward model, then PPO against it (RLHF) — beats a 100x parameter increase at making a language model follow user intent: on the paper's own API prompt distribution, labelers prefer the 1.3B InstructGPT's outputs to the 175B GPT-3's."
 lineage: [ziegler2019finetuning]
 ---

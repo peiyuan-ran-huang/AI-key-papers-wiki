@@ -112,6 +112,8 @@ Best single-network validation performance: **24.8% / 7.5%** (D and E, jittered)
 
 ## Figures
 
+The paper has no numbered figures.
+
 ## Key innovation
 **Depth, isolated and proven — via the 3×3 decomposition.** The paper's contribution is as much methodological as architectural: a **controlled experiment on depth** ("we fix other parameters of the architecture, and steadily increase the depth"), made possible by the **predominantly-3×3** design (config C is the exception, inserting three 1×1 layers) whose parameter cost stays modest as layers stack (133M → 144M across A → E). The small-filter stack is itself the second innovation: replacing large receptive fields with compositions of 3×3 layers adds discriminative nonlinearity and *removes* parameters ($`27C^2`$ vs $`49C^2`$ per 7×7-equivalent stack), reframing filter size as a factorisation/regularisation question. The outcome — 16–19 layer networks winning ILSVRC-2014 localisation and placing 2nd in classification while remaining architecturally "classical" — established depth as a first-class design axis, and the released Net-D/Net-E models turned the finding into community infrastructure *(their subsequent ubiquity is post-publication context)*.
 

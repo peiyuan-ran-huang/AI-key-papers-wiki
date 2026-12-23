@@ -48,13 +48,13 @@ The paper opens by naming the monoculture it is arguing against: foundation mode
 §2 sets up the object being modified. A structured SSM (S4) is defined by four parameters $`(\Delta, \boldsymbol{A}, \boldsymbol{B}, \boldsymbol{C})`$ and maps a sequence through a latent state in two stages. ("Latent state" is the paper's own phrase — §2 writes of "an implicit latent state $`h(t)`$" — but for a reader who first met the term in statistics it points the wrong way; see *Common confusions* below on how far this sense of "state" sits from the probabilistic one.) The continuous system is
 
 ```math
-h'(t) = \boldsymbol{A}h(t) + \boldsymbol{B}x(t), \qquad y(t) = \boldsymbol{C}h(t) \tag{1}
+h'(t) = \boldsymbol{A}h(t) + \boldsymbol{B}x(t), \qquad y(t) = \boldsymbol{C}h(t) \qquad (1)
 ```
 
 and **discretization** converts the "continuous parameters" $`(\Delta, \boldsymbol{A}, \boldsymbol{B})`$ into "discrete parameters" $`(\overline{\boldsymbol{A}}, \overline{\boldsymbol{B}})`$ by a rule such as zero-order hold:
 
 ```math
-\overline{\boldsymbol{A}} = \exp(\Delta\boldsymbol{A}), \qquad \overline{\boldsymbol{B}} = (\Delta\boldsymbol{A})^{-1}(\exp(\Delta\boldsymbol{A}) - \boldsymbol{I}) \cdot \Delta\boldsymbol{B} \tag{4}
+\overline{\boldsymbol{A}} = \exp(\Delta\boldsymbol{A}), \qquad \overline{\boldsymbol{B}} = (\Delta\boldsymbol{A})^{-1}(\exp(\Delta\boldsymbol{A}) - \boldsymbol{I}) \cdot \Delta\boldsymbol{B} \qquad (4)
 ```
 
 After discretization the model can be computed **either** as a linear recurrence (2) **or** as a global convolution (3), and the paper notes the standard practice: "the model uses the convolutional mode (3) for efficient parallelizable training … and switched into recurrent mode (2) for efficient autoregressive inference".

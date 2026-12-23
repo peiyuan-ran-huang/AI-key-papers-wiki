@@ -101,6 +101,7 @@ The authors report that the distilled model transfers **more than 80%** of the e
 
 ## Figures
 
+The paper has no numbered figures.
 
 ## Key innovation
 

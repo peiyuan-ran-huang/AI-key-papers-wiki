@@ -51,7 +51,7 @@ The paper claims three benefits of unification: (1) speed — no pipeline, one n
 **Grid design.** The input image is divided into an $`S \times S`$ grid. "If the center of an object falls into a grid cell, that grid cell is responsible for detecting that object." Each grid cell predicts $`B`$ bounding boxes and confidence scores for those boxes, with confidence defined formally as $`\Pr(\text{Object}) * \text{IOU}^{\text{truth}}_{\text{pred}}`$ — zero if no object is in the cell, otherwise ideally equal to the IOU between the predicted box and the ground truth. Each bounding box consists of 5 predictions: $`x, y, w, h`$, and confidence; $`(x, y)`$ is the box center relative to the grid cell bounds, $`w, h`$ are relative to the whole image (all normalized to fall between 0 and 1). Each grid cell also predicts $`C`$ conditional class probabilities $`\Pr(\text{Class}_i|\text{Object})`$ — **one set per grid cell, regardless of the number of boxes** $`B`$. At test time,
 
 ```math
-\Pr(\text{Class}_i|\text{Object}) * \Pr(\text{Object}) * \text{IOU}^{\text{truth}}_{\text{pred}} = \Pr(\text{Class}_i) * \text{IOU}^{\text{truth}}_{\text{pred}} \tag{1}
+\Pr(\text{Class}_i|\text{Object}) * \Pr(\text{Object}) * \text{IOU}^{\text{truth}}_{\text{pred}} = \Pr(\text{Class}_i) * \text{IOU}^{\text{truth}}_{\text{pred}} \qquad (1)
 ```
 
 gives class-specific confidence scores per box. Predictions are encoded as an $`S \times S \times (B * 5 + C)`$ tensor; for PASCAL VOC the paper uses $`S = 7`$, $`B = 2`$, $`C = 20`$, so the final prediction is a $`7 \times 7 \times 30`$ tensor.
@@ -61,7 +61,7 @@ gives class-specific confidence scores per box. Predictions are encoded as an $`
 **Training.** The first 20 convolutional layers (plus an average-pooling and a fully connected layer) are pretrained on the ImageNet 1000-class dataset for approximately a week, reaching 88% single-crop top-5 accuracy on the ImageNet 2012 validation set — "comparable to the GoogLeNet models in Caffe's Model Zoo". All training and inference uses the authors' Darknet framework. For detection, four convolutional layers and two fully connected layers with randomly initialized weights are added (citing Ren et al. that adding both conv and connected layers to pretrained networks can improve performance), and input resolution is raised from $`224 \times 224`$ to $`448 \times 448`$ because "[d]etection often requires fine-grained visual information". The final layer uses a linear activation; all other layers use the leaky rectified linear activation
 
 ```math
-\phi(x) = \begin{cases} x, & \text{if } x > 0 \\ 0.1x, & \text{otherwise} \end{cases} \tag{2}
+\phi(x) = \begin{cases} x, & \text{if } x > 0 \\ 0.1x, & \text{otherwise} \end{cases} \qquad (2)
 ```
 
 **Loss.** Sum-squared error, chosen because "it is easy to optimize," with two corrections: (a) since many grid cells contain no object, plain SSE pushes confidences toward zero and can make training diverge early, so box-coordinate loss is up-weighted and no-object confidence loss down-weighted via $`\lambda_{\text{coord}} = 5`$ and $`\lambda_{\text{noobj}} = .5`$; (b) to partially reflect that "small deviations in large boxes matter less than in small boxes", the square root of width and height is predicted rather than the raw values. The full multi-part loss:
@@ -73,7 +73,7 @@ gives class-specific confidence scores per box. Predictions are encoded as an $`
 &+ \sum_{i=0}^{S^2} \sum_{j=0}^{B} \mathbb{1}_{ij}^{\text{obj}} \left(C_i - \hat{C}_i\right)^2 \\ 
 &+ \lambda_{\text{noobj}} \sum_{i=0}^{S^2} \sum_{j=0}^{B} \mathbb{1}_{ij}^{\text{noobj}} \left(C_i - \hat{C}_i\right)^2 \\ 
 &+ \sum_{i=0}^{S^2} \mathbb{1}_{i}^{\text{obj}} \sum_{c \,\in\, \text{classes}} \left(p_i(c) - \hat{p}_i(c)\right)^2
-\end{aligned} \tag{3}
+\end{aligned} \qquad (3)
 ```
 
 where $`\mathbb{1}_{i}^{\text{obj}}`$ denotes if an object appears in cell $`i`$ and $`\mathbb{1}_{ij}^{\text{obj}}`$ denotes that the $`j`$th box predictor in cell $`i`$ is "responsible" for that prediction. Classification error is penalized only if an object is present in the cell; coordinate error only for the responsible predictor — the one with "the highest current IOU with the ground truth", which over training drives **specialization** between the $`B`$ predictors (each gets better at certain sizes, aspect ratios, or classes, improving overall recall).

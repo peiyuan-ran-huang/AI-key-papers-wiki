@@ -65,7 +65,7 @@ The paper also records, in §1.1, the prior observation it builds the evaluation
 Following [18], the paper defines model cost as "the number of parameters that need to be accessed to fully train the model", and makes training complexity proportional to
 
 ```math
-O = E \times T \times Q \tag{1}
+O = E \times T \times Q \qquad (1)
 ```
 
 where "E is number of the training epochs, T is the number of the words in the training set and Q is defined further for each model architecture. Common choice is E = 3 − 50 and T up to one billion." All models use stochastic gradient descent and backpropagation [26].
@@ -75,7 +75,7 @@ where "E is number of the training epochs, T is the number of the words in the t
 **Feedforward NNLM** [1] — input, projection, hidden, output layers. `N` previous words are encoded 1-of-V (`V` = vocabulary size); the input is projected to a projection layer `P` of dimensionality `N × D` via a shared projection matrix. Per-example cost:
 
 ```math
-Q = N \times D + N \times D \times H + H \times V \tag{2}
+Q = N \times D + N \times D \times H + H \times V \qquad (2)
 ```
 
 For "a common choice of N = 10", the projection layer "might be 500 to 2000, while the hidden layer size H is typically 500 to 1000 units". The dominating term is `H × V`, but that one is avoidable — via hierarchical softmax [25, 23, 18] or by "avoiding normalized models completely" [4, 9]. The paper attaches its figure to the first route specifically: "with binary tree representations of the vocabulary, the number of output units that need to be evaluated can go down to around log2(V)". Once it is avoided, "most of the complexity is caused by the term N × D × H". **That residual term is the paper's target.**
@@ -83,7 +83,7 @@ For "a common choice of N = 10", the projection layer "might be 500 to 2000, whi
 **RNNLM** [15] — no projection layer, and the word representations `D` share the hidden layer's dimensionality `H`:
 
 ```math
-Q = H \times H + H \times V \tag{3}
+Q = H \times H + H \times V \qquad (3)
 ```
 
 Again `H × V` reduces to `H × log2(V)` by hierarchical softmax, leaving `H × H` dominant.
@@ -97,13 +97,13 @@ Again `H × V` reduces to `H × log2(V)` by hierarchical softmax, leaving `H × 
 **Continuous Bag-of-Words (CBOW).** Like the feedforward NNLM with the non-linear hidden layer removed *and*, verbatim, "the projection layer is shared for all words (not just the projection matrix); thus, all words get projected into the same position (their vectors are averaged)". It is a bag of words because "the order of words in the history does not influence the projection". Crucially it also looks forward: "we have obtained the best performance on the task introduced in the next section by building a log-linear classifier with four future and four history words at the input, where the training criterion is to correctly classify the current (middle) word."
 
 ```math
-Q = N \times D + D \times \log_2(V) \tag{4}
+Q = N \times D + D \times \log_2(V) \qquad (4)
 ```
 
 **Continuous Skip-gram.** The inverse objective: "instead of predicting the current word based on the context, it tries to maximize classification of a word based on another word in the same sentence" — each current word feeds a log-linear classifier with a continuous projection layer, predicting "words within a certain range before and after the current word". Increasing the range improves quality but costs more, and distant words are down-weighted *by sampling*: "we give less weight to the distant words by sampling less from those words in our training examples."
 
 ```math
-Q = C \times (D + D \times \log_2(V)) \tag{5}
+Q = C \times (D + D \times \log_2(V)) \qquad (5)
 ```
 
 where `C` is the maximum distance. The sampling procedure, verbatim: "if we choose C = 5, for each training word we will select randomly a number R in range < 1; C >, and then use R words from history and R words from the future of the current word as correct labels. This will require us to do R × 2 word classifications, with the current word as input, and each of the R + R words as output." The `< 1; C >` interval notation is the paper's own. **"In the following experiments, we use C = 10."**
