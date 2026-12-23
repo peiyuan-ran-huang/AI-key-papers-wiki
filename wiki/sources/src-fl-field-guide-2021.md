@@ -36,7 +36,7 @@ Wang and colleagues explain how to formulate, design, evaluate, and analyze fede
 
 **Intuition.** Federated learning keeps training data at its originating clients and coordinates their work through a server. A client can train locally before sending an update, but different clients may pull the model in different directions. The useful question is therefore not just whether loss decreases: it is whether the chosen objective, updates, sampling, and evaluation fit the actual system and intended users (§§1–4).
 
-**Prerequisites.** Start with federated-learning (the distributed learning setting), stochastic-gradient-descent (noisy gradient-based updates), distributed-optimization (coordinating optimization across clients), and non-iid-data (different local data distributions). [Language models](../concepts/language-model.md) and [convolution](../concepts/convolution.md) help with the text and image examples; the guide is not restricted to either model type.
+**Prerequisites.** Start with [federated-learning](../concepts/federated-learning.md) (the distributed learning setting), stochastic-gradient-descent (noisy gradient-based updates), distributed-optimization (coordinating optimization across clients), and non-iid-data (different local data distributions). [Language models](../concepts/language-model.md) and [convolution](../concepts/convolution.md) help with the text and image examples; the guide is not restricted to either model type.
 
 **Analogy, not an identity.** Imagine hospitals refining a shared prediction model locally and returning model changes to a coordinator. Hospitals with different case mixes, data volumes, hardware, or participation patterns may contribute differently, so the weighting and evaluation target need explicit choices. This illustrates cross-silo optimization; it is not inverse-variance meta-analysis, a causal-effect estimator, or evidence of clinical effectiveness. The guide's experiments use image and text tasks, and much of its deployment experience concerns mobile devices (§§1.2, 2, 4, 8).
 
@@ -234,7 +234,7 @@ The contribution is a practical framework for reasoning about federated optimiza
 - [src-fedavg-2016](src-fedavg-2016.md) (explains) — explains FedAvg and presents the FedOpt framework credited to Reddi et al.; this is a contextual link, not an assertion that the guide invented either method.
 - [src-fl-challenges-2019](src-fl-challenges-2019.md) (related-perspective) — cited as Li et al. [160], alongside other FL reviews; the guide focuses on practical formulation and evaluation rather than a comprehensive literature survey (§1).
 - [language-model](../concepts/language-model.md) (evaluates-with) and [convolution](../concepts/convolution.md) (evaluates-with) — background for text and image experiments, not algorithmic ancestry.
-- federated-learning (clarifies-setting), non-iid-data (analyzes), and distributed-optimization (contrasts-with).
+- [federated-learning](../concepts/federated-learning.md) (clarifies-setting), non-iid-data (analyzes), and distributed-optimization (contrasts-with).
 - differential-privacy (constrained-by) and secure-aggregation (constrained-by) — separate privacy mechanisms whose assumptions and compatibility matter (§7.1).
 - personalization (discusses) — client-specific models and local adaptation are distinct from optimizing one global model (§7.5).
 

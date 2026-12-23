@@ -3,7 +3,7 @@ title: "Training Compute-Optimal Large Language Models (Chinchilla)"
 type: source
 tags: [NLP, LLM, transformer, scaling-laws, compute-optimal, pretraining, language-model, power-law, data-scaling]
 created: 2026-08-02
-last_updated: 2026-12-10
+last_updated: 2026-12-23
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-09-27
@@ -234,7 +234,7 @@ Not a new architecture — Chinchilla is deliberately Gopher's architecture — 
 **Explicitly NOT in conflict** (checked, and recorded so it is not re-opened):
 
 - [src-flamingo-2022](src-flamingo-2022.md) L19/L31/L62/**L179**/**L193** and [few-shot](../concepts/few-shot.md) L47 and [vision-language-model-designs](../comparisons/vision-language-model-designs.md) L45/L69 all *describe* Chinchilla as the frozen base LM Flamingo builds on. Those are claims about **Flamingo's architecture**, not about vault inventory, and remain true verbatim. No edit is owed. *(**Line numbers re-verified against live `main` 2026-08-28**, which is the duty the scope caveat above imposes on anyone acting on this block. Two had moved down by one and are corrected here: the last two read `L178`/`L192` until this date, and live L178 is the few-shot-vs-fine-tuning confusion while live L192 is the **NFNet** glossary entry — neither is about Chinchilla, so the stale pair pointed at two true-but-unrelated lines rather than at nothing, which is why no link-resolution check would ever have caught it. The other five loci were re-read and are unmoved. The claims themselves are unchanged; only the coordinates moved.)*
-- [src-dit-2023](src-dit-2023.md) L198 says a cross-cutting scaling-laws concept page "(kaplan/hoffmann-style, plus DiT) **would** situate it". That is a claim about a *concept page* that still does not exist, in the subjunctive — **not falsified** by a source page landing. Recorded because a fixer scanning for "hoffmann" will hit it.
+- [src-dit-2023](src-dit-2023.md) L198 says a cross-cutting scaling-laws concept page "(kaplan/hoffmann-style, plus DiT) **would** situate it". That is a claim about a *concept page*, in the subjunctive — **not falsified** by a source page landing. Recorded because a fixer scanning for "hoffmann" will hit it.
 - [src-gpt-3-2020](src-gpt-3-2020.md) L30 contains "Jared Kaplan" only as a GPT-3 **author name**, not a reference to Kaplan et al. (2020). A case-insensitive `kaplan` sweep hits it; it is unrelated.
 - [src-omicos-2026](src-omicos-2026.md) L103's "Kaplan–Meier" is the survival-analysis estimator, an unrelated homonym.
 - [src-flamingo-2022](src-flamingo-2022.md) L161 names "the Chinchilla LM" inside a `builds-on` bullet about the transformer architecture. That is a claim about **Flamingo's components**, not about vault inventory, and remains true verbatim. Recorded because it sits four lines from the falsified one above.

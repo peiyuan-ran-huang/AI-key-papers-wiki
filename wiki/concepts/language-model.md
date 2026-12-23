@@ -3,7 +3,7 @@ title: "Language model"
 type: concept
 tags: [language-model, NLP, LLM, transformer, pretraining, self-supervised, autoregressive, MLM, zero-shot, few-shot]
 created: 2026-06-23
-last_updated: 2026-07-15
+last_updated: 2026-12-23
 status: cross-verified
 sources: [radford2018gpt, radford2019gpt2, brown2020gpt3, devlin2019bert, raffel2020t5]
 audit_scope: facts-and-teaching
@@ -86,7 +86,7 @@ The sources show three ways a pre-trained language model is turned into a task-d
 - **A general formal definition of "language model."** Each source defines the objective inside its own architecture (autoregressive likelihood in GPT-1/GPT-2; masked-token prediction in BERT). A single, source-independent boxed definition of "language model" (e.g. covering n-gram or pre-neural LMs) is **not** grounded by these five pages.
 - **The term "large language model" / "LLM."** None of these five pages is documented as coining or defining "LLM" as a term; the abbreviation appears in this page's `tags:` as a descriptor, not as a source-attributed claim. Its history is **not answerable** from these sources. (`LLM` is not yet a vault page.)
 - **Encoder-decoder *as* a language model.** [T5](../sources/src-t5-2019.md) trains an encoder-decoder with a denoising objective and also benchmarks a decoder-only "language model" variant; whether "language model" should name the *encoder-decoder denoiser itself* (vs only the autoregressive/masked objectives) is a framing these sources do not settle.
-- **Tokenisation, scaling laws, and the probability-of-text foundations** (byte-level BPE, WordPiece/SentencePiece, power-law scaling) are described *within* the individual source pages but are **not yet their own vault concept pages**, so they are referenced here only in passing, as plain prose rather than as wikilinks.
+- **Tokenisation and the probability-of-text foundations** (byte-level BPE, WordPiece/SentencePiece) are described *within* the individual source pages but are **not yet their own vault concept pages**, so they are referenced here only in passing, as plain prose rather than as wikilinks. For power-law scaling, see [scaling-laws](scaling-laws.md).
 - **Decoding / generation procedures** (greedy, top-$`k`$, beam search) are used by the source papers but are not a topic this concept page grounds; they are not yet vault pages.
 
 ## Wiki Log

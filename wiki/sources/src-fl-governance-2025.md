@@ -39,7 +39,7 @@ Keeping health records inside their home institutions reduces data-sharing diffi
 ## 🎓 For the newcomer
 
 - **Intuition.** An FL collaboration needs more than a way to combine local learning. It needs rules for acceptable data and model use, working relationships between participants, and people or bodies accountable for decisions. The paper groups these as procedural, relational, and structural mechanisms.
-- **Prerequisites.** Background reading: federated-learning, data-governance, and differential-privacy. Distinguish local retention of records from protection against information leakage, and distinguish a governance principle from the arrangements used to put it into practice.
+- **Prerequisites.** Background reading: [federated-learning](../concepts/federated-learning.md), data-governance, and differential-privacy. Distinguish local retention of records from protection against information leakage, and distinguish a governance principle from the arrangements used to put it into practice.
 - **Analogy — explicitly an analogy.** Consider a collaboration across epidemiological cohorts. A shared protocol states how data may be used; training and communication help sites work together; custodians, stewards, and oversight bodies allocate responsibility. This illustrates the paper's three governance categories. It is an organisational analogy, not an identity between FL and meta-analysis or a claim about causal identification.
 - **Why it mattered.** The review brings fragmented healthcare governance discussions into a common framework. It draws attention to the extra coordination and local capabilities needed when both data and learning remain distributed. Its practical contribution is a research and planning framework; it does not establish an effective deployment recipe.
 
@@ -152,7 +152,7 @@ The review combines a deductive governance classification with inductive coding 
 
 ## Connections
 
-- federated-learning (governs) — the healthcare collaboration whose data, models, outputs, and use the framework addresses.
+- [federated-learning](../concepts/federated-learning.md) (governs) — the healthcare collaboration whose data, models, outputs, and use the framework addresses.
 - data-governance (organises) — procedural, relational, and structural arrangements, distinguished from high-level principles alone.
 - differential-privacy (discusses) — one additional protection mentioned in the review's privacy discussion, not a guarantee inherent to FL.
 - [src-fl-digital-health-2020](src-fl-digital-health-2020.md) (reviews-and-contextualises) — the included healthcare FL perspective (reference 5); a reading connection, not a builds-on edge.

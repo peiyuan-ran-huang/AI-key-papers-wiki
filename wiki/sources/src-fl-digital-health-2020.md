@@ -40,7 +40,7 @@ Federated learning lets institutions train models collaboratively while patient 
 ## 🎓 For the newcomer
 
 - **Intuition.** Send the model to hospitals instead of collecting their patients' records into one database. Each hospital trains locally and shares model information; the collaborators combine what was learned. This moves learning across data holders while retaining local control of the records.
-- **Prerequisites.** federated-learning, stochastic-gradient-descent, distributed-optimization, and differential-privacy are suggested background reading. Understand a loss function, a parameter update, differing patient populations, and the distinction between retaining data locally and protecting information disclosed by a model.
+- **Prerequisites.** [federated-learning](../concepts/federated-learning.md), stochastic-gradient-descent, distributed-optimization, and differential-privacy are suggested background reading. Understand a loss function, a parameter update, differing patient populations, and the distinction between retaining data locally and protecting information disclosed by a model.
 - **Analogy — explicitly an analogy.** Imagine hospitals collaborating on a predictive model. Each contributes a local calculation rather than transferring individual records. For an epidemiologist, this resembles coordinating analyses across cohorts, but it is not an identity with meta-analysis: repeated updates to a shared model differ from pooling separately estimated effects. The analogy illustrates the institutional workflow; it supplies no causal-identification guarantee.
 - **Why it mattered.** The article treats FL as a healthcare collaboration problem as well as a training method. It joins the prospect of learning from more diverse and rare cases to privacy, local resources, agreed formats, and control over access. Its examples and expectations belong to the 2020 source period.
 
@@ -152,7 +152,7 @@ The contribution is a healthcare synthesis and implementation agenda. It connect
 
 ## Connections
 
-- federated-learning (explains) — collaborative learning with local data and governance/technical conditions.
+- [federated-learning](../concepts/federated-learning.md) (explains) — collaborative learning with local data and governance/technical conditions.
 - distributed-optimization (discusses) — local learning and aggregation across parties with different data and network choices.
 - differential-privacy (discusses) — an additional protection considered with FL, with privacy–performance tradeoffs.
 - [src-fl-challenges-2019](src-fl-challenges-2019.md) (contrasts-with) — the cited broader technical review; this article foregrounds healthcare institutions and stakeholders.

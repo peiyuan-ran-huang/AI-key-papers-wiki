@@ -3,7 +3,7 @@ title: "A style-based generator architecture for generative adversarial networks
 type: source
 tags: [GAN, generative, AdaIN, style-transfer, disentanglement, FFHQ, image-generation]
 created: 2026-06-17
-last_updated: 2026-12-09
+last_updated: 2026-12-23
 status: cross-verified
 sources: [karras2019stylegan]
 citation_key: karras2019stylegan
@@ -262,7 +262,7 @@ Redesign the **generator** (only) so the latent is injected as **per-layer style
 - Why does mixing regularization (config F) slightly *distort* $`\mathcal{W}`$ (worse path length/separability than E) while improving control? The authors only hypothesize that mixing makes it harder for $`\mathcal{W}`$ to encode factors spanning multiple scales — worth revisiting against StyleGAN2.
 - Is the FID-vs-disentanglement training trade-off (Appendix D — FID keeps improving while path lengths rise, i.e. a more entangled representation) unavoidable, or can shorter path lengths be encouraged without hurting FID convergence? The authors explicitly leave this open.
 - The "blob" / texture-sticking artifacts of StyleGAN are not discussed here (they were diagnosed and fixed in StyleGAN2 by replacing AdaIN with weight demodulation) — track when StyleGAN2 is ingested.
-- A GAN-vs-VAE-vs-diffusion comparison page ([src-gan-2014](src-gan-2014.md), [src-vae-2013](src-vae-2013.md), [src-ddpm-2020](src-ddpm-2020.md)) would situate StyleGAN's contribution to *controllable* synthesis; natural future `wiki/comparisons/` page.
+- StyleGAN's contribution to *controllable* synthesis remains to be situated among GAN, VAE and diffusion models; the comparison page [gan-vs-vae-vs-diffusion](../comparisons/gan-vs-vae-vs-diffusion.md) ([src-gan-2014](src-gan-2014.md), [src-vae-2013](src-vae-2013.md), [src-ddpm-2020](src-ddpm-2020.md)) compares the families.
 - Concept pages for **AdaIN / instance normalization** and **FID** would let the forward links here resolve.
 
 ## Wiki Log

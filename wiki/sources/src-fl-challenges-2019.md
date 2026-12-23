@@ -40,7 +40,7 @@ Federated learning trains statistical models across devices or organizations whi
 ## 🎓 For the newcomer
 
 - **Intuition.** Send the current model to selected sites, let each site improve it using its own data, and combine the returned updates. Keeping data local changes where learning happens; it does not make every returned update harmless.
-- **Prerequisites.** federated-learning, stochastic-gradient-descent, distributed-optimization, and differential-privacy are reading topics.
+- **Prerequisites.** [federated-learning](../concepts/federated-learning.md), stochastic-gradient-descent, distributed-optimization, and differential-privacy are reading topics.
 - **Analogy — explicitly an analogy.** Imagine hospitals coordinating a predictive model while patient records stay inside each hospital. Sending an update resembles contributing a local calculation rather than transferring individual records. This is an analogy to the paper's organizations example, **not** an equivalence to meta-analysis: local optimization and repeated model aggregation differ from pooling study effect estimates. A hospital with poor connectivity may be underrepresented, just as a sampling process can favor easier-to-reach groups; the paper explicitly describes this device-selection problem.
 - **Why it mattered.** The review connects optimization, systems, and privacy requirements in one problem statement. Its teaching value is showing why a method that works in a well-connected data center need not work across intermittently available phones or separate institutions. Its descriptions of prevailing practice and open problems refer to the source period, not a present-day survey.
 
@@ -151,7 +151,7 @@ The contribution is an organizing framework and research agenda, rather than a n
 
 ## Connections
 
-- federated-learning (explains) — learning with local data and communicated updates, with explicit systems/statistical/privacy conditions.
+- [federated-learning](../concepts/federated-learning.md) (explains) — learning with local data and communicated updates, with explicit systems/statistical/privacy conditions.
 - distributed-optimization (contrasts-with) — data-center algorithms may rely on participation, delay, or data assumptions that fail in a federated network.
 - differential-privacy (discusses) — randomization provides a different protection from merely retaining raw data locally.
 - [src-fedavg-2016](src-fedavg-2016.md) (surveys) — local SGD and later aggregation (reference [31]); a surveyed method, not a new result attributed to this review.

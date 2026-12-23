@@ -36,7 +36,7 @@ FedAvg trains a shared model while leaving each client's training data on that c
 
 **Intuition.** Sending a message after every small training step is expensive when devices have slow or intermittent connections. FedAvg lets each participating device do several steps of useful work before sending its model back. The server combines these models, then distributes the resulting shared model for another round. All participants in a round start from the same parameters; the method is not arbitrary averaging of independently initialized networks (PMLR PDF pp. 2–4).
 
-**Prerequisites.** Understand stochastic-gradient-descent (small gradient-based steps to reduce training loss), distributed-optimization (computation spread across clients), federated-learning (training without collecting the local datasets centrally), and [language models](../concepts/language-model.md) (predicting text). [Convolution](../concepts/convolution.md) is useful for the image experiments; it is not a requirement that FedAvg use a CNN.
+**Prerequisites.** Understand stochastic-gradient-descent (small gradient-based steps to reduce training loss), distributed-optimization (computation spread across clients), [federated-learning](../concepts/federated-learning.md) (training without collecting the local datasets centrally), and [language models](../concepts/language-model.md) (predicting text). [Convolution](../concepts/convolution.md) is useful for the image experiments; it is not a requirement that FedAvg use a CNN.
 
 **Analogy, not an identity.** Imagine collaborating hospitals starting from the same prediction model. Each hospital refines that model on its own records, then sends parameter values to a coordinator that forms a weighted average and starts the next round. This illustrates the local-training/server-aggregation mechanism. It is not pooling regression estimates by inverse-variance meta-analysis, and the paper's experiments concern mobile-device proxy tasks, not a validated hospital or epidemiological application. Different local populations and unequal dataset sizes remain important; averaging does not remove them (PMLR PDF pp. 2–4).
 
@@ -206,7 +206,7 @@ The Figure 1 discussion follows Goodfellow et al. [17] in probing a loss surface
 
 ## Connections
 
-- federated-learning (introduces-setting) — the device-local-data/shared-model setting articulated by the paper.
+- [federated-learning](../concepts/federated-learning.md) (introduces-setting) — the device-local-data/shared-model setting articulated by the paper.
 - stochastic-gradient-descent (uses) — the local update procedure.
 - distributed-optimization (contrasts-with) — especially assumptions about local data, equal dataset sizes, and communication constraints.
 - [convolution](../concepts/convolution.md) (evaluates-with) and [language-model](../concepts/language-model.md) (evaluates-with) — background for the image and text tasks, not evidence of architectural invention.

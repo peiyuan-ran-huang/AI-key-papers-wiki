@@ -3,7 +3,7 @@ title: "Generative adversarial nets (GAN)"
 type: source
 tags: [GAN, generative, adversarial-training, minimax, deep-learning, image-generation]
 created: 2026-06-16
-last_updated: 2026-11-02
+last_updated: 2026-12-23
 status: cross-verified
 sources: [goodfellow2014gan]
 citation_key: goodfellow2014gan
@@ -178,7 +178,7 @@ Extracted figures live under `wiki/source-figures/src-gan-2014/` (`raw/` = extra
 - How exactly does the practical non-saturating loss change the divergence being minimised (later work argues it is no longer the symmetric JSD)? Worth a concept page once Wasserstein-GAN / f-GAN papers are ingested.
 - The "Helvetica scenario" / mode collapse is named but not quantified here — how was it diagnosed and mitigated in later GANs?
 - Parzen-window evaluation was later criticised as misleading (Theis et al., 2016); track this when adding evaluation-of-generative-models material.
-- Relationship to [src-vae-2013](src-vae-2013.md) and [src-ddpm-2020](src-ddpm-2020.md) as a three-way comparison page (GAN vs VAE vs diffusion) — a natural future `wiki/comparisons/` page.
+- Relationship to [src-vae-2013](src-vae-2013.md) and [src-ddpm-2020](src-ddpm-2020.md) as a three-way comparison (GAN vs VAE vs diffusion): see [gan-vs-vae-vs-diffusion](../comparisons/gan-vs-vae-vs-diffusion.md).
 
 ## Wiki Log
 

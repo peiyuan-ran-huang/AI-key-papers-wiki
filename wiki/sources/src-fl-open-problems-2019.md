@@ -3,7 +3,7 @@ title: "Advances and open problems in federated learning"
 type: source
 tags: [federated-learning, privacy, optimization, fairness, distributed-learning]
 created: 2026-10-17
-last_updated: 2026-12-10
+last_updated: 2026-12-23
 status: cross-verified
 sources: [kairouz2021advances]
 citation_key: kairouz2021advances
@@ -35,7 +35,7 @@ Federated learning coordinates learning across clients while their raw training 
 ## 🎓 For the newcomer
 
 - **Intuition.** Instead of moving everyone's records to one database, send a learning computation to where the records are, then combine focused updates. Keeping records local reduces collection, but the updates and resulting model can still reveal information; the paper treats privacy protection as an additional design problem (§§1, 4).
-- **Prerequisites.** federated-learning for the setting; stochastic-gradient-descent for local optimization; differential-privacy for bounded information disclosure; [fine-tuning](../concepts/fine-tuning.md) for adapting learned weights. The first three are forward links. The existing fine-tuning page focuses on NLP pretraining, whereas this survey discusses adaptation to each client's local data (§3.3).
+- **Prerequisites.** [federated-learning](../concepts/federated-learning.md) for the setting; stochastic-gradient-descent for local optimization; differential-privacy for bounded information disclosure; [fine-tuning](../concepts/fine-tuning.md) for adapting learned weights. The existing fine-tuning page focuses on NLP pretraining, whereas this survey discusses adaptation to each client's local data (§3.3).
 - **Analogy — epidemiology, explicitly an analogy.** Think of hospitals keeping patient records locally while a coordinating centre sends a common model and combines locally computed updates. Differences in case mix resemble differences between study populations; excluding slow or unavailable hospitals can change whose data influence the fit, although the paper treats such availability-driven bias mainly as a cross-device problem, since cross-silo clients are "fewer in number, more powerful, reliable" (§7.5). This illustrates cross-silo learning and system-induced bias, not a claim that model averaging is equivalent to meta-analysis or guarantees an unbiased clinical estimate (§§2.2, 3.1, 6–7).
 - **Why it mattered.** The authors connect previously separate technical questions into a practical agenda: an optimization method must also fit the communication pattern, privacy mechanism, participating clients and deployment workflow. The paper explicitly invites interdisciplinary research (§§1, 8).
 
@@ -125,7 +125,7 @@ The contribution is the **joint framing of an FL system**: optimization and comm
 - [src-fedavg-2016](src-fedavg-2016.md) (discusses) — the local-update and aggregation approach explained in §3.2; the survey explores constraints and unresolved theory around it.
 - [src-fl-challenges-2019](src-fl-challenges-2019.md) (compares-with) — §1, footnote 1, notes an independently released survey by Li and colleagues; this is a parallel survey, not a claimed ancestor.
 - [fine-tuning](../concepts/fine-tuning.md) (uses-concept) — §3.3.3 discusses local adaptation after global federated training; the linked concept page teaches continuation of weight training in its narrower NLP setting.
-- federated-learning (explains), differential-privacy (distinguishes), stochastic-gradient-descent (uses-concept) — forward links for recurring concepts, not claims that those pages already exist.
+- [federated-learning](../concepts/federated-learning.md) (explains), differential-privacy (distinguishes), stochastic-gradient-descent (uses-concept) — recurring concepts.
 
 ## Common confusions
 

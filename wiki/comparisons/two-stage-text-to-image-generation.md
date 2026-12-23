@@ -3,7 +3,7 @@ title: "Two-stage text-to-image generation: discrete autoregressive tokens (DALL
 type: comparison
 tags: [DALL-E, LDM, diffusion, latent-diffusion, autoregressive, generative, text-to-image, VAE, cross-attention, two-stage, CV, multimodal]
 created: 2026-07-16
-last_updated: 2026-11-02
+last_updated: 2026-12-23
 status: cross-verified
 sources: [ramesh2021dalle, rombach2022ldm]
 compares: [src-dall-e-2021, src-stable-diffusion-2022]
@@ -103,7 +103,7 @@ Grounded reading of the two pages: the precise method relationship is **`contras
 
 ## Open Questions
 - **Lineage reciprocity:** settled 2026-11-02. The DALL-E page's link to LDM is now `contrasts-with`, matching the LDM page (see "On the Lineage links" above).
-- A fuller generative-designs comparison could situate both against pure-pixel diffusion ([DDPM](../sources/src-ddpm-2020.md)/ADM), GANs, and the plain [VAE](../sources/src-vae-2013.md) — the LDM page's own Open Questions suggest a GAN-vs-VAE-vs-diffusion-vs-latent-diffusion page. This page is scoped narrowly to the *two-stage text-to-image* pair the TODO named.
+- A fuller generative-designs comparison could situate both against pure-pixel diffusion ([DDPM](../sources/src-ddpm-2020.md)/ADM), GANs, and the plain [VAE](../sources/src-vae-2013.md). [gan-vs-vae-vs-diffusion](gan-vs-vae-vs-diffusion.md) sets LDM beside DDPM, GANs and the VAE. This page is scoped narrowly to the *two-stage text-to-image* pair the TODO named.
 - Owner-facing (health-research bridge): the **compress-then-model** pattern — do the expensive generative/inferential modelling in a learned low-dimensional space rather than on raw high-dimensional data — is the directly transferable idea here; the discrete-codebook vs continuous-latent choice mirrors a categorical-recoding vs continuous-components choice familiar from measurement modelling.
 
 ## Wiki Log

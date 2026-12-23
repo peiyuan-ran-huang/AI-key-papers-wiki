@@ -10,10 +10,10 @@ A study guide to papers of modern artificial intelligence, written for readers w
 
 **Not medical advice.** The pages summarise research for study. They are not medical advice or clinical guidance and must not be used for decisions about the care of patients.
 
-The edition holds 257 content pages, plus an overview and an index:
+The edition holds 275 content pages, plus an overview and an index:
 
 - **source pages** (235), in `wiki/sources/`, one per source, each with a "🎓 For the newcomer" section that explains the work in plain language;
-- **concept and comparison pages** (22), in `wiki/concepts/` and `wiki/comparisons/`, which explain ideas that run across papers (attention, contrastive learning, and so on) and compare related methods.
+- **concept, comparison and lineage pages** (40), in `wiki/concepts/`, `wiki/comparisons/` and `wiki/lineages/`, which explain ideas that run across papers (attention, contrastive learning, and so on), compare related methods, and trace which works build on which earlier ones.
 
 
 
@@ -39,7 +39,7 @@ The sources are mostly research papers, and a few technical reports, blog posts,
 - **the owner**: me, the person who runs the wiki. "The owner's field" is epidemiology and health data science, and an "owner ruling" is my decision on a wiki rule, or on how it applies to a page.
 - **Gate 1, Gate 2, Gate 3**: the three checks described under "How the pages were made". The **cross-model check** is the wiki's name for Gate 2.
 - **`codex(...)` and `claude(...)`**: in a page's `cross_model_verified_by` field, the model that ran its cross-model check: `codex(gpt-...)` is an OpenAI GPT model run through OpenAI's Codex tool, `claude(...)` an Anthropic Claude model.
-- **provenance-chain**: the same field on a concept or comparison page: its claims were checked against the wiki's own cross-verified source pages, whose checks it inherits.
+- **provenance-chain**: the same field on a concept, comparison or lineage page: its claims were checked against the wiki's own cross-verified source pages, whose checks it inherits.
 - **`lineage`**: the list of earlier papers that a paper builds on, by their citation keys.
 - **figure-extract-deferred**: no images were extracted from the paper; its figures are described in text only.
 - **Two years for one paper**: the year in a file name (such as `src-bert-2018`) usually records when the work first appeared, often as a preprint, and can differ from the page's `year` field, the year of the version the page records.
@@ -62,9 +62,9 @@ To reach `cross-verified`, a source page must pass three checks:
 2. **A separate fact check of every number, identifier and attribution** against the source, by a separately run AI model (the wiki calls it the cross-model check).
 3. **A teaching and consistency check** of the "🎓 For the newcomer" section, of the links, and of agreement with the pages already marked `cross-verified`.
 
-Under the current rule, a page passes when its final audit records no unresolved critical or major problem. Minor problems may remain, and so may claims the checkers could not confirm, which the wiki's rules require to be worded with a hedge. Until 3 October 2026 the rule was looser: a page could pass with up to two major problems outstanding. 91 of the 257 cross-verified pages passed their last audit under that earlier rule, and their banners say so, with the date.
+Under the current rule, a page passes when its final audit records no unresolved critical or major problem. Minor problems may remain, and so may claims the checkers could not confirm, which the wiki's rules require to be worded with a hedge. Until 3 October 2026 the rule was looser: a page could pass with up to two major problems outstanding. 91 of the 275 cross-verified pages passed their last audit under that earlier rule, and their banners say so, with the date.
 
-A concept or comparison page gets no separate fact check of its own. It is audited against the cross-verified source pages it cites, not against the original sources, so it inherits their checks and their limits: for an important claim, follow its citations back to the original sources. It then gets the same teaching and consistency check.
+A concept, comparison or lineage page gets no separate fact check of its own. It is audited against the cross-verified source pages it cites, not against the original sources, so it inherits their checks and their limits: for an important claim, follow its citations back to the original sources. It then gets the same teaching and consistency check.
 
 <details>
 <summary>The checks in detail, how problems are graded, which models ran them, and who wrote which page</summary>
@@ -91,23 +91,24 @@ Every content page has a status banner. The statuses:
 - **`canonical`**: `cross-verified`, and then a qualified human has reviewed the full page, its facts and its teaching section, against the source and signed off.
 - **`archived`**: replaced by a newer page.
 
-For a concept or comparison page, "the checks" are the ones described for it above.
+For a concept, comparison or lineage page, "the checks" are the ones described for it above.
 
 Pages by type and status in this edition:
 
 | Page type | `draft` | `audit-passed` | `cross-verified` | `canonical` | `archived` | Total |
 |---|---:|---:|---:|---:|---:|---:|
 | source | 0 | 0 | 235 | 0 | 0 | 235 |
-| concept | 0 | 0 | 19 | 0 | 0 | 19 |
-| comparison | 0 | 0 | 3 | 0 | 0 | 3 |
-| **all pages** | **0** | **0** | **257** | **0** | **0** | **257** |
+| concept | 0 | 0 | 33 | 0 | 0 | 33 |
+| comparison | 0 | 0 | 6 | 0 | 0 | 6 |
+| lineage | 0 | 0 | 1 | 0 | 0 | 1 |
+| **all pages** | **0** | **0** | **275** | **0** | **0** | **275** |
 
 No page in this edition is `canonical`: none has been reviewed by a human expert.
 
 ## Known limitations
 
 - **Drafts.** A draft is a page that has not passed the checks, and its banner says so. Number of drafts in this edition: 0.
-- **Re-checks are pending.** At export, 252 of the 257 cross-verified pages had an open entry in the wiki's re-check queue. For 152 of them, the page was last updated after its last cross-model check; most of the other 100 were queued for minor problems that remained when they passed, and the rest because a problem was recorded later or a page they draw on was changed. Some of the recorded problems were rated major. A page keeps its status while its re-check is pending. Each such page's banner says so.
+- **Re-checks are pending.** At export, 270 of the 275 cross-verified pages had an open entry in the wiki's re-check queue. For 156 of them, the page was last updated after its last cross-model check; most of the other 114 were queued for minor problems that remained when they passed, and the rest because a problem was recorded later or a page they draw on was changed. Some of the recorded problems were rated major. A page keeps its status while its re-check is pending. Each such page's banner says so.
 - **AI checking is not human review.** See "How the pages were made" above.
 - **Shared source text.** The writing model and the models that check numbers and attributions mostly work from a machine-made text extract of each source (of the paper's PDF or, for a few sources, of a saved copy of a web page); page images are used to check figures and values the extract may have garbled, and identifiers are checked against outside records. Errors in that extract that no check flags, or mistakes the models share, can go undetected.
 
@@ -132,7 +133,7 @@ No page in this edition is `canonical`: none has been reviewed by a human expert
 The wiki is a working project. Planned next steps, in no fixed order (they may change over time):
 
 - Audit any pages that are still drafts, clear the open re-checks, and check the facts of the health pages against the published versions of their papers.
-- Improve the synthesis pages (the concept and comparison pages), aiming to connect AI methods with epidemiology and health data science.
+- Improve the synthesis pages (the concept, comparison and lineage pages), aiming to connect AI methods with epidemiology and health data science.
 - Offer skills for readers' everyday use, such as `query`, which answers a question about concepts, comparisons or lineage from the wiki's own pages, with links to those pages and quotations from them, and says what the pages do not cover. It runs today only in my private working repository of the wiki, with Claude Code, and is not part of this edition; access for readers is planned, with no date set. For readers who want to build their own wiki, later versions are also planned to include other skills from that repository, such as `intake` (checks new papers' identifiers, looks for duplicates and adds them to the queue of papers waiting to be written up), `ingest` (turns one paper into a draft source page on the wiki's template and gives it a first review against eight questions), `audit` (runs the checks described under "How the pages were made" on one page and reports what it finds, without changing the page), `lint` (checks the whole wiki's structure and consistency, such as missing page fields or identifiers and links that lead nowhere, and reports problems without fixing them) and `erase` (removes one page, with the links to it and the passages that rely on it, while keeping the wiki's history).
 - Keep adding good new papers.
 

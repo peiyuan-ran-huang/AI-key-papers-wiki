@@ -2,7 +2,7 @@
 
 # Index
 
-Every content page of this edition, one row each, from the pages' own details: source pages first, by category (health and biomedicine first) and year, then the concept and comparison pages. [What each status means](../README.md#page-status).
+Every content page of this edition, one row each, from the pages' own details: source pages first, by category (health and biomedicine first) and year, then the concept, comparison and lineage pages. [What each status means](../README.md#page-status).
 
 | Page | Title | Category | Year | Type | Status |
 |---|---|---|---|---|---|
@@ -241,25 +241,43 @@ Every content page of this edition, one row each, from the pages' own details: s
 | [src-muzero-2020](sources/src-muzero-2020.md) | Mastering Atari, Go, chess and shogi by planning with a learned model | rl | 2020 | source | cross-verified |
 | [src-genie-2024](sources/src-genie-2024.md) | Genie: Generative Interactive Environments | rl | 2024 | source | cross-verified |
 | [src-deepseek-r1-2025](sources/src-deepseek-r1-2025.md) | DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning | rl | 2025 | source | cross-verified |
+| [agent-memory](concepts/agent-memory.md) | Agent memory |  |  | concept | cross-verified |
+| [ai-research-agent](concepts/ai-research-agent.md) | AI research agents |  |  | concept | cross-verified |
 | [attention](concepts/attention.md) | Attention |  |  | concept | cross-verified |
+| [clinical-ai-deployment-and-safety](concepts/clinical-ai-deployment-and-safety.md) | Clinical AI deployment and safety |  |  | concept | cross-verified |
 | [contrastive-learning](concepts/contrastive-learning.md) | Contrastive learning |  |  | concept | cross-verified |
 | [convolution](concepts/convolution.md) | Convolution |  |  | concept | cross-verified |
 | [cross-attention](concepts/cross-attention.md) | Cross-attention |  |  | concept | cross-verified |
 | [data-augmentation](concepts/data-augmentation.md) | Data augmentation |  |  | concept | cross-verified |
 | [dropout](concepts/dropout.md) | Dropout |  |  | concept | cross-verified |
+| [ehr-foundation-model](concepts/ehr-foundation-model.md) | EHR foundation model |  |  | concept | cross-verified |
 | [embedding-space](concepts/embedding-space.md) | Embedding space |  |  | concept | cross-verified |
+| [federated-learning](concepts/federated-learning.md) | Federated learning |  |  | concept | cross-verified |
 | [few-shot](concepts/few-shot.md) | Few-shot learning |  |  | concept | cross-verified |
 | [fine-tuning](concepts/fine-tuning.md) | Fine-tuning |  |  | concept | cross-verified |
 | [in-context-learning](concepts/in-context-learning.md) | In-context learning |  |  | concept | cross-verified |
 | [instruction-tuning](concepts/instruction-tuning.md) | Instruction tuning |  |  | concept | cross-verified |
 | [language-model](concepts/language-model.md) | Language model |  |  | concept | cross-verified |
+| [llm-assisted-evidence-synthesis](concepts/llm-assisted-evidence-synthesis.md) | LLM-assisted evidence synthesis |  |  | concept | cross-verified |
+| [medical-imaging-ai](concepts/medical-imaging-ai.md) | Medical-imaging AI: from task classifiers to foundation models and vision-language models |  |  | concept | cross-verified |
+| [preference-optimisation](concepts/preference-optimisation.md) | Preference optimisation: training a language model towards what people prefer |  |  | concept | cross-verified |
 | [prompting](concepts/prompting.md) | Prompting |  |  | concept | cross-verified |
+| [llm-reasoning](concepts/llm-reasoning.md) | Reasoning in large language models: one chain, many attempts, training with rewards |  |  | concept | cross-verified |
+| [scaling-laws](concepts/scaling-laws.md) | Scaling laws: how to split a computing budget between model size and data |  |  | concept | cross-verified |
 | [self-attention](concepts/self-attention.md) | Self-attention |  |  | concept | cross-verified |
 | [self-supervised-learning](concepts/self-supervised-learning.md) | Self-supervised learning |  |  | concept | cross-verified |
+| [single-cell-foundation-model](concepts/single-cell-foundation-model.md) | Single-cell foundation models and the idea of a virtual cell |  |  | concept | cross-verified |
 | [softmax](concepts/softmax.md) | Softmax |  |  | concept | cross-verified |
+| [text-embedding-and-retrieval](concepts/text-embedding-and-retrieval.md) | Text embedding and retrieval: from text to vectors to grounded answers |  |  | concept | cross-verified |
+| [tool-use](concepts/tool-use.md) | Tool use: how language models call outside programs |  |  | concept | cross-verified |
 | [transfer-learning](concepts/transfer-learning.md) | Transfer learning |  |  | concept | cross-verified |
 | [vision-language-pretraining](concepts/vision-language-pretraining.md) | Vision-language pretraining (VLP) |  |  | concept | cross-verified |
+| [world-model](concepts/world-model.md) | World model |  |  | concept | cross-verified |
 | [zero-shot](concepts/zero-shot.md) | Zero-shot learning |  |  | concept | cross-verified |
 | [clinical-ai-diagnostic-evaluation](comparisons/clinical-ai-diagnostic-evaluation.md) | Clinical-AI diagnostic evaluation: reader studies, virtual OSCE, curated benchmarks, and real-world queries |  |  | comparison | cross-verified |
+| [gan-vs-vae-vs-diffusion](comparisons/gan-vs-vae-vs-diffusion.md) | GAN, VAE and diffusion: three families of generative image models |  |  | comparison | cross-verified |
+| [medical-agent-evaluation](comparisons/medical-agent-evaluation.md) | Medical agent evaluation: simulated consultations, virtual records and stepwise diagnosis |  |  | comparison | cross-verified |
+| [ai-reporting-guidelines](comparisons/ai-reporting-guidelines.md) | Reporting guidelines for medical-AI studies: SPIRIT-AI, CONSORT-AI, DECIDE-AI, TRIPOD+AI and TRIPOD-LLM |  |  | comparison | cross-verified |
 | [two-stage-text-to-image-generation](comparisons/two-stage-text-to-image-generation.md) | Two-stage text-to-image generation: discrete autoregressive tokens (DALL-E) vs latent diffusion (LDM / Stable Diffusion) |  |  | comparison | cross-verified |
 | [vision-language-model-designs](comparisons/vision-language-model-designs.md) | Vision-language model designs: dual-encoder vs jointly-trained mixture vs frozen-LLM bridge |  |  | comparison | cross-verified |
+| [transformer-lineage](lineages/transformer-lineage.md) | Transformer lineage: which works say that they build on which |  |  | lineage | cross-verified |

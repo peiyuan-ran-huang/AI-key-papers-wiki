@@ -3,7 +3,7 @@ title: "A world model simulates the latent dynamics of human health (HealthFlux)
 type: source
 tags: [world-model, longitudinal, multimodal, EHR, health-state, simulation]
 created: 2026-10-17
-last_updated: 2026-10-31
+last_updated: 2026-12-23
 status: cross-verified
 sources: [wang2026world]
 citation_key: wang2026world
@@ -35,7 +35,7 @@ HealthFlux maintains a latent representation of health that evolves continuously
 ## 🎓 For the newcomer
 
 - **Intuition.** A patient's last measurement does not describe everything happening until the next visit. The model carries a hidden state forward through that interval, then revises it when another diagnosis, measurement or scan is observed (pp. 4, 29–31).
-- **Prerequisites.** world-model, state-space-model (here in its broad latent-state sense, not the structured-SSM sense of [Mamba](src-mamba-2023.md); see Common confusions) and neural-ordinary-differential-equation are forward links; [embedding-space](../concepts/embedding-space.md) explains numerical representations and [convolution](../concepts/convolution.md) relates to the MRI encoders.
+- **Prerequisites.** [world-model](../concepts/world-model.md), state-space-model (here in its broad latent-state sense, not the structured-SSM sense of [Mamba](src-mamba-2023.md); see Common confusions) and neural-ordinary-differential-equation. [embedding-space](../concepts/embedding-space.md) explains numerical representations and [convolution](../concepts/convolution.md) relates to the MRI encoders.
 - **Analogy — explicitly an analogy.** A longitudinal epidemiologic model distinguishes an underlying process from intermittent measurements of it. HealthFlux similarly separates evolution from observation updates. Its learned state is not a directly measured physiological quantity, and simulated medication branches do not become randomized treatment comparisons merely because they start from the same state.
 - **Why it mattered.** The contribution combines irregular-time multimodal observations with persistent dynamics and tests several uses of the resulting representation: disease prediction, transfer, prognostic summaries and medication-conditioned modelling. These uses have different training and evaluation designs rather than one universal zero-shot procedure.
 
@@ -136,7 +136,7 @@ The useful distinction is between **evolving a persistent state without new obse
 - [src-biomedical-world-models-2026](src-biomedical-world-models-2026.md) (cites) — the biomedical world-model perspective appears as reference 25; this is framing, not a claimed method derivation.
 - [embedding-space](../concepts/embedding-space.md) (uses-concept) — latent states and semantic disease queries are distinct representations used together.
 - [convolution](../concepts/convolution.md) (uses-component) — three-dimensional MRI encoders provide observation embeddings.
-- world-model (uses-concept), state-space-model (uses-concept), neural-ordinary-differential-equation (uses-concept) — forward links for the modelling vocabulary.
+- [world-model](../concepts/world-model.md) (uses-concept), state-space-model (uses-concept), neural-ordinary-differential-equation (uses-concept) — the modelling vocabulary.
 - [zero-shot](../concepts/zero-shot.md) (contrasts-with) — the paper's All of Us "zero-shot" label and its unseen-disease transfer are compared with the vault's sense in Common confusions.
 - [src-rap-2023](src-rap-2023.md) (contrasts-with) — an LLM used as a world model, against this paper's trained latent-dynamics model.
 - [src-mamba-2023](src-mamba-2023.md) (contrasts-with) — "state-space model" in the structured-SSM sense, unlike this paper's probabilistic latent-state model.

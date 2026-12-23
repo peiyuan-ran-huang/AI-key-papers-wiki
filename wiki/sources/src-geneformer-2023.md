@@ -3,7 +3,7 @@ title: Transfer learning enables predictions in network biology
 type: source
 tags: [transformer, self-supervised, transfer-learning, single-cell, transcriptomics, cardiomyopathy]
 created: 2026-11-29
-last_updated: 2026-12-21
+last_updated: 2026-12-23
 status: cross-verified
 sources: [theodoris2023geneformer]
 citation_key: theodoris2023geneformer
@@ -83,6 +83,7 @@ The authors cite Vaswani et al. and Devlin et al. (refs. 1–2) together when de
 - [BERT](src-bert-2018.md) is a useful comparison for masked-token prediction. In Geneformer the missing token is a gene identity, and the available context is the ranked profile from that cell.
 - [Embedding space](../concepts/embedding-space.md) helps explain Fig. 6. A cell can move closer to the model’s reference for non-failing cardiomyocytes after an in silico perturbation. Contractile stress is a separate, experimentally measured endpoint.
 - [scGPT](src-scgpt-2024.md) is another transformer pretrained on single-cell profiles. It represents expression by within-cell bins, where Geneformer uses ranks scaled by a corpus reference.
+- [single-cell-foundation-model](../concepts/single-cell-foundation-model.md) (see-also): the concept page on foundation models for single-cell data and the idea of a virtual cell.
 
 ## Common confusions
 

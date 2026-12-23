@@ -2,7 +2,7 @@
 
 # Overview
 
-Every content page of this edition, from the pages' own details: the source pages by topic (health and biomedicine first), a reading path through the wiki's starting list of classic papers, and the concept and comparison pages. Each link gives the page's status; [what each status means](../README.md#page-status).
+Every content page of this edition, from the pages' own details: the source pages by topic (health and biomedicine first), a reading path through the wiki's starting list of classic papers, and the concept, comparison and lineage pages. Each link gives the page's status; [what each status means](../README.md#page-status).
 
 ## Source pages by topic
 
@@ -341,28 +341,49 @@ The wiki began with these papers, grouped by field. Within each field they are l
 
 ## Concept pages
 
+- [Agent memory](concepts/agent-memory.md) (cross-verified)
+- [AI research agents](concepts/ai-research-agent.md) (cross-verified)
 - [Attention](concepts/attention.md) (cross-verified)
+- [Clinical AI deployment and safety](concepts/clinical-ai-deployment-and-safety.md) (cross-verified)
 - [Contrastive learning](concepts/contrastive-learning.md) (cross-verified)
 - [Convolution](concepts/convolution.md) (cross-verified)
 - [Cross-attention](concepts/cross-attention.md) (cross-verified)
 - [Data augmentation](concepts/data-augmentation.md) (cross-verified)
 - [Dropout](concepts/dropout.md) (cross-verified)
+- [EHR foundation model](concepts/ehr-foundation-model.md) (cross-verified)
 - [Embedding space](concepts/embedding-space.md) (cross-verified)
+- [Federated learning](concepts/federated-learning.md) (cross-verified)
 - [Few-shot learning](concepts/few-shot.md) (cross-verified)
 - [Fine-tuning](concepts/fine-tuning.md) (cross-verified)
 - [In-context learning](concepts/in-context-learning.md) (cross-verified)
 - [Instruction tuning](concepts/instruction-tuning.md) (cross-verified)
 - [Language model](concepts/language-model.md) (cross-verified)
+- [LLM-assisted evidence synthesis](concepts/llm-assisted-evidence-synthesis.md) (cross-verified)
+- [Medical-imaging AI: from task classifiers to foundation models and vision-language models](concepts/medical-imaging-ai.md) (cross-verified)
+- [Preference optimisation: training a language model towards what people prefer](concepts/preference-optimisation.md) (cross-verified)
 - [Prompting](concepts/prompting.md) (cross-verified)
+- [Reasoning in large language models: one chain, many attempts, training with rewards](concepts/llm-reasoning.md) (cross-verified)
+- [Scaling laws: how to split a computing budget between model size and data](concepts/scaling-laws.md) (cross-verified)
 - [Self-attention](concepts/self-attention.md) (cross-verified)
 - [Self-supervised learning](concepts/self-supervised-learning.md) (cross-verified)
+- [Single-cell foundation models and the idea of a virtual cell](concepts/single-cell-foundation-model.md) (cross-verified)
 - [Softmax](concepts/softmax.md) (cross-verified)
+- [Text embedding and retrieval: from text to vectors to grounded answers](concepts/text-embedding-and-retrieval.md) (cross-verified)
+- [Tool use: how language models call outside programs](concepts/tool-use.md) (cross-verified)
 - [Transfer learning](concepts/transfer-learning.md) (cross-verified)
 - [Vision-language pretraining (VLP)](concepts/vision-language-pretraining.md) (cross-verified)
+- [World model](concepts/world-model.md) (cross-verified)
 - [Zero-shot learning](concepts/zero-shot.md) (cross-verified)
 
 ## Comparison pages
 
 - [Clinical-AI diagnostic evaluation: reader studies, virtual OSCE, curated benchmarks, and real-world queries](comparisons/clinical-ai-diagnostic-evaluation.md) (cross-verified)
+- [GAN, VAE and diffusion: three families of generative image models](comparisons/gan-vs-vae-vs-diffusion.md) (cross-verified)
+- [Medical agent evaluation: simulated consultations, virtual records and stepwise diagnosis](comparisons/medical-agent-evaluation.md) (cross-verified)
+- [Reporting guidelines for medical-AI studies: SPIRIT-AI, CONSORT-AI, DECIDE-AI, TRIPOD+AI and TRIPOD-LLM](comparisons/ai-reporting-guidelines.md) (cross-verified)
 - [Two-stage text-to-image generation: discrete autoregressive tokens (DALL-E) vs latent diffusion (LDM / Stable Diffusion)](comparisons/two-stage-text-to-image-generation.md) (cross-verified)
 - [Vision-language model designs: dual-encoder vs jointly-trained mixture vs frozen-LLM bridge](comparisons/vision-language-model-designs.md) (cross-verified)
+
+## Lineage pages
+
+- [Transformer lineage: which works say that they build on which](lineages/transformer-lineage.md) (cross-verified)

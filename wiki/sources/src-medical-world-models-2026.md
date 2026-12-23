@@ -3,7 +3,7 @@ title: "Medical world models: representing medical states, modelling clinical dy
 type: source
 tags: [world-model, clinical-simulation, multimodal, intervention, planning]
 created: 2026-10-17
-last_updated: 2026-12-10
+last_updated: 2026-12-23
 status: cross-verified
 sources: [liu2026medical]
 citation_key: liu2026medical
@@ -36,7 +36,7 @@ The review organizes medical world models around constructing a patient state, s
 ## 🎓 For the newcomer
 
 - **Intuition.** A model may recognize disease in today's scan without being able to simulate tomorrow's scan or compare treatment options. The review separates those capabilities and asks what would connect them (§§1–2).
-- **Prerequisites.** world-model, state-space-model (here in its broad latent-state sense, not the structured-SSM sense of [Mamba](src-mamba-2023.md); see Common confusions) and counterfactual-inference are forward links. [self-supervised-learning](../concepts/self-supervised-learning.md) methods "create supervision from the data themselves", for example by predicting masked events or signals, so they can learn representations without clinical labels (§3.1); a learned representation alone is not a complete simulator.
+- **Prerequisites.** [world-model](../concepts/world-model.md), state-space-model (here in its broad latent-state sense, not the structured-SSM sense of [Mamba](src-mamba-2023.md); see Common confusions) and counterfactual-inference. [self-supervised-learning](../concepts/self-supervised-learning.md) methods "create supervision from the data themselves", for example by predicting masked events or signals, so they can learn representations without clinical labels (§3.1); a learned representation alone is not a complete simulator.
 - **Analogy — epidemiology, explicitly an analogy.** Predicting a patient's future under observed care is different from estimating their future under an alternative treatment strategy. The latter needs a well-defined intervention and causal assumptions. Adding a trajectory generator does not remove confounding. Confounding by indication, where the reason for treatment also predicts the outcome, is one familiar case. That term is the analogy's, not the review's, and the review's list is broader: §7.1 says "Clinical interventions are confounded by severity, clinician judgement, access to care, institutional protocols and patient preference" (p. 17).
 - **Why it mattered.** The roadmap gives researchers a way to compare work across EHRs, imaging, physiology, cellular systems and robotics by its function in a simulator. Section 2 reads it as "a map of where each study sits in the simulator loop rather than as a simple chronology", and §8 says its distinctions "make it possible to compare methods that are often discussed in separate literatures".
 
@@ -118,7 +118,7 @@ The roadmap classifies systems by **what they can do within a clinical simulator
 
 - [self-supervised-learning](../concepts/self-supervised-learning.md) (uses-concept) — one route to state construction, not a guarantee of intervention-sensitive dynamics (§3.1).
 - [embedding-space](../concepts/embedding-space.md) (uses-concept) — latent prediction and cross-modal alignment (§§3.2–3.3).
-- world-model (organizes), counterfactual-inference (requires-for-interventions) — forward links; causal identification remains a separate requirement (§7.1).
+- [world-model](../concepts/world-model.md) (organizes), counterfactual-inference (requires-for-interventions) — causal identification remains a separate requirement (§7.1).
 - [src-healthflux-2026](src-healthflux-2026.md) (related-reading) — a trained latent-dynamics model of human health; the review does not discuss it, and in this page's reading it is related to, not evaluated against, the review's functional definition. In [RAP](src-rap-2023.md) the term "world model" names a frozen language model prompted to predict the next reasoning state after an action. The transition has the same action-conditioned form, but the domain (reasoning tasks, not patients) and the implementation (prompted, with no dynamics model trained) differ; the review does not discuss it.
 - [src-biomedical-world-models-2026](src-biomedical-world-models-2026.md) (related-reading) — a Perspective on world models for biomedicine.
 

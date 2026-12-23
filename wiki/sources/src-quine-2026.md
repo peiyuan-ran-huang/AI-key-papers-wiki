@@ -38,7 +38,7 @@ Quine is Microsoft's early-stage effort to connect a multimodal world model of b
 ## 🎓 For the newcomer
 
 - **Intuition.** A scientist wants to know which biological intervention is worth testing. Quine is designed to bring together evidence across biological layers, propose and rank possibilities, and help the scientist choose experiments. The experiment returns measurements that guide the next question. The announcement says the world model will never perfectly model biology; it needs only to usefully inform experimental design.
-- **Prerequisites.** [Learned representations](../concepts/embedding-space.md) help explain what it means to learn relationships across data types. multimodal-learning concerns combining those types; world-model concerns representing a system and predicting changes under interventions.
+- **Prerequisites.** [Learned representations](../concepts/embedding-space.md) help explain what it means to learn relationships across data types. multimodal-learning concerns combining those types; [world-model](../concepts/world-model.md) concerns representing a system and predicting changes under interventions.
 - **Analogy (analogy only).** Imagine a biomedical team using a computational model to shortlist perturbations, then revising its next experiment after seeing laboratory results. Quine is intended to support this iterative process across modalities. This analogy describes research planning; it does not establish causal identification, eliminate experimental error, or make model predictions clinical evidence.
 - **Why it mattered.** The announcement frames scientific usefulness as the test: can a system help with incomplete evidence and shorten the path from question to discovery? The proposed shift is from isolated prediction tasks toward a scientist-guided cycle linking modeling, tools and experiments. This is the project's motivation and early evidence, rather than an established historical impact claim.
 
@@ -127,8 +127,8 @@ The proposed contribution is an integrated research process: jointly learned bio
 
 - [embedding-space](../concepts/embedding-space.md) (see-also) — conceptual prerequisite for learned representations; this link does not claim that Quine uses the architectures or losses on that concept page.
 - multimodal-learning (see-also) — joint biological evidence across modalities, as described in the announcement.
-- world-model (see-also) — the announcement's state-and-intervention modeling ambition.
-- tool-use (see-also) — the harness connects models, scientific tools and researchers. This is a topic connection, not a claim that a named agent paper is Quine's ancestor.
+- [world-model](../concepts/world-model.md) (see-also) — the announcement's state-and-intervention modeling ambition.
+- [tool-use](../concepts/tool-use.md) (see-also) — the harness connects models, scientific tools and researchers. This is a topic connection, not a claim that a named agent paper is Quine's ancestor.
 - [src-aido-2026](src-aido-2026.md) (contrasts-with) — a proposed biological world model of intervention-conditioned dynamics, contrasted under *Common confusions*.
 - [src-prism2-2026](src-prism2-2026.md) (see-also) — Quine's research map lists a PRISM2 record (Vorontsov et al., arXiv 2025); this vault page shares the name and first author. Whether they are the same work is not established here, and no lineage claim is made.
 

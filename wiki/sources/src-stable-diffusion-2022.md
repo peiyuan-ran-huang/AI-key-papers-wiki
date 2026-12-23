@@ -3,7 +3,7 @@ title: "High-resolution image synthesis with latent diffusion models (LDM / Stab
 type: source
 tags: [diffusion, generative, latent-diffusion, autoencoder, cross-attention, text-to-image, super-resolution, inpainting, CV]
 created: 2026-06-17
-last_updated: 2026-12-09
+last_updated: 2026-12-23
 status: cross-verified
 sources: [rombach2022ldm]
 citation_key: rombach2022ldm
@@ -242,7 +242,7 @@ One collective claim is recorded here because it emits nothing: “Following com
 - The frozen autoencoder can be a **reconstruction bottleneck**: the paper says its reconstruction capability “can become a bottleneck for tasks that require fine-grained accuracy in pixel space”, and the authors “assume” their super-resolution models “are already somewhat limited in this respect”. How much does this matter for high-precision/scientific imaging, and how do later VAEs (e.g. SD-XL's, or the EMA/finetuned decoders) push the ceiling?
 - This paper uses a **BERT-tokenizer + transformer** text encoder; the Stable Diffusion product switched to **CLIP**. What did that change buy (prompt adherence, compositionality), and why did the field converge on CLIP/T5 text encoders? Track when CLIP-conditioned text-to-image is compared.
 - LDM keeps the **U-Net** denoiser; [DiT](src-dit-2023.md) later shows a pure transformer works at least as well in the same latent-diffusion setup. A comparison page (U-Net vs transformer diffusion backbones) would be valuable.
-- A GAN-vs-VAE-vs-diffusion-vs-latent-diffusion comparison page ([src-gan-2014](src-gan-2014.md), [src-vae-2013](src-vae-2013.md), [src-ddpm-2020](src-ddpm-2020.md), src-stable-diffusion-2022) would situate where latent diffusion sits among generative paradigms.
+- For where latent diffusion sits among generative paradigms, see the comparison page [gan-vs-vae-vs-diffusion](../comparisons/gan-vs-vae-vs-diffusion.md) ([src-gan-2014](src-gan-2014.md), [src-vae-2013](src-vae-2013.md), [src-ddpm-2020](src-ddpm-2020.md), src-stable-diffusion-2022).
 
 ## Wiki Log
 

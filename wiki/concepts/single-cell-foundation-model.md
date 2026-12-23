@@ -1,0 +1,136 @@
+---
+title: "Single-cell foundation models and the idea of a virtual cell"
+type: concept
+tags: [single-cell, transcriptomics, foundation-model, virtual-cell, self-supervised, transfer-learning, health-bio]
+created: 2026-12-23
+last_updated: 2026-12-23
+status: cross-verified
+sources: [theodoris2023geneformer, cui2024scgpt, rosen2026uce, pearce2026transcriptformer, youngblut2026scbasecount, bunne2024virtualcell, ramadurai2026virtualcells, stelzer2026biology]
+audit_scope: facts-and-teaching
+audited_on: 2026-12-23
+audited_by: paper-audit-v0.27.2; claude-opus-5-6
+cross_model_verified_by: provenance-chain
+cross_model_verified_on: 2026-12-23
+---
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: a check of its claims against the wiki's own cross-verified source pages that it cites; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
+
+
+# Single-cell foundation models and the idea of a virtual cell
+
+> **Status: `cross-verified`.** A `concept` page synthesised from the vault's `cross-verified` source pages (the eight in `sources:`); it cleared the non-source audit path (source-grounding gate + Gate 3). Its cross-model guarantee is *inherited* rather than freshly run (`cross_model_verified_by: provenance-chain`, carried from the eight cited pages; no independent-model pass is made on this page itself). Facts and numbers come from those pages. A sentence marked *this page's reading* is a grouping or comparison made here, not a statement of any paper. A sentence marked *general background* is standard knowledge that the cited pages use without defining it. This page explains research papers. It gives no laboratory instructions and no clinical advice.
+
+## In short
+
+A single-cell foundation model is trained on measurements from millions of single cells. Part of each cell's data is hidden or held back, and the model learns to predict it from the rest. Nobody has to label the cells for this. What comes out is a list of numbers for each cell, and in some models for each gene in its cell. Later analyses can use these numbers.
+
+A **virtual cell** is a larger aim: a model that can say how a cell would change, for example after a drug or a change to a gene. A foundation model may be one part of it. In this broad sense, the virtual cell is a goal on the eight pages used here and not a finished result (*this page's reading*). A good description of cells as they were measured is not yet a reliable prediction of what happens when someone intervenes.
+
+## 🎓 For the newcomer
+
+- **Intuition.** What kind of cell it is shows in which genes it switches on and how strongly. A single-cell experiment measures how much RNA of each gene is present in one cell. If you hide some of this information, the other genes in the cell give clues about it. A model that plays this guessing game on millions of cells learns which genes tend to go together.
+- **Words about models.** *Pretraining* is the first, broad round of training on a very large collection. *Fine-tuning* then fits the pretrained model to the data of one task. A *foundation model* is a broadly pretrained model that can be adapted to later tasks. A model is *frozen* when its trained weights are used as they are. An *embedding* is a list of numbers that stands for a cell or a gene, so that cells can be compared with each other.
+- **Words about the biology.** A *perturbation* is a change made to a cell, such as a drug or the removal of a gene. A *batch effect* is a technical difference between data sets that can hide the biology.
+- **What to know first.** [self-supervised-learning](self-supervised-learning.md) explains training without labels. [embedding-space](embedding-space.md) explains what lists of numbers can and cannot show. [transfer-learning](transfer-learning.md), [fine-tuning](fine-tuning.md) and [zero-shot](zero-shot.md) explain how a trained model is used again. [self-attention](self-attention.md) explains how each item in a list, such as a word, can use information from the others. In the models here the items are genes.
+- **Analogy (an analogy, not an identity).** The [scGPT](../sources/src-scgpt-2024.md) page compares the training with a cohort record: hide one laboratory value and estimate it from the other recorded values. It gives the limit too. A model trained like this on several cohorts could learn differences between laboratories as well as physiology, so whether technical differences remain in the embedding needs its own check.
+- **Why it matters.** A small labelled study can reuse what a model has learned from millions of cells without labels. The authors of [Geneformer](../sources/src-geneformer-2023.md) tested this against models that were trained only on the smaller data of each task.
+
+## How a cell becomes model input
+
+All four models below use the [transformer](../sources/src-transformer-2017.md), a network design that is also used for language. A sentence has a word order. The genes in a table of measurements have no such order, so the authors had to choose a way to write down a cell. The models also differ in what they predict.
+
+| Model | How a cell is written down | What the model predicts in training | Training cells |
+|---|---|---|---|
+| [Geneformer (2023)](../sources/src-geneformer-2023.md) | A ranked list of genes. Each gene's value is first corrected for how deeply the cell was sequenced and divided by that gene's median value in the collection (zeros left out), then the genes are put in order | Which gene stands at a hidden place in the list (15% of the genes are hidden) | 27,406,217 human cells after filtering, of 29,900,531 collected |
+| [scGPT (2024)](../sources/src-scgpt-2024.md) | Gene names, each with its value put into a bin (low to high) within that cell | The hidden value of a gene whose name is known | 33 million human cells, not from disease conditions (the whole-human model) |
+| [UCE (2026)](../sources/src-uce-2026.md) | A sample of the active genes, in which strongly expressed genes are drawn more often, sorted by their place on the chromosomes. Each gene is described by the protein it makes, using numbers from ESM-2, a separate protein language model | For a given gene: was it expressed in this cell, yes or no | More than 36 million cells from eight species |
+| [TranscriptFormer (2026)](../sources/src-transcriptformer-2026.md) | Genes with their counts, in random order. Genes are described by ESM-2, as in UCE but with a smaller version | The next gene and its count, given the genes so far | 57 million human cells, or 110 million from five species, or 112 million from twelve species (three versions) |
+
+The collections were put together and filtered in different ways. The numbers of cells describe the collections and do not rank the models.
+
+Three points help to read the table.
+
+- **At least three of the four ways lose something.** Ranks lose the distances between values. Bins give relative amounts within one cell. The UCE authors say that sampling genes "means that some fine-grained quantitative variation is lost".
+- **Proteins allow a comparison between species.** A fly gene and a human gene have different names, but the proteins they make can be compared. UCE and TranscriptFormer can therefore take in cells of species that were not in their training.
+- **Some models can generate and some only describe.** TranscriptFormer models genes and counts together. It can be given some genes as a starting point, and it then returns probabilities for the next gene. scGPT can fill in unknown values step by step. UCE gives an embedding and does not generate.
+
+The authors of UCE and TranscriptFormer call their models foundation models. scGPT's title says "toward building a foundation model". Geneformer's title speaks of transfer learning, and the TranscriptFormer page lists it among the earlier single-cell foundation models.
+
+## Where the training cells come from
+
+scGPT, UCE and TranscriptFormer all drew on one public collection, CELLxGENE. A larger pool of raw data lies in public sequence archives, but its descriptions are inconsistent, and studies process their data differently.
+
+[scBaseCount](../sources/src-scbasecount-2026.md) is a data collection and not a model. Software agents based on language models search an archive and fill in the descriptions, and one standard process counts the RNA again from the raw data. At the time of writing its authors reported more than 502 million cells from 27 organisms.
+
+The authors also trained the same type of cell model twice, once on 214 million human cells from scBaseCount and once on 134 million from CELLxGENE. The first scored higher on all five evaluations listed on the source page. When both models were trained on the same source files, they performed about equally. The authors conclude that the improvement "was driven mainly by the increased number of cells rather than uniform processing". The source page adds two limits. The result does not show a gain for every cell model, and the test cells were split off at random within a condition, not by donor.
+
+Three limits matter for a reader from epidemiology.
+
+- **The cells are not a random sample.** The scBaseCount release focuses on data from one technology, 10x Genomics, and its authors acknowledge systematic biases in cell types. The UCE page says that its training data lean towards mammals, especially human and mouse, and certain tissues. The scGPT page names cell types that are underrepresented in the training data as a possible limit for use without fine-tuning.
+- **Disease labels can belong to the study and not to the person.** The scBaseCount page gives this warning: a disease named in a study description can be attached to the controls of that study as well.
+- **Cells are not people.** One donor gives many cells. In Geneformer's heart study, the test set had 39,006 heart muscle cells from ten people.
+
+## What was tested
+
+### Used as they are, or trained further
+
+**Further training (fine-tuning).** Geneformer was fine-tuned to sort heart muscle cells into three groups: non-failing heart, hypertrophic and dilated cardiomyopathy. On cells from the ten people who were not in the training data, accuracy was 90%, precision 82% and recall 87%. These figures are for cells and not for the diagnosis of ten patients.
+
+**No further training.** UCE was tested on Tabula Sapiens v.2, a human collection held out from its training. The measure was the quality of the embedding: do cell types stay apart, and do batches mix? The paper reports that UCE was 13.9% better overall than Geneformer, the next-best of the methods used without further training, and slightly better than two methods that use labels and are fitted to each data set. TranscriptFormer's authors used the same collection for another test: a simple classifier was trained on the frozen embeddings to name the cell type, and the scores were averaged over 26 tissues. The version trained on five species reached a macro F1 of 0.910. The human-only version and UCE both reached 0.906. *Macro F1* is a classification score that gives every cell type equal weight; its best possible value is 1 (*general background* for the last point). The two papers use different measures, so the 13.9% and the F1 values cannot be combined.
+
+**The same model both ways.** In one scGPT experiment, cells from COVID-19 data were labelled by comparison with labelled reference cells. The macro F1 was 0.547 with fine-tuning and 0.468 with the frozen model.
+
+**What other evaluations found.** The 2026 review by [Ramadurai and Banerjee](../sources/src-multimodal-ai-virtual-cells-2026.md) reports that scGPT and Geneformer, used without further training, did not consistently beat other tools, such as scVI, Harmony and principal component analysis, for grouping cells and removing batch effects. The review also says that the models frequently predict better once they are fine-tuned.
+
+### Predicting the effect of a change
+
+This is the test that comes closest to the virtual cell (*this page's reading*).
+
+- **scGPT's own result.** On held-out gene perturbations from one data set (Replogle), the authors report a correlation of 0.242 between predicted and measured changes. The comparison methods had 0.154 (GEARS) and 0.141 (linear regression). These values are over all genes. Over the 20 genes that changed most, scGPT's value was 0.464. A larger training collection helped little here: going from 30,000 to 33 million cells moved the correlation from 0.229 to 0.242.
+- **Other evaluations, as the 2026 review reports them.** The review cites evaluations in which very simple methods did as well as foundation models or better. Examples are linear models and the average of the training examples. About scGPT it says that its reported gains in predicting the effect of gene knockouts in one leukaemia cell line disappear in recent comparisons with simple baselines. The review also reports gains for two other models, CellFM and State, but it names no comparison model for the first and no measure for the second. It asks: “When, if ever, do single-cell foundation models improve over simple linear or mean-expression baselines for perturbation prediction?”
+- **How to read the two together (*this page's reading*).** The scGPT paper reports a gain over linear regression on its own test. The evaluations that the review cites point the other way. These are different studies, and the source pages do not settle which comparison is fairer.
+- **TranscriptFormer.** Its authors say that the model is "not specialized for zero-shot perturbation prediction". They did test how well drug-treated and untreated cells can be told apart with it. That is recognising a change that has been measured, not predicting one (*this page's reading*).
+- **Geneformer.** The authors removed genes from a cell's list in the computer and looked at how the embedding moved. Four genes suggested by the model were then knocked out in engineered heart tissue. For two of them the authors report better contraction than in the control condition. This is a laboratory result, and clinical benefit remains an open question.
+
+The review gives a reason for caution. It says that the learned representations have been shown to hold which genes are used together and the structure of gene regulation, rather than the signals that drive a cell's response. That limits what they can say about interventions they have not seen.
+
+## How the models relate to the virtual cell
+
+The term has more than one meaning on these pages, and one paper names it as its goal.
+
+- **The 2024 Perspective.** [Bunne et al.](../sources/src-ai-virtual-cell-2024.md) describe a learned simulator of cells and cellular systems across conditions and scales, from molecules to groups of cells. They propose two parts. *Universal representations* are embeddings that bring different kinds of data together. *Virtual instruments* work on these embeddings: a *decoder* turns one into a readable output, and a *manipulator* turns one into another, for example the predicted state after a perturbation. The paper sets an agenda. It reports no trained and validated system.
+- **The 2026 review.** Ramadurai and Banerjee use a narrower, working meaning: a model that predicts how a cell's state changes under a genetic or chemical perturbation. They separate this from a foundation model and write: “Virtual cells can be fine-tuned foundation models, but do not have to be.” In their use of the word, a simple regression model can be a virtual cell too.
+- **The UCE authors.** They write that "Virtual cells should be the goal of biological foundation modelling", and they believe that UCE is "a considerable advancement in the progress towards a virtual cell".
+
+The next table sets the 2024 agenda beside what the pages report. The pairing is *this page's reading*.
+
+| What the agenda asks for | What the pages report |
+|---|---|
+| One representation for molecules, cells and tissues | The four models learn mainly from RNA in single cells. scGPT also had a separate model for RNA measured together with chromatin or protein. TranscriptFormer's authors name other kinds of data as future work |
+| Use on states not seen in training | UCE and TranscriptFormer were tested on species that were not in their training. The UCE page says that fine-grained transfer over very large distances in evolution remains challenging. The 2026 review says that models trained on one cell type or perturbation often do not carry over well to others |
+| Prediction of what an intervention does | Of the four models, scGPT was tested on this, with the mixed evidence described above. The 2026 review also reports results for other models |
+| Tests in the laboratory | Geneformer: four suggested genes were tested, and for two the authors report better contraction. The 2026 review says that the advantage of a full loop between model and laboratory has not yet been shown prospectively at scale |
+
+**A view against scale alone as the way there.** [Stelzer and Tanay](../sources/src-native-biological-lm-2026.md) (2026) argue in an opinion paper that making today's models larger will not be enough. They call it "futile, and perhaps even theoretically impossible" to expect AI to rebuild, from isolated parts, those properties of living systems that go beyond the parts. They propose learning from processes that recur reliably, such as the cell cycle or the development of an embryo, followed in space and time, and building models of biology across several scales from them. They also say that AI within defined scales "may indeed prove transformative". This is an argument without an experiment, and the paper does not discuss UCE or TranscriptFormer.
+
+## Common confusions
+
+- **Foundation model and virtual cell.** The first name says how a model was trained and can be used again. The second says what a model should be able to do.
+- **In these papers, zero-shot does not mean without labels.** In the scGPT, UCE and TranscriptFormer papers it means without further training of the large model. scGPT's frozen labelling still needs labelled reference cells. To name cell types with UCE, a small classifier is still trained on the embeddings. TranscriptFormer's authors write "zero-shot (without fine-tuning)". The [zero-shot](zero-shot.md) page uses a stricter meaning: no training examples of the task at all.
+- **A perturbation in the computer and in the laboratory.** Removing a gene from a model's input shows how the model reacts. Only an experiment shows how the cell reacts.
+- **Attention is not cause.** An attention weight tells how the model combines its inputs. It does not show that one gene regulates another.
+- **A well-mixed picture can hide a loss.** Removing batch effects can remove real differences between cell types as well. On the perirhinal cortex data set in the scGPT paper, scGPT scored higher than the tool Harmony on keeping cell types apart (0.899 and 0.890) and lower on mixing batches (0.930 and 0.975). Harmony had the higher overall score (0.911 for scGPT and 0.924 for Harmony).
+- **Virtual instrument.** In the 2024 Perspective this is a module that works on an embedding. The TranscriptFormer authors use the words for prompting their whole model (*this page's reading* of the two uses).
+
+## What these pages do not answer
+
+- When a foundation model predicts the effect of a new perturbation better than a simple method. The 2026 review lists this as an open question.
+- How the four models compare on the same tasks under one protocol that their own authors did not design.
+- How much of the performance comes from overlap between training and test data. The 2026 review calls such leakage an increasing concern.
+- Whether any of these models improves care for patients.
+
+## Related pages
+
+- [world-model](world-model.md): models that predict what happens next, in games, control and biomedicine.
+- [ehr-foundation-model](ehr-foundation-model.md): the same idea of a reusable model, for health records instead of cells.
+- [medical-imaging-ai](medical-imaging-ai.md): models for medical images, among them pretrained models that are used again.
+- [Evo 2](../sources/src-evo2-2026.md): a foundation model for DNA sequences.

@@ -3,7 +3,7 @@ title: "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (RAG)"
 type: source
 tags: [NLP, RAG, QA, retrieval, generation, fine-tuning, transformer, language-model, knowledge-intensive, latent-variable]
 created: 2026-08-03
-last_updated: 2026-12-10
+last_updated: 2026-12-23
 status: cross-verified   # Gate 1 `passed` (audit #4), Gate 2 complete 3/3 chunks with zero mismatches, Gate 3 `passed`. The one Gate-3 Major — a teaching-accuracy error in this bullet's framing of the memory split — was closed by FIX-5 under the owner's 2026-08-03 option-A ruling, which authorised exactly one substitution, and the replacement was re-verified by an independent model family (6 claims checked, 6 match, 0 mismatch, 0 unverifiable; teaching verdict ACCURATE), including an explicit confirmation of both section numbers by section NAME. One Gate-3 Minor (G3-3, the GPT-3 `## Connections` framing) is knowingly carried, not overlooked — recorded in `wiki/log.md`; Minors do not block promotion.
 audit_scope: facts-and-teaching
 audited_on: 2026-11-11
@@ -257,7 +257,7 @@ Quoted verbatim from the v4 PDF. **Six typographic normalizations are applied**:
 - The paper never reports RAG's inference latency or throughput against BART, although Appendix C's index-on-CPU discussion and §4.5's note that retrieving more documents "can affect performance and runtime" both gesture at a cost. There is no timing table.
 - Retrieval collapse (Appendix H) is reported as a preliminary observation on story generation with two candidate explanations offered ("a less-explicit requirement for factual knowledge" or "longer target sequences") and no experiment distinguishing them.
 - The index hot-swapping result uses a single templated question form over 82 world leaders. It demonstrates the mechanism convincingly but does not measure how far editable knowledge generalises to other question shapes or fact types.
-- **A vault gap this page surfaces**: there is no `wiki/concepts/` page for **retrieval** or for **latent-variable marginalization**, and no source page for **DPR**, **BART**, or **REALM** — the three works most load-bearing for reading this one. Until those exist, `## Lineage` carries them as prose with full bibliographic detail rather than as wikilinks.
+- **A vault gap this page surfaces**: there is no `wiki/concepts/` page for **latent-variable marginalization**, and no source page for **DPR**, **BART**, or **REALM** — the three works most load-bearing for reading this one. Until those exist, `## Lineage` carries them as prose with full bibliographic detail rather than as wikilinks.
 
 
 

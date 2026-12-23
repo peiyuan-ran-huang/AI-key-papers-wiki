@@ -3,7 +3,7 @@ title: "Denoising diffusion probabilistic models (DDPM)"
 type: source
 tags: [diffusion, generative, score-matching, ELBO, Markov-chain, image-generation, CIFAR10, LSUN]
 created: 2026-06-17
-last_updated: 2026-12-09
+last_updated: 2026-12-23
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-11-01
@@ -320,7 +320,7 @@ Take the diffusion-model framework of Sohl-Dickstein et al. (2015) — a *fixed*
 - The reverse variances $`\sigma_t^2`$ are fixed because *learning* them was unstable (Table 2); Later work by Nichol & Dhariwal learned them successfully *(post-publication context, not from the paper)*. What changed? A natural follow-up note when improved-DDPM enters the vault.
 - $`T=1000`$ sampling steps make generation slow (Algorithm 2 is sequential). DDIM and later fast samplers cut this drastically *(post-publication context, not from the paper)* — a `wiki/concepts/` page on sampling acceleration would situate this.
 - The $`\epsilon`$-prediction ↔ denoising-score-matching equivalence (§3.2) is the conceptual bridge to the later score-SDE framework of Song et al. *(post-publication context, not from the paper)*; a comparison page tying DDPM, NCSN, and score-SDEs together would be valuable.
-- A GAN-vs-VAE-vs-diffusion comparison page ([src-gan-2014](src-gan-2014.md), [src-vae-2013](src-vae-2013.md), src-ddpm-2020) would situate diffusion's place among generative paradigms — a natural future `wiki/comparisons/` page.
+- For diffusion's place among generative paradigms, see the comparison page [gan-vs-vae-vs-diffusion](../comparisons/gan-vs-vae-vs-diffusion.md) ([src-gan-2014](src-gan-2014.md), [src-vae-2013](src-vae-2013.md), src-ddpm-2020).
 
 ## Wiki Log
 
