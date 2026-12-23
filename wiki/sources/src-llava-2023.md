@@ -70,7 +70,7 @@ The LLM is **Vicuna**, denoted $`f_\phi(\cdot)`$ and parameterised by $`\phi`$, 
 For each image, the multi-turn data $`(X_q^1, X_a^1, \dots, X_q^T, X_a^T)`$ is organised into a single sequence; all answers are the assistant's response. The instruction at turn $`t`$ (Equation 2) is the question $`X_q^t`$, except in the first turn, where the image $`X_v`$ is concatenated with the question in a randomly chosen order (`[X_q^1, X_v]` or `[X_v, X_q^1]`). For a sequence of length $`L`$, the model is trained on the standard autoregressive objective over the assistant's answer tokens $`X_a`$ (Equation 3):
 
 ```math
-p(X_a \mid X_v, X_{\text{instruct}}) = \prod_{i=1}^{L} p_\theta\!\left(x_i \mid X_v,\, X_{\text{instruct},<i},\, X_{a,<i}\right) \tag{3}
+p(X_a \mid X_v, X_{\text{instruct}}) = \prod_{i=1}^{L} p_\theta\!\left(x_i \mid X_v,\, X_{\text{instruct},\lt i},\, X_{a,\lt i}\right) \tag{3}
 ```
 
 with the system message set following **Vicuna-v0** and `<STOP> = ###` (Table 2; the loss is computed only on the assistant's answer tokens and stop positions). Training proceeds in **two stages**:

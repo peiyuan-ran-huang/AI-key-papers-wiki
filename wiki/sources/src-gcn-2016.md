@@ -62,7 +62,7 @@ The added self-connections ($`I_N`$) give each node an edge to itself, so its ow
 **Classifier and loss (Eqs. 9–10).** With $`\hat A=\tilde D^{-1/2}\tilde A\tilde D^{-1/2}`$, the two-layer example uses
 
 ```math
-Z=f(X,A)=\operatorname{softmax}\left(\hat A\operatorname{ReLU}(\hat A XW^{(0)})W^{(1)}\right),
+Z=f(X,A)=\mathop{\mathrm{softmax}}\nolimits\left(\hat A\mathop{\mathrm{ReLU}}\nolimits(\hat A XW^{(0)})W^{(1)}\right),
 \qquad
 \mathcal L=-\sum_{l\in\mathcal Y_L}\sum_{f=1}^F Y_{lf}\ln Z_{lf}.
 ```

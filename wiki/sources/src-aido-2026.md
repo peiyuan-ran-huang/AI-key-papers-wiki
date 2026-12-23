@@ -115,8 +115,8 @@ No later-work ancestry is inferred from software availability or from the shared
 
 - [src-ai-virtual-cell-2024](src-ai-virtual-cell-2024.md) (relates-to) — the paper explicitly discusses the cellular-scale virtual-cell vision (ref. 20).
 - [src-alphafold2-2021](src-alphafold2-2021.md) (relates-to) — AlphaFold is cited as an example of advances in structure prediction, not as a tested complete digital organism.
-- src-native-biological-lm-2026 (relates-to) — useful companion reading on biological representations; this is a thematic link, not a citation or ancestry claim by the AIDO paper.
-- src-ai-ready-biological-data-2026 (relates-to) — companion reading for data provenance, harmonization and biological context; the link does not assert that AIDO cites that paper.
+- [src-native-biological-lm-2026](src-native-biological-lm-2026.md) (relates-to) — useful companion reading on biological representations; this is a thematic link, not a citation or ancestry claim by the AIDO paper.
+- [src-ai-ready-biological-data-2026](src-ai-ready-biological-data-2026.md) (relates-to) — companion reading for data provenance, harmonization and biological context; the link does not assert that AIDO cites that paper.
 - [self-supervised-learning](../concepts/self-supervised-learning.md) (uses) and [contrastive-learning](../concepts/contrastive-learning.md) (uses) — pretraining concepts the paper lists for biological modules.
 
 ## Common confusions

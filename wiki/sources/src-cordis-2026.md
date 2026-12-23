@@ -71,16 +71,16 @@ The effect context stores state and inverse accumulator:
 Tracking and recovery are
 
 ```math
-\operatorname{track}_{\Gamma}(f,g)(\gamma,\varphi)=(f(\gamma),\varphi\circ g),
+\mathop{\mathrm{track}}\nolimits_{\Gamma}(f,g)(\gamma,\varphi)=(f(\gamma),\varphi\circ g),
 ```
 
 ```math
-\operatorname{recover}_{\Gamma}(\gamma,\varphi)=(\varphi(\gamma),\operatorname{id}_{\Gamma}).
+\mathop{\mathrm{recover}}\nolimits_{\Gamma}(\gamma,\varphi)=(\varphi(\gamma),\mathop{\mathrm{id}}\nolimits_{\Gamma}).
 ```
 
 These are Definitions 2, 3 and 6 (Eqs. 5, 6 and 9). Composition runs rightmost first; inverses accumulate in reverse execution order. If $`g(\gamma)=(\delta,s)`$ and $`f(\delta)=(\varepsilon,t)`$, then $`(f\diamond g)(\gamma)=(\varepsilon,s\circ t)`$ (Definition 9, Eq. 13). Witnessed effects are closed under $`\diamond`$ (Theorem 11).
 
-**Lifting qualification.** Theorem 15 restores state on undoing a lifted effect, but restores the whole accumulator exactly only under the stronger uniform condition $`g\circ f=\operatorname{id}_{\Gamma}`$. The general witnessed case preserves the recovery target; lifting does not automatically preserve membership in the higher-level witnessed-effect type (§3.1.2, pp. 14–15).
+**Lifting qualification.** Theorem 15 restores state on undoing a lifted effect, but restores the whole accumulator exactly only under the stronger uniform condition $`g\circ f=\mathop{\mathrm{id}}\nolimits_{\Gamma}`$. The general witnessed case preserves the recovery target; lifting does not automatically preserve membership in the higher-level witnessed-effect type (§3.1.2, pp. 14–15).
 
 An **effect iterator** yields state, inverse and optional continuation at each step. Boundaries allow an activation to stop and accumulated effects to be undone. A single effect is the terminating-first-step special case. Local reversal is LIFO; recovery amid other components' work needs independence (§3.1.3).
 
@@ -89,7 +89,7 @@ An **effect iterator** yields state, inverse and optional continuation at each s
 The basic coeffect context $`\Sigma`$ is a finite dependent partial map from $`k\in K`$ to values of type $`\mathcal{V}_k`$ (Definition 19, Eq. 20). get(k) requires a present binding; set(k,v) requires an absent key, installs it and returns removal as inverse. An unmet precondition produces no transition (§3.2.1). Satisfaction of dependency set $`d`$ is
 
 ```math
-\sigma\models d\coloneqq\forall k\in d.\ k\in\operatorname{dom}(\sigma).
+\sigma\models d\coloneqq\forall k\in d.\ k\in\mathop{\mathrm{dom}}\nolimits(\sigma).
 ```
 
 notify classifies changes as **activating** (false→true satisfaction), **deactivating** (true→false) or **neutral** otherwise (Definition 22, Eq. 24). Local satisfaction does not itself order providers' withdrawal after consumers' teardown.
@@ -166,7 +166,7 @@ HMR classifies accepted/declined modules (**Algorithm 8**), detects stale entrie
 | Recovery — Theorem 68; Corollary 69 | Withdraw contribution up to $`\simeq_K`$ on tables; terminal recovery empties own table | Witnesses/confinement/independence or guarded entanglement; control fields excluded |
 | Ordering — Theorem 70 | Dependencies supplied at begin; consumers tear down before provider recovery; resolution readable | View/guard; values may still move through permitted operations |
 | Resolution coherence — Theorem 71 | Continuing/finishing activation uses committed resolution; diversion recovers | Landing L-Divert can perform a started iteration against obsolete target before teardown |
-| Progress — Theorem 73 | No lifecycle deadlock; finite lifecycle-only settling | Acyclic precedence, $`\operatorname{len}(e_n)\leq K`$, finite names ever present; no new external orchestration steps |
+| Progress — Theorem 73 | No lifecycle deadlock; finite lifecycle-only settling | Acyclic precedence, $`\mathop{\mathrm{len}}\nolimits(e_n)\leq K`$, finite names ever present; no new external orchestration steps |
 | Confluence — Theorem 80 | Same orchestration yields equivalent settled states up to names; static final composition equivalent | Acyclic setting and total provision (completed activation installs every provision key); external emissions excluded |
 
 The progress bound is $`S(n)\leq(K+3)(V(n)+1)`$; $`S(n)`$ counts lifecycle steps on $`n`$ and $`V(n)`$ target-view changes (Theorem 73, Eq. 60 and following statement, p. 49). It is a step bound, not measured latency/throughput.

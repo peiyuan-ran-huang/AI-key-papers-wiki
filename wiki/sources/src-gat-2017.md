@@ -55,7 +55,7 @@ e_{ij}=a(\mathbf W\vec h_i,\mathbf W\vec h_j),\qquad
 \alpha_{ij}=\frac{\exp(e_{ij})}{\sum_{k\in\mathcal N_i}\exp(e_{ik})}.
 ```
 
-The experiments use the first-order neighbors and $`i`$ itself as $`\mathcal N_i`$. The implemented score is $`e_{ij}=\operatorname{LeakyReLU}(\vec a^\top[\mathbf W\vec h_i\mathbin\Vert\mathbf W\vec h_j])`$, where $`\vec a\in\mathbb R^{2F'}`$, $`\Vert`$ denotes concatenation, and the negative-input slope is $`0.2`$. The framework permits other scoring functions $`a`$.
+The experiments use the first-order neighbors and $`i`$ itself as $`\mathcal N_i`$. The implemented score is $`e_{ij}=\mathop{\mathrm{LeakyReLU}}\nolimits(\vec a^\top[\mathbf W\vec h_i\mathbin\Vert\mathbf W\vec h_j])`$, where $`\vec a\in\mathbb R^{2F'}`$, $`\Vert`$ denotes concatenation, and the negative-input slope is $`0.2`$. The framework permits other scoring functions $`a`$.
 
 **Aggregation (§2.1, Eqs. 4–6).** With one head, $`\vec h'_i=\sigma(\sum_{j\in\mathcal N_i}\alpha_{ij}\mathbf W\vec h_j)`$. With $`K`$ independent heads, the hidden-layer features are concatenated to produce $`KF'`$ features. For a multi-head prediction layer, the authors average before applying the final activation:
 

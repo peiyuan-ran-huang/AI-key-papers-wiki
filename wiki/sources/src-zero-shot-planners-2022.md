@@ -58,7 +58,7 @@ VirtualHome programs are sequences of steps written as `[action] ⟨arg⟩(idx)`
 **Baseline: querying the LLM for a plan (§3.1).** Prepend one demonstration (a task name + its annotated plan) to the query task and let the Planning LM complete the plan by temperature + nucleus sampling. To choose among $`k`$ sampled plans without probing the environment, pick the plan with the **highest mean token log-probability**:
 
 ```math
-X^* = \arg\max_{X_i}\; \tfrac{1}{n_i}\sum_{j=1}^{n_i} \log p_\theta(x_{i,j}\mid x_{i,<j}) \qquad (1)
+X^* = \arg\max_{X_i}\; \tfrac{1}{n_i}\sum_{j=1}^{n_i} \log p_\theta(x_{i,j}\mid x_{i,\lt j}) \qquad (1)
 ```
 
 where $`\theta`$ parameterizes the Planning LM and $`X_i=(x_{i,1},\dots,x_{i,n_i})`$. Only **one** sample is allowed to be evaluated per task (repeated trial-and-error would amount to privileged probing of the environment).

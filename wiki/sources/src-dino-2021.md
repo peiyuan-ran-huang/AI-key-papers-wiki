@@ -46,7 +46,7 @@ Mathilde Caron, Hugo Touvron, Ishan Misra, Hervé Jegou, Julien Mairal, Piotr Bo
 
 ## Method
 
-**Target and matching objective.** Student $`g_{\theta_s}`$ and teacher $`g_{\theta_t}`$ have the same architecture and distinct parameters. Each maps a view $`x`$ through a backbone $`f`$ and projection head $`h`$, with $`g=h\circ f`$. Student probabilities are $`P_s(x)=\operatorname{softmax}(g_{\theta_s}(x)/\tau_s)`$ across the $`K`$ output dimensions. The implemented teacher probability is $`P_t(x)=\operatorname{softmax}((g_{\theta_t}(x)-c)/\tau_t)`$, using the running logit center $`c`$ and teacher temperature $`\tau_t`$ (Eq. 1 and Algorithm 1).
+**Target and matching objective.** Student $`g_{\theta_s}`$ and teacher $`g_{\theta_t}`$ have the same architecture and distinct parameters. Each maps a view $`x`$ through a backbone $`f`$ and projection head $`h`$, with $`g=h\circ f`$. Student probabilities are $`P_s(x)=\mathop{\mathrm{softmax}}\nolimits(g_{\theta_s}(x)/\tau_s)`$ across the $`K`$ output dimensions. The implemented teacher probability is $`P_t(x)=\mathop{\mathrm{softmax}}\nolimits((g_{\theta_t}(x)-c)/\tau_t)`$, using the running logit center $`c`$ and teacher temperature $`\tau_t`$ (Eq. 1 and Algorithm 1).
 
 **Views and gradients.** With two global crops $`x_1^g,x_2^g`$ at $`224\times224`$ and smaller local crops at $`96\times96`$, the student sees all views in $`V`$ and the teacher sees the globals. For each teacher global view $`x`$, the student matches the target on every other view $`x'\in V`$, using $`H(P_t(x),P_s(x'))`$ in Eq. 3. Here $`H(a,b)=-\sum_i a_i\log b_i`$. Stop-gradient on the teacher makes the student loss update the student alone (§3.1, Fig. 2, Algorithm 1).
 

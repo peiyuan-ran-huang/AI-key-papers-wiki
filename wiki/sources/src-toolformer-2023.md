@@ -61,7 +61,7 @@ Toolformer converts an ordinary plain-text dataset into one **augmented with API
 **Notation.** An API call is a tuple $`c = (a_c, i_c)`$ where $`a_c`$ is the API name and $`i_c`$ its input. With a returned result $`r`$, the linearized forms are:
 
 ```math
-e(c) = \texttt{<API>}\; a_c(i_c)\; \texttt{</API>} \qquad e(c, r) = \texttt{<API>}\; a_c(i_c) \to r\; \texttt{</API>}
+e(c) = {\texttt{<}\texttt{API>}}\; a_c(i_c)\; {\texttt{<}\texttt{/API>}} \qquad e(c, r) = {\texttt{<}\texttt{API>}}\; a_c(i_c) \to r\; {\texttt{<}\texttt{/API>}}
 ```
 
 In practice the tokens `[`, `]`, and `->` stand in for `<API>`, `</API>`, and `→`, so no vocabulary change is needed.

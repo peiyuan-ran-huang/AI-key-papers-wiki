@@ -70,10 +70,10 @@ Records receive a PubMind identifier, **PVID**, and can be consolidated across p
 For completeness, the pathogenicity equation is transcribed **as printed** in main Eq. (1), checked against the page render:
 
 ```math
-\operatorname{Patho}(\mathrm{score})=
+\mathop{\mathrm{Patho}}\nolimits(\mathrm{score})=
 \frac{1}{2}\left(
-\frac{\operatorname{Num}(P)+0.5\operatorname{Num}(P/LP)-\operatorname{Num}(B)-0.5\operatorname{Num}(P/LB)}
-{\operatorname{Num}(P\mid P/LP\mid B\mid P/LB)}+1
+\frac{\mathop{\mathrm{Num}}\nolimits(P)+0.5\mathop{\mathrm{Num}}\nolimits(P/LP)-\mathop{\mathrm{Num}}\nolimits(B)-0.5\mathop{\mathrm{Num}}\nolimits(P/LB)}
+{\mathop{\mathrm{Num}}\nolimits(P\mid P/LP\mid B\mid P/LB)}+1
 \right).
 ```
 

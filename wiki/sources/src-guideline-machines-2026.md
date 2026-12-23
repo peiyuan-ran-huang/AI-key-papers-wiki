@@ -3,7 +3,7 @@ title: "Guideline Machines"
 type: source
 tags: [LLM, guidelines, clinical-decision-support, evidence-synthesis, patient-safety, editorial]
 created: 2026-10-04
-last_updated: 2026-12-10
+last_updated: 2026-12-22
 status: cross-verified
 sources: [kohane2026guideline]
 citation_key: kohane2026guideline
@@ -40,7 +40,7 @@ Isaac S. Kohane argues that faster production of guideline-like prose can amplif
 
 ## Background
 
-The argument begins with a plausible motivation: guidelines can be incomplete or outdated, and LLMs may accelerate literature reading and structured evidence synthesis. Kohane cites Quicker as an example of workflows resembling guideline development, including question decomposition, retrieval, study selection, evidence assessment and recommendation formulation (article p. 1, reference 1).
+The argument begins with a plausible motivation: many guidelines have gaps and have aged, and LLMs can speed up reading the literature and synthesizing evidence in a structured way. Kohane's example is Quicker, whose reported workflow resembles conventional guideline development, from splitting up the question, through finding, choosing and weighing studies, to a recommendation (article p. 1, reference 1).
 
 He then presents the tension in conventional guidance. A useful guideline distills evidence and experience, identifies what should not be missed or what is dangerous, and leaves room for physiology, patient values and clinical judgment. Adding ever more detail can make guidance unwieldy, while single-disease assumptions can fail to accommodate interactions. The editorial's illustrative frail older patient with kidney disease, diabetes, anticoagulation, falls, transport limitations and an exhausted daughter is not a study participant or dataset (article pp. 1–2).
 
@@ -57,7 +57,7 @@ The proposal seeks a bias-free summary; the editorial does **not** demonstrate t
 
 ### Failure modes and institutional interests
 
-The danger, the author writes, is not that AI will fail to produce guideline-like prose but that it will produce too much of it, or plausible guidance for situations in which no trustworthy guidance exists. Because that output will look polished, be mapped to citations and use the familiar syntax of evidence-based medicine, health systems, payers, regulators, vendors and professional societies may mistake linguistic competence for clinical legitimacy. A separate point concerns secondary interests: evidence-based medicine has already been vulnerable to capture by commercial sponsors, payers, regulators, health systems and professional guilds, which the editorial calls not a theoretical concern. The AI problem is that a conflicted guideline can be synthesized, updated, personalized, monitored and enforced at scale (article p. 2).
+The author fears excess, not failure: that AI will turn out too much guideline-style text, or plausible advice on matters where no guidance deserves trust. Such text looks finished, carries citations and speaks the language of evidence-based medicine, so professional societies, vendors, regulators, payers and health systems can easily take its fluency for clinical legitimacy. The editorial also turns to secondary interests. With AI, a conflicted guideline can be written, kept up to date, personalized, monitored and enforced on a large scale. The editorial insists that the concern is not theoretical, since evidence-based medicine has proved open to capture before, by commercial sponsors and professional guilds as well as by payers, regulators and health systems (article p. 2).
 
 The author's call for transparent, tested algorithms is a desired condition for trustworthy synthesis, not a statement that the proposed two-part system has passed such testing. His final question concerns avoiding preventable harm while preserving clinical discretionary space; it remains a normative and governance question in this article.
 

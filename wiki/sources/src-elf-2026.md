@@ -69,7 +69,7 @@ The network predicts clean embeddings $`x_\theta(z_t,t)`$, converted into $`v_\t
 This expression is for the denoising branch with $`t<1`$. At $`t=1`$ the network switches modes; it does not evaluate this singular denominator. In decoding-mode training, token-wise corruption makes the input nontrivial: $`\tilde z=px+(1-p)\epsilon`$, with per-token $`p`$. The shared network and a learnable unembedding matrix $`W`$ are trained against the original tokens with
 
 ```math
-\mathcal L_{\mathrm{CE}}=\mathbb E_{\tilde z}[\operatorname{CrossEnt}(W x_\theta(\tilde z),s)].
+\mathcal L_{\mathrm{CE}}=\mathbb E_{\tilde z}[\mathop{\mathrm{CrossEnt}}\nolimits(W x_\theta(\tilde z),s)].
 ```
 
 There is therefore a decoding operation and an unembedding layer, although there is no *separate decoder network*. Final inference uses decoding mode at $`t=1`$, followed by argmax over token logits. Default training allocates 80% to MSE denoising and 20% to CE decoding; both modes share weights (§§3.1–3.2, pp. 4–5; §4, p. 6).

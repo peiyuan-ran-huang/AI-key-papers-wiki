@@ -176,7 +176,7 @@ No downstream work is asserted here: the page does not infer a later influence f
 ## Connections
 
 - [src-alphafold2-2021](src-alphafold2-2021.md) — connects the paper's discussion of protein structure prediction to a primary technical paper; folding accuracy and successful drug-development decisions remain different endpoints.
-- src-ai-ready-biological-data-2026 — related reading on biological data for AI. This is a thematic reading link, not an attribution that Bender et al. cite that article.
+- [src-ai-ready-biological-data-2026](src-ai-ready-biological-data-2026.md) — related reading on biological data for AI. This is a thematic reading link, not an attribution that Bender et al. cite that article.
 - [src-ai-multiomics-cancer-2026](src-ai-multiomics-cancer-2026.md) — related reading on biological and clinical data integration; the present Perspective stresses the need for readouts and systems that predict the intended clinical outcome.
 - [src-ai-virtual-cell-2024](src-ai-virtual-cell-2024.md) — related reading on virtual cells; the present paper discusses virtual cells as a possible longer-term connection from perturbations to phenotypes, not an established general solution.
 

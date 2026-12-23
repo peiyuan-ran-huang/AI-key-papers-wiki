@@ -78,7 +78,7 @@ At round $`t`$, the server selects $`S^{(t)}`$ and sends $`x^{(t)}`$. Each selec
 ```math
 \Delta_i^{(t)}=x_i^{(t,\tau_i)}-x_i^{(t,0)},\qquad
 \Delta^{(t)}=\frac{\sum_{i\in S^{(t)}}p_i\Delta_i^{(t)}}{\sum_{i\in S^{(t)}}p_i},\qquad
-x^{(t+1)}=\operatorname{ServerOpt}(x^{(t)},-\Delta^{(t)},\eta_s,t).
+x^{(t+1)}=\mathop{\mathrm{ServerOpt}}\nolimits(x^{(t)},-\Delta^{(t)},\eta_s,t).
 ```
 
 The **negative** aggregated change is the server's pseudo-gradient. With SGD at both levels and $`\eta_s=1.0`$, this recovers original FedAvg. The guide credits the generalized FedOpt framework to Reddi et al. [211]; it does not claim to introduce it. Client learning rate $`\eta`$ and server learning rate $`\eta_s`$ are distinct controls, and the normalization uses this round's selected clients (§2.2).

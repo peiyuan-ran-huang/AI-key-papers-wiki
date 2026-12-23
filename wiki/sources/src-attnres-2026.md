@@ -62,7 +62,7 @@ f_i(h_i) & 1\leq i\leq l-1.
 \end{cases}
 ```
 
-The paper defines $`\phi(q,k)=\exp\!\left(q^\top\operatorname{RMSNorm}(k)\right)`$ and
+The paper defines $`\phi(q,k)=\exp\!\left(q^\top\mathop{\mathrm{RMSNorm}}\nolimits(k)\right)`$ and
 
 ```math
 \alpha_{i\to l}=\frac{\phi(q_l,k_i)}{\sum_{j=0}^{l-1}\phi(q_l,k_j)},

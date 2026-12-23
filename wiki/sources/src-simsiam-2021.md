@@ -51,8 +51,8 @@ Xinlei Chen and Kaiming He at Facebook AI Research studied Siamese networks for 
 ```
 
 ```math
-\mathcal{L}=\frac{1}{2}\mathcal{D}(p_1,\operatorname{stopgrad}(z_2))+
-\frac{1}{2}\mathcal{D}(p_2,\operatorname{stopgrad}(z_1)).
+\mathcal{L}=\frac{1}{2}\mathcal{D}(p_1,\mathop{\mathrm{stopgrad}}\nolimits(z_2))+
+\frac{1}{2}\mathcal{D}(p_2,\mathop{\mathrm{stopgrad}}\nolimits(z_1)).
 ```
 
 The loss is averaged across images and can reach a minimum of $`-1`$. Holding $`z_2`$ constant in the first term cuts that term's gradient through the $`x_2`$ branch, which still receives a gradient through $`p_2`$ in the second term. The encoder weights are shared and updated together with $`h`$ (Algorithm 1, §3).

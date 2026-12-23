@@ -1,4 +1,4 @@
-> **Public reader edition**, a snapshot of the wiki on 2026-12-22. AI models wrote these pages, and AI models carry out the checks the README describes; drafts have not passed them, and no human expert has reviewed any page. What each page status means: [About page status](../README.md#page-status).
+> **Public reader edition**, a snapshot of the wiki on 2026-12-23. AI models wrote these pages, and AI models carry out the checks the README describes; drafts have not passed them, and no human expert has reviewed any page. What each page status means: [About page status](../README.md#page-status).
 
 # Index
 
@@ -62,6 +62,7 @@ Every content page of this edition, one row each, from the pages' own details: s
 | [src-prism2-2026](sources/src-prism2-2026.md) | End-to-end multimodal pathology foundation model with clinical dialogue | health-bio | 2026 | source | cross-verified |
 | [src-pathology-fm-ensemble-2026](sources/src-pathology-fm-ensemble-2026.md) | Ensemble learning of pathology foundation models for precision oncology | health-bio | 2026 | source | cross-verified |
 | [src-fahr-face-2026](sources/src-fahr-face-2026.md) | Foundation artificial intelligence models for health recognition by use of face photographs (FAHR-Face): a model development and validation study | health-bio | 2026 | source | cross-verified |
+| [src-ai-ready-biological-data-2026](sources/src-ai-ready-biological-data-2026.md) | Four questions for AI-ready biological data | health-bio | 2026 | source | cross-verified |
 | [src-llm-vs-clinical-ai-2026](sources/src-llm-vs-clinical-ai-2026.md) | General-purpose large language models outperform specialized clinical AI tools on medical benchmarks | health-bio | 2026 | source | cross-verified |
 | [src-evo2-2026](sources/src-evo2-2026.md) | Genome modelling and design across all domains of life with Evo 2 | health-bio | 2026 | source | cross-verified |
 | [src-guideline-machines-2026](sources/src-guideline-machines-2026.md) | Guideline Machines | health-bio | 2026 | source | cross-verified |
@@ -93,6 +94,7 @@ Every content page of this edition, one row each, from the pages' own details: s
 | [src-autonomous-medical-agents-2026](sources/src-autonomous-medical-agents-2026.md) | Towards autonomous medical artificial intelligence agents | health-bio | 2026 | source | cross-verified |
 | [src-transcriptformer-2026](sources/src-transcriptformer-2026.md) | TranscriptFormer: a generative cell atlas across 1.5 billion years of evolution | health-bio | 2026 | source | cross-verified |
 | [src-uce-2026](sources/src-uce-2026.md) | UCE: a universal cell embedding foundation model for cell biology | health-bio | 2026 | source | cross-verified |
+| [src-native-biological-lm-2026](sources/src-native-biological-lm-2026.md) | Why machines don't speak biology: Toward native biological language models | health-bio | 2026 | source | cross-verified |
 | [src-hetmedagent-2026](sources/src-hetmedagent-2026.md) | Why specialist models still matter: a heterogeneous multi-agent paradigm for medical artificial intelligence (HetMedAgent) | health-bio | 2026 | source | cross-verified |
 | [src-autonomous-ai-vs-physicians-2026](sources/src-autonomous-ai-vs-physicians-2026.md) | Will Autonomous AI Exceed AI-Aided Physicians as the Best Medical Care? | health-bio | 2026 | source | cross-verified |
 | [src-biomedical-world-models-2026](sources/src-biomedical-world-models-2026.md) | World models for biomedicine | health-bio | 2026 | source | cross-verified |

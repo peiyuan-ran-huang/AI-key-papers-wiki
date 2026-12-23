@@ -53,7 +53,7 @@ In single-scale deformable attention (§4.1, Eq. 2), query $`q`$ has feature $`z
 The multi-scale form (§4.1, Eq. 3) uses feature maps $`\{x^l\}_{l=1}^{L}`$ and a normalized reference point $`\hat p_q`$. The map $`\phi_l`$ converts that reference point to the coordinates of feature level $`l`$. The offset is then applied in that level's coordinates. For each query and head, the weights sum to one jointly across the $`L K`$ level-and-point pairs.
 
 ```math
-\operatorname{MSDeformAttn}(z_q,\hat p_q,\{x^l\}_{l=1}^{L})
+\mathop{\mathrm{MSDeformAttn}}\nolimits(z_q,\hat p_q,\{x^l\}_{l=1}^{L})
 = \sum_{m=1}^{M} W_m
 \left[
 \sum_{l=1}^{L}\sum_{k=1}^{K} A_{mlqk}\cdot W'_m

@@ -60,7 +60,7 @@ Table 1 anchors the empirical claim; its caption reads "Other than LaMDA (Thoppi
 **The optimisation problem (Eq. 1).** With $`C`$ the compute budget and $`\text{FLOPs}(N,D)`$ deterministic in $`N`$ and $`D`$:
 
 ```math
-N_{opt}(C),\, D_{opt}(C) = \operatorname*{argmin}_{N,D \text{ s.t. } \text{FLOPs}(N,D)=C} L(N, D)
+N_{opt}(C),\, D_{opt}(C) = \mathop{\mathrm{argmin}}\limits_{N,D \text{ s.t. } \text{FLOPs}(N,D)=C} L(N, D)
 ```
 
 **Approach 1 — fix model sizes, vary training tokens (§3.1).** Models from 70M to over 10B, each trained for 4 different numbers of training sequences, with the learning rate decayed 10× over a horizon that "ranges by a factor of 16×". Training curves are smoothed and interpolated to give a continuous FLOP→loss map per run; the minimum over runs at each of **1500 logarithmically spaced FLOP values** gives the envelope, and power laws are fitted to it. Result: $`a = 0.50`$, $`b = 0.50`$.

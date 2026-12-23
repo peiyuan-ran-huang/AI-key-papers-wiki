@@ -1,6 +1,6 @@
 # AI Key Papers Wiki: Public Reader Edition
 
-This is the public reader edition of a wiki on papers of modern artificial intelligence (AI): e.g., convolutional networks, Transformers and language models, multimodal models, self-supervised and contrastive learning, generative models (GANs, VAEs, diffusion), reinforcement learning, AI agents, AI4Science, and AI for health and biomedicine. It is an export of a private working wiki, taken on 2026-12-22. The wiki's design draws on Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f); Google Cloud's [Open Knowledge Format (OKF)](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing) is the format it aims to stay exportable to.
+This is the public reader edition of a wiki on papers of modern artificial intelligence (AI): e.g., convolutional networks, Transformers and language models, multimodal models, self-supervised and contrastive learning, generative models (GANs, VAEs, diffusion), reinforcement learning, AI agents, AI4Science, and AI for health and biomedicine. It is an export of a private working wiki, taken on 2026-12-23. The wiki's design draws on Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f); Google Cloud's [Open Knowledge Format (OKF)](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing) is the format it aims to stay exportable to.
 
 ## What this is
 
@@ -10,17 +10,17 @@ A study guide to papers of modern artificial intelligence, written for readers w
 
 **Not medical advice.** The pages summarise research for study. They are not medical advice or clinical guidance and must not be used for decisions about the care of patients.
 
-The edition holds 255 content pages, plus an overview and an index:
+The edition holds 257 content pages, plus an overview and an index:
 
-- **source pages** (233), in `wiki/sources/`, one per source, each with a "🎓 For the newcomer" section that explains the work in plain language;
+- **source pages** (235), in `wiki/sources/`, one per source, each with a "🎓 For the newcomer" section that explains the work in plain language;
 - **concept and comparison pages** (22), in `wiki/concepts/` and `wiki/comparisons/`, which explain ideas that run across papers (attention, contrastive learning, and so on) and compare related methods.
 
-2 further source pages are withheld from this edition for copyright reasons, until their quotations are shortened; links to them appear as plain text, and the catalog spreadsheet still lists them.
+
 
 <details>
 <summary>What the source pages cover</summary>
 
-The sources are mostly research papers, and a few technical reports, blog posts, a documentation page and a post on X. 36 of them are the wiki's starting list of landmark deep-learning papers, from about 2012 onwards. The others were added later: many are recent (105 source pages are dated 2025 or 2026), and many were chosen for health research (91 pages in the health and biomedicine category) or for AI agents (38). Each source page summarises its source, and its "🎓 For the newcomer" section is meant to give the intuition in plain language, the background you need, an analogy and why the work mattered.
+The sources are mostly research papers, and a few technical reports, blog posts, a documentation page and a post on X. 36 of them are the wiki's starting list of landmark deep-learning papers, from about 2012 onwards. The others were added later: many are recent (107 source pages are dated 2025 or 2026), and many were chosen for health research (93 pages in the health and biomedicine category) or for AI agents (38). Each source page summarises its source, and its "🎓 For the newcomer" section is meant to give the intuition in plain language, the background you need, an analogy and why the work mattered.
 
 </details>
 
@@ -28,7 +28,7 @@ The sources are mostly research papers, and a few technical reports, blog posts,
 
 - Start with [`wiki/overview.md`](wiki/overview.md): every page by topic, health and biomedicine first, and a reading path through the 36 classic papers. [`wiki/index.md`](wiki/index.md) lists the same pages as one table with category, year, type and status.
 - On a source page, read "TL;DR", "🎓 For the newcomer" and "Key innovation" first. The rest (method, results, lineage, figures, quotes) is reference material.
-- [`docs/source-literature-catalog-2026-12-22.xlsx`](docs/source-literature-catalog-2026-12-22.xlsx) is a spreadsheet of the sources: titles, authors, identifiers and links. It was taken at an earlier point on 2026-12-22; if its status column ever differs from a content page's own banner, the banner is right.
+- [`docs/source-literature-catalog-2026-12-23.xlsx`](docs/source-literature-catalog-2026-12-23.xlsx) is a spreadsheet of the sources: titles, authors, identifiers and links. It was taken at an earlier point on 2026-12-23; if its status column ever differs from a content page's own banner, the banner is right.
 
 <details>
 <summary>Page layout, links, and words you will meet on the pages</summary>
@@ -62,7 +62,7 @@ To reach `cross-verified`, a source page must pass three checks:
 2. **A separate fact check of every number, identifier and attribution** against the source, by a separately run AI model (the wiki calls it the cross-model check).
 3. **A teaching and consistency check** of the "🎓 For the newcomer" section, of the links, and of agreement with the pages already marked `cross-verified`.
 
-Under the current rule, a page passes when its final audit records no unresolved critical or major problem. Minor problems may remain, and so may claims the checkers could not confirm, which the wiki's rules require to be worded with a hedge. Until 3 October 2026 the rule was looser: a page could pass with up to two major problems outstanding. 89 of the 255 cross-verified pages passed their last audit under that earlier rule, and their banners say so, with the date.
+Under the current rule, a page passes when its final audit records no unresolved critical or major problem. Minor problems may remain, and so may claims the checkers could not confirm, which the wiki's rules require to be worded with a hedge. Until 3 October 2026 the rule was looser: a page could pass with up to two major problems outstanding. 91 of the 257 cross-verified pages passed their last audit under that earlier rule, and their banners say so, with the date.
 
 A concept or comparison page gets no separate fact check of its own. It is audited against the cross-verified source pages it cites, not against the original sources, so it inherits their checks and their limits: for an important claim, follow its citations back to the original sources. It then gets the same teaching and consistency check.
 
@@ -70,7 +70,7 @@ A concept or comparison page gets no separate fact check of its own. It is audit
 <summary>The checks in detail, how problems are graded, which models ran them, and who wrote which page</summary>
 
 1. **The audit.** Several AI reviewers read the page against the source, looking for errors of fact, claims stronger than the source makes, and teaching mistakes. Each critical or major problem they report is then tested by a further reviewer, who uses a different line of evidence to try to show that it is not a real problem.
-2. **The cross-model check.** A separately run AI model is given every number, every identifier (such as an arXiv number or a DOI) and every attribution (who did what, and when) on the page to check against the source. Each cross-verified source page records the model of this check, and its banner names that model's maker: an OpenAI GPT model for 223 of the 233 cross-verified source pages, and an Anthropic Claude model for 10. On 91 of the GPT-labelled pages, the record says that a Claude model ran the same check as well. Under the wiki's current rule, a GPT model checks pages written only by Claude, a Claude model checks pages written only by GPT, and models of both families check pages whose authorship is mixed (Claude and GPT) or unknown. For pages written only by Claude, the rule keeps a fallback in which a separate Claude model checks the page from a different line of evidence; no page in this edition records that fallback for its latest check. Pages checked before that rule was introduced (21 September 2026) were checked under earlier rules.
+2. **The cross-model check.** A separately run AI model is given every number, every identifier (such as an arXiv number or a DOI) and every attribution (who did what, and when) on the page to check against the source. Each cross-verified source page records the model of this check, and its banner names that model's maker: an OpenAI GPT model for 225 of the 235 cross-verified source pages, and an Anthropic Claude model for 10. On 91 of the GPT-labelled pages, the record says that a Claude model ran the same check as well. Under the wiki's current rule, a GPT model checks pages written only by Claude, a Claude model checks pages written only by GPT, and models of both families check pages whose authorship is mixed (Claude and GPT) or unknown. For pages written only by Claude, the rule keeps a fallback in which a separate Claude model checks the page from a different line of evidence; no page in this edition records that fallback for its latest check. Pages checked before that rule was introduced (21 September 2026) were checked under earlier rules.
 3. **The teaching and consistency check** covers the "🎓 For the newcomer" section, whether the links lead to the right pages, and whether the page contradicts any page already marked `cross-verified` or `canonical`.
 
 **Four pages audited on an earlier model, because a safety filter stopped the usual one.** On [src-perturbation-proteomics-vcm-2026](wiki/sources/src-perturbation-proteomics-vcm-2026.md), [src-prompteina-2026](wiki/sources/src-prompteina-2026.md), [src-programmable-protein-design-2026](wiki/sources/src-programmable-protein-design-2026.md) and [src-rfdiffusion3-2026](wiki/sources/src-rfdiffusion3-2026.md), an automated safety filter, which refuses some biology content whatever its purpose, stopped the Claude model that the wiki was then using for its audits. Their audits were therefore run on an earlier model, Claude Opus 5. I regard these stops as false alarms: the pages only summarise research papers that are already public. The rules for passing were the same as for other pages, a GPT model also made the cross-model check of each page in full, and each page is in the queue for a later re-check.
@@ -97,17 +97,17 @@ Pages by type and status in this edition:
 
 | Page type | `draft` | `audit-passed` | `cross-verified` | `canonical` | `archived` | Total |
 |---|---:|---:|---:|---:|---:|---:|
-| source | 0 | 0 | 233 | 0 | 0 | 233 |
+| source | 0 | 0 | 235 | 0 | 0 | 235 |
 | concept | 0 | 0 | 19 | 0 | 0 | 19 |
 | comparison | 0 | 0 | 3 | 0 | 0 | 3 |
-| **all pages** | **0** | **0** | **255** | **0** | **0** | **255** |
+| **all pages** | **0** | **0** | **257** | **0** | **0** | **257** |
 
 No page in this edition is `canonical`: none has been reviewed by a human expert.
 
 ## Known limitations
 
 - **Drafts.** A draft is a page that has not passed the checks, and its banner says so. Number of drafts in this edition: 0.
-- **Re-checks are pending.** At export, 249 of the 255 cross-verified pages had an open entry in the wiki's re-check queue. For 145 of them, the page was last updated after its last cross-model check; most of the other 104 were queued for minor problems that remained when they passed, and the rest because a problem was recorded later or a page they draw on was changed. Some of the recorded problems were rated major. A page keeps its status while its re-check is pending. Each such page's banner says so.
+- **Re-checks are pending.** At export, 251 of the 257 cross-verified pages had an open entry in the wiki's re-check queue. For 148 of them, the page was last updated after its last cross-model check; most of the other 103 were queued for minor problems that remained when they passed, and the rest because a problem was recorded later or a page they draw on was changed. Some of the recorded problems were rated major. A page keeps its status while its re-check is pending. Each such page's banner says so.
 - **AI checking is not human review.** See "How the pages were made" above.
 - **Shared source text.** The writing model and the models that check numbers and attributions mostly work from a machine-made text extract of each source (of the paper's PDF or, for a few sources, of a saved copy of a web page); page images are used to check figures and values the extract may have garbled, and identifiers are checked against outside records. Errors in that extract that no check flags, or mistakes the models share, can go undetected.
 
@@ -115,12 +115,12 @@ No page in this edition is `canonical`: none has been reviewed by a human expert
 <summary>More about this edition's limits: drafting-stage wording, changes made by the export, figures, unwritten pages, the snapshot date and internal references</summary>
 
 - **Wording from the drafting stage.** Some pages that have passed the checks still contain wording from the time they were written, such as "excluded from this ingest" (an "ingest" is the writing of a page from its source) or "at this draft stage". That wording describes how the page was written. The banner at the top of each page gives its current status.
-- **Changes made by the export.** On the pages, each page's internal working log ("Wiki Log") is folded into a collapsed block; sentences about "fair use" are removed from Figures sections; a title is added to source pages that had none; a few internal fields, such as the wiki's rating of its own understanding, are dropped from the page details; internal names of working sessions are removed from the page details; and each page's "Personal Notes" section, kept for my own notes, is left out. Math is rewritten in the notation GitHub displays, without changing the formulas.
+- **Changes made by the export.** On the pages, each page's internal working log ("Wiki Log") is folded into a collapsed block; sentences about "fair use" are removed from Figures sections; a title is added to source pages that had none; a few internal fields, such as the wiki's rating of its own understanding, are dropped from the page details; internal names of working sessions are removed from the page details; and each page's "Personal Notes" section, kept for my own notes, is left out. Math is rewritten in the notation GitHub displays, without changing what the formulas say.
 - **Figures.** This edition reproduces 25 figures from 5 papers whose arXiv versions are published under Creative Commons licences (23 of the figures under CC BY 4.0 and 2 under CC BY-SA 4.0); each caption names its source and licence. The other 327 figure references are replaced by a note pointing to the figure in the original paper.
 - **Contact addresses.** Email addresses printed in the papers are replaced by "(contact address given in the paper)".
 - **Pages not yet written.** References to pages the wiki has not written yet appear as plain text.
-- **The catalog spreadsheet** was taken at an earlier point on 2026-12-22; see "How to read it".
-- **Snapshot.** This edition is an export of a private working wiki on 2026-12-22. The working wiki continues to change; later exports may update this edition.
+- **The catalog spreadsheet** was taken at an earlier point on 2026-12-23; see "How to read it".
+- **Snapshot.** This edition is an export of a private working wiki on 2026-12-23. The working wiki continues to change; later exports may update this edition.
 - **Internal references.** Some pages refer to the wiki's working rules and private working files (audit reports, logs, scripts, the source PDFs), which are not part of this edition. References to them are shown as unlinked text, and local file paths as "(local working file)".
 
 </details>
@@ -131,7 +131,7 @@ No page in this edition is `canonical`: none has been reviewed by a human expert
 
 The wiki is a working project. Planned next steps, in no fixed order (they may change over time):
 
-- Clear the open re-checks, and check the facts of the health pages against the published versions of their papers.
+- Audit any pages that are still drafts, clear the open re-checks, and check the facts of the health pages against the published versions of their papers.
 - Improve the synthesis pages (the concept and comparison pages), aiming to connect AI methods with epidemiology and health data science.
 - Offer skills for readers' everyday use, such as `query`, which answers a question about concepts, comparisons or lineage from the wiki's own pages, with links to those pages and quotations from them, and says what the pages do not cover. It runs today only in my private working repository of the wiki, with Claude Code, and is not part of this edition; access for readers is planned, with no date set. For readers who want to build their own wiki, later versions are also planned to include other skills from that repository, such as `intake` (checks new papers' identifiers, looks for duplicates and adds them to the queue of papers waiting to be written up), `ingest` (turns one paper into a draft source page on the wiki's template and gives it a first review against eight questions), `audit` (runs the checks described under "How the pages were made" on one page and reports what it finds, without changing the page), `lint` (checks the whole wiki's structure and consistency, such as missing page fields or identifiers and links that lead nowhere, and reports problems without fixing them) and `erase` (removes one page, with the links to it and the passages that rely on it, while keeping the wiki's history).
 - Keep adding good new papers.

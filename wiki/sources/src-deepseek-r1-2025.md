@@ -49,8 +49,8 @@ The paper distinguishes reasoning elicited by prompting from reasoning reinforce
 **Group Relative Policy Optimization (GRPO).** For a question $`q`$, sample $`G`$ outputs $`\{o_1,\ldots,o_G\}`$ from the old policy $`\pi_{\theta_{\mathrm{old}}}`$. Score them with rewards $`\{r_1,\ldots,r_G\}`$. For each output, use the group-standardized advantage (Methods, Eq. (3)).
 
 ```math
-A_i = \frac{r_i-\operatorname{mean}(\{r_1,\ldots,r_G\})}
-           {\operatorname{std}(\{r_1,\ldots,r_G\})}.
+A_i = \frac{r_i-\mathop{\mathrm{mean}}\nolimits(\{r_1,\ldots,r_G\})}
+           {\mathop{\mathrm{std}}\nolimits(\{r_1,\ldots,r_G\})}.
 ```
 
 The objective averages a clipped surrogate over outputs and subtracts a KL-divergence term weighted by $`\beta`$ (Methods, Eqs. (1)–(2)). The surrogate uses the smaller of the probability ratio $`\pi_\theta(o_i\mid q)/\pi_{\theta_{\mathrm{old}}}(o_i\mid q)`$ times $`A_i`$ and the same advantage times the ratio clipped to $`[1-\epsilon,1+\epsilon]`$. For the first RL stage of DeepSeek-R1, Methods sets $`\epsilon`$ to **10**. The KL term compares $`\pi_\theta`$ with $`\pi_{\mathrm{ref}}`$. The group scores replace the separate learned value model used to estimate advantages in the PPO comparison. The reference policy still supplies the KL comparison (Extended Data Fig. 2, Supplementary Information §1.3).
