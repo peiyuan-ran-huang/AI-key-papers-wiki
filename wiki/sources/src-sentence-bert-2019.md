@@ -3,7 +3,7 @@ title: "Sentence-BERT: sentence embeddings using siamese BERT-networks (SBERT)"
 type: source
 tags: [NLP, BERT, transformer, sentence-embedding, semantic-search, siamese, triplet, STS, retrieval, fine-tuning]
 created: 2026-08-19
-last_updated: 2026-12-10
+last_updated: 2026-12-24
 status: cross-verified   # Gate 1 `passed` at audit #4 (0 Critical / 0 Major / 7 raw Minors -> 4 deduped, seven fresh-spawn Opus theme-rounds); Gate 2 CLEAN by an independent model family over the region FIX-3 edited (69 atoms, 0 mismatches, 0 unverifiable), the full 385-atom sweep having discharged on 2026-08-19 with an atom-roster set difference proving FIX-3 added zero atoms; Gate 3 `passed` (0 Critical / 0 Major / 1 Minor). Four Gate-1 audits and three fix passes reached this. The five carried Minors are accuracy-neutral and are recorded in `wiki/log.md`; Minors do not block promotion.
 audit_scope: facts-and-teaching
 audited_on: 2026-08-21
@@ -20,7 +20,7 @@ paradigm: supervised   # taxonomy bucket; the paper never labels its own paradig
 task: [sentence-embedding, semantic-textual-similarity]
 venue: "arXiv preprint (v1, 27 Aug 2019); the v1 PDF carries no venue banner"
 key_innovation: Fine-tuning a pretrained BERT/RoBERTa inside a siamese (or triplet) network with a pooling layer, so each sentence gets an independent fixed-size embedding comparable by cosine similarity — turning pairwise semantic search from a quadratic number of cross-encoder inferences into a linear number of encodings plus cheap vector arithmetic.
-lineage: []   # devlin2019bert WITHDRAWN 2026-10-21 on owner ruling (`_meta/decisions/0024` § Applied case, 2026-10-21): BERT is the model SBERT is made of ("we use the pre-trained BERT and RoBERTa network and only fine-tune it"), so it is an ingredient even though the paper calls SBERT "a modification of the pretrained BERT network". See `## Lineage`.
+lineage: [schroff2015facenet, devlin2019bert, liu2019roberta]
 ---
 > **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. It passed its last audit on 2026-08-21, under the wiki's earlier rule, which let a page pass with up to two major problems outstanding; minor problems and claims the checkers could not confirm may also remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
@@ -305,26 +305,36 @@ A third contribution is a negative result: **averaging BERT's output layer, or t
 
 ## Lineage
 
-**Builds on:** none. `lineage:` is `[]` since 2026-10-21.
+**Grew out of**
 
-**Used, not derived from**
-- [src-bert-2018](src-bert-2018.md) (uses) — the pretrained model SBERT modifies. **`devlin2019bert` WITHDRAWN 2026-10-21 on owner ruling** (`_meta/decisions/0024` § Applied case, 2026-10-21). The paper's derivation sentences, quoted below, name BERT; but its own description of the model makes BERT what SBERT is made of — §3, "we use the pre-trained BERT and RoBERTa network and only fine-tune it", and "SBERT adds a pooling operation to the output of BERT / RoBERTa". A named model the paper fine-tunes is a constituent, which makes it an ingredient, and an ingredient emits no key even beside a derivation sentence (`_meta/decisions/0024` Q1, "presence wins"). The verb was retyped from `builds-on` the same day. The 2026-08-25 reading follows, kept as the record: the key was the sole `lineage:` entry from 2026-08-25 to 2026-10-21, re-derived first-hand against §2 and **HELD**, on a predicate reading that predates the role test of `_meta/decisions/0021`: the paper names BERT, and only BERT, as the object of its derivation predicate, at three loci — the abstract, "we present Sentence-BERT (SBERT), **a modification of the pretrained BERT network** that use siamese and triplet network structures"; §1, "we present Sentence-BERT (SBERT), **a modification of the BERT network** using siamese and triplet networks"; and §5, "**SBERT fine-tunes BERT** in a siamese / triplet network architecture." SBERT adds a pooling layer and fine-tunes; it performs no pretraining of its own. The paper cites BERT as "(Devlin et al., 2018)", the arXiv preprint year, where this vault's page carries the NAACL publication year in its `citation_key` — the same work.
-- [src-roberta-2019](src-roberta-2019.md) — **`liu2019roberta` WITHDRAWN 2026-08-25**: an **alternative backbone the paper swaps in**, not a work it claims to derive from. The asymmetry is the paper's own — all three derivation-predicate sentences quoted above name **BERT alone**, while RoBERTa appears only as related work (§2, "RoBERTa (Liu et al., 2019) showed, that the performance of BERT can further improved by small adaptations to the pre-training process"), as an interchangeable backbone (§3, "we use the pre-trained BERT and RoBERTa network and only fine-tune it"; "SBERT adds a pooling operation to the output of BERT / RoBERTa"), and as the SRoBERTa result rows. §2's *merely uses*. The paper's own finding is deflationary and is quoted verbatim from §5: "Replacing BERT with RoBERTa did not yield a significant improvement in our experiments." The typed `builds-on` verb was **cut**, not replaced (Convention 12). Since 2026-10-21 BERT's key is withdrawn too, on role, so this asymmetry no longer decides anything; it is kept as the 2026-08-25 record.
-- [src-transformer-2017](src-transformer-2017.md) (related-to) — reached **transitively**, through BERT, and not a `lineage:` entry (that field is empty since 2026-10-21). BERT is described in §2 as "a pre-trained transformer network (Vaswani et al., 2017)"; the attention layers SBERT inherits are this architecture's.
+- Schroff, 2015, FaceNet: A unified embedding for face recognition and clustering (`schroff2015facenet`; method; no page here). For: Sentence-BERT (SBERT). Kept: networks with shared weights that are trained on pairs or triplets of examples so that distances between their outputs carry meaning (siamese and triplet networks). Changed: applied to pretrained BERT networks and sentences. “we create siamese and triplet networks (Schroff et al., 2015) to update the weights such that the produced sentence embeddings are semantically meaningful and can be compared with cosine-similarity.” (PDF p. 3)
+- [BERT](src-bert-2018.md) (`devlin2019bert`; method and weights). For: Sentence-BERT (SBERT). Kept: the pretrained BERT network, whose output is pooled into a sentence vector. Changed: a pooling step is added and two or three copies with tied weights are fine-tuned so that sentence vectors can be compared directly. “(SBERT), a modification of the pretrained BERT network that use siamese and triplet network structures to derive semantically meaningful sentence embeddings” (PDF p. 1)
+- [RoBERTa](src-roberta-2019.md) (`liu2019roberta`; weights). For: SRoBERTa. Kept: the pretrained RoBERTa network. Changed: pooling and fine-tuning in a siamese or triplet structure, as for BERT. “In this publication, we use the pre-trained BERT and RoBERTa network and only ﬁne-tune it to yield useful sentence embeddings.” (PDF p. 3)
 
-**Led to**
-Stated narrowly, from a page this vault already holds rather than from the wider literature. **[src-zero-shot-planners-2022](src-zero-shot-planners-2022.md) (led-to)** — that page adopts this paper's recipe as a working component: its default Translation LM is a Sentence-RoBERTa built on the "Sentence-BERT objective, Reimers & Gurevych 2019", and it reports a measured effect, finding no significant difference across its BERT and RoBERTa variants while averaged GloVe embeddings perform significantly worse. That is SBERT used as an off-the-shelf similarity encoder by later work, which is the claim this arm exists to make.
+**Source not named**
 
-No broader "led to" claim is asserted here. Establishing what a 2019 paper led to in general is a claim about the later literature that this page's source cannot ground, and the reciprocal backlink is owed by the citing page, not by this one.
+- The pooling step (mean of the output vectors as default) and the classification objective over (u, v, |u - v|) are given without a source; the second is only compared with InferSent and Universal Sentence Encoder.
 
 ## Connections
-- [src-bert-2018](src-bert-2018.md) (uses) — the base model (retyped from `builds-on` on 2026-10-21, with the `lineage:` withdrawal; see *Lineage*); also the cross-encoder baseline SBERT is measured against in Tables 2 and 3, where **BERT** *wins* on supervised STS and cross-topic AFS.
-- [src-roberta-2019](src-roberta-2019.md) — the SRoBERTa variants; an alternative backbone, so the `builds-on` verb was cut with the `lineage:` key on 2026-08-25 (see *Lineage*).
-- [src-transformer-2017](src-transformer-2017.md) (related-to) — the underlying architecture.
-- [attention](../concepts/attention.md) (uses) — attention is what the cross-encoder exploits to compare two sentences directly, and its absence across the two branches is exactly what SBERT trades away.
-- [self-attention](../concepts/self-attention.md) (uses) — operating within each sentence independently in the bi-encoder arrangement.
-- [softmax](../concepts/softmax.md) (uses) — the 3-way classification objective's output layer.
-- [src-rag-2020](src-rag-2020.md) (contrasts-with) — RAG retrieves with a dense bi-encoder over an index, the same architectural shape SBERT makes practical, but for a different purpose (conditioning generation rather than scoring similarity).
+
+- [src-bert-2018](src-bert-2018.md) (builds-on) BERT: SBERT is the pretrained BERT network with a pooling step added, fine-tuned in copies that share their weights, so that every sentence gets a vector of its own. BERT itself, which reads two sentences together, is also the comparison.
+- [src-roberta-2019](src-roberta-2019.md) (builds-on) RoBERTa: SRoBERTa, the paper's variant with RoBERTa, starts from the pretrained RoBERTa network in place of BERT and is fine-tuned in the same way. The authors saw only minor differences between the two for sentence vectors.
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: The authors use Adam to adjust SBERT’s weights during fine-tuning.
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: SBERT works with the Transformer architecture by way of BERT, which the paper describes as a pre-trained transformer network made of stacked transformer layers. It sees an advantage of such networks in their efficiency on graphics processors.
+- [src-lstm-1997](src-lstm-1997.md) (compares-with) LSTM: The paper compares its method, built from transformer layers, with two methods built on LSTM networks. It judges the similarity of sentences better than both; it is slightly faster than one of them on graphics processors, but slower on ordinary processors.
+- [src-rag-2020](src-rag-2020.md) (related) RAG: Both use BERT-based models to produce separate vectors for similarity search. SBERT uses sentence vectors to find or group similar sentences, and RAG uses vectors to retrieve documents that provide context for generating text.
+- [attention](../concepts/attention.md) (related) Attention: Attention comes up where the paper explains a limit of SBERT. With it, BERT can compare two sentences directly, word by word, whereas SBERT has to turn each sentence into numbers on its own.
+- [softmax](../concepts/softmax.md) (related) Softmax: In one training setup, SBERT combines the two sentence vectors with their differences. A softmax classifier uses those values to assign a label such as contradiction or entailment.
+- [src-autogen-2023](src-autogen-2023.md) (later-work) AutoGen: A later paper that takes something from this work into its own.
+- [src-c-pack-2023](src-c-pack-2023.md) (later-work) C-Pack: A later paper that takes something from this work into its own.
+- [src-e5-2022](src-e5-2022.md) (later-work) E5: A later paper that mentions this work.
+- [src-mteb-2022](src-mteb-2022.md) (later-work) MTEB: A later paper that studies or tests this work.
+- [src-omicos-2026](src-omicos-2026.md) (later-work) OmicOS: A later paper that takes something from this work into its own.
+- [src-onpremise-medical-agents-2026](src-onpremise-medical-agents-2026.md) (later-work) On-premise medical AI agents: A later paper that takes something from this work into its own.
+- [src-platonic-representation-jepa-2026](src-platonic-representation-jepa-2026.md) (later-work) Platonic Representation Hypothesis with JEPAs: A later paper that sets itself beside this work.
+- [src-scbasecount-2026](src-scbasecount-2026.md) (later-work) scBaseCount: A later paper that takes something from this work into its own.
+- [src-storm-2024](src-storm-2024.md) (later-work) STORM: A later paper that takes something from this work into its own.
+- [src-zero-shot-planners-2022](src-zero-shot-planners-2022.md) (later-work) Language models as zero-shot planners: A later paper that takes something from this work into its own.
 
 ## Common confusions
 

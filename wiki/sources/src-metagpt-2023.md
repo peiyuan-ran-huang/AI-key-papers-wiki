@@ -3,7 +3,7 @@ title: "MetaGPT: Meta programming for a multi-agent collaborative framework"
 type: source
 tags: [metagpt, agent, multi-agent, SOP, role-specialization, code-generation, software-engineering, executable-feedback, LLM, meta-programming]
 created: 2026-07-03
-last_updated: 2026-10-06
+last_updated: 2026-12-24
 status: cross-verified
 sources: [hong2024metagpt]
 citation_key: hong2024metagpt
@@ -13,7 +13,7 @@ category: agent
 architecture_family: other
 paradigm: other
 key_innovation: "Encode human Standardized Operating Procedures (SOPs) into the prompts of a role-specialized multi-agent LLM system — an assembly line of five agents (Product Manager, Architect, Project Manager, Engineer, QA Engineer) that communicate through structured documents/diagrams over a shared publish–subscribe message pool, plus an executable-feedback loop that runs and debugs generated code during runtime — so as to curb the cascading hallucinations of naively chained LLMs and reach state-of-the-art code-generation on HumanEval and MBPP."
-lineage: []
+lineage: [li2023camel]
 task: multi-agent-software-development
 venue: "ICLR 2024 (Published as a conference paper at ICLR 2024; stamped on every page). arXiv preprint 2308.00352 (v1 1 Aug 2023; in-hand PDF v7, 1 Nov 2024, cs.AI). Open-source framework at github.com/geekan/MetaGPT."
 audit_scope: facts-and-teaching
@@ -114,17 +114,35 @@ The idea MetaGPT is remembered for is **encoding human SOPs into an LLM multi-ag
 3. **Executable feedback.** A runtime self-correction loop in which the Engineer runs and debugs its own code against unit tests (≤ 3 retries) — the component that yields the +4.2% / +5.4% Pass@1 gains and pushes SoftwareDev executability toward flawless.
 
 ## Lineage
-- **Builds on — nothing: `lineage: []` since 2026-08-25**, which under `_meta/decisions/0020` asserts that the paper makes no *per-work* derivation claim. [ReAct](src-react-2022.md): MetaGPT's per-agent behaviour explicitly "adhere[s] to the React-style behavior as described in Yao et al. (2022)" — the reasoning-and-acting loop is the substrate on which each role-agent operates — but **"adhere to … as described in" is conformance to a design pattern, not derivation from a work**, and §2 excludes a pattern the paper instantiates off the shelf "however central". The other ReAct site is §2's related work, where the subject is ReAct and Reflexion rather than MetaGPT. The paper's own derivation sentence names **no work at all**: §1's "**Inspired by such ideas, we design** a promising GPT-based Meta-Programming framework called MetaGPT that significantly benefits from SOPs", where *such ideas* are human standard-operating-procedure practices, and §3's "In our work, **we follow SOP in software development**" — a practice, not a citable predecessor. The typed `builds-on` verb was **cut** (Convention 12). MetaGPT runs on top of a **frozen GPT-4** and is a *framework/prompting* contribution rather than a new neural architecture (hence `architecture_family: other`).
-- **Led to** — MetaGPT is a prominent node of the **multi-agent-LLM** software-engineering line; it improves on contemporaneous role-play / multi-agent frameworks such as **CAMEL** (Li et al., 2023) and **ChatDev** (Qian et al., 2023) by adding structured outputs and an SOP workflow, and is a canonical reference for later "LLM software company" systems. The open-source `geekan/MetaGPT` library is a directly released artifact of this line.
+
+**Grew out of**
+
+- [CAMEL](src-camel-2023.md) (`li2023camel`; idea). For: MetaGPT, a meta-programming framework for multi-agent collaboration based on LLMs. Kept: language-model agents that play different roles and communicate with each other to write programs. Changed: the agents follow standard operating procedures and hand over structured documents, through a shared message pool, instead of free dialogue one to one. “The research most closely aligned with our work by Li et al. (2023) proposes a straightforward role-play framework for programming that involves communication between agents playing different roles.” (PDF p. 3)
+
+**Line of research**
+
+- Standard operating procedures from human teamwork and software development (the idea on which the framework is designed): Belbin 2012, Agile Manifesto 2001, DeMarco & Lister 2013; a second passage adds Wooldridge & Jennings 1998.
+
+**Source not named**
+
+- Executable feedback mechanism: only earlier non-executable review is named, no source.
+- Message sharing (shared message pool with subscription): no source given.
 
 ## Connections
-- [ReAct](src-react-2022.md) — `uses` **(retyped from `builds-on` 2026-08-27; `lineage: []` unchanged and correct)**; MetaGPT's agents use ReAct-style reasoning/acting. Contrast: ReAct interleaves reasoning and acting *within a single agent*, whereas MetaGPT distributes work across *five role-specialized agents*.
-- [CAMEL](src-camel-2023.md) — `relates-to`; the closest prior multi-agent role-play framework. Contrast: CAMEL pairs **two** agents (AI user / AI assistant) that converse in natural language; MetaGPT uses **five** SOP-defined roles that hand off **structured documents** and adds executable feedback. (CAMEL's own page already lists MetaGPT as a later same-line framework — reciprocal link.)
-- [Generative Agents](src-generative-agents-2023.md) — `relates-to`; a contemporaneous multi-agent-LLM paper. Contrast: Generative Agents simulate **believable human social behaviour** in a sandbox town, whereas MetaGPT orchestrates **cooperative task-solving** (software development) under SOPs.
-- [Chain-of-Thought](src-cot-2022.md) — `relates-to`; the paper notes baselines can "easily integrate SOP-like designs … similar to injecting chain-of-thought in LLMs" — SOPs are framed as an organization-level analogue of CoT's reasoning scaffold.
-- [Reflexion](src-reflexion-2023.md) — `relates-to`; cited as prior self-reflection / verbal-feedback agent work; MetaGPT's **executable feedback** contrasts by grounding correction in *actual code execution* rather than non-executable self-review.
-- [Toolformer](src-toolformer-2023.md) — `relates-to`; cited as a tool-use line (agents learning to call external tools); MetaGPT's agents are also tool-equipped (web search, code execution, diagram tools) but within a role/SOP structure.
-- [GPT-3](src-gpt-3-2020.md) — `relates-to`; MetaGPT's agents are driven by **GPT-4**, a descendant of the GPT line, used **frozen** as the substrate.
+
+- [src-camel-2023](src-camel-2023.md) (builds-on) CAMEL: MetaGPT calls CAMEL, in which agents with different roles talk to each other to write programs, the research closest to its own. It keeps such roles, but requires its agents to hand over structured outputs such as requirements documents and flowcharts.
+- [src-gpt-3-2020](src-gpt-3-2020.md) (uses) GPT-3: MetaGPT tested GPT-3.5 as the language model behind its agents.
+- [src-react-2022](src-react-2022.md) (uses) ReAct: Each agent of MetaGPT works in the manner of ReAct, in which a language model writes down reasoning and actions in turn. In MetaGPT several agents with defined roles, such as product manager and engineer, work this way.
+- [src-bert-2018](src-bert-2018.md) (compares-with) BERT: The paper counts CodeBERT, a version of BERT for program code, among earlier efforts at programs that write programs. It sets MetaGPT apart from them by its organized group of specialized agents.
+- [src-generative-agents-2023](src-generative-agents-2023.md) (compares-with) Generative agents: MetaGPT likens its simulated software company to the simulated town of Generative Agents. It counts that work among the frameworks whose agents communicate in unconstrained natural language, while its own agents communicate in a structured form.
+- [src-llama-2023](src-llama-2023.md) (compares-with) LLaMA: The paper counts CodeLlama, a version of LLaMA for program code, among recent projects on programs that write programs. It sets MetaGPT apart from them by its organized group of specialized agents.
+- [src-reflexion-2023](src-reflexion-2023.md) (compares-with) Reflexion: MetaGPT groups Reflexion with earlier work on code review and self-reflection without running code. MetaGPT's engineer writes and runs tests and receives the results.
+- [src-cot-2022](src-cot-2022.md) (cites) Chain-of-thought prompting: MetaGPT uses chain-of-thought as a comparison: other agent systems could take in written working procedures to improve their performance, much as chains of thought are injected into language models.
+- [src-toolformer-2023](src-toolformer-2023.md) (cites) Toolformer: MetaGPT names Toolformer as an example of a language model that learns to use external tools. In MetaGPT itself tools belong to the roles: the product manager can search the web and the engineer can run code.
+- [src-aris-2026](src-aris-2026.md) (later-work) ARIS: A later paper that sets itself beside this work.
+- [src-autogen-2023](src-autogen-2023.md) (later-work) AutoGen: A later paper that sets itself beside this work.
+- [src-clinical-agent-benchmark-2026](src-clinical-agent-benchmark-2026.md) (later-work) Benchmark of agent systems for clinical decisions: A later paper that mentions this work.
+- [src-hetmedagent-2026](src-hetmedagent-2026.md) (later-work) HetMedAgent: A later paper that sets itself beside this work.
 
 ## Common confusions
 - **Multi-agent structure (MetaGPT) vs single-agent prompting (CoT/ReAct).** CoT and ReAct improve *one* agent's reasoning/acting; MetaGPT is an *organization* of five role-agents with an SOP workflow. MetaGPT *uses* ReAct-style behaviour inside each agent — it is not a CoT/ReAct variant.

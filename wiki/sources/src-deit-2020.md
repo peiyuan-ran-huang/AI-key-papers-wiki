@@ -3,7 +3,7 @@ title: "Training data-efficient image transformers & distillation through attent
 type: source
 tags: [CV, ViT, supervised-learning, distillation, image-classification]
 created: 2026-11-28
-last_updated: 2026-12-20
+last_updated: 2026-12-24
 status: cross-verified
 sources: [touvron2021deit]
 citation_key: touvron2021deit
@@ -15,7 +15,7 @@ architecture_family: transformer
 paradigm: supervised
 task: image-classification
 key_innovation: "Train a ViT on ImageNet-1k alone and add a learned token that receives its own teacher-supervised objective while sharing self-attention with the class and patch tokens."
-lineage: []
+lineage: [hinton2015distilling, dosovitskiy2021vit]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-17
 audited_by: paper-audit-v0.25.0
@@ -58,7 +58,7 @@ Section 6 gives $`\tau=3.0`$ or $`\tau=1.0`$ and $`\lambda=0.1`$ as the typical 
 
 **Distillation token and late fusion (§4, Fig. 2).** The token-based model appends a learned distillation token alongside the class and patch tokens. Both learned tokens participate in the same self-attention layers and update through backpropagation. The class head takes supervision from $`y`$ and the distillation head from the teacher's hard decision. At test time the default late-fusion rule adds their softmax outputs and predicts from the sum. For higher-resolution fine-tuning with distillation, §4 uses true labels and predictions from a teacher at the target resolution.
 
-**ImageNet-1k training (§6, Supplement Table 9).** DeiT-B uses AdamW, batch size 1024, weight decay 0.05, 5 warmup epochs and cosine decay, with initial learning-rate scaling $`0.0005\times\mathrm{batchsize}/512`$. The recipe combines repeated augmentation, RandAugment, Mixup, CutMix, random erasing and stochastic depth. The default excludes dropout and gradient clipping. The paper ties this recipe to a need of the model. It says that transformers require more data than models with more built-in priors, such as convolutions, so it relies on extensive data augmentation, and almost all the augmentation methods it evaluated proved useful. It also calls transformers relatively sensitive to initialization, with some of the tested options not converging, and sensitive to the optimization hyper-parameters (§6). The 224→384 stage uses bicubic interpolation of patch positions before fine-tuning. The paper calls its repeated-augmentation schedule 300 epochs for comparison to runs without repeated augmentation, and §5.2 footnote 2 describes it as 100 epochs that are each three times longer.
+**ImageNet-1k training (§6, Supplement Table 9).** DeiT-B uses AdamW, batch size 1024, weight decay 0.05, 5 warmup epochs and cosine decay, with initial learning-rate scaling $`0.0005\times\mathrm{batchsize}/512`$. The recipe combines repeated augmentation, RandAugment, Mixup, CutMix, random erasing and stochastic depth. The default excludes dropout and gradient clipping. The paper ties this recipe to a need of the model. It says that transformers require more data than models with more built-in priors, such as convolutions, so it relies on extensive data augmentation, and almost all the augmentation methods it evaluated proved useful. It also calls transformers relatively sensitive to initialization, with some of the tested options not converging, and sensitive to the optimization hyper-parameters (§6). The 224→384 stage uses bicubic interpolation of patch positions before fine-tuning. The paper calls its repeated-augmentation schedule 300 epochs for comparison to runs without repeated augmentation, and §5.2 footnote 2 describes it as 100 epochs that are each three times longer. The paper builds this recipe on the timm library, whose own training procedure improved ViT-B from 77.91% to 79.35% top-1 on ImageNet-1k (§6, footnote 3).
 
 ## Results
 
@@ -118,16 +118,26 @@ The training recipe tests what a stand-alone ViT can learn from labeled ImageNet
 
 ## Lineage
 
-- **ViT, with no key recorded.** Section 1 says “We build upon the visual transformer architecture from Dosovitskiy et al. (2020) and improvements included in the timm library (Wightman, 2019)”. Section 3 says “our work builds upon the ViT model (Dosovitskiy et al., 2020)”. Section 5.1 says “our architecture design is identical to the one proposed by Dosovitskiy et al. (2020) with no convolutions. Our only differences are the training strategies, and the distillation token”. The first two sentences name [ViT](src-vit-2020.md) as what the work builds on. The third describes what the model is made of, which points to a component. The owner ruled on 2026-12-20 that these sentences give ViT no `lineage` key. The ground put to the owner, for all the works ruled this way together, was that each is cited as a part, a comparator, data, a class of methods or an evaluation design. On this page's reading, ViT's architecture is a part: DeiT uses it unchanged apart from the distillation token. The ruling decides only the sentences recorded for it (`_meta/decisions/0024` § Applied case, 2026-12-20 (second)).
-- **Distillation reference and comparator — Hinton et al.** Sections 2 and 4 cite Hinton for the distillation paradigm and the soft-label recipe. Section 4 introduces hard-label and token-based variants of the training strategy, with the Hinton and Wei references attached to the soft-distillation comparator.
-- **Training ingredients.** PyTorch and timm supply implementation tools (§6). The §1 sentence quoted above also credits improvements included in timm. A footnote in §6 says that timm's training procedure raised ViT-B from 77.91% to 79.35% top-1 on ImageNet-1k. The FixEfficientNet procedure supplies the large-resolution schedule, regularization and optimization settings, with DeiT keeping its training-time augmentation (§6). RegNetY-16GF supplies hard decisions as the default teacher (§5.2).
+**Grew out of**
+
+- [Knowledge distillation (the 2015 paper)](src-knowledge-distillation-2015.md) (`hinton2015distilling`; method). For: distillation procedure based on a distillation token. Kept: a student network is trained on the output of a strong teacher network. Changed: the student takes the teacher's hard decision as a label instead of its soft output, and learns it through an extra token that interacts with the other tokens by attention. “Knowledge Distillation (Hinton et al., 2015) refers to the training paradigm in which a student model leverages 'soft' labels coming from a strong teacher network.” (PDF p. 2)
+- [ViT](src-vit-2020.md) (`dosovitskiy2021vit`; method). For: DeiT, data-efficient image transformers. Kept: the architecture: an image cut into patches that a transformer reads as a sequence of tokens, with a class token. Changed: the training (strong data augmentation and regularisation, ImageNet as the only training set), two smaller sizes, and an added distillation token. “We build upon the visual transformer architecture from Dosovitskiy et al. (2020) and improvements included in the timm library (Wightman, 2019).” (PDF p. 1)
 
 ## Connections
 
-- [src-vit-2020](src-vit-2020.md) (uses) — the architecture used for patch tokens, the class token and the Transformer encoder.
-- [src-knowledge-distillation-2015](src-knowledge-distillation-2015.md) (compares-with) — the soft-target reference preceding the hard decision and separate distillation token.
-- [src-efficientnet-2019](src-efficientnet-2019.md) (compares-with) — a convolutional comparison for the throughput–accuracy trade-off and downstream transfer.
-- [transfer-learning](../concepts/transfer-learning.md) (uses) — evaluates after fine-tuning the ImageNet-pretrained model on other classification datasets.
+- [src-knowledge-distillation-2015](src-knowledge-distillation-2015.md) (builds-on) Knowledge distillation (the 2015 paper): In knowledge distillation, a student network learns from a teacher's soft scores. DeiT adapts this idea by training the output from an extra token to match the teacher's chosen label.
+- [src-vit-2020](src-vit-2020.md) (builds-on) ViT: DeiT takes the Vision Transformer's architecture unchanged and alters how it is trained: ImageNet is the only training set, with strong data augmentation. It also adds a distillation token through which the network learns from a teacher network.
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: DeiT gets its best results when it is trained with AdamW, a later version of the optimisation method Adam.
+- [src-bert-2018](src-bert-2018.md) (uses) BERT: DeiT credits its class token, an extra input element from whose output the class is predicted, to language processing and cites BERT for it. Its new distillation token works in the same way but aims at the teacher's label.
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: DeiT uses the Vision Transformer's image architecture, whose blocks follow the original Transformer design. Each block applies self-attention and then passes the result through a feed-forward network.
+- [src-efficientnet-2019](src-efficientnet-2019.md) (compares-with) EfficientNet: DeiT compares its accuracy and speed on ImageNet with those of EfficientNet, a family of convolutional networks. It also compares how well the trained models adapt to other image datasets.
+- [src-resnet-2015](src-resnet-2015.md) (compares-with) ResNet: DeiT compares accuracy and speed on ImageNet with convolutional networks including ResNet. It presents DeiT-S and DeiT-Ti as counterparts to ResNet-50 and ResNet-18, respectively.
+- [transfer-learning](../concepts/transfer-learning.md) (applies) Transfer learning: Trained first on ImageNet alone, DeiT's networks are fine-tuned and tested on other image datasets, including photos of flowers and cars. They remain competitive on these new tasks.
+- [image-network-designs](../comparisons/image-network-designs.md) (treated-in) Image network designs: Sets this work beside others on the same question.
+- [src-blip-2022](src-blip-2022.md) (later-work) BLIP: A later paper that takes something from this work into its own.
+- [src-dino-2021](src-dino-2021.md) (later-work) DINO: A later paper that takes something from this work into its own.
+- [src-dinov2-2023](src-dinov2-2023.md) (later-work) DINOv2: A later paper that takes something from this work into its own.
+- [src-swin-2021](src-swin-2021.md) (later-work) Swin Transformer: A later paper that sets itself beside this work.
 
 ## Common confusions
 

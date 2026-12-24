@@ -3,7 +3,7 @@ title: "Recurrent world models facilitate policy evolution"
 type: source
 tags: [RL, RNN, LSTM, VAE, MDN-RNN, CMA-ES, world-model, policy-evolution, latent-dynamics]
 created: 2026-11-26
-last_updated: 2026-12-14
+last_updated: 2026-12-24
 status: cross-verified
 sources: [ha2018worldmodels]
 citation_key: ha2018worldmodels
@@ -15,7 +15,7 @@ architecture_family: hybrid
 paradigm: reinforcement-learning
 task: visual-control
 key_innovation: "A learned stochastic model of latent visual dynamics supplies recurrent features to a small evolved controller and can serve as its training simulator."
-lineage: []
+lineage: [schmidhuber1990differentiable, graves2013generating, schmidhuber2015think, ha2018sketchrnn]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-14
 audited_by: paper-audit-v0.25.0
@@ -112,15 +112,37 @@ The world model learns the dynamics of compressed observations separately from t
 
 ## Lineage
 
-**Builds on.** The introduction says, “We combine several key concepts from a series of papers from 1990–2015 on RNN-based world models and controllers” (§1, p. 2). The grouped references are Schmidhuber’s *Making the world differentiable* [74], *An on-line algorithm for dynamic reinforcement learning and planning in reactive environments* [75], *Reinforcement learning in markovian and non-markovian environments* [78], *A possibility for implementing curiosity and boredom in model-building neural controllers* [76], and *On learning to think* [83]. The introduction attributes the starting point to the series as a whole. The VAE, LSTM and CMA-ES are implemented components. Supplementary §A.3 compares the density head with the handwriting and SketchRNN examples, and §A.5 uses the rollout evaluation approach described in *Evolving Stable Strategies*.
+**Grew out of**
 
-**Later reception.** The [medical world models review](src-medical-world-models-2026.md) does not cite this proceedings paper by its title. Its reference list cites Ha and Schmidhuber's arXiv preprint *World models* (2018), a separately titled publication by the same authors. It cites the preprint in grouped citations for the general world-model idea, that an agent learns state transitions and imagines futures to support action selection. The review then maps that idea onto patient-state construction, clinical dynamics modelling and intervention decision support.
+- Schmidhuber, 1990, Making the world differentiable (`schmidhuber1990differentiable`; idea; no page here). For: an agent with a large recurrent world model M that learns to predict the future, and a small controller C that acts on the features of M. Kept: The idea of a recurrent network (a network with a memory of what came before) that serves as an internal model of the world for thinking about the future, beside a controller that acts. Changed: The early concepts are joined with newer tools from probabilistic modelling, simplified and tested in modern learning environments. “We combine several key concepts from a series of papers from 1990–2015 on RNN-based world models and controllers \[74, 75, 78, 76, 83\]” (PDF p. 2)
+- Graves, 2013, Generating sequences with recurrent neural networks (`graves2013generating`; method; no page here). For: an agent with a large recurrent world model M that learns to predict the future, and a small controller C that acts on the features of M. Kept: A recurrent network whose output layer gives a mixture of Gaussian distributions for the next step of a sequence. Changed: It predicts the next compressed image code, given the agent's action, instead of the next pen stroke, without a correlation parameter. “This approach is known as a Mixture Density Network \[3\] combined with an RNN (MDN-RNN) \[24\], and has been applied in the past for sequence generation problems” (PDF p. 2)
+- Schmidhuber, 2015, On learning to think (`schmidhuber2015think`; idea; no page here). For: an agent with a large recurrent world model M that learns to predict the future, and a small controller C that acts on the features of M. Kept: A system built on a recurrent neural network learns a model of its environment and uses this model to reason about the future. Changed: The approach is simplified and combined with more recent tools from probabilistic modelling. “We combine several key concepts from a series of papers from 1990–2015 on RNN-based world models and controllers \[74, 75, 78, 76, 83\] with more recent tools from probabilistic modelling, and present a simplified approach” (PDF p. 2)
+- Ha, 2018, A neural representation of sketch drawings (SketchRNN) (`ha2018sketchrnn`; method; no page here). For: an agent with a large recurrent world model M that learns to predict the future, and a small controller C that acts on the features of M. Kept: A recurrent network (a network with a memory of what came before) that predicts a range of possible next steps with their probabilities, the MDN-RNN, as in the drawing part of SketchRNN. Changed: It predicts the next compressed picture of the agent's environment, not the next stroke of a pen. “This approach is very similar to previous work \[3\] in the Unconditional Handwriting Generation section and also the decoder-only section of SketchRNN \[5\].” (supplement, PDF p. 2)
+
+**Line of research**
+
+- Recurrent world models with a controller, for the design of the whole agent: Schmidhuber 1990 (Making the world differentiable), Schmidhuber 1990 (An on-line algorithm for dynamic reinforcement learning and planning), Schmidhuber 1990 (A possibility for implementing curiosity and boredom), Schmidhuber 1991 (Reinforcement learning in Markovian and non-Markovian environments), Schmidhuber 2015 (On learning to think). The first and the last are also named on their own, as the early start and as a unifying framework.
+
+**Source not named**
+
+- Training the controller only inside the generated environment: the paper names no source and says that most existing approaches still train on the actual environment.
+
+**Led to**
+
+- [Dream-RSI](src-dream-rsi-2026.md) (idea)
 
 ## Connections
 
-- [Auto-Encoding Variational Bayes](src-vae-2013.md) is cited in §2 [42] for the encoder family used by V.
-- [Long Short-Term Memory](src-lstm-1997.md) is cited in Supplementary §A.3 [7] for the recurrent component of M.
-- [DQN](src-dqn-2013.md) provides a model-free control contrast. The DQN-labelled racing result in main Table 1 is Prieur’s CarRacing-v0 implementation [66], a different experiment from the linked Atari paper.
+- [src-lstm-1997](src-lstm-1997.md) (uses) LSTM: The agent's memory part M, which predicts the next image code from what happened before, is built with an LSTM, the recurrent network designed to store information over long time intervals.
+- [src-vae-2013](src-vae-2013.md) (uses) VAE: The agent uses a variational autoencoder to compress each image frame into a short code. A decoder reconstructs the frame from that code.
+- [src-dqn-2013](src-dqn-2013.md) (compares-with) DQN: DQN, in another author's version for the car racing game, is one of the baselines. It learns directly from play without modelling the environment, whereas this agent first learns a model that predicts what comes next.
+- [src-dream-rsi-2026](src-dream-rsi-2026.md) (led-to) Dream-RSI: A later paper whose core contribution grew out of this one.
+- [src-biomedical-world-models-2026](src-biomedical-world-models-2026.md) (later-work) World models for biomedicine: A later review that describes this work.
+- [src-dreamer-2019](src-dreamer-2019.md) (later-work) Dreamer: A later paper that takes something from this work into its own.
+- [src-genie-2024](src-genie-2024.md) (later-work) Genie: A later paper that sets itself beside this work.
+- [src-muzero-2020](src-muzero-2020.md) (later-work) MuZero: A later paper that sets itself beside this work.
+- [src-native-biological-lm-2026](src-native-biological-lm-2026.md) (later-work) Native biological language models: A later paper that takes something from this work into its own.
+- [src-rap-2023](src-rap-2023.md) (later-work) RAP: A later paper that sets itself beside this work.
 
 ## Common confusions
 

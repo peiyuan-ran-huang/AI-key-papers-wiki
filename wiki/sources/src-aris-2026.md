@@ -3,7 +3,7 @@ title: 'ARIS: Autonomous Research via Adversarial Multi-Agent Collaboration'
 type: source
 tags: [LLM, agent, research-automation, harness, multi-agent, verification, memory]
 created: 2026-10-04
-last_updated: 2026-12-10
+last_updated: 2026-12-24
 status: cross-verified
 sources: [yang2026aris]
 citation_key: yang2026aris
@@ -14,7 +14,7 @@ category: agent
 architecture_family: other
 paradigm: other
 key_innovation: A modular research harness connects persistent project memory and inspectable workflow artifacts to separate evidence-integrity, claim-mapping and manuscript-checking stages.
-lineage: []
+lineage: [madaan2023selfrefine, shinn2023reflexion, du2024multiagentdebate, liang2024mad, karpathy2026llmwiki, lee2026metaharness]
 audit_scope: facts-and-teaching
 audited_on: 2026-10-19
 audited_by: paper-audit-v0.20.0
@@ -114,20 +114,39 @@ The contribution joins durable project state and composable research workflows t
 
 ## Lineage
 
-The related-work discussion says “Aris draws on these ideas” after describing Self-Refine (Madaan et al., 2023), Reflexion (cited here as Shinn et al., 2024), multi-agent debate (Du et al., 2024) and divergent debate (Liang et al., 2024a) (§6). That is a collective motivation from several feedback/debate traditions, retained here without inventing one derivation edge per cited work. §3.2's “Inspired by the principles of scientific writing pedagogy” cites Sainani's course as a principle-level inspiration. Lee's harness taxonomy supplies framing, Karpathy's LLM Wiki motivates persistent research memory, and claw-code is the named substrate of the standalone CLI (§§2, 2.1, 4.4; Appendix D). These roles are kept distinct. `lineage: []` is a conservative reading of the complete report and appendices; the boundary between idea-source and an adopted tool/framework can be revisited in scientific audit with the source sentences retained.
+**Grew out of**
+
+- [Self-Refine](src-self-refine-2023.md) (`madaan2023selfrefine`; idea). For: cross-model adversarial collaboration: executor and reviewer from different model families. Kept: the loop of producing, criticising and revising until the result is good enough. Changed: the critic is no longer the same model but a reviewer from another model family. “Self-Refine (Madaan et al., 2023) and Reflexion (Shinn et al., 2024) demonstrate iterative self-feedback and verbal reflection.” (PDF p. 14)
+- [Reflexion](src-reflexion-2023.md) (`shinn2023reflexion`; idea). For: cross-model adversarial collaboration: executor and reviewer from different model families. Kept: the loop in which written criticism of an attempt feeds the next attempt. Changed: the criticism comes from a reviewer of another model family instead of the acting model. “Self-Refine (Madaan et al., 2023) and Reflexion (Shinn et al., 2024) demonstrate iterative self-feedback and verbal reflection.” (PDF p. 14)
+- Du, 2024, Improving factuality and reasoning through multiagent debate (`du2024multiagentdebate`; idea; no page here). For: cross-model adversarial collaboration: executor and reviewer from different model families. Kept: several model instances criticise each other instead of one model judging itself. Changed: reduced to two roles, executor and reviewer, from different model families, and built into every stage of a research workflow. “Aris draws on these ideas by embedding cross-model review loops throughout the research workflow.” (PDF p. 14)
+- Liang, 2024, Encouraging divergent thinking through multi-agent debate (`liang2024mad`; idea; no page here). For: cross-model adversarial collaboration: executor and reviewer from different model families. Kept: debate between different models that forces alternative arguments. Changed: reduced to two roles, executor and reviewer, from different model families, and built into every stage of a research workflow. “divergent-debate work (Liang et al., 2024a) highlights both the value of forcing alternative arguments and the complications introduced when heterogeneous LLMs participate in judging or debate. Aris draws on these ideas” (PDF p. 14)
+- Karpathy, 2026, LLM Wiki (`karpathy2026llmwiki`; idea; no page here). For: Aris, an open-source research harness in three layers (skills, research wiki, workflows, assurance). Kept: The idea of a wiki that keeps a project's knowledge from one working session to the next is kept. Changed: The paper fits the wiki to research work: it holds papers, ideas, experiments and claims as structured pages, so that earlier findings can be reused. “Each project maintains a research wiki that stores papers, ideas, experiment records, and tracked claims across sessions, allowing the system to revisit and refine prior work rather than restarting from a stateless prompt each session (Karpathy, 2026).” (PDF p. 6)
+- Lee, 2026, Meta-Harness (`lee2026metaharness`; idea; no page here). For: a prototype self-improvement loop over the harness itself. Kept: an outer loop that improves the harness around the model, not the model. Changed: no automatic search: use is logged, patches to the skills are proposed, a reviewer model scores them and the user decides. “Meta-Harness (Lee et al., 2026) formalizes outer-loop search over harness code; Aris is a hand-engineered research harness with a prototype outer loop as a step in that direction” (PDF p. 15)
+
+**Undecided**
+
+- Sainani, 2019, Writing in the sciences (online course). For: The paper says that its five automated editing passes, which it lists among its contributions, are inspired by the principles of scientific writing pedagogy, and it cites this course for them. Against: The paper does not say which principle of the course went into which editing pass, so what was kept from the course is not named.
+
+**Source not named**
+
+- the reusable Markdown skill files (SKILL.md) and the model integrations via MCP: no source given.
+- the three-stage check of claims against evidence: motivated by reports and own debugging, no earlier method named.
 
 ## Connections
 
-- [src-self-refine-2023](src-self-refine-2023.md) (relates-to) and [src-reflexion-2023](src-reflexion-2023.md) (relates-to) — cited feedback traditions contrasted with the recommended cross-family reviewer role.
-- [src-autogen-2023](src-autogen-2023.md) (contrasts-with) and [src-metagpt-2023](src-metagpt-2023.md) (contrasts-with) — cited agent frameworks in the authors' documented-feature comparison, not evidence that ARIS outperforms them experimentally.
-- [src-camel-2023](src-camel-2023.md) (relates-to) — cited in the general agent-framework discussion; this relation is not an architecture inheritance claim.
-- [src-ai-co-scientist-2026](src-ai-co-scientist-2026.md) (relates-to) — companion on hypothesis-oriented research automation; ARIS cites the 2025 preprint, so this link is thematic rather than an assertion that the vault's later journal version is the cited artifact.
-- [src-autoresearch-2026](src-autoresearch-2026.md) (relates-to) — companion research-automation reading, not an identification with AutoResearchClaw or ARIS's own repository.
+- [src-reflexion-2023](src-reflexion-2023.md) (builds-on) Reflexion: In Reflexion an agent puts into words what went wrong and uses this text in its next attempt. Aris draws on this idea, but the feedback comes from a reviewer of another model family, as a list of points to fix.
+- [src-self-refine-2023](src-self-refine-2023.md) (builds-on) Self-Refine: In Self-Refine one model criticises and improves its own output in rounds. Aris draws on this loop but gives the criticism to a model from another family, because a model that checks itself can miss its own errors.
+- [src-ai-co-scientist-2026](src-ai-co-scientist-2026.md) (compares-with) Co-Scientist: Aris says that earlier research systems differ in scope and that the AI co-scientist concentrates on generating hypotheses. Its own workflows run from finding an idea through experiments and paper writing to the reply to reviewers.
+- [src-ai-research-automation-2026](src-ai-research-automation-2026.md) (compares-with) The AI Scientist: The AI Scientist automates research from the idea to the drafted paper. Aris sets itself apart by having another model family review the work and by keeping a research memory for each project across sessions.
+- [src-autogen-2023](src-autogen-2023.md) (compares-with) AutoGen: AutoGen lets agents work together by talking to each other. Aris groups it with general-purpose or software-engineering frameworks and distinguishes its own research workflows, where one model family reviews another’s work.
+- [src-camel-2023](src-camel-2023.md) (compares-with) CAMEL: CAMEL studies how chat agents can take roles and work together on a task. Aris groups it with general-purpose or software-engineering frameworks and contrasts them with its research workflows and skills.
+- [src-metagpt-2023](src-metagpt-2023.md) (compares-with) MetaGPT: MetaGPT gives agents different roles and writes fixed working procedures into their prompts. Aris lists it among general-purpose and software frameworks; its own workflows are made for research, with executor and reviewer from different model families.
+- [src-autoresearch-2026](src-autoresearch-2026.md) (later-work) AutoResearch AI: A later review that describes this work.
 
 ## Common confusions
 
 - **Harness vs model.** ARIS orchestrates existing models/tools; it does not report new trained model weights.
-- **Adversarial review vs adversarial training.** The title's "adversarial" names the executor–reviewer critique loop, run at workflow time: Table 4's legend defines "Adversarial review: explicit reviewer-vs-executor critique loop with revision", and the abstract describes "cross-model adversarial collaboration" in which "a reviewer from a different model family is recommended to critique intermediate artifacts and request revisions". It is not adversarial training as in [src-gan-2014](src-gan-2014.md) (contrasts-with), where a generator and a discriminator are trained against each other in a minimax game (the training game [src-stylegan-2019](src-stylegan-2019.md) (contrasts-with) keeps). The critique loop updates no model weights: its executor and reviewer are existing models exchanging critiques and revisions (§2.2). ARIS's workflows do write and deploy GPU experiments for the research project (Workflow 1.5; Table 2; Fig. 9), but those are research runs, not a game in which the executor and reviewer are trained against each other. §1's comparison with adversarial versus stochastic bandits is, in the authors' words, "a design analogy rather than a formal regret or equilibrium result". (Abstract; §1; §6; Table 4.)
+- **Adversarial review vs adversarial training.** The title's "adversarial" names the executor–reviewer critique loop, run at workflow time: Table 4's legend defines "Adversarial review: explicit reviewer-vs-executor critique loop with revision", and the abstract describes "cross-model adversarial collaboration" in which "a reviewer from a different model family is recommended to critique intermediate artifacts and request revisions". It is not adversarial training as in [generative adversarial networks (GANs)](src-gan-2014.md), where a generator and a discriminator are trained against each other in a minimax game (the training game [StyleGAN](src-stylegan-2019.md) keeps). The critique loop updates no model weights: its executor and reviewer are existing models exchanging critiques and revisions (§2.2). ARIS's workflows do write and deploy GPU experiments for the research project (Workflow 1.5; Table 2; Fig. 9), but those are research runs, not a game in which the executor and reviewer are trained against each other. §1's comparison with adversarial versus stochastic bandits is, in the authors' words, "a design analogy rather than a formal regret or equilibrium result". (Abstract; §1; §6; Table 4.)
 - **Cross-family default vs requirement.** The recommended pairing is configurable; Table 4 explicitly distinguishes default from required.
 - **Fresh reviewer vs evidence access.** Context retention and accessible artifacts are different axes.
 - **Audit cascade vs formal proof.** The cascade is an advisory safety net with explicit limits.

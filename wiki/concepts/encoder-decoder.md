@@ -3,7 +3,7 @@ title: "Encoder and decoder: one part reads the input, the other produces the ou
 type: concept
 tags: [encoder-decoder, encoder-only, decoder-only, transformer, RNN, LSTM, CNN, NLP, CV, attention]
 created: 2026-12-23
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [sutskever2014seq2seq, bahdanau2015neural, vaswani2017attention, devlin2019bert, radford2018gpt, raffel2020t5, ronneberger2015unet, carion2020detr]
 audit_scope: facts-and-teaching
@@ -139,7 +139,7 @@ BERT's authors made a related comparison on five tasks. A left-to-right version 
 
 > "The architecture consists of a contracting path to capture context and a symmetric expanding path that enables precise localization." (U-Net, abstract)
 
-The contracting path turns the image into *feature maps*, grids of numbers inside the network, and makes them coarser step by step. This shows *what* is in the picture but blurs *where* it is. The expansive path makes the feature maps finer again. At each level it also receives a copy of the more detailed feature map from the contracting path, cut to fit. The later standard term for this is *skip connection*. The idea of combining the two comes from an earlier design, the fully convolutional network; joining the copies at every level is U-Net's form of it. The copies serve a purpose that recalls Bahdanau's change: the second part need not work from the most condensed summary alone. *(The comparison is this page's reading; the operations are different.)*
+The contracting path turns the image into *feature maps*, grids of numbers inside the network, and makes them coarser step by step. This shows *what* is in the picture but blurs *where* it is. The expansive path makes the feature maps finer again. At each level it also receives a copy of the more detailed feature map from the contracting path, cut to fit. The later standard term for this is *skip connection*. The paper describes the combining of the two in its paragraph on an earlier design, the fully convolutional network, without saying outright whose step it is; U-Net joins the copies at every level. The copies serve a purpose that recalls Bahdanau's change: the second part need not work from the most condensed summary alone. *(The comparison is this page's reading; the operations are different.)*
 
 **DETR: from an image to a set of objects.** [DETR](../sources/src-detr-2020.md) (Carion et al., 2020) finds objects in images. A convolutional network first turns the image into a grid of features. A Transformer encoder relates the positions of the grid to one another. The decoder has a fixed number of slots, 100 in the basic model. Each slot reads the encoded image, exchanges information with the other slots, and reports one object or "no object". The slots are not filled one after another. In the paper's words, the model “decodes the N objects in parallel at each decoder layer”. A decoder, then, does not have to write from left to right *(this page's reading)*.
 
@@ -157,17 +157,19 @@ The authors also varied the encoder while keeping the decoder the same. Average 
 
 ## Connections
 
-- [src-seq2seq-2014](../sources/src-seq2seq-2014.md) (see-also): two LSTMs with one vector between them.
-- [src-bahdanau-attention-2014](../sources/src-bahdanau-attention-2014.md) (see-also): one vector per source word, weighted anew for each output word.
-- [src-transformer-2017](../sources/src-transformer-2017.md) (see-also): encoder and decoder built from attention.
-- [src-bert-2018](../sources/src-bert-2018.md) (see-also): the encoder-only example.
-- [src-gpt-1-2018](../sources/src-gpt-1-2018.md) (see-also): the decoder-only example.
-- [src-t5-2019](../sources/src-t5-2019.md) (see-also): both parts for every text task, and the comparison of designs.
-- [src-u-net-2015](../sources/src-u-net-2015.md) (see-also): the image-to-map example.
-- [src-detr-2020](../sources/src-detr-2020.md) (see-also): a decoder that produces a set in parallel.
-- [attention](attention.md) (see-also), [self-attention](self-attention.md) (see-also), [cross-attention](cross-attention.md) (see-also): the mechanisms inside and between the two parts.
-- [language-model](language-model.md) (see-also): the training tasks of BERT and GPT-1 in detail.
-- [transformer-lineage](../lineages/transformer-lineage.md) (see-also): how papers of the Transformer family relate to one another.
+- [src-bahdanau-attention-2014](../sources/src-bahdanau-attention-2014.md) (grounded-in) Bahdanau attention: The paper suspects that a single vector between the two parts is a bottleneck. Its encoder hands over a sequence of vectors instead, and the decoder combines them anew for each word that it writes.
+- [src-bert-2018](../sources/src-bert-2018.md) (grounded-in) BERT: The paper is the example of a model that keeps only the encoder: each piece of text is read together with the context on both sides. One added output layer then fits the model to a task such as answering questions.
+- [src-detr-2020](../sources/src-detr-2020.md) (grounded-in) DETR: The paper shows a decoder that does not write one word after another: it consults the encoded image and reports all objects at once, each with a class and a box around it.
+- [src-gpt-1-2018](../sources/src-gpt-1-2018.md) (grounded-in) GPT-1: The paper is the example of a model that keeps only the decoder: it is first trained as a language model on plain text. When a task compares two statements, both are joined into one sequence with a separator.
+- [src-seq2seq-2014](../sources/src-seq2seq-2014.md) (grounded-in) Seq2Seq: The paper shows the division in a simple form: one network reads the input sentence and condenses it into a single vector of fixed length, and a second network produces the output sentence from this vector.
+- [src-t5-2019](../sources/src-t5-2019.md) (grounded-in) T5: The paper keeps both parts and turns every language task into producing text from text. It also compares designs with both parts and designs with a decoder only; the best results came from one with both parts.
+- [src-transformer-2017](../sources/src-transformer-2017.md) (grounded-in) Transformer: The paper is the source for two parts built from attention: each position of the encoder may look at the whole input, while the decoder uses only what is already written and the result of the encoder.
+- [src-u-net-2015](../sources/src-u-net-2015.md) (grounded-in) U-Net: The paper shows a similar division in a network for biomedical images: one path condenses the image to capture context, and a second path enlarges the result again, so that every pixel can be given a class.
+- [attention](attention.md) (related) Attention: Attention can connect the two parts: the decoder then consults all results of the encoder instead of one summary. A network can also have both parts without attention, so the two ideas are independent.
+- [cross-attention](cross-attention.md) (related) Cross-attention: Cross-attention is a common bridge between the two parts: while the decoder writes, it looks up what it needs in the results of the encoder. A model with only one of the parts has no need of this bridge.
+- [language-model](language-model.md) (related) Language model: Encoder and decoder are parts from which a language model can be built: it can have one of them or both. They determine how the model takes in text and how it produces text.
+- [self-attention](self-attention.md) (related) Self-attention: An encoder can use self-attention to let each word consult the whole input. A decoder that writes in order can use self-attention to consult the words it has already written.
+- [transformer-lineage](../lineages/transformer-lineage.md) (related) Transformer lineage: Many well-known language models are built from parts of the Transformer, some from both halves and some from one. The family tree shows out of which earlier works each of them grew, and what it changed.
 
 ## Open questions (declared gaps)
 

@@ -3,7 +3,7 @@ title: Sequential diagnosis with language models
 type: source
 tags: [LLM, health-bio, sequential-diagnosis, diagnostic-reasoning, orchestration, evaluation, cost]
 created: 2026-11-06
-last_updated: 2026-12-10
+last_updated: 2026-12-24
 status: cross-verified
 sources: [nori2026sequentialdiagnosis]
 audit_scope: facts-and-teaching
@@ -217,22 +217,29 @@ Collective attribution for these deferred figures: **Source: Nori et al. (2026),
 
 ## Lineage
 
-**Builds on:** `lineage: []` records the absence of an identified **per-work derivation claim for this paper's own contribution** in the supplied article and scientific supplement. This is a scoped reading of their text, not a claim that the system is historically independent or lacks ingredients.
+**No parent**: The paper credits a line of research, not single works.
 
-The base language models, case collections, CPT costing resource, and Judge-rubric comparison are used resources or contextual references. The statement that the Judge rubric is similar in spirit to HealthBench is a comparison, not an explicit claim of derivation. S6 reviews earlier Bayesian sequential-diagnosis systems and states that their "core insight--that optimal diagnosis requires balancing expected diagnostic value against the costs of information--remains central to modern approaches, including the language-model-based approach we have explored with DxO" (Supplementary Text S6, PDF p. 17). The object of that continuity statement is a line of earlier work, not an individually named paper, so it is recorded in this prose rather than as a lineage key. S6's contrasts with AMIE/MediQ provide historical context; the sentence saying that the related work builds on simpler multiple-choice questions describes that **other** work. These passages do not justify silently converting ingredients, comparisons, or a third-party derivation into this page's ancestry keys.
+**Line of research**
 
-**Led to:** No subsequent-work lineage is established by the supplied source. The paper proposes clinician-AI workflows and educational simulations as future directions rather than documenting realized descendants.
+- Computer-supported sequential diagnosis since the 1960s (Warner 1964; Gorry and Barnett 1968; Horvitz 1984; Heckerman 1992; Horvitz and Seiver 1997): the insight that the expected value of a finding has to be balanced against the cost of getting it, which the paper calls central to DxO.
+
+**Source not named**
+
+- The simulated panel with five roles: said to come from physician input and trial, no outside work named.
+- The 'chain of debate' among the roles: in quotation marks, but without a reference.
+- Gatekeeper and Judge agents of the benchmark: no source named; only the rubric is likened to HealthBench.
 
 ## Connections
 
-- [prompting](../concepts/prompting.md) (uses) — role instructions and the action protocol organize a frozen model's inference-time work.
-- [language-model](../concepts/language-model.md) (uses) — models supply diagnostic, Gatekeeper, and Judge components, with their different responsibilities kept separate.
-- [src-amie-ddx-2025](src-amie-ddx-2025.md) (contrasts-with) — Text S6 says the AMIE "line of work" assessed models in a fixed "vignette" style setting, citing its ref. 4, whereas SDBench withholds information until requested. This page narrows the contrast to that cited study (ref. 4); it is not a claim about every AMIE-related publication or an assumption of equal cases/metrics.
-- pareto-frontier (illustrates) — an intentional forward reference for the accuracy-cost nondominance criterion defined in the main Introduction. No new concept page is created here.
-- [src-llm-physician-reasoning-2026](src-llm-physician-reasoning-2026.md) (related) — the paper's reference 7, cited among prior evaluations on licensing examinations and structured diagnostic vignettes (main p. 423); a framing reference, not a derivation. See Common confusions.
-- [src-agentclinic-2026](src-agentclinic-2026.md) (related) — a parallel interactive clinical-diagnosis benchmark that is not in this paper's reference lists; a navigation link, not a derivation.
-- [src-autonomous-medical-agents-2026](src-autonomous-medical-agents-2026.md) (related) — a paper that cites this line of work under the name "MAI-DxO" and links here; a navigation link, not a lineage edge.
-- [src-autonomous-ai-vs-physicians-2026](src-autonomous-ai-vs-physicians-2026.md) (related) — a JAMA Perspective that reports ratio and cost figures for a "Microsoft AI Diagnostic Orchestrator"; a navigation and disambiguation link, not a derivation. See Common confusions.
+- [src-amie-ddx-2025](src-amie-ddx-2025.md) (compares-with) AMIE: Both test AI on published case conferences of the New England Journal of Medicine. The AMIE study gave the model a summary of the whole case and asked for a list of possible diagnoses; here the model starts with little and must ask for information step by step.
+- [src-agentclinic-2026](src-agentclinic-2026.md) (contrasts-with) AgentClinic: AgentClinic evaluates AI in simulated consultations with patient interactions and several kinds of data, and reports consultation ratings. SDBench presents cases step by step and measures diagnostic accuracy and estimated test cost.
+- [language-model](../concepts/language-model.md) (applies) Language model: The paper studies how language models diagnose cases step by step. The benchmark also uses language models to supply case information on request and score final diagnoses.
+- pareto-frontier (applies) Pareto frontier: The paper uses the Pareto frontier to compare the Diagnostic Orchestrator with participating physicians. The frontier shows which results no evaluated method beats on both accuracy and test cost.
+- [prompting](../concepts/prompting.md) (related) Prompting: The Diagnostic Orchestrator uses instructions and coordination to have the same language model play several medical roles that contribute to the diagnosis.
+- [medical-agent-evaluation](../comparisons/medical-agent-evaluation.md) (treated-in) Medical agent evaluation: Sets this work beside others on the same question.
+- [src-autonomous-ai-vs-physicians-2026](src-autonomous-ai-vs-physicians-2026.md) (later-work) Autonomous AI and AI-aided physicians: A later review that describes this work.
+- [src-autonomous-medical-agents-2026](src-autonomous-medical-agents-2026.md) (later-work) Towards autonomous medical AI agents: A later paper that sets itself beside this work.
+- [src-clinical-agent-benchmark-2026](src-clinical-agent-benchmark-2026.md) (later-work) Benchmark of agent systems for clinical decisions: A later paper that mentions this work.
 
 ## Common confusions
 

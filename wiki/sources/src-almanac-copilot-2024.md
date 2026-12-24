@@ -3,7 +3,7 @@ title: "Almanac Copilot: Towards Autonomous Electronic Health Record Navigation"
 type: source
 tags: [LLM, agent, EHR, FHIR, tool-use, benchmark, health-bio, evaluation]
 created: 2026-11-04
-last_updated: 2026-11-05
+last_updated: 2026-12-24
 status: cross-verified
 sources: [zakka2024almanaccopilot]
 audit_scope: facts-and-teaching
@@ -148,27 +148,29 @@ Attribution for all figures below: Source: Zakka et al. (2024), *Almanac Copilot
 The paper's contribution is a working pattern rather than a new model. A locally hosted LLM is instruction-tuned for tool use and wired to the EHR through FHIR functions, so that it answers a clinician's request with a chain of function calls that the clinician then approves. The paper pairs this with a benchmark scored on whether those calls are the right ones, correctly filled and executable (pp. 3–7). Its two claimed differences from prior LLM-EHR work are its ability to "natively and securely interface with the majority of modern EHR and healthcare infrastructures", and its "clinically-focused evaluation benchmark" (pp. 7–8).
 
 ## Lineage
-`lineage: []`. The paper makes no per-work derivation claim that emits a key; its one sentence about the Transformer was ruled on by the owner (below).
 
-**Not emitted, and why.**
-- **The Almanac paper.** The system's name, and its shared first and last authors, suggest continuity with the earlier Almanac paper (ref. 33, Zakka et al., "Almanac — retrieval-augmented language models for clinical medicine", NEJM AI 2024). The text, however, uses it only as a cited component ("Browser [33]", p. 5), a citation for retrieval-augmented generation and open-ended question-answering (p. 7), and, in related work, an example of a task clinical LLMs have been used for ("open-ended question-answering [33]", p. 3). It never says the system builds on Almanac. The criterion is textual (`_meta/decisions/0019`), so the name alone is no warrant.
-- **The Transformer and its modifications.** The paper says "The large language model architecture is a 33B parameter instruction-tuned Transformer decoder [47], with major architectural improvements detailed below" (p. 4), then adopts Multi-Query Attention [48], rotary positional embeddings [49] and RMSNorm [50] (pp. 4–5) and instruction-tunes the model on its own tool-use dataset (p. 4). This is an "improve" sentence about a whole named architecture, which `_meta/decisions/0024` § Applied case 2026-11-01 Boundary (ii) sends to the owner. On 2026-11-05 the owner ruled that it emits no key: the Transformer is a constituent that the paper modifies and instruction-tunes on its own data, as in the 2026-09-24 applied case and the 2026-11-04 Delphi-2M ruling (`_meta/decisions/0024` § Applied case, 2026-11-05). The MQA, RoPE and RMSNorm components [48–50], the Matryoshka embedding model [51], Qdrant [52], Synthea [53] and MIMIC-IV [54, 55] are components the paper swaps in ("MHA is replaced with Multi-Query Attention", p. 4) or tools and datasets it uses ("we make use of", p. 5), which the emission criterion places in the excluded "merely uses" class.
-- **EHRAgent and Vaid et al.** These (refs 17, 18) are works the paper contrasts itself with ("our approach takes a nuanced path", p. 3; "our approach differs", pp. 7–8), not works it builds on.
+**No parent**: The paper names only parts that it uses or joins.
 
-**Led to** — within the vault: [src-autonomous-medical-agents-2026](src-autonomous-medical-agents-2026.md) (led-to) — MIRA (Ferber et al., 2026, "Towards autonomous medical artificial intelligence agents"; `ferber2026autonomousagents`), whose paper writes "In this way, MIRA extends earlier work12 by adding an end-to-end emergency department workflow" (its p. 9; its ref. 12 is this paper) *(post-publication context, not in this source)*.
+**Source not named**
+
+- The 33B instruction-tuned language model inside the agent: the paper does not say from which model it started.
+- The levels of autonomy (Level 0 to 2) and the three desiderata of an autonomous EHR: no source given.
+- The three-point sequential scoring of EHR-QA: no source given.
+
+**Led to**
+
+- [Towards autonomous medical AI agents](src-autonomous-medical-agents-2026.md) (idea)
 
 ## Connections
-- [src-autonomous-medical-agents-2026](src-autonomous-medical-agents-2026.md) (led-to): MIRA, an LLM agent that works a whole emergency-department case inside a sandboxed FHIR-based EHR; its paper says MIRA "extends earlier work12 by adding an end-to-end emergency department workflow" (its p. 9, ref. 12 being this paper); see `## Lineage`.
-- [src-medagentbench-2025](src-medagentbench-2025.md) (related): a later benchmark of LLM agents acting on a FHIR server holding deidentified records. MedAgentBench scores task success: answers to query tasks, retrieved by read (GET) requests sent to the server, are compared with reference answers, and the payloads of write (POST) requests for action tasks are checked by rules without being sent to the server (the MedAgentBench paper states that it "only sent GET requests to the environment", p. 5). EHR-QA scores whether the plan of function calls is correct and executable.
-- [src-toolformer-2023](src-toolformer-2023.md) (related): tool use by LLMs, cited in the related work (ref. 25, p. 3).
-- [src-react-2022](src-react-2022.md) (related): a general LLM agent method, cited among the LLM-agent works (ref. 41, p. 3).
-- [src-hugginggpt-2023](src-hugginggpt-2023.md) (related): an LLM that selects and calls external models as tools, cited among the LLM-agent works (ref. 42, p. 3).
-- [src-metagpt-2023](src-metagpt-2023.md) (related): a multi-agent framework, cited among the LLM-agent works (ref. 40, p. 3).
-- [src-transformer-2017](src-transformer-2017.md) (uses): the LLM is a Transformer decoder (ref. 47, p. 4), modified with multi-query attention, rotary embeddings and RMSNorm.
-- [src-ehr-r1-2025](src-ehr-r1-2025.md) (related): an LLM for EHR analysis; Almanac Copilot instead wires a general instruction-tuned LLM to EHR tools.
-- [instruction-tuning](../concepts/instruction-tuning.md) (uses): the model is instruction-tuned for tool use (p. 4).
-- [self-attention](../concepts/self-attention.md) (related): Multi-Query Attention is a variant of the multi-headed attention at the core of the Transformer (p. 4).
-- [embedding-space](../concepts/embedding-space.md) (related): the Matryoshka embedding model stores information "at multiple granularity levels" in one vector for retrieval (p. 5).
+
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: Almanac Copilot uses a modified Transformer decoder as its language model. The changes affect how it attends to input, tracks the order of text and rescales values during processing.
+- [src-medagentbench-2025](src-medagentbench-2025.md) (contrasts-with) MedAgentBench: Both offer a benchmark of tasks that a language model agent carries out in a health record. EHR-QA checks whether fitting functions are called with valid parameters; MedAgentBench measures task success, for queries by comparing the answer with a reference.
+- [src-ehr-r1-2025](src-ehr-r1-2025.md) (related) EHR-R1: Both use MIMIC-IV to evaluate language models for electronic health records. EHR-R1 is designed for record analysis, while Almanac Copilot selects functions to retrieve information and place orders.
+- [embedding-space](../concepts/embedding-space.md) (related) Embedding space: The agent uses a Matryoshka embedding model, which stores information within one vector at several levels of detail, from coarse to fine, and so fits different limits of computing power and time.
+- [instruction-tuning](../concepts/instruction-tuning.md) (related) Instruction tuning: The language model of the agent was instruction-tuned with data tailored to the use of tools, so that it can select, fill in and chain predefined functions.
+- [self-attention](../concepts/self-attention.md) (related) Self-attention: Almanac Copilot’s language model uses a form of self-attention called multi-query attention to reduce memory use while generating text.
+- [medical-agent-evaluation](../comparisons/medical-agent-evaluation.md) (treated-in) Medical agent evaluation: Sets this work beside others on the same question.
+- [src-autonomous-medical-agents-2026](src-autonomous-medical-agents-2026.md) (led-to) Towards autonomous medical AI agents: A later paper whose core contribution grew out of this one.
 
 ## Common confusions
 - **Almanac versus Almanac Copilot.** Almanac (ref. 33, NEJM AI 2024) is the same group's retrieval-augmented language model for clinical questions. Almanac Copilot is an EHR agent that uses a browser tool citing that work (p. 5). This page covers only Almanac Copilot.

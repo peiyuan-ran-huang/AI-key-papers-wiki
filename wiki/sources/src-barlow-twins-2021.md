@@ -3,7 +3,7 @@ title: "Barlow Twins: Self-Supervised Learning via Redundancy Reduction"
 type: source
 tags: [SSL, CV, CNN, pretraining, redundancy-reduction]
 created: 2026-11-27
-last_updated: 2026-12-17
+last_updated: 2026-12-24
 status: cross-verified
 sources: [zbontar2021barlow]
 citation_key: zbontar2021barlow
@@ -15,7 +15,7 @@ architecture_family: cnn
 paradigm: self-supervised
 task: image-representation-learning
 key_innovation: "Learn from two augmentations of each image by pushing their batch cross-correlation matrix toward the identity, rewarding agreement between matching features and penalizing correlation between different features."
-lineage: [barlow1961possible]
+lineage: [barlow1961redundancy, becker1992stereograms]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-17
 audited_by: paper-audit-v0.25.0
@@ -151,21 +151,36 @@ The identity target splits the training signal into matching a feature across vi
 
 ## Lineage
 
-- **Builds on — Barlow (1961),** *Possible Principles Underlying the Transformations of Sensory Messages* (bibliographic key: barlow1961possible). Section 1 explicitly bases the proposed cross-correlation objective on the redundancy-reduction principle described in that work. Barlow (2001) is cited there as a review.
-- **An interpretation, not a recorded predecessor — the information bottleneck.** Section 2.1 says that the objective “can be understood through the lens of information theory, and specifically as an instanciation of the Information Bottleneck (IB) objective (Tishby & Zaslavsky, 2015; Tishby et al., 2000)” (spelling as printed). Section 5.2 goes further and calls the method “just one possible instanciation of the Information Bottleneck principle applied to SSL”, without citing a work there. Supplement §A says that the loss is “only connected to the IB loss” through simplifications and approximations. These sentences say what the objective is an instance of. The paper names the source of the objective elsewhere. After describing Barlow's principle it writes: “Based on this principle, we propose an objective function” (§1). Neither of the two cited works therefore has a `lineage` key.
-- **Implementation and comparisons.** BYOL supplies augmentation parameters and an optimization protocol. BYOL and SimSiam also motivate interventions in the symmetry ablation. The paper compares the resulting base objective to InfoNCE, asymmetric twins, hard whitening, clustering, and IMAX (§§2.2, 4, 5.1).
+**Grew out of**
+
+- Barlow, 1961, Possible Principles Underlying the Transformations of Sensory Messages (`barlow1961redundancy`; idea; no page here). For: Barlow Twins, a self-supervised learning method with an objective function on the cross-correlation matrix of twin embeddings. Kept: the redundancy-reduction principle: recode redundant inputs into a code whose components are statistically independent. Changed: the principle moves from the neuroscience of the senses to self-supervised learning and becomes a loss that drives the cross-correlation matrix of two embeddings towards the identity. “The method is called BARLOW TWINS, owing to neuroscientist H. Barlow’s redundancy-reduction principle applied to a pair of identical networks.” (PDF p. 1)
+- Becker, 1992, Self-organizing neural network that discovers surfaces in random-dot stereograms (IMAX) (`becker1992stereograms`; idea; no page here). For: Barlow Twins, a self-supervised learning method with an objective function on the cross-correlation matrix of twin embeddings. Kept: A training goal with two parts, which the paper calls similar to its own: one part makes the two representations similar, the other keeps the single units from carrying the same information. Changed: The new goal is not directly a measure of information, and it has an extra setting that balances the two parts. “This objective is similar to ours in the sense that there is one term that encourages the two representations to be similar and another term that encourages the units to be decorrelated.” (PDF p. 9)
+
+**Line of research**
+
+- Joint embedding of distorted images: Caron 2020 (SwAV), Chen 2020 (SimCLR), Grill 2020 (BYOL), He 2019 (MoCo), Misra 2019 (PIRL).
+- Redundancy reduction as a basis of learning algorithms: Balle 2017, Deco 1997, Foldiak 1990, Linsker 1988, Redlich 1993 (two papers), Schmidhuber 1996.
+
+**Source not named**
+
+- The pair of identical networks named in the abstract: no source is given for the paper's own use of it.
+- The use of a cross-correlation matrix driven towards the identity: no source beyond the principle is given.
 
 ## Connections
 
-- [self-supervised-learning](../concepts/self-supervised-learning.md) (instance-of) — the learning signal comes from paired distortions of unlabeled images.
-- [src-resnet-2015](src-resnet-2015.md) (uses) — the encoder is a ResNet-50 without its final classification layer.
-- [data-augmentation](../concepts/data-augmentation.md) (uses) — random distortions of one image produce its two views.
-- [src-simclr-2020](src-simclr-2020.md) (contrasts-with) — uses augmented image pairs, with an InfoNCE-style comparison between samples.
-- [src-byol-2020](src-byol-2020.md) (compares-with) — uses an asymmetric online/target pair. The paper adopts its augmentation parameters.
-- [src-simsiam-2021](src-simsiam-2021.md) (compares-with) — a predictor and stop-gradient are part of the compared method. Barlow Twins tests them as additions to its own base setup.
-- [src-swav-2020](src-swav-2020.md) (compares-with) — trains by predicting other views' cluster assignments.
-- [src-moco-2019](src-moco-2019.md) (compares-with) — the result tables include MoCo and MoCo v2. Section 5.1 contrasts MoCo's large dictionary of stored negative samples with this method, which needs no such dictionary.
-- [contrastive-learning](../concepts/contrastive-learning.md) (contrasts-with) — the paper distinguishes its coordinate-wise penalty from a loss with negative sample pairs.
+- [src-batchnorm-2015](src-batchnorm-2015.md) (uses) Batch normalization: The projector of Barlow Twins, the small network behind the image encoder, contains batch normalisation layers. Taking them out of its hidden layers barely changes the result.
+- [src-byol-2020](src-byol-2020.md) (uses) BYOL: Barlow Twins takes over BYOL's image distortions and training protocol, and tries out its extra predictor network without keeping it. BYOL is also a main comparison: it avoids useless constant outputs by treating its two networks differently, Barlow Twins by its objective alone.
+- [src-faster-rcnn-2015](src-faster-rcnn-2015.md) (uses) Faster R-CNN: To test whether the learned image features help in finding objects, the authors put the network trained by Barlow Twins into the object detector Faster R-CNN and train the detector on that task.
+- [src-mask-rcnn-2020](src-mask-rcnn-2020.md) (uses) Mask R-CNN: To test whether the learned image features help in finding and outlining objects, the authors put the network trained by Barlow Twins into Mask R-CNN and train it on the COCO image collection.
+- [src-resnet-2015](src-resnet-2015.md) (uses) ResNet: The image encoder of Barlow Twins is a ResNet-50 without its last classification layer; its output is the representation that is later used for other tasks.
+- [src-simsiam-2021](src-simsiam-2021.md) (uses) SimSiam: Following SimSiam, the authors tried adding a predictor and treating one branch’s output as a fixed target during training. Each change alone slightly reduced Barlow Twins’ performance, and both together reduced it more; SimSiam also served as a baseline.
+- [src-moco-2019](src-moco-2019.md) (compares-with) MoCo: Barlow Twins compares its results with MoCo v2. MoCo keeps a large store of earlier outputs as negative examples and uses a slowly updated copy of the network, while Barlow Twins needs neither.
+- [src-simclr-2020](src-simclr-2020.md) (compares-with) SimCLR: SimCLR is a baseline in the result tables. It compares each image with other images as negative examples, and gains from large batches; Barlow Twins does not need many such examples and also works with small batches.
+- [src-swav-2020](src-swav-2020.md) (compares-with) SwAV: SwAV is a baseline in the result tables. It groups images into clusters and asks two distorted versions of one image to fall into the same cluster, whereas Barlow Twins directly measures how the outputs for the two versions are correlated.
+- [contrastive-learning](../concepts/contrastive-learning.md) (contrasts-with) Contrastive learning: Contrastive methods keep the outputs of different images apart; Barlow Twins instead makes the components of the output uncorrelated with each other, so it needs no large number of negative examples. The authors discuss likenesses and differences of the two kinds of objective.
+- [data-augmentation](../concepts/data-augmentation.md) (applies) Data augmentation: Barlow Twins learns from two randomly changed versions of each image, for instance cropped, flipped or recoloured. An ablation shows that it loses accuracy when some types of these changes are left out.
+- [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: Barlow Twins is a method of self-supervised learning: a network learns useful features of images without human labels, here by giving similar outputs for two distorted versions of the same image.
+- [src-dino-2021](src-dino-2021.md) (later-work) DINO: A later paper that sets itself beside this work.
 
 ## Common confusions
 

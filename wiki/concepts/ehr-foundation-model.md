@@ -3,7 +3,7 @@ title: "EHR foundation model"
 type: concept
 tags: [EHR, health-bio, foundation-model, transformer, self-supervised, LLM, clinical-prediction, external-validation]
 created: 2026-12-23
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [rajkomar2018ehr, wang2025lifeclock, shmatko2025delphi, liao2025ehrr1, urbut2026aladynoulli, hegselmann2026ehrencoders, liu2026mochiagent, liu2026oncoformer]
 audit_scope: facts-and-teaching
@@ -40,9 +40,9 @@ The papers do not all use the label, or use it in one sense. This table says whe
 |---|---|---|
 | [Rajkomar et al. (2018)](../sources/src-fhir-ehr-prediction-2018.md) | An average of three kinds of model, trained on known outcomes, separately in each hospital | The term is not on its source page |
 | [EHRFormer, in LifeClock (2025)](../sources/src-ehrformer-lifeclock-2025.md) | A transformer pretrained on sequences of visits, then fine-tuned for diseases | Yes, its source page describes it so |
-| [Delphi-2M (2025)](../sources/src-delphi-2m-2025.md) | A modified GPT-2 that models disease histories | Not on its own source page. Two other papers here place it in that group: ALADYNOULLI's abstract speaks of "code-level foundation models such as Delphi-2M", and Hegselmann et al. cite it among EHR foundation models |
+| [Delphi-2M (2025)](../sources/src-delphi-2m-2025.md) | A modified GPT-2 that models disease histories | Not on its own source page. Hegselmann et al. cite it among EHR foundation models |
 | [EHR-R1 (2025)](../sources/src-ehr-r1-2025.md) | General Qwen language models trained further on hospital data | Yes, but in another sense. The title says "Foundational Language Model" and the Discussion "A robust and generalizable foundation model": a general language model trained further on records |
-| [ALADYNOULLI (2026)](../sources/src-aladynoulli-2026.md) | A Bayesian model of hidden disease "signatures", with no neural network | No. The paper sets its model against transformer-based EHR foundation models |
+| [ALADYNOULLI (2026)](../sources/src-aladynoulli-2026.md) | A Bayesian model of hidden disease "signatures", with no neural network | No. The paper sets its model against generative transformer models of disease history such as Delphi-2M |
 | [Hegselmann et al. (2026)](../sources/src-llm-ehr-encoders-2026.md) | A test of general language models as readers of records | The term is used for the comparator, CLMBR-T-Base |
 | [MoChiFormer, in MoChiAgent (2026)](../sources/src-mochiagent-2026.md) | A transformer pretrained on visits of mothers and infants, then fine-tuned | Yes. Its source page warns that this does not mean pretraining on broad, general data |
 | [Oncoformer (2026)](../sources/src-oncoformer-2026.md) | A transformer pretrained on visits, with chest X-rays where available, then given task heads | The term is not on its source page |
@@ -132,11 +132,21 @@ The answer depends on the study and on the baseline. Each comparison below is wi
 
 ## Connections
 
-- [self-supervised-learning](self-supervised-learning.md) and [fine-tuning](fine-tuning.md): the two stages of EHRFormer, MoChiFormer and Oncoformer.
-- [transfer-learning](transfer-learning.md): the wider idea of reusing a trained model for another task.
-- [embedding-space](embedding-space.md): the vectors into which these models turn a visit, a patient or a text.
-- [language-model](language-model.md): the origin of the "predict what comes next" training that Delphi-2M adapts.
-- [TRIPOD+AI](../sources/src-tripod-ai-2024.md): reporting guidance for studies of clinical prediction models.
+- [src-aladynoulli-2026](../sources/src-aladynoulli-2026.md) (grounded-in) ALADYNOULLI: The paper is the source for a statistical alternative: a model that combines diagnoses over time, age and inherited risk to find hidden patterns of disease. Its predictions are meant to complement models such as Delphi-2M.
+- [src-delphi-2m-2025](../sources/src-delphi-2m-2025.md) (grounded-in) Delphi-2M: The paper is the source for treating a disease history much like a text: a design made for language is modified to learn how illnesses follow one another, and it predicts the rates of later diseases from earlier ones.
+- [src-ehr-r1-2025](../sources/src-ehr-r1-2025.md) (grounded-in) EHR-R1: The paper is the source for a route that starts from language models: they are trained further in several stages on tasks made from health records, so that they can reason about a record and make predictions.
+- [src-ehrformer-lifeclock-2025](../sources/src-ehrformer-lifeclock-2025.md) (grounded-in) LifeClock: EHRFormer learns from successive clinical visits. It uses routine health records and laboratory tests to estimate biological age and predict current and future risks of age-related diseases.
+- [src-fhir-ehr-prediction-2018](../sources/src-fhir-ehr-prediction-2018.md) (grounded-in) Deep learning with electronic health records (FHIR): The paper is the source for feeding a patient's entire raw record to a neural network in a common data format, instead of picking a few variables, and for predicting hospital events such as death from it.
+- [src-llm-ehr-encoders-2026](../sources/src-llm-ehr-encoders-2026.md) (grounded-in) LLMs as electronic health record encoders: The paper is the source for what the name means: a model first trained on health records without labels. It also compares such a model with general language models that read the record as plain text.
+- [src-mochiagent-2026](../sources/src-mochiagent-2026.md) (grounded-in) MoChiAgent: MoChiFormer is the predictive engine of a health-record assistant built around a language model. It fills in missing laboratory values, learns representations of the records and helps estimate current and future disease risk.
+- [src-oncoformer-2026](../sources/src-oncoformer-2026.md) (grounded-in) Oncoformer: The paper describes a model that reads routine laboratory tests and chest X-rays. It uses those inputs to detect cancer, infer its stage and group patients by treatment response and recurrence risk.
+- [world-model](world-model.md) (contrasts-with) World model: A health-record foundation model is trained for reuse across clinical tasks, while a world model used in care predicts how a patient’s condition might change. A single model can do both.
+- [src-tripod-ai-2024](../sources/src-tripod-ai-2024.md) (related) TRIPOD+AI: When a health-record model is used for clinical prediction, TRIPOD+AI explains what the study should report. Its guidance covers models built with regression or machine learning.
+- [embedding-space](embedding-space.md) (related) Embedding space: A health-record model can turn a visit or a whole patient into a list of numbers. Such lists form an embedding space, and a small additional model can use them to predict an outcome.
+- [fine-tuning](fine-tuning.md) (related) Fine-tuning: Several of these models are trained in two steps. Fine-tuning is the second: a model that has already learned the general patterns of many records is trained further for one outcome, such as a later disease.
+- [language-model](language-model.md) (related) Language model: Both can learn by predicting what comes next. A health-record foundation model starts from health records, while a language model starts from general text and can be trained further on such records, as EHR-R1 is.
+- [self-supervised-learning](self-supervised-learning.md) (related) Self-supervised learning: A health-record model can learn from unlabelled records by predicting missing laboratory values or the next recorded event. The records themselves provide the answers used for training.
+- [transfer-learning](transfer-learning.md) (related) Transfer learning: Transfer learning is the wider strategy of training once on plenty of data and reusing the result for another task. A health-record model is built for such reuse, so that each new outcome may need less work.
 
 ## What the cited pages do not answer
 

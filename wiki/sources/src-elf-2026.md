@@ -3,7 +3,7 @@ title: "ELF: Embedded Language Flows"
 type: source
 tags: [NLP, diffusion, flow-matching, generative, embedding-space, self-conditioning, distillation]
 created: 2026-10-05
-last_updated: 2026-10-20
+last_updated: 2026-12-24
 status: cross-verified
 sources: [hu2026elf]
 citation_key: hu2026elf
@@ -14,7 +14,7 @@ category: generative
 architecture_family: transformer
 paradigm: generative
 key_innovation: "Learns continuous-time flows over language embeddings, using one shared-weight network for intermediate denoising and final-step token decoding rather than supervising token predictions at every denoising time."
-lineage: [rombach2022ldm]
+lineage: [rombach2022ldm, lipman2023flowmatching]
 audit_scope: facts-and-teaching
 audited_on: 2026-10-20
 audited_by: paper-audit-v0.20.0
@@ -208,32 +208,28 @@ The contribution is the continuous/discrete interface: a flow model learns clean
 
 ## Lineage
 
-**Builds on — representation idea.** The frontmatter emits `rombach2022ldm` for [src-stable-diffusion-2022](src-stable-diffusion-2022.md) (builds-on): §1 says “Following Latent Diffusion Models (LDM) [61], ELF constructs the continuous embedding space by applying an encoder model to the input discrete tokens” (p. 2). The same paragraph names LDM as the source of the encoder-derived generative space and states the change: “Unlike latent diffusion, ELF does not require a separate decoder and thus introduces no additional component at inference time.” It does not instantiate the cited LDM's image autoencoder or U-Net. Reference [61]'s title, byline and year resolve to the LDM record.
+**Grew out of**
 
-**Prior continuous DLMs, withheld.** The next paragraph says “ELF builds on prior continuous DLMs, but aims for a minimalist design” (p. 2). That clause cites no work, so it names no individual paper to emit. The works cited there as [39, 15, 21] (Diffusion-LM, CDCD and DiffuSeq) are the object of a contrast, not of the derivation: “In contrast to pioneering works on continuous DLMs [39, 15, 21] and many others that employ a per-step discretization loss”. The same paragraph contrasts ELF's high-dimensional latent space with “latent diffusion methods [46, 50, 70], which typically operate in a compressed latent space and rely on a separate decoder”. These works remain recorded here.
+- [Latent diffusion (Stable Diffusion)](src-stable-diffusion-2022.md) (`rombach2022ldm`; idea). For: Embedded Language Flows (ELF). Kept: generation takes place in a continuous space made by an encoder. Changed: the encoder reads text tokens, and there is no separate decoder; the generating network itself maps back to tokens at the last step. “Following Latent Diffusion Models (LDM) \[61\], ELF constructs the continuous embedding space by applying an encoder model to the input discrete tokens.” (PDF p. 2)
+- Lipman et al., 2023, Flow matching for generative modeling (`lipman2023flowmatching`; method; no page here). For: Embedded Language Flows (ELF). Kept: the continuous path from noise to data and the training on the velocity along it. Changed: moved to the embeddings of text; the network predicts the clean embedding, and the last time step is used to turn embeddings into tokens. “In this work, we introduce Embedded Language Flows (ELF), a class of continuous DLMs based on Flow Matching \[42, 43, 3\].” (PDF p. 1)
 
-**Flow Matching, withheld as the formulation ELF instantiates.** §1 introduces ELF as “a class of continuous DLMs based on Flow Matching [42, 43, 3]” (p. 1), §3.1 says “we formulate the denoising process in the resulting embedding space using Flow Matching [42, 43, 3]”, and §3.2 says “As in standard Flow Matching, ELF employs a single network” (both p. 4). Flow Matching's interpolant and velocity are ELF's own training target, so the cited works describe the formulation ELF runs rather than the source of its contribution; the paper's stated departures from standard Flow Matching are x-prediction and the final decoding step. No key is emitted for [42, 43, 3].
+**Line of research**
 
-**Ingredients/techniques, not additional array entries.** ELF uses “contextual embeddings from a frozen pretrained T5-small encoder [60]” (§4, p. 6), and “uses a standard Diffusion Transformer architecture [56]” (Appendix E.1, p. 29). Each remaining single-work citation attaches a mechanism ELF takes as given and instantiates, not the idea its contribution comes from:
-- x-prediction: “ELF follows recent advances on image generation and instead parameterizes x [37]”, and the loss uses “the relation v(zt, t) = (x − zt)/(1 − t) [37]” (§3.1, p. 4).
-- Self-conditioning: “We apply self-conditioning following prior work [10]” (Appendix C, p. 22).
-- In-context conditioning: “we adopt in-context conditioning [19]” (Appendix C, p. 23).
-- Progressive distillation: “The key idea of progressive distillation [66] is to compress K teacher sampling steps into a single student step”, and “Motivated by this approach, we introduce ELF with progressive distillation (ELF+PD)” (Appendix B, p. 19); ELF+PD applies that mechanism to an ELF teacher.
+- Continuous diffusion language models ("ELF builds on prior continuous DLMs"): denoising in a continuous space instead of over tokens; named as pioneering works are Diffusion-LM (Li et al., 2022), CDCD (Dieleman et al., 2022) and DiffuSeq (Gong et al., 2023).
 
-Training-time guidance cites a group of works together, “training-time CFG techniques [9, 78, 18, 19] previously developed for image generation” (§3.3, p. 6), so it names no single work to emit.
+**Source not named**
 
-**SDE sampler, withheld.** Appendix C says “The SDE variant is motivated by the SDE associated with Flow Matching [48]” (p. 25), and §3.2 says that SDE “can be derived following [48]” while ELF adopts “a simpler approximation to emulate this behavior” (p. 5). The motivating object is the SDE associated with Flow Matching, for which [48] is the cited derivation; the paper does not name [48]'s work as the sampler's origin, and the sampler approximates rather than contains that SDE. No key is emitted for [48].
-
-**Led to.** No later successor is asserted from this source. ELF+PD is this paper's v2 extension, not a separate successor paper.
+- the shared-weight network that turns embeddings into tokens at the last time step: presented as an observation of the paper itself.
 
 ## Connections
 
-- [embedding-space](../concepts/embedding-space.md) (uses) — contextual language vectors are the generated state; a convenient continuous space alone does not ensure meaningful or factual text.
-- [self-attention](../concepts/self-attention.md) (uses) — bidirectional attention over prefix and target supports conditional generation.
-- [src-t5-2019](src-t5-2019.md) (uses) — supplies the default pretrained contextual encoder; encoder use does not itself emit a lineage key.
-- [src-stable-diffusion-2022](src-stable-diffusion-2022.md) (builds-on) — the encoder-derived-space idea, with the architectural differences quoted above.
-- [src-ddpm-2020](src-ddpm-2020.md) (contrasts-with) — background on diffusion; ELF uses continuous-time Flow Matching rather than the referenced DDPM-style formulation.
-- [src-dit-2023](src-dit-2023.md) (uses) — Appendix E.1 identifies the Diffusion Transformer backbone; this connection carries no claim that the DiT page independently validates ELF's results.
+- [src-stable-diffusion-2022](src-stable-diffusion-2022.md) (builds-on) Latent diffusion (Stable Diffusion): ELF follows latent diffusion models by using an encoder to create a continuous space, here from text. The same network removes noise and converts the result into text tokens at the final step.
+- [src-dit-2023](src-dit-2023.md) (uses) DiT: The network of ELF is a standard Diffusion Transformer. ELF replaces its way of feeding in side information, such as the time step, by extra tokens placed before the text, which makes the model smaller.
+- [src-gpt-2-2019](src-gpt-2-2019.md) (uses) GPT-2: The paper uses a pretrained GPT-2 model to score how predictable its generated text is. It takes a lower perplexity score as a sign of better text quality.
+- [src-t5-2019](src-t5-2019.md) (uses) T5: By default, ELF learns to generate the vectors, lists of numbers, by which a pretrained T5 encoder describes text; the weights of the encoder stay fixed. A text given as input is also handed to ELF as such vectors, in training and when the model is used.
+- [src-ddpm-2020](src-ddpm-2020.md) (compares-with) DDPM: The paper sets ELF apart from earlier language models built in the style of DDPM. There generation is a series of transitions between successive states; ELF uses Flow Matching, which describes the way from noise to data in continuous time.
+- [embedding-space](../concepts/embedding-space.md) (applies) Embedding space: ELF represents pieces of text as vectors of numbers. It turns noise into these vectors step by step and converts them into text tokens at the final step.
+- [self-attention](../concepts/self-attention.md) (related) Self-attention: Self-attention is a standard component of ELF. When ELF generates text from a given input, such as a sentence to translate, self-attention lets the text being generated take account of that input.
 
 ## Common confusions
 

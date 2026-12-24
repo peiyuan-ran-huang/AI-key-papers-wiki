@@ -3,7 +3,7 @@ title: "A style-based generator architecture for generative adversarial networks
 type: source
 tags: [GAN, generative, AdaIN, style-transfer, disentanglement, FFHQ, image-generation]
 created: 2026-06-17
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [karras2019stylegan]
 citation_key: karras2019stylegan
@@ -13,7 +13,7 @@ category: generative
 architecture_family: gan
 paradigm: generative
 key_innovation: "Redesigns the GAN generator with a non-linear mapping network (Z→W) plus per-layer style control via AdaIN and explicit per-pixel noise inputs, yielding unsupervised separation of high-level attributes from stochastic detail and a measurably more disentangled latent space — without changing the discriminator or loss."
-lineage: [karras2018progan]
+lineage: [huang2017adain, karras2017progan, zhang2018lpips]
 task: image-generation
 venue: "CVPR 2019 (also arXiv:1812.04948)"
 params_millions: 26.2
@@ -214,19 +214,36 @@ Redesign the **generator** (only) so the latent is injected as **per-layer style
 
 ## Lineage
 
-**Builds on** — its direct baseline ("config A") is **Progressive GAN** (Karras et al., *Progressive Growing of GANs*, ref [30] = arXiv:1710.10196, whose own arXiv comment reads "Final ICLR 2018 version"), which §2.1 inherits from in as many words — "Our baseline configuration (A) is the Progressive GAN setup of Karras et al. [30], from which we inherit the networks and all hyperparameters except where stated otherwise". It is therefore a `lineage:` entry (`karras2018progan`), a **forward reference**: no vault page exists for it yet, which governs only whether the key *resolves*, never whether it is *written* (constitution §2, v0.21). The style mechanism is borrowed from **adaptive instance normalization** in feedforward style transfer (Huang & Belongie 2017, ref [27]) — an operation the paper adopts, not a lineage it claims, so it stays in prose. The frontmatter `lineage:` therefore reads `karras2018progan` **alone**. `goodfellow2014gan` was **withdrawn 2026-08-25**: the bibliography's own back-reference list for ref [22] ("In NIPS, 2014. 1, 3, 9") bounds the search to three sites, and none is a derivation claim with this paper as subject — §1 names the paradigm ("generative adversarial networks (GAN) [22] — have seen rapid improvement recently [30, 45, 5]"), while §2.1 and Appendix C cite it for the **non-saturating loss**, which the paper adopts unchanged and expressly disclaims as a contribution: "Our contributions do not modify the loss function." In that same sentence [44], [51] and [14] stand in identical role and receive no key. The page's former warrant — that StyleGAN "keeps the GAN adversarial game unchanged and modifies only the generator" — was **architectural**, which §2 excludes as a warrant, and it argues the paper *leaves* GAN alone rather than derives from it. [src-gan-2014](src-gan-2014.md) remains linked, untyped.
+**Grew out of**
 
-**Led to** — StyleGAN is the root of the StyleGAN line (StyleGAN2 fixed its characteristic "blob" artifacts by replacing AdaIN with weight demodulation; StyleGAN3 addressed aliasing) and a large body of **latent-space editing / GAN-inversion** work that exploits its disentangled $`\mathcal{W}`$ space *(post-publication context, not in this source)*. *(These successors are not yet pages in this vault.)*
+- Huang, 2017, Arbitrary style transfer in real-time with adaptive instance normalization (AdaIN) (`huang2017adain`; method and idea; no page here). For: style-based generator architecture. Kept: the operation AdaIN, which scales and shifts each feature map by a style that acts in the same way at every place of the image. Changed: the style is computed from a latent vector and not from an example image, and is applied after every convolution of a GAN generator. “Motivated by style transfer literature \[27\], we re-design the generator architecture in a way that exposes novel ways to control the image synthesis process.” (PDF p. 1)
+- Karras, 2017, Progressive growing of GANs (Progressive GAN) (`karras2017progan`; method; no page here). For: style-based generator architecture. Kept: the generator network with its convolution layers and feature map counts, progressive growing and the discriminator. Changed: the input layer is removed and replaced by a learned constant; a mapping network, style control at every layer, noise inputs and mixing regularisation are added. “Our baseline configuration (A) is the Progressive GAN setup of Karras et al. \[30\], from which we inherit the networks and all hyperparameters except where stated otherwise.” (PDF p. 2)
+- Zhang, 2018, The unreasonable effectiveness of deep features as a perceptual metric (`zhang2018lpips`; method; no page here). For: perceptual path length, one of two new automated metrics; it measures how strongly the image changes when the input of the generator is changed in small steps. Kept: A measure of how different two images look, which is fitted to human judgements of similarity. Changed: The measure is applied step by step along a path between two generated images, and the differences are added up; the sum shows how smoothly one image turns into the other. “As a basis for our metric, we use a perceptually-based pairwise image distance \[65\] that is calculated as a weighted difference between two VGG16 \[58\] embeddings” (PDF p. 6)
+
+**Line of research**
+
+- AdaIN operation: credited to four works together (Huang 2017; Dumoulin 2016; Ghiasi 2017; Dumoulin 2018); only Huang 2017 is also credited alone.
+
+**Source not named**
+
+- mapping network and intermediate latent space: no source named.
+- noise injected directly into the network: no source named.
+- mixing regularization (scale-specific mixing): called novel, no source named.
+- linear separability: no source named.
+- FFHQ: no earlier dataset named as its source, only the web site from which the images come.
 
 ## Connections
 
-- [src-gan-2014](src-gan-2014.md) — the GAN framework whose generator StyleGAN redesigns (discriminator and loss left intact). The trusted GAN page lists StyleGAN among the GAN family's descendants — consistent with this page.
-- [src-batchnorm-2015](src-batchnorm-2015.md) (contrasts-with) — AdaIN is an **instance**-normalization variant (normalize each feature map, then apply a style's scale/bias), conceptually adjacent to but distinct from batch normalization; StyleGAN deliberately uses **no** batch normalization.
-- [src-vae-2013](src-vae-2013.md) (contrasts-with) — the VAE, the other major latent-variable generative framework; StyleGAN's $`\mathcal{W}`$-space disentanglement is a GAN-side answer to the kind of structured latent space VAEs aim for.
-- [src-ddpm-2020](src-ddpm-2020.md) (contrasts-with) — diffusion models, which later overtook GANs for image synthesis; StyleGAN remains the GAN-era high-water mark for controllable face synthesis *(post-publication context, not in this source)*.
-- [src-stable-diffusion-2022](src-stable-diffusion-2022.md) (contrasts-with) — the Latent Diffusion Models paper (LDM, later released as Stable Diffusion) treats StyleGAN (and its successor StyleGAN2) as the GAN-era SOTA it benchmarks against in its Table 1 (StyleGAN in the FFHQ, LSUN-Churches and LSUN-Bedrooms blocks, StyleGAN2 in LSUN-Churches): LDM credits its "mode-covering likelihood-based training objective" for better Precision/Recall than GAN baselines (§4.2), though it leaves open how far its partly adversarial two-stage design "misrepresents the data" (§5), while some GANs still *edge* it on raw FID for these narrow datasets. A **benchmark comparison, not a lineage relation** — StyleGAN did not "lead to" LDM; this reciprocates SD's `contrasts-with` forward link (see that page's Table 1 for the FID/Precision/Recall numbers).
-- [src-dit-2023](src-dit-2023.md) (contrasts-with) — DiT (Diffusion Transformer, 2023) benchmarks against **StyleGAN-XL** — a later member of the StyleGAN line (Sauer et al. 2022), with this original-StyleGAN page as the closest existing vault anchor — as the prior *overall* class-conditional ImageNet SOTA: DiT reports DiT-XL/2-G beats StyleGAN-XL at 256×256 (FID **2.27** vs **2.30**) but **not** at 512×512 (**3.04** vs StyleGAN-XL's **2.41**, which remains the lower GAN FID there — DiT is SOTA among *diffusion* models at 512×512, not overall). A **benchmark comparison, not a lineage relation** — StyleGAN did not "lead to" DiT; this reciprocates DiT's `contrasts-with` forward link (see that page's ImageNet tables for the full FID/IS/Precision/Recall numbers).
-- adaptive-instance-normalization (introduces-use-of) and frechet-inception-distance (evaluated-by) — concept pages not yet written. *(Forward links.)*
+- [src-gan-2014](src-gan-2014.md) (uses) GAN: StyleGAN is a new generator for generative adversarial networks, where a generator and a discriminator that judges its output are trained against each other. The discriminator stays unmodified, and most versions tested on the new face dataset use a loss credited to the GAN paper.
+- [src-vggnet-2014](src-vggnet-2014.md) (uses) VGGNet: One of the two new measures, perceptual path length, compares images with an existing perceptual distance. That distance is calculated from the features that the image recognition network VGG16 gives for the two images.
+- adaptive-instance-normalization (applies) Adaptive instance normalization: Adaptive instance normalisation is the means by which StyleGAN's new image generator steers the picture. At each layer it standardises every feature map (a grid of signals for one pattern) separately, then rescales and shifts it with values derived from the random input numbers.
+- [src-batchnorm-2015](src-batchnorm-2015.md) (cites) Batch normalization: The paper states that its networks do not use batch normalisation. Its styles work through another normalisation, in which each feature map (one channel of image features) is normalised separately and then scaled and shifted by the style.
+- frechet-inception-distance (related) Fréchet inception distance: The Fréchet inception distance is the measure with which the paper compares the image quality of its generator designs; a lower value is better.
+- [gan-vs-vae-vs-diffusion](../comparisons/gan-vs-vae-vs-diffusion.md) (treated-in) GAN, VAE and diffusion: Sets this work beside others on the same question.
+- [src-ddpm-2020](src-ddpm-2020.md) (later-work) DDPM: A later paper that takes something from this work into its own.
+- [src-dit-2023](src-dit-2023.md) (later-work) DiT: A later paper that sets itself beside this work.
+- [src-drifting-2026](src-drifting-2026.md) (later-work) Generative modeling via drifting: A later paper that takes something from this work into its own.
+- [src-stable-diffusion-2022](src-stable-diffusion-2022.md) (later-work) Latent diffusion (Stable Diffusion): A later paper that takes something from this work into its own.
 
 ## Common confusions
 
@@ -262,8 +279,6 @@ Redesign the **generator** (only) so the latent is injected as **per-layer style
 - Why does mixing regularization (config F) slightly *distort* $`\mathcal{W}`$ (worse path length/separability than E) while improving control? The authors only hypothesize that mixing makes it harder for $`\mathcal{W}`$ to encode factors spanning multiple scales — worth revisiting against StyleGAN2.
 - Is the FID-vs-disentanglement training trade-off (Appendix D — FID keeps improving while path lengths rise, i.e. a more entangled representation) unavoidable, or can shorter path lengths be encouraged without hurting FID convergence? The authors explicitly leave this open.
 - The "blob" / texture-sticking artifacts of StyleGAN are not discussed here (they were diagnosed and fixed in StyleGAN2 by replacing AdaIN with weight demodulation) — track when StyleGAN2 is ingested.
-- StyleGAN's contribution to *controllable* synthesis remains to be situated among GAN, VAE and diffusion models; the comparison page [gan-vs-vae-vs-diffusion](../comparisons/gan-vs-vae-vs-diffusion.md) ([src-gan-2014](src-gan-2014.md), [src-vae-2013](src-vae-2013.md), [src-ddpm-2020](src-ddpm-2020.md)) compares the families.
-- Concept pages for **AdaIN / instance normalization** (which [normalization](../concepts/normalization.md) covers in part) and **FID** would let the forward links here resolve.
 
 ## Wiki Log
 

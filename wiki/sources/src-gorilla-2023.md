@@ -3,7 +3,7 @@ title: "Gorilla: Large Language Model Connected with Massive APIs"
 type: source
 tags: [NLP, agent, tool-use, API, LLM, retrieval, fine-tuning]
 created: 2026-07-01
-last_updated: 2026-10-06
+last_updated: 2026-12-24
 status: cross-verified
 sources: [patil2023gorilla]
 citation_key: patil2023gorilla
@@ -15,7 +15,7 @@ paradigm: supervised
 task: api-call-generation
 venue: "arXiv:2305.15334 (v1, 24 May 2023; cs.CL; footer 'Preprint. Under review.' — no publication venue stamped in source)"
 key_innovation: "A systematic pipeline that finetunes a LLaMA-7B model on Self-Instruct-generated {instruction, API-call} pairs — optionally fusing a document retriever into both training and inference ('retriever-aware training') — so the model writes correct API calls for a large, overlapping, and changing space of tools; paired with APIBench (1,645 ML-model APIs from TorchHub/TensorHub/HuggingFace) and an AST sub-tree-matching metric of functional correctness and hallucination, on which Gorilla surpasses GPT-4 at zero-shot API writing."
-lineage: []
+lineage: [wang2022selfinstruct, touvron2023llama]
 audit_scope: facts-and-teaching
 audited_on: 2026-07-01
 audited_by: paper-audit-v0.7.1
@@ -114,25 +114,34 @@ The core contribution is a **systematic recipe — dataset + retriever-aware fin
 
 ## Lineage
 
-**Builds on / extends:**
-- [Toolformer](src-toolformer-2023.md) — **not a `lineage:` key; `schick2023toolformer` REMOVED 2026-08-27, and the verb retyped from *extends* to `contrasts-with`.** Toolformer leads the LLM-tool-use line (a model deciding for itself to call external tools), and Gorilla advances the *same goal* to a web-scale, changing space of APIs via a **different mechanism** — supervised instruction-finetuning on a purpose-built API dataset plus retrieval — rather than Toolformer's self-supervised loss-filtering of a handful of specific tools. That relationship is real, and it is **not a derivation**. Ref [33] has exactly **two** running-text citation sites (counted first-hand 2026-08-27; the third occurrence is the bibliography entry), and both are **collective bundles** *and* framing: §2’s survey sentence "The discussion of tool usage within LLMs has seen an upsurge, with models like **Toolformer taking the lead [33, 19, 21, 26]**", and "With the recent launch of **Toolformer [33] and GPT-4 [29]**, the importance of API calls has been highlighted". The sentence immediately between them is the paper’s own contrast — "Our paper, **in contrast**, aims to explore a vast array of tools (i.e., API calls) in an open-ended fashion" — which is where the retyped verb comes from. Historical credit inside a bundle, followed by an explicit contrast, is not a per-work derivation claim under §2, so nothing is emitted for it.
+**Grew out of**
 
-**`lineage: []` — stated positively, because an empty array must never be read as "not yet ingested" (§2).** Gorilla makes **no** per-work derivation claim. The obvious candidate is LLaMA, and it was searched for explicitly on 2026-08-27 before this array was emptied: across **42** LLaMA occurrences, **not one** is a derivation predicate with LLaMA as its object. The strongest are "We release Gorilla, a **finetuned LLaMA-based model** that surpasses the performance of GPT-4 on writing API calls", "Our model Gorilla, is retrieve-aware **finetuned LLaMA-7B model**" and "We then perform standard instruction **finetuning on the base LLaMA-7B model**" — every one of them an **instantiation**: a checkpoint taken off the shelf and tuned, which §2 excludes as "a component the paper instantiates off the shelf" and as "a host artifact on which a separable contribution is merely demonstrated", **however central**. The separability is the paper’s own: its contributions are APIBench, retriever-aware finetuning and the AST metric, and it says the generator "can be swapped with open-source alternatives such as LLaMA, Alpaca, etc." Nothing of LLaMA’s *design* enters Gorilla; LLaMA’s *weights* do. The remaining named works below sit in the same excluded classes. **This is the same reading applied to `src-lora-2021` on the same day** — a model a method is *applied to* is not a work the method is *derived from*.
+- Wang, 2022, Self-Instruct (`wang2022selfinstruct`; method; no page here). For: Gorilla, a fine-tuned LLaMA-based model for writing API calls. Kept: a language model writes the training instructions from a few examples given in the prompt. Changed: GPT-4 writes them, guided by three examples and the documentation of the API, for API calls only. “In this paper, we explore the use of self-instruct fine-tuning and retrieval to enable LLMs to accurately select from a large, overlapping, and changing set tools” (PDF p. 2)
+- [LLaMA](src-llama-2023.md) (`touvron2023llama`; weights). For: Gorilla, a fine-tuned LLaMA-based model for writing API calls. Kept: the trained weights and the architecture of the 7B model. Changed: fine-tuned on pairs of instruction and API call, with or without the retrieved documentation in the prompt. “Our model Gorilla, is retrieve-aware finetuned LLaMA-7B model, specifically for API calls.” (PDF p. 4)
 
-**Works the paper names, none of them a key:** **LLaMA-7B** (Touvron et al., 2023) as the base model; **Self-Instruct** (Wang et al., 2022) for generating the {instruction, API} training pairs (using GPT-4 as the generator); and a **retriever fused into training** — which is the **golden-truth Oracle**, not BM25 or GPT-Index: the retriever-aware setting finetunes “with the prompt (instruction generated), reference API document (**from goldentruth oracle**), and the example output generated by GPT-4”, while BM25 and GPT-Index (`text-davinci-003`) appear only as *evaluation-time* retrievers. **Alpaca** (Taori et al., 2023) and **Vicuna** (Chiang et al., 2023) are **not** in this list: the paper names **Vicuna once and Alpaca twice**, and **no** site is a derivation. The shared one is a Related-Works bundle with LLaMA — “Recent open-sourced models like LLaMa, Alpaca, and Vicuna have furthered the understanding of LLMs” — and says only that Gorilla “incorporates techniques **akin to** those mentioned”, which is a similarity, not a derivation; Alpaca's **second** site is §3.1's remark that GPT-4 as instruction generator “can be swapped with open-source alternatives such as LLaMA, Alpaca, etc.”, a hypothetical substitute and so not a derivation either. *(Corrected 2026-08-26 in two rounds: this paragraph named BM25/GPT-Index as the fused retriever, and listed the instruction-tuned-LLaMA line as builds-on, until then.)* Baselines GPT-4, GPT-3.5-turbo, and Claude are proprietary.
+**Line of research**
 
-**Led to:** the tool/API-calling agent line — e.g., [ToolGen](src-toolgen-2024.md) (unifies tool *retrieval* and *calling* by generating tool tokens) — a current vault page, `cross-verified` since 2026-07-02, which is why the link above resolves.
+- Instruction fine-tuning of pre-trained language models: Chung 2022, Sanh 2021, Wang 2022 (Super-NaturalInstructions), Iyer 2022, cited together.
 
-**Related tool-use / API works (contrasts):** [HuggingGPT](src-hugginggpt-2023.md) (orchestrates HuggingFace models by *prompting a frozen* ChatGPT), [ReAct](src-react-2022.md) (few-shot prompted reason-and-act).
+**Source not named**
+
+- retrieval of documentation during fine-tuning and use: called a first, no source named; the retrievers BM25 and GPT-Index are used without a reference.
+- the matching of syntax trees used for scoring in APIBench: called a common technique, no source.
 
 ## Connections
 
-- [src-toolformer-2023](src-toolformer-2023.md) (contrasts-with) — shares the LLM-tool-use goal (general, model-decided tool use) but replaces Toolformer's self-supervised loss-filter over a few tools with **instruction-finetuning + retrieval over massive APIs**, and introduces an explicit hallucination metric. **Retyped from `extends` 2026-08-27** with `schick2023toolformer`’s removal, so both loci agree — *extends* is a derivation verb and the paper makes no such claim; its own word is "in contrast" (see Lineage).
-- [src-hugginggpt-2023](src-hugginggpt-2023.md) (contrasts-with) — HuggingGPT also connects an LLM to HuggingFace models, but by **prompting a frozen LLM to orchestrate** them; Gorilla **finetunes the model itself** to emit one correct API call and targets call-level correctness/hallucination rather than multi-step task orchestration.
-- [src-react-2022](src-react-2022.md) (contrasts-with) — ReAct interleaves reasoning and acting via **few-shot prompting of a frozen model**; Gorilla instead updates weights (finetuning) so accurate API calling is intrinsic.
-- [fine-tuning](../concepts/fine-tuning.md) — Gorilla is standard supervised instruction finetuning of LLaMA-7B on {instruction, API} pairs.
-- [in-context-learning](../concepts/in-context-learning.md) — retrieval-aware inference puts the fetched API doc *in context*; Self-Instruct also uses in-context examples to generate the training data.
-- [zero-shot](../concepts/zero-shot.md) — Gorilla's no-retriever inference mode, and the `(0-shot)` block of the baseline comparisons. The baselines are **also** reported with BM-25, GPT-Index and Oracle retrievers (Table 1), so this link covers one block of the comparison rather than all of it.
+- [src-llama-2023](src-llama-2023.md) (builds-on) LLaMA: Gorilla starts from a trained LLaMA model and trains it further on pairs of instructions and API calls. A general language model thus becomes one that writes calls to programming interfaces.
+- [src-hugginggpt-2023](src-hugginggpt-2023.md) (compares-with) HuggingGPT: HuggingGPT prompts a chat model to plan a task and choose models from Hugging Face. The Gorilla paper says that such work relies on prompts with a small, well documented set of interfaces; Gorilla is itself trained to write the calls.
+- [src-toolformer-2023](src-toolformer-2023.md) (compares-with) Toolformer: Toolformer also teaches a language model to call tools, among them a calculator and a search engine. The Gorilla paper says that such work keeps to specific tools, while Gorilla aims at a vast range of programming interfaces.
+- [src-vicuna-2023](src-vicuna-2023.md) (compares-with) Vicuna: The Gorilla paper says that it uses techniques akin to those of open models such as Vicuna, a chatbot made by fine-tuning LLaMA, but aims at the use of tools rather than at better conversation.
+- [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: Gorilla is made by fine-tuning: a language model that is already trained learns further from pairs of an instruction and the matching API call. In one variant the documentation of the API is added to the training prompt.
+- [in-context-learning](../concepts/in-context-learning.md) (related) In-context learning: The paper gives GPT-4 examples in its prompt to guide it in writing training instructions for Gorilla.
+- [zero-shot](../concepts/zero-shot.md) (related) Zero-shot learning: The paper calls Gorilla’s mode with only the user’s request zero-shot. In its other mode, Gorilla also receives retrieved documentation.
+- [llm-agent-lineage](../lineages/llm-agent-lineage.md) (treated-in) Lineage of language-model agents: Shows the descent of this work among related ones.
+- [src-autogen-2023](src-autogen-2023.md) (later-work) AutoGen: A later paper that mentions this work.
+- [src-medagentbench-2025](src-medagentbench-2025.md) (later-work) MedAgentBench: A later paper that takes something from this work into its own.
+- [src-omicos-2026](src-omicos-2026.md) (later-work) OmicOS: A later paper that mentions this work.
+- [src-toolgen-2024](src-toolgen-2024.md) (later-work) ToolGen: A later paper that sets itself beside this work.
 
 ## Common confusions
 

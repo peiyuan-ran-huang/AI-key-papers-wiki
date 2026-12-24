@@ -3,7 +3,7 @@ title: "The Faiss library"
 type: source
 tags: [ANN, vector-search, nearest-neighbor, quantization, PQ, IVF, HNSW, indexing, retrieval, library]
 created: 2026-09-25
-last_updated: 2026-10-09
+last_updated: 2026-12-24
 status: cross-verified
 sources: [douze2026faiss]
 audit_scope: facts-and-teaching
@@ -129,15 +129,25 @@ The paper states that, "Although this is not by design", there is a strict order
 **An index as a composition of components.** Rather than implementing one best method, Faiss offers indexing methods that "commonly involve a chain of components (preprocessing, compression, non-exhaustive search, etc.)" (§1), each with several implementations that can be combined through one interface (the `index_factory` string). Not every index uses every component: the paper's procedure for choosing an index begins by deciding "whether indexing is needed at all: indeed, in some cases a direct brute force search is the best option" (§5.3), and several indexes in its decision tree (Figure 10) store vectors uncompressed (`HNSW,Flat`, `IVFx,Flat`). This turns the choice of index into a trade-off the user makes for their own constraints on speed, memory and accuracy, and the paper supplies the tools for making it: a hierarchy of codecs from scalar to additive quantizers, IVF and graph search structures, Pareto-front parameter tuning, and a decision tree. The paper's own summary of the scope is that Faiss "is a toolkit of indexing methods and related primitives used to search, cluster, compress and transform vectors".
 
 ## Lineage
-- **No key is emitted, and the position is stated positively.** Apart from the two sentences in the next bullet, the paper's sentences about prior methods are sentences of use, comparison or background, and none predicates a derivation of Faiss on a named work: product quantization [44] is implemented as `ProductQuantizer`, HNSW [55] and NSG [32] as `IndexHNSW` and `IndexNSG`, polysemous codes [28] in `IndexIVFPQ`, and spherical k-means [25] is the clustering option for MIPS ("Faiss implements a modification of k-means clustering, spherical k-means [25]"). Its relation to the earlier GPU paper [47] is stated as complementing it ("The present paper complements this previous work by describing the library as a whole"), and the appendix summarises the GPU implementation detailed there ("we summarize the GPU implementation challenges therein"). The Yael library [27] appears in a sentence whose subject is the first implementation of product quantization, not Faiss, as a library that "already had a few of the Faiss principles". The appendix opens with a remark on the library's history that names no work: "Faiss started in a research environment. As a consequence, it grew organically as indexing research was making progress."
-- **Two sentences say a Faiss component was "inspired by" a library; no key is emitted for either.** Appendix A.6 says the supported metric types "are inspired by the distance metrics in the Scipy library [88]", which are the functions of a software library, a tool rather than a work the paper builds on. Appendix A.3 says the 4-bit product and additive quantizer implementations are implemented "inspired by the SCANN library [36]: the layout of the PQ codes for several consecutive vectors is interleaved in memory". The paper describes that library as "a thoroughly optimized implementation of IVFPQ [44] on SIMD" and separates it from the paper it cites for it: "SCANN was open-sourced but the accompanying paper [36] omits to mention the engineering optimizations that underpin the library's remarkable speed" (§2); it does not say whether the interleaved layout is among those optimizations. What decides this case is what a key would denote: a key for [36] would name the accompanying paper, which by the paper's account omits the engineering optimizations behind the library's speed; the A.3 sentence credits the library, and no sentence in the paper connects the interleaved layout to anything paper [36] describes. The case is at best borderline, and a borderline case emits no key; that the object is a software library, not a publication, points the same way. Elsewhere the paper does cite [36] as its reference for SCANN, but there too for the package, in a comparison: "compare Faiss with SCANN [36] and Vamana [79], two other industry-standard packages for vector search" (§5.5).
+
+**No parent**: The paper names only parts that it uses or joins.
+
+**Line of research**
+
+- Vector compression by quantization and non-exhaustive search (inverted files, graphs): many single methods, each with its own source; none is named as the origin of the library.
+
+**Source not named**
+
+- The inverted-file index (IVF), one of the two non-exhaustive methods, is described without naming who introduced it.
 
 ## Connections
-- [HNSW](src-hnsw-2016.md) — Faiss implements HNSW as one of its two graph-based indexes (`IndexHNSW`), cites it as ref. [55], and uses an HNSW index as a fast coarse quantizer inside IVF indexes (e.g. `IVF64k_HNSW` in Figure 10 and the trillion-scale index).
-- [Embedding space](../concepts/embedding-space.md) — Faiss indexes vectors produced by an embedding extractor and relies on the "embedding contract" that distances in that space reflect similarity.
-- [Word2Vec](src-word2vec-2013.md), [BERT](src-bert-2018.md) and [CLIP](src-clip-2021.md) — cited in the introduction as examples of embedding extractors for words (ref. [59]), text (ref. [24]) and text-image relations (ref. [70]).
-- [RAG](src-rag-2020.md) — the page's own connection, not the paper's (the paper does not cite RAG): RAG is a model of the kind §7.2 describes, language models "trained to integrate textual retrieval", and, as recorded on the RAG page, the RAG paper built its Wikipedia index with FAISS, using an HNSW approximation, and compressed it with FAISS's tools.
-- [MemoryBank](src-memorybank-2023.md) — the page's own connection, not the paper's: as recorded on the MemoryBank page, MemoryBank's dense memory retrieval is indexed with FAISS.
+
+- [src-hnsw-2016](src-hnsw-2016.md) (uses) HNSW: Faiss implements HNSW to find similar vectors by following links in a graph. It also uses HNSW inside another search method to choose which groups of vectors to search.
+- [embedding-space](../concepts/embedding-space.md) (applies) Embedding space: Faiss searches in such a space: a separate system turns texts or images into vectors whose closeness reflects their meaning. The library does not make these vectors; it indexes them and finds those nearest to a given one.
+- [src-memorybank-2023](src-memorybank-2023.md) (related) MemoryBank: MemoryBank is an example of what the Faiss library is used for: it stores conversation turns and event summaries as vectors and indexes them with Faiss, so that the memories that fit the present conversation can be found quickly.
+- [src-rag-2020](src-rag-2020.md) (related) RAG: RAG is an example of what Faiss is used for: a language model that draws on passages retrieved from Wikipedia. The RAG paper built its searchable index of Wikipedia with the Faiss library.
+- [src-bge-m3-2024](src-bge-m3-2024.md) (later-work) BGE-M3: A later paper that takes something from this work into its own.
+- [src-llm-kg-mental-health-2025](src-llm-kg-mental-health-2025.md) (later-work) LLM-built knowledge graph for mental health: A later paper that takes something from this work into its own.
 
 ## Common confusions
 - **A library, not a model.** Faiss "does not extract features – it only indexes embeddings that have been extracted by a different mechanism". Its quality depends on the embeddings it is given.

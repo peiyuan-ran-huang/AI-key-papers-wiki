@@ -3,7 +3,7 @@ title: "Masked autoencoders are scalable vision learners (MAE)"
 type: source
 tags: [MAE, ViT, SSL, self-supervised, transformer, autoencoder, CV, pretraining]
 created: 2026-06-21
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [he2021mae]
 citation_key: he2021mae
@@ -14,7 +14,7 @@ architecture_family: transformer
 paradigm: self-supervised
 task: self-supervised representation learning
 key_innovation: "An asymmetric encoder-decoder masked autoencoder that masks a high ratio (~75%) of image patches and reconstructs the missing pixels — the encoder processes only the visible ~25% of patches (no mask tokens) — enabling efficient (3x+) self-supervised pre-training of large ViTs whose representations transfer better than supervised pre-training."
-lineage: []
+lineage: [vincent2008denoising, vincent2010stacked, devlin2019bert, dosovitskiy2021vit]
 audit_scope: facts-and-teaching
 audited_on: 2026-06-22
 audited_by: paper-audit-v0.6.0
@@ -159,16 +159,53 @@ Pre-train self-supervised on **ImageNet-1K (IN1K)**, then evaluate by (i) end-to
 Two coupled designs make masked-image modeling both *effective* and *efficient*: (1) a **very high masking ratio (75%)** that turns reconstruction into a task demanding holistic understanding (defeating image redundancy); and (2) an **asymmetric encoder-decoder** where the heavy encoder processes only the visible patches (no mask tokens) and a lightweight, discard-after-pre-training decoder handles the full set. Together they let large ViTs be self-supervised on ImageNet-1K alone, faster than contrastive methods and with representations that transfer better than supervised pre-training.
 
 ## Lineage
-- **Builds on**: `lineage:` is empty, because the paper has no sentence saying that its method builds on one named work. It uses the [ViT](src-vit-2020.md) as a part, with its patchify + Transformer-block design: "Our encoder is a ViT [16] but applied only on visible, unmasked patches" (p. 3). It compares itself with [BERT](src-bert-2018.md), whose masked autoencoding also masks a portion and predicts it: the loss only on masked patches is "similar to BERT [14]", the high masking ratio is "in contrast with BERT [14]" (both p. 4). Also a modern, masking-based **denoising autoencoder** (Vincent et al., 2008/2010), in the paper's words "a form of denoising autoencoding, but different from the classical DAE in numerous ways" (p. 3).
-- **Led to**: masked-image-modeling successors (SimMIM, MixMAE, VideoMAE, AudioMAE, multimodal MAE) — not yet in vault. Established (alongside BEiT) the generative/reconstructive branch of vision self-supervision as a peer to the contrastive branch.
+
+**Grew out of**
+
+- Vincent, 2008, Extracting and composing robust features with denoising autoencoders (`vincent2008denoising`; method; no page here). For: masked autoencoder (MAE). Kept: corrupting the input and training an encoder and decoder to restore the original signal. Changed: the corruption is the removal of most patches, encoder and decoder are asymmetric, the loss is computed only on masked patches. “The idea of masked autoencoders, a form of more general denoising autoencoders \[58\], is natural and applicable in computer vision as well.” (PDF p. 1)
+- Vincent, 2010, Stacked denoising autoencoders (`vincent2010stacked`; idea; no page here). For: masked autoencoder (MAE). Kept: masking as the way to corrupt the input of an autoencoder that learns to reconstruct the original. Changed: random patches of the image are masked, and a high proportion of them, where the earlier work is described as masking pixels; the encoder works only on the visible patches and a lightweight decoder reconstructs the image. “The pioneering work ... \[59\] presents masking as a noise type in DAE.” (PDF p. 3)
+- [BERT](src-bert-2018.md) (`devlin2019bert`; idea). For: masked autoencoder (MAE). Kept: removing a part of the input, marking it with a learned mask token and learning to predict what is missing. Changed: moved from words to image patches: most of the image is masked, pixels are predicted, and mask tokens enter only at the decoder. “The solutions, based on autoregressive language modeling in GPT \[47, 48, 4\] and masked autoencoding in BERT \[14\], are conceptually simple: they remove a portion of the data and learn to predict the removed content.” (PDF p. 1)
+- [ViT](src-vit-2020.md) (`dosovitskiy2021vit`; method). For: asymmetric encoder-decoder architecture. Kept: the division of the image into patches and the Transformer encoder that processes them. Changed: the encoder is applied only to the visible patches, and a small separate decoder is added. “MAE encoder. Our encoder is a ViT \[16\] but applied only on visible, unmasked patches. Just as in a standard ViT, our encoder embeds patches by a linear projection with added positional embeddings” (PDF p. 3)
+
+**Source not named**
+
+- asymmetric design with a small decoder, and the very high masking ratio: presented as the paper's own, no source named.
+
+**Led to**
+
+- [I-JEPA](src-ijepa-2023.md) (idea)
+- [Segment Anything](src-segment-anything-2023.md) (weights)
+- [VirTues](src-virtues-2026.md) (method)
+- [FAHR-Face](src-fahr-face-2026.md) (method and weights)
 
 ## Connections
-- [src-vit-2020](src-vit-2020.md) (uses) — MAE's encoder is a ViT; MAE is the self-supervised pre-training of a ViT that the original ViT paper only previewed (its preliminary masked-patch experiment).
-- [src-bert-2018](src-bert-2018.md) (relates-to) — the mask-and-predict pretext + loss-on-masked-only are shared with BERT ("similar to BERT [14]").
-- [attention](../concepts/attention.md) — self-attention, inside both encoder and decoder Transformer blocks.
-- [src-simclr-2020](src-simclr-2020.md) (contrasts-with) — SimCLR is *contrastive* self-supervision (needs heavy augmentation + view pairs); MAE is *generative/reconstructive* (minimal augmentation, no negatives). The two SSL paradigms; MAE trades lower linear-probing for better fine-tuning/transfer.
-- [src-moco-2019](src-moco-2019.md) (contrasts-with) — the MoCo contrastive family; MAE benchmarks extensively against the later **MoCo v3** (which has higher linear-probing but loses on partial-fine-tuning/transfer).
-- iGPT (generative pixel prediction) and BEiT (predicts dVAE tokens, needs a pretrained tokenizer) are the closest masked/generative relatives — MAE is simpler (pixels, no tokenizer) and faster.
+
+- [src-bert-2018](src-bert-2018.md) (builds-on) BERT: MAE carries BERT's masked pre-training from text to images: a part of the input is hidden and a model learns to predict it. MAE hides a far larger share and predicts pixels instead of words.
+- [src-vit-2020](src-vit-2020.md) (builds-on) ViT: MAE takes from ViT the cutting of an image into patches and the encoder that processes them. The change is that this encoder sees only the visible patches; a small second network then reconstructs the hidden ones.
+- [src-dall-e-2021](src-dall-e-2021.md) (uses) DALL-E: MAE tests a version that predicts image codes supplied by a DALL-E tool. Predicting adjusted pixel values was simpler and worked at least as well.
+- [src-fpn-2016](src-fpn-2016.md) (uses) FPN: For the test in object detection the paper fits ViT to a feature pyramid network: ViT gives feature maps of a single scale, so these are enlarged or reduced to several scales, on which the pyramid is built.
+- [src-mask-rcnn-2020](src-mask-rcnn-2020.md) (uses) Mask R-CNN: To test whether its pre-training helps in finding and outlining objects in images, the paper trains Mask R-CNN further with the MAE encoder as its backbone, the part that reads the image.
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: Encoder and decoder of MAE are stacks of Transformer blocks, and both are told the position of each patch by the sine-cosine scheme that the paper credits to the original Transformer.
+- [src-byol-2020](src-byol-2020.md) (compares-with) BYOL: BYOL learns from the similarity between views of an image and loses accuracy when cropping is the only change made to the images. MAE reconstructs hidden patches and works well with cropping alone; the paper presents this as a clear difference.
+- [src-dino-2021](src-dino-2021.md) (compares-with) DINO: The paper compares MAE with DINO, an earlier method that also trains Vision Transformers without labels. With the smaller model ViT-B, all methods in this comparison perform about equally well.
+- [src-moco-2019](src-moco-2019.md) (compares-with) MoCo: The paper sets MAE beside MoCo v3, a later version of MoCo. MoCo v3 does better when only a simple linear classifier is trained on its features; MAE does better once one or more blocks of the network are trained further.
+- [src-resnet-2015](src-resnet-2015.md) (compares-with) ResNet: The paper sets the size of its Vision Transformer beside that of ResNet-50, about ten times smaller. For object detection it gives the feature maps the same scales as in a standard ResNet.
+- [src-simclr-2020](src-simclr-2020.md) (compares-with) SimCLR: SimCLR learns by comparing views of images and depends strongly on altering the images (data augmentation). MAE reconstructs hidden patches instead; the paper stresses that it works with cropping alone, while SimCLR then loses much of its accuracy.
+- [src-simsiam-2021](src-simsiam-2021.md) (compares-with) SimSiam: MAE sets itself apart from methods such as SimSiam, which learn from the similarity between altered views of an image and depend strongly on those alterations. Rebuilding hidden image parts is, it says, a different direction.
+- [attention](../concepts/attention.md) (related) Attention: Encoder and decoder of MAE are built from Transformer blocks with self-attention. The cost of self-attention grows with the square of the number of patches, which is part of why leaving out the hidden patches speeds up training so much.
+- [transformer-lineage](../lineages/transformer-lineage.md) (treated-in) Transformer lineage: Shows the descent of this work among related ones.
+- [src-fahr-face-2026](src-fahr-face-2026.md) (led-to) FAHR-Face: A later paper whose core contribution grew out of this one.
+- [src-ijepa-2023](src-ijepa-2023.md) (led-to) I-JEPA: A later paper whose core contribution grew out of this one.
+- [src-segment-anything-2023](src-segment-anything-2023.md) (led-to) Segment Anything: A later paper whose core contribution grew out of this one.
+- [src-virtues-2026](src-virtues-2026.md) (led-to) VirTues: A later paper whose core contribution grew out of this one.
+- [src-bge-m3-2024](src-bge-m3-2024.md) (later-work) BGE-M3: A later paper that takes something from this work into its own.
+- [src-c-pack-2023](src-c-pack-2023.md) (later-work) C-Pack: A later paper that takes something from this work into its own.
+- [src-dinov2-2023](src-dinov2-2023.md) (later-work) DINOv2: A later paper that sets itself beside this work.
+- [src-drifting-2026](src-drifting-2026.md) (later-work) Generative modeling via drifting: A later paper that takes something from this work into its own.
+- [src-hugginggpt-2023](src-hugginggpt-2023.md) (later-work) HuggingGPT: A later paper that takes something from this work into its own.
+- [src-pathology-fm-ensemble-2026](src-pathology-fm-ensemble-2026.md) (later-work) Ensemble of pathology foundation models: A later paper that takes something from this work into its own.
+- [src-platonic-representation-jepa-2026](src-platonic-representation-jepa-2026.md) (later-work) Platonic Representation Hypothesis with JEPAs: A later paper that takes something from this work into its own.
+- [src-radar-2026](src-radar-2026.md) (later-work) RADAR: A later paper that takes something from this work into its own.
 
 ## Common confusions
 - **MAE vs BERT.** Same mask-and-predict idea, but MAE masks **75%** (vs BERT's 15%) because images are far more redundant than text; MAE reconstructs **pixels** (low-semantic) whereas BERT predicts **words** (high-semantic); and MAE keeps mask tokens **out of the encoder**.

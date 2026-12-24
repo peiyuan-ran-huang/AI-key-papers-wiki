@@ -3,7 +3,7 @@ title: "A world model simulates the latent dynamics of human health (HealthFlux)
 type: source
 tags: [world-model, longitudinal, multimodal, EHR, health-state, simulation]
 created: 2026-10-17
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [wang2026world]
 citation_key: wang2026world
@@ -73,7 +73,7 @@ Transfer designs also differ (pp. 34–37). For disease transfer, the target dis
 
 ### Medication analyses: separate modules and evidence sources
 
-Medication initiation is inferred from first self-report, with the start imputed between visits; dose, dispensing and adherence are unavailable. One module learns medication-specific residual dynamics, calibrated for selected biomarker-to-disease pathways using trial meta-analyses; this is an effect-size calibration to "effects per unit biomarker change from trial meta-analyses" (p. 38, lines 816–817), not the probability calibration that the primary disease scores lack. Another encodes drug pharmacology and shifts the frozen state, trained using biomarker and incident-disease objectives (pp. 38–40).
+Medication initiation is inferred from first self-report, with the start imputed between visits; dose, dispensing and adherence are unavailable. One module learns medication-specific residual dynamics, calibrated for selected biomarker-to-disease pathways using trial meta-analyses; this is an effect-size calibration to "effects per unit biomarker change from trial meta-analyses" (p. 38, lines 816–817), not the probability calibration that the primary disease scores lack. Another encodes drug pharmacology and shifts the frozen state, trained using biomarker and incident-disease objectives (pp. 38–40). "Following the active-comparator, new-user principle" of pharmacoepidemiology, the training of this second module also learned a shared term for starting any new medication; the term was left out of the simulations, so that simulated effects are specific to the drug rather than to medication initiation in general (p. 40, lines 879–882).
 
 The physiological RCT comparison simulates treatment/control arms from held-out trial-eligible UK Biobank states. The disease/safety trial-effect analysis additionally fits a **gradient-boosted model** using HealthFlux drug/disease representations, trial design and evidence from other training trials. Trials, not individual comparisons, define the splits. The sealed test set is separate from cross-validation estimates whose selected configuration may yield slight optimism (pp. 41–42). Because, in the paper's words, "people who start a medication often differ in health from those who do not (confounding by indication)" (p. 15, lines 250–251), the disease-effect results are not predictions learned solely from observational records without randomized evidence.
 
@@ -127,19 +127,33 @@ The useful distinction is between **evolving a persistent state without new obse
 
 ## Lineage
 
-**Builds on.** No per-work derivation is asserted in `lineage`. The MRI encoders use the PlainConvUNet encoder architecture of nnU-Net (p. 29, lines 564–565) and are initialized from pretrained Triad weights; these are used components. The interpretation analysis says it “follows the general principle of attribution-based model embedding” (p. 49, lines 1145–1146), citing Wang et al., *ABLE: Representing and Mapping LLMs via Attribution-Based Large-model Embedding* ([arXiv:2606.07524](https://arxiv.org/abs/2606.07524)). This names a general principle illustrated by that citation rather than claiming to extend the named ABLE method; the relationship is preserved here without converting it into a per-work ancestry assertion. The medication module likewise says it is "Following the active-comparator, new-user principle" (p. 40, line 879), citing Lund, Richardson & Stürmer's account of the active comparator, new user study design in pharmacoepidemiology (reference 52); this also names a study-design principle rather than a per-work ancestor, so no `lineage` key records it.
+**No parent**: The paper credits a line of research, not single works.
 
-**Led to.** No later successor is established by this preprint.
+**Line of research**
+
+- Continuous-time latent-state methods for irregular observations: carrying a hidden state forward between observations and revising it at each one; named are latent ODEs (Rubanova et al., 2019), GRU-ODE-Bayes (De Brouwer et al., 2019), neural jump SDEs (Jia & Benson, 2019), continuous recurrent units (Schirmer et al., 2022) and neural continuous-discrete state space models (Ansari et al., 2023).
+- Medical world models that learn patient trajectories from longitudinal records: Adam et al., 2026; EHRWorld (Mu et al., 2026); ChronoMedicalWorld (Wang et al., 2026).
+
+**Source not named**
+
+- the state-space architecture itself, with a neural ODE, a stochastic part with prior and posterior, and a gated recurrent update: described in the methods without a reference.
+- the separately trained clinical-event model from which the table of event embeddings is initialized.
 
 ## Connections
 
-- [src-biomedical-world-models-2026](src-biomedical-world-models-2026.md) (cites) — the biomedical world-model perspective appears as reference 25; this is framing, not a claimed method derivation.
-- [embedding-space](../concepts/embedding-space.md) (uses-concept) — latent states and semantic disease queries are distinct representations used together.
-- [convolution](../concepts/convolution.md) (uses-component) — three-dimensional MRI encoders provide observation embeddings.
-- [world-model](../concepts/world-model.md) (uses-concept), state-space-model (uses-concept), neural-ordinary-differential-equation (uses-concept) — the modelling vocabulary.
-- [zero-shot](../concepts/zero-shot.md) (contrasts-with) — the paper's All of Us "zero-shot" label and its unseen-disease transfer are compared with the vault's sense in Common confusions.
-- [src-rap-2023](src-rap-2023.md) (contrasts-with) — an LLM used as a world model, against this paper's trained latent-dynamics model.
-- [src-mamba-2023](src-mamba-2023.md) (contrasts-with) — "state-space model" in the structured-SSM sense, unlike this paper's probabilistic latent-state model.
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: HealthFlux is trained with AdamW, a later version of the optimisation method Adam.
+- [src-bert-2018](src-bert-2018.md) (uses) BERT: HealthFlux describes each medication to its drug encoder in several ways. One is an embedding, a list of numbers, that BiomedBERT, a version of BERT for biomedical text, makes from the name of the medication and the way it acts.
+- [src-u-net-2015](src-u-net-2015.md) (uses) U-Net: HealthFlux reads its brain and body scans with networks that take over the encoder, the part that reads images, of nnU-Net, a later version of U-Net.
+- [src-delphi-2m-2025](src-delphi-2m-2025.md) (compares-with) Delphi-2M: HealthFlux ranked future cases better than Delphi-2M for the same diseases and groups of people. Its lead was larger after the longest tested gap without new health records than after the shortest.
+- [src-mamba-2023](src-mamba-2023.md) (contrasts-with) Mamba: Mamba uses the term state-space model for a class of structured models designed to process long sequences efficiently. HealthFlux uses a state-space model to track a person’s hidden health between observations and update it when new evidence arrives.
+- neural-ordinary-differential-equation (applies) Neural ordinary differential equation: Between two observations HealthFlux moves a person's health state forward with a neural ordinary differential equation, a learned rule for continuous change. The state can therefore be read at any age.
+- state-space-model (applies) State-space model: HealthFlux is built as a state-space model: a hidden health state is carried forward in continuous time between observations and revised when new evidence arrives.
+- [world-model](../concepts/world-model.md) (applies) World model: HealthFlux is a world model of human health. It represents a person’s health as a hidden state, simulates how this state develops, and corrects it whenever a new diagnosis, measurement or image arrives.
+- [zero-shot](../concepts/zero-shot.md) (applies) Zero-shot learning: HealthFlux predicts diseases that it never saw during training. The paper also uses the word zero-shot for its test in another group of people, All of Us, where the trained model is applied without retraining or adaptation.
+- [src-biomedical-world-models-2026](src-biomedical-world-models-2026.md) (cites) World models for biomedicine: HealthFlux, which calls itself a world model, cites the paper World Models for Biomedicine with one other for what the term means: a model that represents a system by a hidden state, simulates how it changes, and updates it when new observations arrive.
+- [src-rap-2023](src-rap-2023.md) (related) RAP: RAP and HealthFlux both use world models to predict what happens next. RAP uses one to reason through problems, and HealthFlux uses one to model changes in a person’s health.
+- [convolution](../concepts/convolution.md) (related) Convolution: Convolution is a standard component of HealthFlux: networks of three-dimensional convolutions turn each brain or body MRI scan into numbers that the model can take up into the health state.
+- [embedding-space](../concepts/embedding-space.md) (related) Embedding space: To predict diseases left out of its training, HealthFlux turns the written description of a disease into a vector of numbers (a text embedding) and combines it with the person’s health state. This is one step of its evaluation.
 
 ## Common confusions
 

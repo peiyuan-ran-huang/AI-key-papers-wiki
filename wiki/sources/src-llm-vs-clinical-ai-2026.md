@@ -3,7 +3,7 @@ title: 'General-purpose large language models outperform specialized clinical AI
 type: source
 tags: [health-bio, clinical-AI, LLM, evaluation, benchmark, RAG, reader-study, MedQA, HealthBench]
 created: 2026-07-07
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [vishwanath2026clinical]
 citation_key: vishwanath2026clinical
@@ -165,21 +165,27 @@ Raters did not have to write a note, and some low scores have none, so the total
 Two intertwined contributions: (1) the **real clinical queries (RCQ) benchmark** — a **contamination-free, real-world, blinded** evaluation instrument built from 100 actual de-identified physician queries in live clinical care, rated by 12 blinded clinicians (unlike public benchmarks, it cannot have leaked into training data and is not authored by any model's vendor); and (2) the **headline empirical finding** that frontier general-purpose LLMs outperform specialized commercial clinical AI tools across knowledge, clinician-alignment and real-world clinical usefulness, with the clinical tools performing **no better than a free Google Search AI Overview** — inverting the premise that domain-specific tooling and retrieval beat general models for medicine.
 
 ## Lineage
-**Builds on** — **nothing the paper claims to derive from**, which is why `lineage:` is empty (an empty `lineage:` records the absence of a derivation claim, not the absence of vault pages). This is an evaluation paper: it introduces no model and inherits no architecture. What it cites, it *uses* — the MedQA USMLE-style QA benchmark (Jin et al., 2021) and the HealthBench benchmark (Arora et al., 2025) as **evaluation instruments**, and the RAG-limitations literature (ClashEval, Wu et al., 2024; "Medical large language models are easily distracted", Vishwanath et al., 2025) as **framing** for the retrieval weakness it measures.
-**Led to** *(forward-looking)* — the paper motivates independently constructed evaluation instruments and hospital-specific / institution-grounded LLM evaluation frameworks (refs 13–14) as the path beyond industry-authored benchmarks.
+
+**No parent**: This paper evaluates existing systems and does not present them as its own.
+
+**Source not named**
+
+- The RCQ benchmark, the third stage of the design: no earlier work is named for its construction or for its four-dimension rating by blinded clinicians.
 
 ## Connections
-- [src-llm-physician-reasoning-2026](src-llm-physician-reasoning-2026.md) (relates-to) — a sibling rigorous, physician-baselined evaluation of OpenAI's o1 series of reasoning LLMs (o1-preview in five experiments, plain o1 in the emergency-department one). Both include a blinded real-world/expert comparison and push beyond saturated public benchmarks toward real-world clinical reasoning — but only *this* paper formally designates its blinded clinician benchmark (the RCQ) as the primary evidence over the public benchmarks; the o1 study weights its six reasoning tasks jointly (its blinded emergency-department second-opinion experiment is framed as its most novel piece, not a designated primary).
-- [src-amie-ddx-2025](src-amie-ddx-2025.md) (contrasts-with) — AMIE is a *purpose-built* (PaLM 2-fine-tuned) clinical LLM that **did** beat unassisted generalist physicians at differential diagnosis; this paper instead finds general-purpose frontier LLMs beat *commercial specialized* clinical tools, a productive tension about whether domain-specific adaptation still pays.
-- [src-amie-multimodal-2026](src-amie-multimodal-2026.md) (relates-to) — the multimodal AMIE line, another strand of purpose-built conversational diagnostic AI (built as an inference-time system orchestrating a *frozen* general model, rather than a fine-tuned one like AMIE-DDx).
-- [language-model](../concepts/language-model.md), [prompting](../concepts/prompting.md), [in-context-learning](../concepts/in-context-learning.md), [fine-tuning](../concepts/fine-tuning.md) — the underlying concepts these systems rely on.
+
+- [language-model](../concepts/language-model.md) (applies) Language model: Language models are what the study tests: general-purpose ones, and two commercial tools for clinicians that are themselves built on language models.
+- [src-amie-ddx-2025](src-amie-ddx-2025.md) (related) AMIE: AMIE is a language model trained further on medical data and tested against clinicians. This study asks the neighbouring question, whether specialised clinical tools do better than general-purpose models, and finds that the general ones lead.
+- [src-llm-physician-reasoning-2026](src-llm-physician-reasoning-2026.md) (related) LLM on a physician's reasoning tasks: Both studies use blinded physician judgments. The physician reasoning study compares a language model with physicians, and this study compares general-purpose models with specialised clinical AI tools.
+- [fine-tuning](../concepts/fine-tuning.md) (related) Fine-tuning: The authors suggest that scale and broad capabilities may matter more than medical fine-tuning. They say fine-tuning could become more valuable if scaling brings smaller gains.
+- [clinical-ai-diagnostic-evaluation](../comparisons/clinical-ai-diagnostic-evaluation.md) (treated-in) Clinical-AI diagnostic evaluation: Sets this work beside others on the same question.
 
 ## Common confusions
 - **"Clinical AI tool" vs "frontier LLM" is not "AI vs non-AI".** Both OpenEvidence and UpToDate Expert AI are themselves LLM-based (plus retrieval); the contrast is *domain-specific tooling / retrieval* versus *general-purpose frontier models*, not a different underlying technology.
 - **"UpToDate Expert AI" is the LLM tool, not the classic UpToDate database.** The evaluated product is UpToDate's newer LLM-based assistant, *not* the long-established UpToDate point-of-care reference database clinicians already use daily. The underperformance result is a verdict on the AI add-on, not on the reference database itself.
 - **RAG does not automatically help.** Retrieval-augmented generation is usually assumed to improve accuracy, but the authors note it "may actually negatively affect model performance when irrelevant material is retrieved or poorly integrated by the base model" (citing ClashEval) — a candidate mechanism for the clinical tools' underperformance.
 - **"Outperforms on these benchmarks" ≠ "better for every clinical task".** The paper explicitly frames the ordering as "a snapshot of a rapidly evolving landscape rather than a permanent ordering", and notes deeply subspecialized medical tasks may still favour domain-specific adaptation.
-- **HealthBench is treated as supplementary, not primary.** Because GPT-5.2 is an OpenAI model and HealthBench is OpenAI-developed (benchmark–developer overlap), and because the frontier models both took the test and marked it, the authors designate the **blinded clinician RCQ evaluation as the primary evidence** and HealthBench as supplementary. Don't read the HealthBench gap as the headline result.
+- **HealthBench is treated as supplementary, not primary.** Because GPT-5.2 is an OpenAI model and HealthBench is OpenAI-developed (benchmark–developer overlap), and because the frontier models both took the test and marked it, the authors designate the **blinded clinician RCQ evaluation as the primary evidence** and HealthBench as supplementary. Don't read the HealthBench gap as the headline result. More broadly, the paper sees a need for independently constructed evaluation instruments, because benchmarks created by industry may favour the systems of their creators. It also names evaluation frameworks grounded in a health system as an important complement to industry-authored benchmarks.
 - **Benchmark contamination.** MedQA and HealthBench may have leaked into model training; only the RCQ is contamination-free. Don't conflate the public-benchmark margins with the contamination-free RCQ margin.
 - **Google AI Overview is a control, not a recommendation.** It is included because clinicians routinely encounter it; its *matching* the specialized clinical tools is a comment on those tools, not an endorsement of Google Search for clinical use.
 

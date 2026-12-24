@@ -3,7 +3,7 @@ title: "Toward autonomous science with agentic artificial intelligence"
 type: source
 tags: [AI, agent, health-bio, scientific-discovery]
 created: 2026-10-18
-last_updated: 2026-12-10
+last_updated: 2026-12-24
 status: cross-verified
 sources: [guo2026autonomousscience]
 citation_key: guo2026autonomousscience
@@ -82,14 +82,18 @@ On this page's reading, the article's most distinctive contribution is an evalua
 
 ## Lineage
 
-`lineage: []` reflects that this Perspective synthesizes and critiques earlier work rather than claiming a per-work technical derivation of its own system. Its historical progression is explicitly described as one possible framing (Introduction, p. 6575). The cited Co-Scientist, Robin and Biomni papers are the subjects of comparison, not components instantiated by this article.
+**No parent**: This paper is a review or commentary, and none of its sources is a parent.
 
 ## Connections
 
-- [src-ai-co-scientist-2026](src-ai-co-scientist-2026.md) (examines) — tournament-style hypothesis generation and selective experimental validation.
-- [src-robin-2025](src-robin-2025.md) (examines) — human wet-lab execution joined to agent-proposed hypotheses and later autonomous data analysis.
-- [src-biomni-2026](src-biomni-2026.md) (examines) — an agent that composes code-based biomedical workflows; the article's reported benchmark count conflicts with that paper's source (see below).
-- [src-alphafold2-2021](src-alphafold2-2021.md) (situates) — the structural-prediction example in the article's historical framing; AlphaFold2 is not an autonomous hypothesis-testing laboratory.
+- [src-ai-co-scientist-2026](src-ai-co-scientist-2026.md) (reviews) Co-Scientist: This perspective describes Co-Scientist as one of its three main examples of agentic science: several agents propose hypotheses and rank them in pairwise contests, whose results drive further refinement. It stresses that human scientists still chose and ran the experiments.
+- [src-alphafold2-2021](src-alphafold2-2021.md) (reviews) AlphaFold 2: In its history of AI in biology, this perspective presents AlphaFold, which predicts protein structures from their sequences, as the step from classifying data to generating biological knowledge. It adds that such models still answered only questions set by a human.
+- [src-alphafold3-2024](src-alphafold3-2024.md) (reviews) AlphaFold 3: This perspective describes AlphaFold 3 as an extension of protein structure prediction to complexes: proteins bound to small molecules or to nucleic acids, and antibodies bound to their targets.
+- [src-alphago-2016](src-alphago-2016.md) (reviews) AlphaGo: This perspective explains AlphaGo's search through competing moves as an example of spending computation while a problem is being solved, likens it to Co-Scientist's tournament, and warns that science lacks Go's clear measure of success.
+- [src-biomni-2026](src-biomni-2026.md) (reviews) Biomni: This perspective describes Biomni as one of its three main examples of agentic science: a single general-purpose agent that plans biomedical tasks and carries out each step as program code. It contrasts this design with systems in which several agents compete.
+- [src-esmfold-2023](src-esmfold-2023.md) (reviews) ESMFold: In its history of AI in biology, this perspective describes ESMFold, which predicts protein structures directly from single sequences with a protein language model, without aligning related sequences first.
+- [src-robin-2025](src-robin-2025.md) (reviews) Robin: This perspective describes Robin as one of its three main examples of agentic science: agents read the literature, propose drug candidates and analyse the experimental data, while people select candidates and do the laboratory work. It notes where human scientists overruled the system.
+- [src-scaling-laws-2020](src-scaling-laws-2020.md) (reviews) Scaling laws for neural language models: The perspective explains the scaling laws of language models, by which more data, computing power and parameters make a system predictably more capable, and discusses why this may not carry over to scientific discovery.
 
 ## Common confusions
 

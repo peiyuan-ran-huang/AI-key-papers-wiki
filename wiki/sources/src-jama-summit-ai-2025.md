@@ -3,7 +3,7 @@ title: "AI, health, and health care today and tomorrow: the JAMA Summit report o
 type: source
 tags: [AI, evaluation, implementation, governance, health-bio]
 created: 2026-11-07
-last_updated: 2026-12-10
+last_updated: 2026-12-24
 status: cross-verified
 sources: [angus2025jamasummit]
 audit_scope: facts-and-teaching
@@ -120,15 +120,16 @@ The report's contribution is to connect the **whole deployed intervention** (the
 
 ## Lineage
 
-**Builds on.** `lineage: []` records that no per-work claim of deriving this report's own method from an individually named predecessor was identified in the complete main text. Reporting standards, health-system frameworks, pharmacovigilance and the Sentinel initiative appear as examples, resources, or proposed models for implementation; that use does not itself establish a derivation edge under the vault criterion. (Main pp. 1656-1657.)
-
-**Led to.** No downstream-work claim is made here. This ingest uses the report and its Supplement, without a subsequent-literature search.
+**No parent**: This paper is a review or commentary, and none of its sources is a parent.
 
 ## Connections
 
-- [related-to: CONSORT-AI](src-consort-ai-2020.md), [related-to: SPIRIT-AI](src-spirit-ai-2020.md), [related-to: DECIDE-AI](src-decide-ai-2022.md), and [related-to: TRIPOD+AI](src-tripod-ai-2024.md) are reporting resources named in the report's evaluation discussion (main p. 1657). These linked wiki pages are navigation aids, not additional verified support for this page.
-- [related-to: federated health data approaches](src-fl-digital-health-2020.md) offers an adjacent topic for the proposed multicenter learning environment. This is a topical wiki connection, not a claim that the report implements federated learning or derives from that particular paper.
-- [related-to: medical AI safety risks](src-medical-ai-safety-risks-2026.md) provides an adjacent reading route for the safety side of deployment. This 2026 source is not presented as a predecessor of a 2025 report.
+- [src-consort-ai-2020](src-consort-ai-2020.md) (cites) CONSORT-AI: The report names CONSORT-AI, a guideline for reporting clinical trials of interventions with an AI component, among the tools by which the quality of an evaluation of an AI tool could be judged.
+- [src-decide-ai-2022](src-decide-ai-2022.md) (cites) DECIDE-AI: The report names DECIDE-AI, a guideline for what should be reported in early clinical studies of AI-based decision support systems, among the tools by which the quality of an evaluation of an AI tool could be judged.
+- [src-spirit-ai-2020](src-spirit-ai-2020.md) (cites) SPIRIT-AI: The report names SPIRIT-AI among the tools by which the quality of an evaluation of an AI tool could be judged. SPIRIT-AI is a guideline for trial protocols, the documents that set out how a clinical trial will be conducted.
+- [src-tripod-ai-2024](src-tripod-ai-2024.md) (cites) TRIPOD+AI: The report names TRIPOD+AI, a guideline for reporting studies that develop a prediction model or evaluate its performance, among the tools by which the quality of an evaluation of an AI tool could be judged.
+- [src-fl-digital-health-2020](src-fl-digital-health-2020.md) (related) Federated learning in digital health: Both works describe collaboration that keeps data in place. The summit report suggests it for evaluating AI across health care systems, and the federated learning paper describes it for training algorithms.
+- [src-medical-ai-safety-risks-2026](src-medical-ai-safety-risks-2026.md) (related) Safety risks in medical AI: The summit report calls for better tools to evaluate whether medical AI improves outcomes and to monitor its use. The safety paper proposes monitoring after deployment and highlights the difficulty of detecting delayed harms.
 
 ## Common confusions
 

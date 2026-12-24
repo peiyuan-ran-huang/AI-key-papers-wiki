@@ -3,7 +3,7 @@ title: "Bootstrap Your Own Latent: A New Approach to Self-Supervised Learning"
 type: source
 tags: [SSL, CV, CNN, image-representation, bootstrapping]
 created: 2026-11-27
-last_updated: 2026-12-17
+last_updated: 2026-12-24
 status: cross-verified
 sources: [grill2020byol]
 citation_key: grill2020byol
@@ -15,7 +15,7 @@ architecture_family: cnn
 paradigm: self-supervised
 task: image-representation-learning
 key_innovation: "An online predictor learns to match a target network's projection of another view of the same image, with the target weights updated as a moving average of the online weights."
-lineage: []
+lineage: [becker1992stereograms, lillicrap2015ddpg, tarvainen2017meanteacher, caron2018deepcluster]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-17
 audited_by: paper-audit-v0.25.0
@@ -129,7 +129,7 @@ NYU Depth v2, 654 test images (Table 4b, Supplemental §§E.6–E.7). The percen
 Unless a run is marked otherwise, the results in this subsection are ImageNet linear evaluations after 300 epochs of pretraining. This setup differs from the 1000-epoch main run in more than its length: the initial learning rate is 0.3, the weight decay $`10^{-6}`$ and the base decay rate $`\tau_\mathrm{base}=0.99`$ (§5, Supplemental §G). Its BYOL baseline scores 72.5 top-1, against 74.3 in the main run.
 
 - **Target update rate.** Table 5a gives 18.8 ± 0.7 top-1 for a fixed random target, 69.8 for a moving average with $`\tau_\mathrm{base}=0.999`$, 72.5 at 0.99 and 68.4 at 0.9. A constant $`\tau=0`$ gives 0.3 in the corresponding stop-gradient variant. These are ImageNet linear evaluations after 300 pretraining epochs. The listed ± value is the half-range across three seeds, as described in §5.
-- **Predictor and negatives.** Table 5b gives 72.5 with the predictor and moving-average target at $`\beta=0`$ (the setting without the negative-pair term). With that term still absent, removing the target or predictor gives 0.3 or 0.2, respectively, in the named rows. At the fixed temperature in that table, the corresponding full architecture at $`\beta=1`$ gives 70.9. Supplemental §§G.4–G.5 isolate stopped gradients from slow averaging and report that suitable temperature tuning with negatives can match BYOL.
+- **Predictor and negatives.** Table 5b gives 72.5 with the predictor and moving-average target at $`\beta=0`$ (the setting without the negative-pair term). With that term still absent, removing the target or predictor gives 0.3 or 0.2, respectively, in the named rows. At the fixed temperature in that table, the corresponding full architecture at $`\beta=1`$ gives 70.9. Supplemental §§G.4–G.5 isolate stopped gradients from slow averaging and report that suitable temperature tuning with negatives can match BYOL. §5 puts both methods into one formula that extends InfoNCE, a contrastive loss: with a predictor, a target network and $`\beta=0`$ it gives BYOL's loss; with neither of the two and $`\beta=1`$ it gives SimCLR's, up to minor details.
 - **Views and batch size.** Under the 300-epoch protocol, crop-only top-1 is 59.4 ± 0.3 for BYOL and 40.3 ± 0.3 for the SimCLR reproduction, compared with 72.5 and 67.9 under the full augmentations. At batch size 256 the respective top-1 scores are 71.8 and 64.3 ± 2.1 with the gradient accumulation protocol. At 64 both scores drop further (Supplemental Tables 16–17). In the separate 1000-epoch run with retuned hyperparameters, BYOL reaches 73.7% at batch size 512 (Supplemental §H).
 - **Predictor speed and normalization.** Supplemental Table 21 reports 5.5 top-1 at the default predictor learning rate when $`\tau=0`$ and 66.6 at multiplier 10. The run using the slowly updated target gives 72.5 in that table. The paper does not explain why Table 5a gives 0.3 for $`\tau=0`$ where Supplemental Tables 19 and 21 give 5.5. A second experiment also removes the moving average and copies the online weights into the target ($`\tau=0`$). It replaces the learned predictor with the optimal linear predictor computed on each batch, and reaches 50.3% top-1 at 300 epochs with a projection size of 16 (Supplemental p. 30). The authors conclude that the target network can be removed without collapse when the predictor is kept near its optimum (§5, p. 9). In that passage the main paper prints slightly different scores, 52.5% for an optimal linear predictor and 66.5% for a raised predictor learning rate. Table 20 separately reports 72.5 top-1 with $`\ell_2`$ normalization in the loss and 67.4 with no normalization in the loss. These variants test particular mechanisms under specific training settings.
 
@@ -156,20 +156,43 @@ The authors state a limitation. BYOL “remains dependent on existing sets of au
 
 ## Lineage
 
-- **Target-weight update, with no key recorded.** The paper says that “BYOL uses a weighted moving average of previous networks (as in [54]) in order to provide smoother changes in the target representation” (§2, p. 3). It cites [54] again where it says that the target parameters are an exponential moving average of the online parameters (§3.1, p. 4). Reference [54] is Lillicrap et al., *Continuous control with deep reinforcement learning* (2015). Both sentences describe a rule by which the target network is computed. Neither says that BYOL is derived from that paper, so no `lineage` key is written.
-- **Broader inspiration** — “The idea of using a slow-moving average target network to produce stable targets for the online network was inspired by deep RL [50, 51, 52, 53].” (§2, p. 3) The collective reference names Mnih et al.'s *Human-level control through deep reinforcement learning*, Mnih et al.'s *Asynchronous methods for deep reinforcement learning*, Hessel et al.'s *Rainbow* and Van Hasselt et al.'s *Deep reinforcement learning and the deadly triad*. The sentence credits these works together and singles none out, so it gives no key for any of them.
-- **A similar method named in reinforcement learning.** Section 2 says that BYOL “has some similarities with Predictions of Bootstrapped Latents (PBL, [49])”, a self-supervised method that trains two representations jointly, each serving as a target for the other. “Unlike PBL, BYOL uses a slow-moving average of its representation to provide its targets, and does not require a second network” (p. 3). This is a comparison and gives no key.
-- **InfoNCE, with no key recorded.** To compare SimCLR and BYOL in one formalism, §5 uses an “objective that extends the InfoNCE objective [10, 84]” (p. 8). Supplemental §G.4 says that “the BYOL loss Eq. 2 can be derived from the InfoNCE loss” (p. 26) and that InfoNCE was introduced in [10], van den Oord et al., *Representation learning with contrastive predictive coding* (2018). The extended objective contains the InfoNCE terms as ingredients and serves the ablation. The paper does not say that BYOL's design came from InfoNCE.
-- **Led to** — the paper does not document later extensions.
+**Grew out of**
+
+- Becker, 1992, Self-organizing neural network that discovers surfaces in random-dot stereograms (`becker1992stereograms`; idea; no page here). For: Bootstrap Your Own Latent (BYOL). Kept: Learning a representation by predicting one view of the same thing from another. Changed: The prediction target is the representation given by a slowly moving copy of the network, and no negative examples are needed. “Many successful self-supervised learning approaches build upon the cross-view prediction framework introduced in \[63\].” (PDF p. 3)
+- Lillicrap, 2015, Continuous control with deep reinforcement learning (DDPG) (`lillicrap2015ddpg`; method; no page here). For: Bootstrap Your Own Latent (BYOL). Kept: A target network whose weights are a slowly moving average of the trained network. Changed: Used to give targets for image representations instead of targets for values in reinforcement learning. “While most RL methods use fixed target networks, BYOL uses a weighted moving average of previous networks (as in \[54\]) in order to provide smoother changes in the target representation.” (PDF p. 3)
+- Tarvainen, 2017, Mean teachers are better role models (Mean Teacher) (`tarvainen2017meanteacher`; method; no page here). For: Bootstrap Your Own Latent (BYOL). Kept: A student network trained to match the output of a teacher that is a moving average of the student. Changed: No labels and no classification loss, image augmentations instead of noise in the network, and an added predictor on the student side. “Removing the predictor in BYOL results in an unsupervised version of MT with no classification loss that uses image augmentations instead of the original architectural noise (e.g., dropout).” (PDF p. 9)
+- Caron, 2018, Deep clustering for unsupervised learning of visual features (DeepCluster) (`caron2018deepcluster`; idea; no page here). For: Bootstrap Your Own Latent (BYOL), a self-supervised representation learning method without negative pairs: an online network with an added predictor learns to predict a target network's representation of another view, and the target is a moving average of the online network. Kept: The idea that a network learns from targets made by earlier versions of itself (bootstrapping) is kept. Changed: The targets are the network's own image representations themselves, no longer the numbers of the groups (clusters) into which the images were sorted. “It uses bootstrapping on previous versions of its representation to produce targets for the next representation;” (PDF p. 2)
+
+**Line of research**
+
+- Target networks in deep reinforcement learning (a slowly changing copy of the network gives stable training targets): Mnih et al. 2015, Mnih et al. 2016, Hessel et al. 2018, van Hasselt et al. 2018.
+
+**Source not named**
+
+- The additional predictor on top of the online network: no source given; presented as the paper's own step.
+
+**Led to**
+
+- [SimSiam](src-simsiam-2021.md) (method)
+- [DINO](src-dino-2021.md) (method)
 
 ## Connections
 
-- [self-supervised-learning](../concepts/self-supervised-learning.md) (see-also) — two views of the same image supply the prediction task.
-- [data-augmentation](../concepts/data-augmentation.md) (uses) — the transformation sequence yields different views of one source image.
-- [src-resnet-2015](src-resnet-2015.md) (uses) — ResNet supplies the encoders tested in the paper.
-- [contrastive-learning](../concepts/contrastive-learning.md) (contrasts-with) — contrastive methods also separate views of different images. BYOL's loss uses views of the same image only (§§2 and 3.1).
-- [src-simclr-2020](src-simclr-2020.md) (contrasts-with) — BYOL uses the SimCLR family of transformations and likewise uses an MLP projector. SimCLR is a contrastive baseline and BYOL bootstraps targets from same-image pairs (§§2, 5, Supplemental §§A and C).
-- [src-moco-2019](src-moco-2019.md) (contrasts-with) — both methods use a slowly updated network. MoCo uses it to keep the representations of negative pairs consistent. BYOL uses the target projection in a regression objective (§§2 and 5).
+- [src-batchnorm-2015](src-batchnorm-2015.md) (uses) Batch normalization: BYOL uses batch normalisation in its image encoder and in the two small networks behind it. According to the paper, nothing else in the training depends on the batch size, that is, on how many images are processed together.
+- [src-dqn-2013](src-dqn-2013.md) (uses) DQN: BYOL draws on deep reinforcement learning for stable training targets. DQN holds earlier network parameters fixed during an update, and BYOL uses a slowly changing network to supply its targets.
+- [src-faster-rcnn-2015](src-faster-rcnn-2015.md) (uses) Faster R-CNN: To test whether its learned image representation also helps in finding objects in pictures, BYOL places it in the object detector Faster R-CNN and compares the result with that of other training methods.
+- [src-resnet-2015](src-resnet-2015.md) (uses) ResNet: BYOL uses ResNets to turn images into representations in both networks. It keeps the trained encoder after training and tests ResNets of different depths and widths.
+- [src-simclr-2020](src-simclr-2020.md) (uses) SimCLR: BYOL adopts SimCLR’s image alterations and its design for a small network that shrinks image representations. BYOL also compares itself with SimCLR, which uses other images as negative examples.
+- [src-moco-2019](src-moco-2019.md) (compares-with) MoCo: Both keep a second network that follows the trained one as a slow moving average. MoCo needs it to keep its store of negative examples consistent; BYOL uses it to produce the targets that the trained network has to predict.
+- [contrastive-learning](../concepts/contrastive-learning.md) (contrasts-with) Contrastive learning: Contrastive methods pull views of the same image together and push views of different images apart. BYOL is an alternative that leaves out the second half: it works with views of the same image only and needs no such negative pairs.
+- [data-augmentation](../concepts/data-augmentation.md) (applies) Data augmentation: Two random alterations of one picture, such as cropping, flipping and colour changes, give BYOL the two views that it compares in training. The authors say that the method depends on such alterations, which are specific to images.
+- [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: BYOL is a method of self-supervised learning: it learns from images without labels, because its training task comes from the image itself. From one altered view the network predicts the representation of another view of the same image.
+- [src-dino-2021](src-dino-2021.md) (led-to) DINO: A later paper whose core contribution grew out of this one.
+- [src-simsiam-2021](src-simsiam-2021.md) (led-to) SimSiam: A later paper whose core contribution grew out of this one.
+- [src-barlow-twins-2021](src-barlow-twins-2021.md) (later-work) Barlow Twins: A later paper that takes something from this work into its own.
+- [src-clip-2021](src-clip-2021.md) (later-work) CLIP: A later paper that sets itself beside this work.
+- [src-ijepa-2023](src-ijepa-2023.md) (later-work) I-JEPA: A later paper that takes something from this work into its own.
+- [src-mae-2021](src-mae-2021.md) (later-work) MAE: A later paper that sets itself beside this work.
 
 ## Common confusions
 

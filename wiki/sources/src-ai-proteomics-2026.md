@@ -3,7 +3,7 @@ title: "AI proteomics: from protein identification to virtual cells"
 type: source
 tags: [AI, proteomics, mass-spectrometry, virtual-cell, multi-omics]
 created: 2026-09-28
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-10-13
@@ -68,13 +68,19 @@ Several examples are **reported from earlier studies**, not measured anew here: 
 The contribution is the **integration of a field survey with a forward-looking agenda**: better interpretation of MS data is placed on a path toward richer spatial, perturbational and multi-omics evidence for virtual cells, while data standards, evaluation and ethical governance are treated as prerequisites across that path (PDF pp. 2–9). The paper does not claim to introduce the underlying methods listed in Supplementary Table 1.
 
 ## Lineage
-The paper cites Bunne et al. (2024; ref. 14) for the broader virtual-cell vision, and ProteinTalks and State (refs. 77–78) as examples of prior perturbation-response models (PDF pp. 7, 10–11). It surveys and proposes directions rather than deriving a new implemented method from any one of them. Thus no per-work derivation key is emitted in `lineage: []`; those works belong in the contextual connections below.
+
+**No parent**: This paper is a review or commentary, and none of its sources is a parent.
 
 ## Connections
-- [src-ai-virtual-cell-2024](src-ai-virtual-cell-2024.md) (relates-to) — Bunne et al.'s virtual-cell Perspective is cited as prior framing (ref. 14). This article narrows the discussion to what MS proteomics can contribute, without reporting a completed AIVC.
-- [src-uce-2026](src-uce-2026.md) (contrasts-with) — a transcriptomic cell-embedding model: UCE embeds a cell's single-cell RNA-seq profile, and the “protein embeddings” it takes from ESM-2 are protein-sequence embeddings used as gene tokens, not mass-spectrometry protein measurements. This Perspective does not cite UCE, and no UCE-versus-proteomics-model benchmark is reported here (see Common confusions).
-- [src-ai-ready-biological-data-2026](src-ai-ready-biological-data-2026.md) (contrasts-with) — a Comment that places AI-readiness in the alignment of data, models and a scientific record that keeps changing, not in a dataset alone; see Common confusions for how this Perspective's “AI-ready” data differs.
-- [embedding-space](../concepts/embedding-space.md) (relates-to) and [attention](../concepts/attention.md) (relates-to) — representation and architecture concepts mentioned among possible approaches, not mandatory components of a single model built here.
+
+- [src-ai-virtual-cell-2024](src-ai-virtual-cell-2024.md) (reviews) AI virtual cell: The perspective describes the earlier article on the AI virtual cell as a framework for building virtual cells with AI. It names AI virtual cells as a longer-term goal and argues that detailed measurements of proteins across space and time are essential for building them.
+- [src-bert-2018](src-bert-2018.md) (reviews) BERT: The review describes DIA-BERT, a version of BERT for proteomics, as an example of a model trained with synthetic data. It improves how pieces of proteins are identified and measured from mass spectrometry data.
+- [src-geneformer-2023](src-geneformer-2023.md) (reviews) Geneformer: The perspective discusses Geneformer as an RNA-based foundation model on the way to virtual cells: it counts it among the studies that laid the groundwork, but says that it lacks the resolution in space and time needed to capture how cells really change.
+- [src-massnet-2026](src-massnet-2026.md) (reviews) MassNet: The perspective presents MassNet as a large repository of proteomics data prepared for AI, and as an example of how such collections make better models for identifying peptides and proteins possible.
+- [src-ai-ready-biological-data-2026](src-ai-ready-biological-data-2026.md) (related) Four questions for AI-ready biological data: Both discuss what makes biological data ready for AI. The proteomics perspective asks for well-annotated data in AI-ready formats, while the Comment argues that readiness lies in how data, models and the evolving scientific record fit together.
+- [src-uce-2026](src-uce-2026.md) (related) UCE: Both are about AI models of the cell, from different kinds of measurement: UCE is a foundation model of gene activity in single cells, while the perspective argues that models of the cell also need detailed measurements of proteins.
+- [attention](../concepts/attention.md) (related) Attention: For combining molecular data, the perspective proposes attention mechanisms that account for chemical modifications to proteins and link changing protein states with features of their local environment.
+- [embedding-space](../concepts/embedding-space.md) (related) Embedding space: Some methods that the perspective describes rest on this idea. One places matches between peptides and mass spectra in a space of few dimensions; others map protein and RNA measurements into one shared space, to deal with inconsistencies between measuring platforms.
 
 ## Common confusions
 - **Perspective versus experiment.** Prior-tool examples and strategic actions are not the authors' new benchmark results (PDF pp. 1–4; Supplementary Table 1).

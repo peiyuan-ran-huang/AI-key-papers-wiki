@@ -3,7 +3,7 @@ title: "Scalable and accurate deep learning with electronic health records"
 type: source
 tags: [EHR, FHIR, LSTM, clinical-prediction, longitudinal-data, attention, ensembling]
 created: 2026-11-25
-last_updated: 2026-12-13
+last_updated: 2026-12-24
 status: cross-verified
 sources: [rajkomar2018ehr]
 citation_key: rajkomar2018ehr
@@ -15,7 +15,7 @@ paradigm: supervised
 task: inpatient-outcome-prediction
 venue: "npj Digital Medicine 1:18"
 key_innovation: "A shared time-ordered FHIR representation lets an ensemble learn from longitudinal hospital records for multiple prediction tasks."
-lineage: []
+lineage: [mandel2016smart, healthlevelseven2017fhir]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-11
 audited_by: paper-audit-v0.25.0; claude-opus-5-5 (Claude Code orchestrator)
@@ -129,14 +129,20 @@ A common time-ordered representation supports different downstream outcomes and 
 
 ## Lineage
 
-- **Attention mechanism: no key for Bahdanau et al., by the owner's ruling.** Supplement §4 says: “Inspired by recent results in natural language processing8, the feed-forward models implement an attention mechanism identifying the locations in a sequence of variables which may have played a significant role in affecting the prediction” (Supplement p. 9). Its ref. 8 is Bahdanau, Cho and Bengio (arXiv 1409.0473, [src-bahdanau-attention-2014](src-bahdanau-attention-2014.md)), which the article also cites as main ref. 83 for its attribution mechanisms (main p. 8). The owner ruled on 2026-12-12 that this sentence emits no key for that work, on the ground, given by the recommendation the owner adopted, of two earlier “inspired by” no-key rulings (p189 and p164), so `lineage:` carries none. The ruling decides this sentence only (`_meta/decisions/0024` § Applied case, 2026-12-13 (second)). Rajkomar et al. score EHR token embeddings using time-to-prediction functions and pool them for an outcome prediction (Supplement §3).
-- Hochreiter and Schmidhuber's LSTM is the recurrent component used in one ensemble member (main p. 8, ref. 80 and Supplement ref. 3). FHIR is the representation standard adopted by the authors (main p. 6, ref. 75).
+**Grew out of**
+
+- Mandel, 2016, SMART on FHIR: an interoperable apps platform for electronic health records (`mandel2016smart`; method; no page here). For: a representation of patients' entire raw health records in FHIR format, with the pipeline that produces it. Kept: FHIR, a common format for storing and exchanging clinical data, is kept as the basis of the new representation. Changed: The paper uses the format to lay out each patient's entire raw record in the order of time, as one data structure for all predictions. “Recently, a ﬂexible data structure called FHIR (Fast Healthcare Interoperability Resources) \[28\] was developed to represent clinical data in a consistent, hierarchical, and extensible container format” (PDF p. 2)
+- Health Level 7, 2017, FHIR specification (Fast Healthcare Interoperability Resources) (`healthlevelseven2017fhir`; method; no page here). For: representation of the entire record in FHIR format. Kept: the resource types of FHIR (patient, encounter, medication order, observation and so on) with their attributes as the frame for all data. Changed: values stay as each hospital coded them; all resources are put in order of time and split into tokens that a neural network can read. “We propose a representation of patients’ entire raw EHR records based on the Fast Healthcare Interoperability Resources (FHIR) format.” (PDF p. 1)
 
 ## Connections
 
-- [attention](../concepts/attention.md) describes weights computed afresh for each input and used to pool it. The feedforward TANN computes such weights as a softmax over time-dependent scores of each token embedding (Supplement §3, Eqs. 2–3).
-- [src-computable-patient-journeys-2026](src-computable-patient-journeys-2026.md) offers a related use of structured data and notes in longitudinal EHRs, using patient-centered knowledge graphs for information extraction and analysis.
-- [src-tripod-ai-2024](src-tripod-ai-2024.md) provides a later reporting framework for specifying prediction targets, datasets and evaluation.
+- [src-bahdanau-attention-2014](src-bahdanau-attention-2014.md) (uses) Bahdanau attention: Bahdanau attention finds parts of a source sentence relevant to a word in the translation. The paper draws on that idea to identify entries in a patient’s record that may influence a prediction.
+- [src-lstm-1997](src-lstm-1997.md) (uses) LSTM: The paper uses an LSTM to read a sequence representing a patient’s record. At each step, it decides what information to carry forward.
+- [src-computable-patient-journeys-2026](src-computable-patient-journeys-2026.md) (contrasts-with) Computable patient journeys: This paper represents patient records, including notes, to predict medical events. The later work uses language models to extract clinical facts from notes and links those facts with structured records in a graph.
+- [src-tripod-ai-2024](src-tripod-ai-2024.md) (related) TRIPOD+AI: Both concern models that predict what will happen to a patient. This paper builds such models, for example for death in hospital and readmission; TRIPOD+AI is a later checklist of what authors should report when they develop or test one.
+- [attention](../concepts/attention.md) (related) Attention: The paper uses attention to give weights to parts of a patient’s record and identify entries that may have influenced a prediction.
+- [src-high-performance-medicine-2019](src-high-performance-medicine-2019.md) (later-work) High-performance medicine: A later review that describes this work.
+- [src-llm-ehr-encoders-2026](src-llm-ehr-encoders-2026.md) (later-work) LLMs as electronic health record encoders: A later paper that takes something from this work into its own.
 
 ## Common confusions
 

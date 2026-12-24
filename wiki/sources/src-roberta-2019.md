@@ -3,7 +3,7 @@ title: "RoBERTa: a robustly optimized BERT pretraining approach"
 type: source
 tags: [NLP, transformer, pretraining, self-supervised, masked-language-model, BERT, fine-tuning]
 created: 2026-06-10
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-06-16
@@ -36,7 +36,7 @@ RoBERTa is **not a new architecture** — it is the *same* model as [BERT](src-b
 
 - **Intuition.** When a new method beats an old one, you can't tell *why* unless the old one was given a fair chance. RoBERTa's authors suspected the headline model of 2018, [BERT](src-bert-2018.md), had been compared against unfairly — and, more importantly, that BERT *itself* had been **under-trained**: stopped too early, on too little data, with batches too small, and with a couple of design choices that were never properly tested. So they re-ran BERT's training from scratch, this time sweeping the "boring" knobs (how long, how big the batches, how much data) and re-testing the design decisions one at a time. The result: the original BERT recipe, properly tuned, matches or beats every flashier model that came after it. No new architecture — just a better-run version of the same one. The single most reusable idea is **dynamic masking**: BERT decides *once* which words to blank out and reuses that choice; RoBERTa re-blanks different words every time it sees a sentence, so the model never memorises a fixed puzzle.
 
-- **Prerequisites** (each links to a concept/glossary page, existing or to be written): [BERT](src-bert-2018.md) (this paper *is* re-tuned BERT — read it first), masked-language-model (the fill-in-the-blank pretraining objective), [the Transformer](src-transformer-2017.md) (the underlying architecture), [self-supervised-learning](../concepts/self-supervised-learning.md), [fine-tuning](../concepts/fine-tuning.md) / [transfer-learning](../concepts/transfer-learning.md), [byte-pair encoding](../concepts/tokenization.md) (BPE; how text is split into subword tokens), batch-size and learning-rate-warmup. Helpful background: what GLUE / SQuAD / RACE are (the NLP benchmark suites used to score the model).
+- **Prerequisites**: [BERT](src-bert-2018.md) (this paper *is* re-tuned BERT — read it first), masked-language-model (the fill-in-the-blank pretraining objective), [the Transformer](src-transformer-2017.md) (the underlying architecture), [self-supervised-learning](../concepts/self-supervised-learning.md), [fine-tuning](../concepts/fine-tuning.md) / [transfer-learning](../concepts/transfer-learning.md), [byte-pair encoding](../concepts/tokenization.md) (BPE; how text is split into subword tokens), batch-size and learning-rate-warmup. Helpful background: what GLUE / SQuAD / RACE are (the NLP benchmark suites used to score the model).
 
 - **Analogy** (grounded in the owner's field — these *illuminate*, they are **not** identities):
   - *RoBERTa's central finding ≈ an under-powered comparator arm in a trial.* When a new drug "beats" standard care, but standard care was under-dosed or had too-short follow-up, the apparent superiority partly reflects a handicapped comparator, not a genuinely better drug. RoBERTa shows BERT (the comparator) was under-trained, so several "improvements" claimed by later methods shrink once BERT is run properly. **As an analogy**, it is a *re-analysis with an adequately specified comparator* before drawing a superiority conclusion.
@@ -141,15 +141,39 @@ The paper has no numbered figures.
 **A controlled demonstration that BERT was undertrained, and a tuned recipe that proves it.** RoBERTa changes no architecture; its contribution is the rigorous isolation of four training factors — (1) more data + bigger batches + longer training, (2) no NSP, (3) full-length sequences, (4) dynamic masking — plus the byte-level BPE, showing their combination lets the plain BERT masked-LM model reach state of the art on GLUE, SQuAD, and RACE and match/exceed XLNet. Two consequences set it apart: it **re-established the masked-LM objective as competitive** with the then-newer permutation/autoregressive objectives (raising the paper's own question of how much of the gap others reported reflected tuning and data rather than the objective itself — while noting those other methods "could also improve with more tuning", footnote 2); and it made **"is the baseline properly tuned?"** a standard methodological check. The supporting practical artefacts are the **CC-NEWS** corpus and the open FAIRSEQ model/code release.
 
 ## Lineage
-**Builds on** — RoBERTa is, by design, a re-trained [BERT](src-bert-2018.md) ([src-bert-2018](src-bert-2018.md) (builds-on)): same Transformer-encoder architecture and same masked-language-model objective, with the training procedure re-tuned and NSP removed. This is the sole `lineage:` entry. **Re-derived first-hand against §2 on 2026-08-25 and HELD** — the paper predicates its own artifact on BERT in its own words, at three loci: §1 "**We present a replication study of BERT pretraining (Devlin et al., 2019)** … We find that BERT was significantly undertrained and **propose an improved recipe for training BERT models, which we call RoBERTa**", followed by "**Our modifications** are simple, they include: (1) training the model longer, with bigger batches, over more data; (2) removing the next sentence prediction objective …"; §5, "We call this configuration RoBERTa for **Robustly optimized BERT approach**"; and §5 again, "we begin by **training RoBERTa following the BERT_LARGE architecture**". Subject the paper's own model, object one named work, with the deltas enumerated — §2's *improves on X*, met textually rather than architecturally (`_meta/decisions/0019`). Its other dependencies are recorded in `## Connections` rather than as lineage: it inherits the underlying [Transformer](src-transformer-2017.md) architecture (via BERT) and adopts the **byte-level BPE tokenizer** introduced by [GPT-2](src-gpt-2-2019.md) (Radford et al., 2019). Out-of-vault comparators it is measured against include XLNet (Yang et al., 2019) and ELMo (Peters et al., 2018).
 
-**Led to** — within this vault RoBERTa is a terminal optimization of the BERT line (no in-vault descendants in the 36-paper seed set). Beyond the seed set it became a standard encoder baseline and spawned many variants (post-2019 context).
+**Grew out of**
+
+- [BERT](src-bert-2018.md) (`devlin2019bert`; method). For: RoBERTa, an improved recipe for training BERT models, and the models trained with it. Kept: The architecture and the masked language modelling objective of BERT, and most of its training settings. Changed: The next sentence prediction objective is removed, the masks are drawn anew each time, and training uses longer full sequences, larger batches, more data and more steps. “We present a replication study of BERT pretraining (Devlin et al., 2019) that carefully measures the impact of many key hyperparameters and training data size.” (PDF p. 1)
+
+**Line of research**
+
+- Doubt about the need for next sentence prediction, which the recipe removes: Lample and Conneau 2019 (XLM), Yang et al. 2019 (XLNet), Joshi et al. 2019 (SpanBERT); named as a question that the paper then tests itself.
+
+**Led to**
+
+- [Sentence-BERT](src-sentence-bert-2019.md) (weights)
 
 ## Connections
-- [src-bert-2018](src-bert-2018.md) (builds-on) — RoBERTa *is* re-tuned BERT: same architecture + masked-LM objective, with a better-optimized recipe and NSP removed; BERT's page reciprocally records the [src-roberta-2019](src-roberta-2019.md) (led-to) link.
-- [src-transformer-2017](src-transformer-2017.md) (uses) — the underlying encoder is the Transformer (Vaswani et al., 2017), inherited via BERT. **Retyped from `builds-on` 2026-08-27; no `lineage:` key is warranted.** Vaswani et al. has **one** running-text site, counted first-hand, and its derivation verb's subject is **BERT, not this paper**: "**BERT uses** the now ubiquitous transformer architecture (Vaswani et al., 2017), **which we will not review in detail.** We use a transformer architecture with L layers." — a wrong-direction predicate, followed by an explicit refusal to treat that work as this paper's subject matter. `devlin2019bert` remains the key, which is where RoBERTa's derivation actually lands.
-- [src-gpt-2-2019](src-gpt-2-2019.md) (uses) — adopts GPT-2's byte-level BPE tokenizer (50K subword units) in place of BERT's 30K character-level BPE.
-- masked-language-model (relies-on), next-sentence-prediction (removes), [tokenization](../concepts/tokenization.md) (uses) (byte-pair encoding) — supporting concepts.
+
+- [src-bert-2018](src-bert-2018.md) (builds-on) BERT: RoBERTa keeps BERT's architecture and masked language modelling and changes the training: next sentence prediction is dropped, the masking pattern changes each time a text is shown, and training uses larger batches, more data and more time.
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: RoBERTa, like BERT, is trained with the Adam optimiser. The authors found training very sensitive to one small constant in it, the epsilon term, and adjusted that constant for better or more stable results.
+- [src-gpt-2-2019](src-gpt-2-2019.md) (uses) GPT-2: RoBERTa takes over GPT-2's way of splitting text, a byte-pair encoding that works on bytes and can therefore represent any input text, in place of the character-level vocabulary of BERT.
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: RoBERTa keeps the architecture of BERT, which the paper describes as a transformer. The Transformer design therefore reaches RoBERTa through BERT.
+- next-sentence-prediction (contrasts-with) Next sentence prediction: Next sentence prediction is BERT's second training task: deciding whether two text segments follow each other. RoBERTa compares training with and without it and leaves it out, since results stay equal or improve slightly.
+- masked-language-model (applies) Masked language model: RoBERTa is trained by masked language modelling: some tokens of a text are hidden, and the model learns to predict them. The paper shows that this objective stays competitive with newer ones when the training is well designed.
+- [tokenization](../concepts/tokenization.md) (related) Tokenization: RoBERTa uses byte-pair encoding to split text into pieces. The authors favour an encoding that can handle any text, although it gave slightly worse results on some tasks.
+- [transformer-lineage](../lineages/transformer-lineage.md) (treated-in) Transformer lineage: Shows the descent of this work among related ones.
+- [src-sentence-bert-2019](src-sentence-bert-2019.md) (led-to) Sentence-BERT: A later paper whose core contribution grew out of this one.
+- [src-bge-m3-2024](src-bge-m3-2024.md) (later-work) BGE-M3: A later paper that takes something from this work into its own.
+- [src-c-pack-2023](src-c-pack-2023.md) (later-work) C-Pack: A later paper that takes something from this work into its own.
+- [src-flashattention-2022](src-flashattention-2022.md) (later-work) FlashAttention: A later paper that takes something from this work into its own.
+- [src-gpt-3-2020](src-gpt-3-2020.md) (later-work) GPT-3: A later paper that sets itself beside this work.
+- [src-hugginggpt-2023](src-hugginggpt-2023.md) (later-work) HuggingGPT: A later paper that takes something from this work into its own.
+- [src-lora-2021](src-lora-2021.md) (later-work) LoRA: A later paper that takes something from this work into its own.
+- [src-rag-2020](src-rag-2020.md) (later-work) RAG: A later paper that sets itself beside this work.
+- [src-t5-2019](src-t5-2019.md) (later-work) T5: A later paper that sets itself beside this work.
+- [src-zero-shot-planners-2022](src-zero-shot-planners-2022.md) (later-work) Language models as zero-shot planners: A later paper that takes something from this work into its own.
 
 ## Common confusions
 - **RoBERTa is not a new architecture.** It is the *same* model as BERT (Transformer encoder, MLM pretraining); only the training procedure changed. "RoBERTa-Large" and "BERT-Large" have the same layer/width/head counts; RoBERTa-Large's extra parameters vs BERT-Large come almost entirely from the larger 50K byte-level BPE vocabulary (≈20M params), not from deeper/wider layers.

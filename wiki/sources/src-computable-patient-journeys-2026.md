@@ -3,7 +3,7 @@ title: "Computable longitudinal patient journeys from structured and unstructure
 type: source
 tags: [EHR, NLP, LLM, knowledge-graph, clinical-information-extraction, longitudinal-data, health-bio]
 created: 2026-10-17
-last_updated: 2026-12-10
+last_updated: 2026-12-24
 status: cross-verified
 sources: [kim2026patientjourneys]
 citation_key: kim2026patientjourneys
@@ -40,7 +40,7 @@ Kim and colleagues connect language-model extraction, source-linked verification
 
 ## Background
 
-Structured diagnoses, prescriptions and laboratory fields do not capture all the information in routine-care notes. Reasons for medication changes, adherence barriers and symptom context can be absent from codes. The authors position their workflow against conventional named-entity recognition (NER), emphasizing negation, abbreviations, copied historical text and visit-specific meaning rather than simply finding disease or medication names. They also distinguish an analytically valid extraction from a useful clinical analysis. (Introduction; Methods: agent-assisted longitudinal note extraction.)
+Structured diagnoses, prescriptions and laboratory fields do not capture all the information in routine-care notes. Reasons for medication changes, adherence barriers and symptom context can be absent from codes. The authors position their workflow against conventional named-entity recognition (NER), emphasizing negation, abbreviations, copied historical text and visit-specific meaning rather than simply finding disease or medication names. In earlier work of their own, the authors found that specialized encoder models outperformed more general LLMs on conventional NER benchmarks. For this study they nevertheless chose LLMs, because these more reliably resolved the contextual meaning of narrative text in real-world notes. They also distinguish an analytically valid extraction from a useful clinical analysis. (Introduction; Methods: agent-assisted longitudinal note extraction.)
 
 The study uses the de-identified Sidus Insights ambulatory EHR resource. The reported source spans four EHR systems, 1,337 physician practices and 8,871 providers. A sample of approximately 1,000,000 clinical visits represents 31,235 patients with GLP-1 RA exposure. Those are extraction-sample counts, not the final outcome-analysis sample sizes. (Results: patient data pipeline; Fig. 1.)
 
@@ -52,7 +52,7 @@ The metadata classifications describe the contribution as a whole: `health-bio` 
 
 Domain-specific extraction schemas cover medications, self-reported symptoms, physician-observed phenotypes, adherence, family history, hospitalizations, quantitative assessments and disease status. **Atomic statements** are "single propositions with explicit evidence spans, timestamps and assertion status". Concepts are grounded where possible to UMLS, SNOMED CT, HPO, ICD, LOINC and RxNorm. (Results: extraction process quantification and validation; Discussion; Methods: platform architecture; ontology mapping.)
 
-At each encounter, the workflow compares the current note with prior documentation and the stored extraction. It marks findings as added, modified or removed, carries unchanged information forward, and preserves explicit negation separately from the concept name. Crucially, **removed means no longer documented in the current note** in the supplied delta-extraction prompt; the Methods say that onset, duration and resolution were "captured when stated". In this page's reading, a removal should therefore not automatically be interpreted as biological recovery. Contradictory and changing assessments remain part of the longitudinal record. (Methods: temporal modeling; Supplementary Note 2, Listing S2.)
+At each encounter, the workflow compares the current note with prior documentation and the stored extraction. The reason is a measurement from the authors' previous work, which quantified how much new information successive notes contribute; the extraction pipeline therefore prioritized differences between the current and previous visits. It marks findings as added, modified or removed, carries unchanged information forward, and preserves explicit negation separately from the concept name. Crucially, **removed means no longer documented in the current note** in the supplied delta-extraction prompt; the Methods say that onset, duration and resolution were "captured when stated". In this page's reading, a removal should therefore not automatically be interpreted as biological recovery. Contradictory and changing assessments remain part of the longitudinal record. (Methods: temporal modeling; Supplementary Note 2, Listing S2.)
 
 Supplementary Note 2 supplies the phenotype and delta-extraction prompts. They request structured JSON, stable concept names, severity where stated, negation status, an atomic statement and an exact source-text span. This links a computable entry back to documentation rather than treating generated prose as its own evidence.
 
@@ -147,16 +147,23 @@ The central idea is to preserve **evidence, temporal context and semantic relati
 
 ## Lineage
 
-**Builds on:** The paper discusses prior clinical extraction and verification work, medical ontologies, knowledge graphs and pretrained language models. Its Methods explicitly distinguish the authors' own earlier encoder benchmarking (ref. 11) from the present choice of LLMs for contextual extraction. The nearest derivation-flavoured sentence is also a self-citation, used as motivation: "In previous work, we quantified the amount of new information contributed across sequential notes" (ref. 38), after which "The extraction pipeline therefore prioritized differences between the current and previous visits". It names a measurement that motivated a design choice, not a work from which this workflow derives. Across the main text, Methods and Supplementary Information, the source makes no qualifying per-work derivation claim for this workflow; `lineage: []` records that assessment, not an absence of relevant earlier literature. Models, ontologies and statistical estimators used as ingredients are not turned into asserted intellectual parents.
+**No parent**: The paper names only parts that it uses or joins.
 
-**Led to:** No subsequent-work relationship is established by this source. The Discussion proposes future predictive, causal and decision-support applications; these are prospects, not demonstrated descendants or validated capabilities.
+**Source not named**
+
+- The extraction approach as a whole: no single earlier work is named as its source.
+- The knowledge graph: only a survey is cited for the general term.
+- The agentic interface and the self-improving agent skills: no source is given.
 
 ## Connections
 
-- [prompting](../concepts/prompting.md) (uses) — domain instructions, evidence-span requirements and the JSON schemas in Supplementary Note 2 shape extraction.
-- [fine-tuning](../concepts/fine-tuning.md) (uses) — compact-model adaptation is evaluated separately from prompting and from the million-visit production run.
-- [src-lora-2021](src-lora-2021.md) (uses) — the paper describes its compact-model adaptation as low-rank fine-tuning: LoRA adaptors for Qwen and, for the Azure GPT models, the provider's fine-tuning interface rather than direct control of LoRA.
-- [embedding-space](../concepts/embedding-space.md) (uses) — embeddings support grouping narrative expressions into taxonomies; they do not supply the graph's source-evidence links or validate causal relationships.
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: One of the models that extract findings from patient records is an open language model that the authors fine-tune with AdamW, a later version of the optimisation method Adam.
+- [src-knowledge-distillation-2015](src-knowledge-distillation-2015.md) (uses) Knowledge distillation (the 2015 paper): To extract facts from many clinical notes at lower cost, the study trains compact language models on labels produced by another language model, GPT-5 Mini. It calls this step knowledge distillation.
+- [src-lora-2021](src-lora-2021.md) (uses) LoRA: The authors use LoRA to fine-tune a compact, open-source Qwen model for extracting clinical findings from notes.
+- [src-bert-2018](src-bert-2018.md) (compares-with) BERT: A medication recognizer based on BERT Large is one of the older methods against which physicians judged the new extraction pipeline; the paper reports higher precision for the pipeline.
+- [embedding-space](../concepts/embedding-space.md) (related) Embedding space: The authors represent short excerpts from verified events as lists of numbers and group them by similarity of meaning, yielding categories such as reasons for switching medications.
+- [fine-tuning](../concepts/fine-tuning.md) (related) Fine-tuning: The authors report that fine-tuned compact models extracted clinical information faster and at lower cost than larger reasoning models.
+- [prompting](../concepts/prompting.md) (related) Prompting: The authors use prompts tailored to clinical topics to extract findings from notes, including findings the notes explicitly say are absent, and to capture the exact words that support them.
 
 ## Common confusions
 

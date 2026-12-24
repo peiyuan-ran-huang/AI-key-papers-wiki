@@ -3,7 +3,7 @@ title: "Generative Modeling by Estimating Gradients of the Data Distribution"
 type: source
 tags: [generative, score-matching, langevin-dynamics, image-generation, inpainting, CNN]
 created: 2026-11-28
-last_updated: 2026-12-20
+last_updated: 2026-12-24
 status: cross-verified
 sources: [song2019ncsn]
 citation_key: song2019ncsn
@@ -13,7 +13,7 @@ category: generative
 architecture_family: cnn
 paradigm: generative
 key_innovation: "Learns the scores of Gaussian-smoothed data distributions with one noise-conditioned network and samples by running Langevin dynamics from higher to lower noise levels."
-lineage: [kirkpatrick1983annealing, neal2001annealed]
+lineage: [kirkpatrick1983annealing, neal2001annealed, hyvarinen2005scorematching, vincent2011scorematching, song2019sliced]
 task: image-generation
 venue: "NeurIPS 2019"
 audit_scope: facts-and-teaching
@@ -130,18 +130,34 @@ One noise-conditioned network jointly estimates the scores of all the smoothed d
 
 ## Lineage
 
-- **Builds on** — In §4.3, the authors say that their sampler is “inspired by simulated annealing [30] and annealed importance sampling [37]”. The cited works are by [Kirkpatrick, Gelatt and Vecchi](https://doi.org/10.1126/science.220.4598.671) and by [Neal](https://doi.org/10.1023/A:1008923215028).
-- **Sliced score matching [53], with no key recorded** — Section 2.1 says of score matching, “Following [53], we repurpose it for score estimation.” The cited work is by Song, Garg, Shi and Ermon. The paper cites it as UAI 2019, and it is published in [PMLR 115 (2020)](https://proceedings.mlr.press/v115/song20a.html). The sentence can be read as naming where an idea came from. It can also be read as naming a part of the method, because §2 calls score matching one of the framework's “two ingredients” and §4.2 says that sliced score matching can train NCSNs.
-- **Wenliang et al. [63], with no key recorded** — Section 3.2.2 says of slow mixing, “Our analyses of this are largely inspired by [63], which analyzed the same phenomenon in the context of density estimation with score matching.” The cited work is Wenliang, Sutherland, Strathmann and Gretton, “Learning deep kernels for exponential family densities”, ICML 2019. The sentence concerns the paper's analysis of a difficulty, and not a part of its network or sampler.
-- **The owner's ruling on [53] and [63]** — The owner ruled on 2026-12-20 that neither sentence gives a `lineage` key. The ground put to the owner, for all the works ruled this way together, was that each is cited as a part, a comparator, data, a class of methods or an evaluation design. On this page's reading, sliced score matching [53] is a part of the method, an objective that can train the network, and the [63] sentence credits an analysis, not a part of the network or sampler. The ruling decides only the sentences recorded for it (`_meta/decisions/0024` § Applied case, 2026-12-20 (second)).
-- **Other influences and components** — Hyvärinen's score matching [24] and Vincent's denoising variant [61] are objective ingredients. The experimental CNN instantiates and modifies Lin et al.'s RefineNet [32] and Dumoulin et al.'s conditional instance normalization [13]. The authors say that their model combines the architecture design of U-Net [46] with dilated convolution [64, 65, 8] (§4.1 and Appendix A).
-- **Related later work** (post-publication context, not from this paper) — [DDPM](src-ddpm-2020.md) connects its reverse-process parameterization and denoising score matching with a Langevin-like sampler. This records a relation between the two methods, not descent.
+**Grew out of**
+
+- Kirkpatrick, Gelatt and Vecchi, 1983, Optimization by simulated annealing (`kirkpatrick1983annealing`; idea; no page here). For: annealed Langevin dynamics. Kept: start with a strong disturbance and lower it step by step. Changed: the idea is moved from optimisation to sampling with learned scores of noise-disturbed data. “Our sampling strategy is inspired by simulated annealing \[30, 37\] which heuristically improves optimization for multimodal landscapes.” (PDF p. 2)
+- Neal, 2001, Annealed importance sampling (`neal2001annealed`; idea; no page here). For: annealed Langevin dynamics. Kept: sampling by way of a sequence of intermediate distributions. Changed: the intermediate distributions are the data disturbed with less and less noise, and the steps follow learned scores. “Our sampling strategy is inspired by simulated annealing \[30, 37\] which heuristically improves optimization for multimodal landscapes.” (PDF p. 2)
+- Hyvärinen, 2005, Estimation of non-normalized statistical models by score matching (`hyvarinen2005scorematching`; method; no page here). For: score-based generative modelling. Kept: score matching as the training objective. Changed: used to estimate the score itself with a network, not to fit an energy-based model, and joined with a sampler to make new data. “We use a neural network trained with score matching \[24\] to learn this vector field from data. We then produce samples using Langevin dynamics” (PDF p. 1)
+- Vincent, 2011, A connection between score matching and denoising autoencoders (denoising score matching) (`vincent2011scorematching`; method; no page here). For: joint estimation of the scores of all noise levels. Kept: disturb the data with noise and learn the score of the disturbed distribution. Changed: one network for many noise levels, their objectives added with weights. “We adopt denoising score matching as it is slightly faster and naturally fits the task of estimating scores of noise-perturbed data distributions.” (PDF p. 6)
+- Song et al., 2019, Sliced score matching: a scalable approach to density and score estimation (`song2019sliced`; idea; no page here). For: score-based generative modelling. Kept: use of score matching to estimate the score directly. Changed: the estimated score is used to generate data, at many noise levels. “Score matching \[24\] is originally designed for learning non-normalized statistical models based on i.i.d. samples from an unknown data distribution. Following \[53\], we repurpose it for score estimation.” (PDF p. 2)
+
+**Undecided**
+
+- Lin et al., 2017, RefineNet. For: The paper says that it uses the architecture of RefineNet for its score network, and replaces all of that network's batch normalisations with its own form of normalisation. Against: The paper describes this architecture only in the supplement as the choice for its experiments, while its abstract and introduction present a method of training and sampling and name no architecture.
+
+**Source not named**
+
+- Langevin dynamics, named in the abstract as the way samples are made: no source; Welling and Teh 2011 is cited only for the conditions under which it is exact.
+
+**Led to**
+
+- [DDPM](src-ddpm-2020.md) (method)
 
 ## Connections
 
-- [src-ddpm-2020](src-ddpm-2020.md) (relates-to) — Another route from noise to generated images with denoising objectives over many noise levels.
-- [src-gan-2014](src-gan-2014.md) (contrasts-with) — Image generation through a score objective and a separate sampling chain versus adversarial training.
-- [src-u-net-2015](src-u-net-2015.md) (relates-to) — The score network combines U-Net's architecture design with dilated convolution (§4.1). Its RefineNet is a U-Net variant (Appendix A.3).
+- [src-resnet-2015](src-resnet-2015.md) (uses) ResNet: The paper trains a ResNet on CIFAR-10 images with and without a little added noise to see how noise affects its estimates of which changes make images more likely.
+- [src-u-net-2015](src-u-net-2015.md) (uses) U-Net: The network that estimates the gradients combines the design of U-Net with dilated convolutions. In the experiments this is a RefineNet, which the paper calls a modern variant of U-Net.
+- [src-gan-2014](src-gan-2014.md) (compares-with) GAN: The paper reports image samples comparable to those of GANs. Its method learns which changes make an image more likely, while GANs train a generator against a second model that judges its output.
+- [src-vae-2013](src-vae-2013.md) (compares-with) VAE: The paper names variational autoencoders as an example of models trained with a substitute for the true objective, which it counts as a limitation. Its own training objective needs no such substitute.
+- [gan-vs-vae-vs-diffusion](../comparisons/gan-vs-vae-vs-diffusion.md) (treated-in) GAN, VAE and diffusion: Sets this work beside others on the same question.
+- [src-ddpm-2020](src-ddpm-2020.md) (led-to) DDPM: A later paper whose core contribution grew out of this one.
 
 ## Common confusions
 

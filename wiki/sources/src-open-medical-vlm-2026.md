@@ -3,7 +3,7 @@ title: "An open vision-language model for diverse medical applications"
 type: source
 tags: [VLM, EHR, CV, multimodal, medical-imaging, foundation-model, fine-tuning, distillation, reinforcement-learning]
 created: 2026-11-07
-last_updated: 2026-12-10
+last_updated: 2026-12-24
 status: cross-verified
 sources: [sellergren2026openmedvlm]
 citation_key: sellergren2026openmedvlm
@@ -14,7 +14,7 @@ category: health-bio
 architecture_family: transformer
 paradigm: multimodal
 key_innovation: "MedGemma combines a medically adapted image encoder with Gemma 3 training and post-training to provide open medical image-and-text foundation models that can be adapted to downstream tasks."
-lineage: []
+lineage: [zhai2023siglip, gemmateam2025gemma3]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-09
 audited_by: paper-audit-v0.22.1
@@ -68,7 +68,7 @@ The `multimodal` frontmatter describes the collection's central contribution; it
 
 ### Data and input representation
 
-Medical inputs span chest X-rays, two-dimensional CT/MRI slices, histopathology patches, dermatology and retina images, alongside medical question-answering text. Three-dimensional volumes and genomic datasets used in the cited Med-Gemini work were **not included** in this training. PathVQA and MedVQA were removed because of identified potential quality issues; the PMC-OA component was restricted to single-panel medical images. Dataset availability and licensing differ: the paper cannot redistribute its private datasets. (Methods, Datasets; Data availability.)
+Medical inputs span chest X-rays, two-dimensional CT/MRI slices, histopathology patches, dermatology and retina images, alongside medical question-answering text. The medical training and evaluation datasets largely followed those of the earlier Med-Gemini work. Three-dimensional volumes and genomic datasets used in the cited Med-Gemini work were **not included** in this training. PathVQA and MedVQA were removed because of identified potential quality issues; the PMC-OA component was restricted to single-panel medical images. Dataset availability and licensing differ: the paper cannot redistribute its private datasets. (Methods, Datasets; Data availability.)
 
 For synthetic medical text, Gemini was prompted using questions sampled from MedQA training data. An initial **500,000** questions were reduced to **200,000**, using TF-IDF representations, dimensionality reduction, clustering and balanced sampling to maintain question diversity. Teacher responses and logits were sampled for medical question sets and the synthetic questions. (Methods, Text-only datasets.)
 
@@ -164,20 +164,29 @@ The paper combines **medical encoder adaptation**, **language-model readaptation
 
 ## Lineage
 
-**Builds on — Gemma 3, a constituent (no key).** The introduction says: "Built upon the robust architecture of Gemma 3 (ref. 7), the MedGemma models are designed to interpret and reason about medical images and text while retaining the strong general-purpose capabilities of Gemma 3." The Methods state that "The MedGemma model architecture follows Gemma 3 (ref. 7)" and that "we continued our pretraining on top of the original Gemma 3 pretrained checkpoints". Gemma 3 is thus the base model that MedGemma adapts and keeps training, a constituent of MedGemma rather than an idea source, so no key is written for the cited work, the Gemma Team's *Gemma 3 Technical Report* (2025), arXiv:2503.19786. Four further sentences tie MedGemma to Gemma 3: the abstract's "We introduce MedGemma, a collection of medical vision-language foundation models based on Gemma 3", the Discussion's "These models were built on Gemma 3, with optimization for medical domains", and, in the Methods, "The language model component also follows Gemma 3" and "The recipes for distillation and RL were the same as in Gemma 3 development". The owner ruled on 2026-12-09 that the same constituent ground covers these four sentences, so they emit no key either (ADR 0024, § Applied case, 2026-12-09 (second)).
+**Grew out of**
 
-The abstract introduces "MedSigLIP, a medically tuned vision encoder derived from SigLIP". The paper's own account of that encoder is: "we fine-tuned the vision encoder in Gemma 3 (SigLIP-400M)7 using millions of medical image–text pairs", and "The Gemma 3 vision encoder is the 400M variant of the SigLIP encoder" (MedGemma, p. 3696; Methods). The SigLIP encoder is thus a constituent of MedSigLIP, fine-tuned inside it, so "derived from SigLIP" emits no key; the paper cites no separate SigLIP work. The prior Med-Gemini datasets and preprocessing are used ingredients: Methods says the image padding and resizing algorithms remained the same while input resolution changed. Teacher models, Synthea, benchmarks and evaluation tools are also used ingredients rather than keys asserting derivation of the paper's idea. `lineage: []` thus records the absence of a qualifying idea-source key after these positive disclosures, not an absence of technical antecedents or missing wiki targets.
-
-**Led to.** Extended Data Table 5 lists community work using or evaluating MedGemma after its initial release. Those examples demonstrate use and adaptation; this page does not assign a specific downstream idea-source lineage edge from their presence in a table.
+- Zhai, 2023, Sigmoid loss for language image pre-training (SigLIP) (`zhai2023siglip`; weights; no page here). For: MedSigLIP, a medically tuned vision encoder. Kept: The trained SigLIP image encoder of 400 million parameters and its original training data, kept in the mixture. Changed: It is trained further on millions of medical image-text pairs and released at a lower image resolution. “additionally introduce MedSigLIP, a medically tuned vision encoder derived from SigLIP.” (PDF p. 1)
+- Gemma Team, 2025, Gemma 3 technical report (`gemmateam2025gemma3`; weights and method; no page here). For: MedGemma, a collection of medical vision-language foundation models. Kept: The model architecture, the pretrained checkpoints and the recipes for distillation and reinforcement learning of Gemma 3. Changed: Its vision encoder is tuned on medical images, pretraining continues with medical image-text pairs mixed in, and medical data are added to distillation and reinforcement learning. “We introduce MedGemma, a collection of medical vision-language foundation models based on Gemma 3.” (PDF p. 1)
 
 ## Connections
 
-- [vision-language-pretraining](../concepts/vision-language-pretraining.md) (uses) — medical image–text adaptation followed by language-model readaptation; the connection is conceptual, not an assertion that all VLMs use the same training recipe.
-- [fine-tuning](../concepts/fine-tuning.md) (uses) — subsequent task adaptation changes model parameters; distinguish this from prompting an unchanged model and from fitting a linear probe on fixed embeddings.
-- [embedding-space](../concepts/embedding-space.md) (uses) — MedSigLIP representations support image/text similarity and downstream logistic regression.
-- [zero-shot](../concepts/zero-shot.md) (relates-to) — the source uses "zero-shot" both for MedSigLIP classification by similarity between image embeddings and class-prompt text embeddings (the mechanism that page describes for CLIP) and for instruction-only prompting of MedGemma with no worked examples, which the paper applies to in-distribution benchmarks too and which is looser than that page's no-task-specific-training-examples sense. In neither use does the term show that a dataset was unseen in training; that is the source's separate OOD designation.
-- [src-lora-2021](src-lora-2021.md) (relates-to) — a separate method page for the low-rank adaptation named in these fine-tuning experiments; the connection does not assert that this paper cites that work or derives its own idea from it.
-- [src-agentclinic-2026](src-agentclinic-2026.md) (evaluated-on) — the named benchmark environment is used for simulation-based agent evaluation. The linked wiki entry is a navigation aid, not an evidence authority for this page.
+- [src-agentclinic-2026](src-agentclinic-2026.md) (uses) AgentClinic: AgentClinic is the benchmark on which MedGemma is tested as an acting physician: in simulated consultations it takes the patient's history, interprets examinations and has to reach a diagnosis.
+- [src-gemma-2-2024](src-gemma-2-2024.md) (uses) Gemma 2: MedGemma starts from Gemma 3, a later version of Gemma 2, and adapts it to medical images and texts. The result is measured against the unchanged Gemma 3.
+- [src-lora-2021](src-lora-2021.md) (uses) LoRA: The study uses low-rank adaptation to fine-tune MedGemma and Gemma 3. This keeps the original weights fixed and trains small added matrices.
+- [src-deepseek-r1-2025](src-deepseek-r1-2025.md) (compares-with) DeepSeek-R1: DeepSeek-R1 is a comparison model on the medical text benchmarks: a much larger open model, and the only open one that scored higher than MedGemma on MedQA when MedGemma was released.
+- [src-flamingo-2022](src-flamingo-2022.md) (compares-with) Flamingo: Flamingo-CXR, a version of Flamingo for chest X-rays, is one of the models beside which MedGemma is set in writing reports on chest X-rays.
+- [src-llama-2023](src-llama-2023.md) (compares-with) LLaMA: In tests with medical questions MedGemma is set beside JSL-MedLlama 3 and OpenBioLLM, which carry the name of Llama 3, a later version of LLaMA. On one test the paper calls the result of MedGemma substantially higher than that of the largest OpenBioLLM.
+- [src-llava-2023](src-llava-2023.md) (compares-with) LLaVA: LLaVA-Med, a version of LLaVA for medicine, stands beside MedGemma in the results on questions about medical images. The paper points out that LLaVA-Med had been trained further for these very tasks and data sets.
+- [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: The medical image encoder is made by fine-tuning an existing general one on medical images, and MedGemma itself is offered as a starting point that others fine-tune for their own medical task.
+- [vision-language-pretraining](../concepts/vision-language-pretraining.md) (applies) Vision-language pretraining: MedGemma continues the pre-training of the existing Gemma model on text and on medical images paired with text. This also adapts the language model to the new image encoder, which was itself trained further on such pairs.
+- [zero-shot](../concepts/zero-shot.md) (applies) Zero-shot learning: MedSigLIP, the image model offered with MedGemma, can sort medical images zero-shot: each possible finding is only described in words, without additional training for the task. MedGemma, too, was tested zero-shot, for example on chest X-rays.
+- [embedding-space](../concepts/embedding-space.md) (related) Embedding space: The study measures similarity between MedSigLIP’s numerical representations of images and text. It also trains a simple classifier using the image representations alone.
+- [src-clinical-agent-benchmark-2026](src-clinical-agent-benchmark-2026.md) (later-work) Benchmark of agent systems for clinical decisions: A later paper that sets itself beside this work.
+- [src-ehr-r1-2025](src-ehr-r1-2025.md) (later-work) EHR-R1: A later paper that sets itself beside this work.
+- [src-medical-interpretability-2025](src-medical-interpretability-2025.md) (later-work) Medical interpretability of large language models: A later paper that studies or tests this work.
+- [src-onpremise-medical-agents-2026](src-onpremise-medical-agents-2026.md) (later-work) On-premise medical AI agents: A later paper that takes something from this work into its own.
+- [src-radar-2026](src-radar-2026.md) (later-work) RADAR: A later paper that sets itself beside this work.
 
 ## Common confusions
 

@@ -3,7 +3,7 @@ title: 'Genome modelling and design across all domains of life with Evo 2'
 type: source
 tags: [evo2, health-bio, genomics, DNA, foundation-model, self-supervised, generative, variant-effect-prediction, long-context, mechanistic-interpretability, BRCA1, stripedhyena]
 created: 2026-07-07
-last_updated: 2026-08-27
+last_updated: 2026-12-24
 status: cross-verified
 sources: [brixi2026evo2]
 citation_key: brixi2026evo2
@@ -13,7 +13,7 @@ category: health-bio
 architecture_family: hybrid
 paradigm: self-supervised
 key_innovation: "Evo 2 — a DNA (genomic) foundation model trained by autoregressive next-nucleotide prediction on 9.3 trillion tokens (40B model) from OpenGenome2 (>8.8 trillion nucleotides spanning all domains of life), with single-nucleotide resolution and a 1-million-token context window enabled by the StripedHyena 2 convolutional multi-hybrid architecture; it performs zero-shot variant-effect prediction (incl. clinically significant BRCA1 variants and noncoding pathogenic mutations) without task-specific fine-tuning, exposes human-interpretable biological features via sparse autoencoders, and generates organelle/prokaryotic/eukaryotic sequences at genome scale — with inference-time-guided design of experimentally validated chromatin-accessibility patterns."
-lineage: []
+lineage: [nguyen2024evo]
 task: genome-language-modeling
 venue: "Nature, Vol 652, 30 April 2026 issue, pp. 1349–1361 (published online 4 March 2026; received 18 February 2025, accepted 22 January 2026; Open access). DOI 10.1038/s41586-026-10176-5; PubMed PMID 41781614; open-access mirror PMC13128491. First author Garyk Brixi (Arc Institute); corresponding authors Patrick D. Hsu (Arc Institute / UC Berkeley) and Brian L. Hie (Arc Institute / Stanford). An Arc Institute–Stanford–UC Berkeley–NVIDIA–Goodfire collaboration; six equal-contribution first authors (Brixi, Durrant, Ku, Naghipourfar, Poli, Sun)."
 audit_scope: facts-and-teaching
@@ -120,21 +120,30 @@ Numbers are transcribed **verbatim** from the paper (main text + Fig. 2–6 capt
 Two intertwined ideas define Evo 2. **(1) A single genome-scale, all-domains-of-life DNA foundation model with single-nucleotide resolution and a 1-million-token context** — achieved by the **StripedHyena 2** convolutional multi-hybrid architecture, which makes million-token DNA context computationally tractable (up to 3× faster than Transformers at 40B/1M) where a pure Transformer's quadratic attention would be prohibitive. **(2) A demonstration that one self-supervised likelihood model, without task-specific fine-tuning, simultaneously delivers competitive-to-leading zero-shot variant-effect prediction (including clinically significant BRCA1 and noncoding variants), human-interpretable internal biology (via SAEs), and genome-scale generation/design (including experimentally validated chromatin patterns via inference-time oracle-guided search).** The scale of the eukaryotic + all-domains data (OpenGenome2, >8.8 trillion nucleotides) and the **full openness** of weights, code and data distinguish it from prior genomic language models.
 
 ## Lineage
-**Context and components.** `lineage: []` is correct and deliberate (§2): the paper makes **no per-work derivation claim**, so no key is emitted for any work below. This heading read `**Builds on:**` until 2026-08-27, which asserted exactly the relation the field withholds.
-- **Evo 1** (Nguyen et al., *Science* 2024, ref. 1) — the direct predecessor; a prokaryote-only genomic language model. Evo 2 extends the paradigm to eukaryotes and all domains of life. **No key (§2 / `_meta/decisions/0020`):** the introduction predicates the earlier work on a **collective** bundle — "We previously demonstrated that machine learning models trained on prokaryotic genomic sequences can model the function of DNA, RNA and proteins…**1,2**" (the paper's own two-item form, not a range) — two sentences before "We extend the sequence modelling paradigm", and a collective, line-level claim emits nothing for any member; Evo 1's later mentions report prior results or comparisons.
-- **StripedHyena 2 / convolutional multi-hybrid models** (Ku et al., arXiv:2503.01868, 2025, ref. 5) — the architecture Evo 2 **instantiates** — **no key (§2 / `_meta/decisions/0021`)**, since "Evo 2 uses StripedHyena 2" makes it an *ingredient* the system instantiates, the excluded *merely uses* class however central it is to the machine that was built; itself an evolution of **StripedHyena 1** (ref. 13) and the **Hyena** long-convolution operator line.
-- [Transformer](src-transformer-2017.md) — **`vaswani2017attention` withdrawn 2026-08-25** (§2). Evo 2 cites the Transformer paper (ref. 6) exactly **once**, and as a **foil**: "StripedHyena 2 provides substantially higher throughput … than highly optimized **Transformer**⁶ **baselines**". A work the paper measures itself against is §2's excluded class, so no key is emitted however much attention the architecture contains. The architectural fact is unchanged and stays here: Evo 2 incorporates attention layers alongside its hyena/convolution operators.
 
-**Led to / enables (as claimed):** downstream integration with population-scale genomic variation and sequence-to-function experiments; genome mining and discovery of complex biological-element combinations via SAE features; and, combined with large-scale DNA manipulation, programmable design of more complex biological functions. Sibling model in the same lab lineage: **Merchant et al.**, *Nature* 2026 (ref. 2), de novo functional gene design from a genomic language model.
+**Grew out of**
+
+- Nguyen, 2024, Sequence modeling and design from molecular to genome scale with Evo (Evo 1) (`nguyen2024evo`; method; no page here). For: Evo 2, a biological foundation model trained on genomes spanning all domains of life. Kept: a genomic language model that learns the likelihood of DNA sequences without labels, and is then used to score mutations and to generate sequences; also the exclusion of viruses that infect eukaryotic hosts from the training data. Changed: training data extended from prokaryotic genomes to all domains of life, a newer hybrid architecture (StripedHyena 2 in place of StripedHyena), more parameters and a much longer context. “We previously demonstrated that machine learning models trained on prokaryotic genomic sequences can model the function of DNA, RNA and proteins, as well as their interactions that create complex molecular machines.” (PDF p. 1)
+
+**Source not named**
+
+- the OpenGenome2 dataset: described as newly compiled from curated sequence data; the main article names no earlier compilation.
+- training in two phases, first with a short and then with a long context: the paper says only that this matches best practice in natural language.
 
 ## Connections
-- [Transformer](src-transformer-2017.md) — the attention mechanism inside StripedHyena 2's multi-hybrid blocks. (Typed verb cut 2026-08-25 with the key: the paper cites this work once, as a throughput baseline.)
-- [Self-supervised learning](../concepts/self-supervised-learning.md) — Evo 2's training paradigm: it learns from unlabelled genomes by next-nucleotide prediction.
-- [Language model](../concepts/language-model.md) — Evo 2 is a language model whose "language" is DNA.
-- [Zero-shot learning](../concepts/zero-shot.md) — the variant-effect predictions require no task-specific training.
-- [LifeClock / EHR-Former](src-ehrformer-lifeclock-2025.md) (`contrasts-with`) — another **health-bio foundation model**, but self-supervised over **clinical/EHR time-series** rather than DNA sequence; a useful contrast for how "foundation model" instantiates in different biomedical data modalities.
-- [MARRVEL-MCP](src-marrvel-mcp-2026.md) (`contrasts-with`) — an **agentic, tool-augmented LLM** for Mendelian-disease variant interpretation; where Evo 2 predicts variant effects *intrinsically* from a learned sequence likelihood, MARRVEL-MCP *orchestrates external tools/databases*. Complementary routes to variant interpretation.
-- [OmicOS](src-omicos-2026.md) (`contrasts-with`) — an agentic omics-analysis infrastructure; Evo 2 is instead a single end-to-end sequence model. Both target genomics/biomedicine from opposite architectural philosophies (agent-orchestration vs monolithic foundation model).
+
+- [src-alphafold3-2024](src-alphafold3-2024.md) (uses) AlphaFold 3: The paper uses AlphaFold 3 as a check on DNA that Evo 2 has written: it predicts the shapes of the proteins encoded there, which are then compared with natural proteins.
+- [src-esmfold-2023](src-esmfold-2023.md) (uses) ESMFold: The protein language model ESM-2 is one of the models against which Evo 2's predictions of harmful mutations are compared. ESMFold, which predicts protein structures, serves to assess the proteins encoded in generated DNA.
+- [src-bert-2018](src-bert-2018.md) (compares-with) BERT: CodonBERT, a version of BERT for biological sequences, is one of the models beside which Evo 2 is set when it has to tell genetic variants that cause disease from harmless ones.
+- [src-transformer-2017](src-transformer-2017.md) (compares-with) Transformer: Evo 2 is built on a different architecture that combines convolution operators with attention. The paper sets it beside highly optimized Transformer models and reports faster training on long sequences and lower prediction error on DNA for the same amount of training data.
+- [src-marrvel-mcp-2026](src-marrvel-mcp-2026.md) (contrasts-with) MARRVEL-MCP: Both help assess whether a genetic variant may be harmful. Evo 2 estimates its effect from DNA sequence patterns, and MARRVEL-MCP gathers and summarizes evidence from curated databases.
+- [language-model](../concepts/language-model.md) (applies) Language model: Evo 2 is a language model for DNA: it learns from genome sequences, says how likely a given sequence is, and generates new DNA piece by piece as a continuation of a given stretch.
+- [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: Evo 2 learns from DNA sequences without explicit biological labels or annotations. Models of this kind learn how likely a sequence is, and so pick up conserved patterns that often reflect importance for function.
+- [zero-shot](../concepts/zero-shot.md) (applies) Zero-shot learning: Evo 2 predicts whether a mutation is harmful without further training for that task: it compares the likelihood of the sequence before and after the mutation, and a lower likelihood counts as a sign of harm.
+- [src-ehrformer-lifeclock-2025](src-ehrformer-lifeclock-2025.md) (related) LifeClock: Both are foundation models in biomedicine that learn from large amounts of data without labels made for the purpose. EHRFormer learns from health records of patients over time, Evo 2 from DNA sequences.
+- [src-aging-biology-benchmark-2026](src-aging-biology-benchmark-2026.md) (later-work) Open benchmark for AI in aging biology: A later paper that sets itself beside this work.
+- [src-native-biological-lm-2026](src-native-biological-lm-2026.md) (later-work) Native biological language models: A later paper that mentions this work.
+- [src-proto-2026](src-proto-2026.md) (later-work) Proto: A later paper that takes something from this work into its own.
 
 ## Common confusions
 - **DNA language model ≠ protein language model.** Evo 2 models **DNA** (nucleotides A/C/G/T) end-to-end across coding *and* noncoding regions; protein language models (ESM, ProGen) model **amino-acid sequences** only. Evo 2's noncoding coverage is exactly why it can score regulatory/splice/intronic variants that protein models cannot.

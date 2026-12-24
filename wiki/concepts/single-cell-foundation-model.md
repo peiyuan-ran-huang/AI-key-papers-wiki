@@ -3,7 +3,7 @@ title: "Single-cell foundation models and the idea of a virtual cell"
 type: concept
 tags: [single-cell, transcriptomics, foundation-model, virtual-cell, self-supervised, transfer-learning, health-bio]
 created: 2026-12-23
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [theodoris2023geneformer, cui2024scgpt, rosen2026uce, pearce2026transcriptformer, youngblut2026scbasecount, bunne2024virtualcell, ramadurai2026virtualcells, stelzer2026biology]
 audit_scope: facts-and-teaching
@@ -105,7 +105,7 @@ The next table sets the 2024 agenda beside what the pages report. The pairing is
 
 | What the agenda asks for | What the pages report |
 |---|---|
-| One representation for molecules, cells and tissues | The four models learn mainly from RNA in single cells. scGPT also had a separate model for RNA measured together with chromatin or protein. TranscriptFormer's authors name other kinds of data as future work |
+| One representation for molecules, cells and tissues | The four models learn mainly from RNA in single cells. scGPT also had a separate model for RNA measured together with chromatin or protein |
 | Use on states not seen in training | UCE and TranscriptFormer were tested on species that were not in their training. The UCE page says that fine-grained transfer over very large distances in evolution remains challenging. The 2026 review says that models trained on one cell type or perturbation often do not carry over well to others |
 | Prediction of what an intervention does | Of the four models, scGPT was tested on this, with the mixed evidence described above. The 2026 review also reports results for other models |
 | Tests in the laboratory | Geneformer: four suggested genes were tested, and for two the authors report better contraction. The 2026 review says that the advantage of a full loop between model and laboratory has not yet been shown prospectively at scale |
@@ -128,9 +128,18 @@ The next table sets the 2024 agenda beside what the pages report. The pairing is
 - How much of the performance comes from overlap between training and test data. The 2026 review calls such leakage an increasing concern.
 - Whether any of these models improves care for patients.
 
-## Related pages
+## Connections
 
-- [world-model](world-model.md): models that predict what happens next, in games, control and biomedicine.
-- [ehr-foundation-model](ehr-foundation-model.md): the same idea of a reusable model, for health records instead of cells.
-- [medical-imaging-ai](medical-imaging-ai.md): models for medical images, among them pretrained models that are used again.
-- [Evo 2](../sources/src-evo2-2026.md): a foundation model for DNA sequences.
+- [src-ai-virtual-cell-2024](../sources/src-ai-virtual-cell-2024.md) (grounded-in) AI virtual cell: The paper is the source for the goal called a virtual cell: a computer model that can simulate how cells behave in many states and predict what an intervention would do. It offers a vision, not a finished system.
+- [src-geneformer-2023](../sources/src-geneformer-2023.md) (grounded-in) Geneformer: The paper is the source for writing a cell as a ranked list of its genes. The model learns to guess hidden genes from the others, and what it has learned is then reused for questions with few data.
+- [src-multimodal-ai-virtual-cells-2026](../sources/src-multimodal-ai-virtual-cells-2026.md) (grounded-in) Multimodal AI for virtual cells: The paper is the source for telling the two ideas apart, a broadly trained model and a model that predicts how a cell responds, and for the caution that recent models do not consistently beat simple methods.
+- [src-native-biological-lm-2026](../sources/src-native-biological-lm-2026.md) (grounded-in) Native biological language models: The paper is the source for an objection: larger models and more data are not enough, because living systems are more than their parts. The authors propose learning from biological processes followed in space and time.
+- [src-scbasecount-2026](../sources/src-scbasecount-2026.md) (grounded-in) scBaseCount: The paper is the source for where training cells can come from: a software agent finds and describes data sets in a public archive, and all are processed again in the same way for training AI models.
+- [src-scgpt-2024](../sources/src-scgpt-2024.md) (grounded-in) scGPT: The paper likens the genes of a cell to the words of a text. It describes how scGPT can be adapted to identify cell types and predict responses to changes.
+- [src-transcriptformer-2026](../sources/src-transcriptformer-2026.md) (grounded-in) TranscriptFormer: The paper is the source for models trained on human cells alone or also on cells of very distant species. They predict which gene comes next and how active it is, and can be questioned about genes.
+- [src-uce-2026](../sources/src-uce-2026.md) (grounded-in) UCE: The paper is the source for one common map of cells from many tissues and several species. New cells can be placed on it without labels and without training the model again.
+- [src-evo2-2026](../sources/src-evo2-2026.md) (related) Evo 2: Evo 2 and single-cell foundation models both learn from biological data. Evo 2 trains on DNA sequences drawn from all domains of life, while many single-cell models train on measurements of gene activity in individual cells.
+- [ehr-foundation-model](ehr-foundation-model.md) (related) EHR foundation model: Both apply the same idea to different data: one model is trained broadly without labels and then used again for many questions. One learns from measurements of single cells, the other from the health records of patients.
+- [medical-imaging-ai](medical-imaging-ai.md) (related) Medical-imaging AI: Some models for medical images follow the same plan: they are trained broadly once, for example on tissue slides, and then used again for several questions. They learn from pictures, not from the gene activity of single cells.
+- [self-supervised-learning](self-supervised-learning.md) (related) Self-supervised learning: Some single-cell models use self-supervised pretraining. They can learn by predicting hidden parts of a cell’s measurements from the rest, using the measurements themselves to supply the answers.
+- [world-model](world-model.md) (related) World model: World modelling gives one goal for single-cell foundation models: a virtual cell that simulates what happens after a change such as giving a drug. A foundation model can help represent the cell’s starting state.

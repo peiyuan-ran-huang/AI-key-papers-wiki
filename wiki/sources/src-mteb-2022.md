@@ -3,7 +3,7 @@ title: "MTEB: Massive text embedding benchmark"
 type: source
 tags: [benchmark, embeddings, NLP, evaluation, retrieval, clustering, STS, multilingual, leaderboard]
 created: 2026-09-24
-last_updated: 2026-09-24
+last_updated: 2026-12-24
 status: cross-verified
 sources: [muennighoff2023mteb]
 audit_scope: facts-and-teaching
@@ -19,11 +19,11 @@ category: nlp
 architecture_family: other
 paradigm: other
 key_innovation: "A single, extensible, open-source benchmark that evaluates any text-embedding model on 8 embedding task types (bitext mining, classification, clustering, pair classification, reranking, retrieval, STS, summarization) over 58 datasets and 112 languages through one simple API and a public leaderboard, and whose benchmarking of 33 models shows that no single text embedding method dominates across all tasks."
-lineage: []
+lineage: [thakur2021beir]
 task: text-embedding-evaluation
 venue: "EACL 2023 (Proceedings of the 17th Conference of the European Chapter of the ACL, doi:10.18653/v1/2023.eacl-main.148). In-hand PDF is arXiv:2210.07316v3 (19 Mar 2023, cs.CL); v1 13 Oct 2022. This page is built from the v3 text; the EACL camera-ready text and pagination were not checked against it. The page slug uses 2022, the arXiv v1 year; year is the EACL publication year."
 ---
-> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. It passed its last audit on 2026-09-24, under the wiki's earlier rule, which let a page pass with up to two major problems outstanding; minor problems and claims the checkers could not confirm may also remain. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. It passed its last audit on 2026-09-24, under the wiki's earlier rule, which let a page pass with up to two major problems outstanding; minor problems and claims the checkers could not confirm may also remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # MTEB: Massive Text Embedding Benchmark (2023)
@@ -115,17 +115,34 @@ No figure images were extracted for this page (extraction failed). Each entry re
 MTEB's contribution is **breadth under one standardised protocol**: 8 embedding task types, 58 datasets and 112 languages behind a single interface (any model that, given a list of texts, returns one vector per text), open-source code and a public leaderboard. Each earlier benchmark covered a narrow slice: SemEval datasets for STS, SentEval for STS plus classifiers fine-tuned on top of embeddings (without retrieval or clustering), USEB mostly reranking, BEIR zero-shot retrieval. By evaluating the same models across all of them, MTEB turned a scattered set of single-task claims into a comparison that shows where each model is strong and weak. Its main empirical finding is that "no particular text embedding method dominates across all tasks", which the authors say "suggests that the field has yet to converge on a universal text embedding method and scale it up sufficiently to provide state-of-the-art results on all embedding tasks".
 
 ## Lineage
-- **Builds on**: the paper makes no first-person claim that its benchmark builds on or extends a named prior work, so `lineage:` is empty. It **incorporates and reuses** existing datasets and evaluation, which are ingredients rather than derivation claims: "MTEB incorporates SemEval datasets (STS11 - STS22) and BEIR alongside a variety of other datasets", and for retrieval "MTEB reuses datasets and evaluation from BEIR (Thakur et al., 2021)." SentEval and USEB are prior benchmarks it contrasts itself with.
-- **Evaluates**: among others, SBERT-style fine-tuned MPNet and MiniLM models (see [Sentence-BERT](src-sentence-bert-2019.md)), mean-pooled [BERT](src-bert-2018.md), and GTR and ST5, which are built on the encoder of [T5](src-t5-2019.md).
+
+**Grew out of**
+
+- Thakur, 2021, BEIR: a heterogenous benchmark for zero-shot evaluation of information retrieval models (`thakur2021beir`; method; no page here). For: MTEB, the Massive Text Embedding Benchmark. Kept: The retrieval task: the publicly available BEIR datasets together with the way they are scored. Changed: Retrieval becomes one of eight embedding tasks in a common framework that also covers classification, clustering, similarity and others. “MTEB incorporates SemEval datasets (STS11 - STS22) and BEIR alongside a variety of other datasets from various tasks to provide a holistic performance review of text embedding models.” (PDF p. 2)
+
+**Line of research**
+
+- Semantic textual similarity task: the yearly SemEval similarity data sets (Agirre et al. 2012, 2013, 2014, 2015, 2016).
+
+**Led to**
+
+- [C-Pack](src-c-pack-2023.md) (method)
 
 ## Connections
-- [Sentence-BERT](src-sentence-bert-2019.md) — MTEB's introduction describes SBERT as evaluated solely on STS and classification (the SBERT paper also evaluates on an argument-similarity task and a Wikipedia-sections triplet task); MTEB benchmarks SBERT-style fine-tuned MPNet and MiniLM models, which lead the middle speed-and-performance cluster.
-- [BERT](src-bert-2018.md) — benchmarked directly (mean-pooled) and the base of several supervised models tested.
-- [T5](src-t5-2019.md) — GTR and ST5 are "based on the encoder part of the T5 model".
-- [Transformer](src-transformer-2017.md) — the paper says transformers "form the foundation of most recent embedding models".
-- [RAG](src-rag-2020.md) — the page's own connection (the MTEB paper does not discuss RAG, although its introduction cites embeddings as feature representations for downstream models, including Borgeaud et al., 2022): the dense, embedding-based retrieval that MTEB's retrieval task scores is a retrieval step of the kind a RAG system relies on.
-- [Embedding space](../concepts/embedding-space.md) · [Contrastive learning](../concepts/contrastive-learning.md) · [Transfer learning](../concepts/transfer-learning.md)
-- [Zero-shot](../concepts/zero-shot.md) — related, not the same: whether an MTEB score is a zero-shot result depends on the task and the model (see Common confusions); "zero-shot" appears in the paper only in its description of BEIR.
+
+- [src-bert-2018](src-bert-2018.md) (evaluates) BERT: MTEB tests BERT by averaging its outputs over a text to form an embedding. It also tests a supervised SimCSE model based on BERT.
+- [src-sentence-bert-2019](src-sentence-bert-2019.md) (evaluates) Sentence-BERT: MTEB tests the Sentence-BERT approach through versions of MPNet and MiniLM fine-tuned to produce text embeddings.
+- [embedding-space](../concepts/embedding-space.md) (applies) Embedding space: Embeddings are what MTEB measures: a model turns each text into a vector. In the similarity task, for instance, sentences with a similar meaning should come to lie close together.
+- [src-t5-2019](src-t5-2019.md) (cites) T5: Two families of models that MTEB tests, GTR and ST5, are based on the encoder part of T5; they differ from each other only in the data on which they were fine-tuned.
+- [src-transformer-2017](src-transformer-2017.md) (cites) Transformer: MTEB names the Transformer as the foundation of most recent embedding models: through self-attention it lets a language model take the context into account.
+- [src-rag-2020](src-rag-2020.md) (related) RAG: Both use embeddings to find relevant documents. RAG retrieves documents from a dense vector index, and MTEB tests how well embedding models match queries to documents.
+- [contrastive-learning](../concepts/contrastive-learning.md) (related) Contrastive learning: MTEB describes how many fine-tuned embedding models learn from matching and nonmatching text pairs. It gives SGPT bi-encoders as an example of contrastive fine-tuning.
+- [transfer-learning](../concepts/transfer-learning.md) (related) Transfer learning: Some of the models that MTEB tests are pre-trained language models that were afterwards fine-tuned to give embeddings. In the classification task their finished embeddings are used to train a simple classifier.
+- [zero-shot](../concepts/zero-shot.md) (related) Zero-shot learning: MTEB uses the term for BEIR, which it calls the standard for testing embeddings in zero-shot search, and it takes over data and scoring from BEIR for its own retrieval task.
+- [src-c-pack-2023](src-c-pack-2023.md) (led-to) C-Pack: A later paper whose core contribution grew out of this one.
+- [src-e5-2022](src-e5-2022.md) (later-work) E5: A later paper that takes something from this work into its own.
+- [src-embedding-inversion-2023](src-embedding-inversion-2023.md) (later-work) Embedding inversion: A later paper that mentions this work.
+- [src-embeddinggemma-2-2026](src-embeddinggemma-2-2026.md) (later-work) EmbeddingGemma 2: A later paper that takes something from this work into its own.
 
 ## Common confusions
 - **A benchmark, not a model.** MTEB trains no embedding model; "MTEB score" is a model's result on the benchmark. The classification and clustering tasks do fit small models (a logistic-regression classifier; mini-batch k-means) on top of the embeddings, which is part of the evaluation, not a new embedding method.

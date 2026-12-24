@@ -3,7 +3,7 @@ title: "Reuse, Don't Recompute: Efficient Large Reasoning Model Inference via Me
 type: source
 tags: [LRM, CoT, agent, memory, retrieval, reasoning, efficiency]
 created: 2026-07-07
-last_updated: 2026-12-10
+last_updated: 2026-12-24
 status: cross-verified
 sources: [patel2025engramr]
 citation_key: patel2025engramr
@@ -162,7 +162,7 @@ A "deployment-style scenario in healthcare" using the **HealthBench** benchmark 
 | overall | ENGRAM-R | 354,900 | 799,915 | 35.7 |
 
 ### Summary (§5.4) and limitations (§6)
-ENGRAM-R "consistently delivers order-of-magnitude input compression and large reductions in reasoning tokens," translating to "significant drops in both median and tail latency during the answering stage." Stated **limitations**: (i) *coverage vs. compactness* — "an aggressive evidence budget can miss rare but decisive facts; conservative budgets blunt efficiency" (budget selection is task-dependent, motivating a *dynamic budget*); (ii) *staleness and drift* — without refresh policies "models may confidently cite obsolete cards"; (iii) *evaluation bias* — "LLM-as-judge captures semantic agreement but is not perfect" (a *potential* mitigation *may include* blinded human evaluation on LLM-graded samples).
+ENGRAM-R "consistently delivers order-of-magnitude input compression and large reductions in reasoning tokens," translating to "significant drops in both median and tail latency during the answering stage." Stated **limitations**: (i) *coverage vs. compactness* — "an aggressive evidence budget can miss rare but decisive facts; conservative budgets blunt efficiency" (budget selection is task-dependent, motivating a *dynamic budget*); (ii) *staleness and drift* — without refresh policies "models may confidently cite obsolete cards"; (iii) *evaluation bias* — "LLM-as-judge captures semantic agreement but is not perfect" (a *potential* mitigation *may include* blinded human evaluation on LLM-graded samples). As future work the paper suggests adaptive budgets and routing (a small learned controller that sets per-query budgets under a global compute cap), temporal consistency checking (lightweight solvers that sanity-check card sets before answering), and cross-modal and multilingual memory (cards that admit visual or tabular anchors).
 
 ## Figures
 
@@ -190,21 +190,27 @@ The distinctive framing is that **external memory is repurposed as an *efficienc
 
 ## Lineage
 
-**Builds on**
-- [src-engram-2025](src-engram-2025.md) (builds-on) — **ENGRAM** (ref [16], same authors, arXiv:2511.12960, 2025), the base episodic/semantic/procedural memory-orchestration system for conversational agents; ENGRAM-R "extend[s] the ENGRAM memory architecture into a full efficiency layer for LRMs," changing only the representation/control of the retrieved set. **Re-derived first-hand against §2 on 2026-08-25 and HELD** — the key is warranted three times over in the paper's own words, with the subject *we*, the verb *extend*, and one named work as the object: §3 "**We extend the ENGRAM memory architecture [16] into a full efficiency layer for LRMs**"; §3 again, "A full specification of the original ENGRAM architecture **we extend** is in Appendix A"; and Appendix A.7, "Section 3 of the main paper **extends** the representation and control of the retrieved set … while leaving routing, storage, and retrieval unchanged." *(The sibling [ENGRAM](src-engram-2025.md) page now exists; the "forward reference … being ingested in a separate worktree" note this bullet carried until 2026-08-25 had gone stale, which is the worktree cross-reference blind spot — a lane cannot see what other lanes have since merged.)*
-- The reasoning paradigm it optimises rather than descends from (not an architectural ancestor — the frontmatter `lineage` lists only ENGRAM): [chain-of-thought](src-cot-2022.md) (ref [19]) and [self-consistency](src-self-consistency-2022.md) (ref [18]), the test-time-scaling methods whose redundant token cost ENGRAM-R targets. It aims to *replace large fractions of* CoT (not restructure or wholly eliminate it); its experimental baseline is Full-Context, not these methods.
+**Grew out of**
 
-**Led to** — (forward-looking, from §6) proposed directions for the "efficient reasoning community": (1) *adaptive budgets and routing* (learn a controller that sets per-query budgets under a global compute cap); (2) *temporal consistency checking* (lightweight solvers that sanity-check card sets before answering); (3) *cross-modal and multilingual memory* (cards admitting visual/tabular anchors).
+- [ENGRAM](src-engram-2025.md) (`patel2025engram`; method). For: ENGRAM-R. Kept: routing of dialogue turns, typed episodic, semantic and procedural stores, dense retrieval per type, fixed evidence budget. Changed: retrieved records are rewritten as compact Fact Cards, and the answering model must cite them by identifier. “We extend the ENGRAM memory architecture \[16\] into a full efficiency layer for LRMs.” (PDF p. 3)
+
+**Source not named**
+
+- Compact fact card representations: the paper names no source for them.
+- Explicit citation control: the paper names no source for it.
 
 ## Connections
 
-- [src-engram-2025](src-engram-2025.md) (extends) — the base ENGRAM system this paper directly builds on (same authors; the sibling page exists, so this is a resolved link and no longer a forward reference).
-- [src-agent-native-memory-2026](src-agent-native-memory-2026.md) (contrasts-with) — the agent-native-memory benchmarking study shares the exact **LoCoMo + LongMemEval** evaluation ecosystem and studies the same class of memory systems; note ENGRAM-R (Nov 2025) *predates* that study (Jun 2026) and so cannot cite it; the two are vault siblings that share the same benchmark ecosystem.
-- [src-memgpt-2023](src-memgpt-2023.md) (contrasts-with) — MemGPT (ref [15]) is cited in Related Work as a "system-level" memory-as-schedulable-resource proposal; ENGRAM-R instead compresses the *evidence surface* rather than paging tiers.
-- [src-cot-2022](src-cot-2022.md) · [src-self-consistency-2022](src-self-consistency-2022.md) — the CoT and self-consistency test-time-scaling methods whose token cost ENGRAM-R targets.
-- [embedding-space](../concepts/embedding-space.md) — dense-vector cosine-similarity retrieval underlies the typed memory stores.
-- [prompting](../concepts/prompting.md) · [in-context-learning](../concepts/in-context-learning.md) — Fact Cards are injected into the model's prompt and consumed in-context, with no weight updates.
-- [language-model](../concepts/language-model.md) — the frozen LRM backbone (`gpt-oss-20b`) and the lightweight memory backbone (`gpt-4o-mini`).
+- [src-engram-2025](src-engram-2025.md) (builds-on) ENGRAM: ENGRAM-R keeps the routing, storage and retrieval of ENGRAM, which files dialogue turns as episodic, semantic or procedural records and looks up the closest ones. It adds two steps: records become compact Fact Cards, and the model must cite them.
+- [src-cot-2022](src-cot-2022.md) (compares-with) Chain-of-thought prompting: Chain-of-thought prompting has a model write out intermediate reasoning steps. The authors say that long chains raise cost and delay; ENGRAM-R lets the model reuse stored evidence, so that it needs less redundant reasoning.
+- [src-memgpt-2023](src-memgpt-2023.md) (compares-with) MemGPT: MemGPT treats memory as an operating system does, moving information between the model's limited context and outside storage. The authors say that such designs typically return wordy passages; ENGRAM-R rewrites what is retrieved into compact, traceable cards.
+- [src-self-consistency-2022](src-self-consistency-2022.md) (compares-with) Self-consistency: Self-consistency samples several reasoning paths and keeps the most consistent answer. The authors name it as a strategy that raises cost and delay; ENGRAM-R instead retrieves stored evidence, so that the model need not work everything out again.
+- [language-model](../concepts/language-model.md) (applies) Language model: ENGRAM-R is made for large reasoning models, language models that work through long chains of thought. One such model answers the questions with unchanged weights, while a lighter, non-reasoning language model runs the memory layer.
+- [prompting](../concepts/prompting.md) (applies) Prompting: ENGRAM-R steers the model through its prompt: retrieved evidence is inserted as short Fact Cards, and the instructions require the model to cite cards by their identifiers and to keep its reasoning brief.
+- [src-agent-native-memory-2026](src-agent-native-memory-2026.md) (related) Agent-native memory system: Both works concern memory for systems built on language models. ENGRAM-R proposes one memory layer that sits outside the model's weights, while the agent memory study tests a range of memory systems.
+- [embedding-space](../concepts/embedding-space.md) (related) Embedding space: Memory records and questions are turned into vectors, and the records whose vectors are most similar to that of the question are retrieved. ENGRAM-R takes this step over unchanged from the earlier ENGRAM system.
+- [in-context-learning](../concepts/in-context-learning.md) (related) In-context learning: The weights of the answering model stay frozen. The retrieved evidence reaches it through the prompt, which also shows one worked example of the short, citing style of reasoning that is wanted.
+- [llm-agent-lineage](../lineages/llm-agent-lineage.md) (treated-in) Lineage of language-model agents: Shows the descent of this work among related ones.
 
 ## Common confusions
 

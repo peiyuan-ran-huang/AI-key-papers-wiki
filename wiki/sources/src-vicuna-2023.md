@@ -3,7 +3,7 @@ title: "Vicuna: an open-source chatbot impressing GPT-4 with 90%* ChatGPT qualit
 type: source
 tags: [NLP, LLM, instruction-tuning, fine-tuning, chatbot, evaluation]
 created: 2026-10-06
-last_updated: 2026-10-21
+last_updated: 2026-12-24
 status: cross-verified
 sources: [chiang2023vicuna]
 citation_key: chiang2023vicuna
@@ -13,7 +13,7 @@ category: nlp
 architecture_family: transformer
 paradigm: supervised
 key_innovation: "Adapt a LLaMA base model to multi-turn chat using user-shared ChatGPT conversations, with economical training infrastructure and an explicitly preliminary GPT-4-based evaluation."
-lineage: []
+lineage: [taori2023alpaca, touvron2023llama]
 task: conversational-language-modeling
 venue: LMSYS Org blog
 source_kind: publisher-web-post
@@ -135,22 +135,33 @@ The source's practical contribution is the combination of conversational example
 
 ## Lineage
 
-**Training-recipe constituent: Stanford Alpaca (withheld).** The Training section says “Our training recipe builds on top of Stanford’s alpaca with the following improvements”, and the improvements it lists change Alpaca's own recipe: the loss is adjusted for multi-turn conversations, and “we expand the max context length from 512 in alpaca to 2048”. Overview says the same of the artifact: “we enhanced the training scripts provided by Alpaca to better handle multi-turn conversations and long sequences.” Read together, these sentences describe Alpaca's training scripts and settings as modified and reused in Vicuna's recipe, not as an absent design idea. Under the vault's constituent-first role test (`_meta/decisions/0024` Q1, asked before Q2), that is a constituent, so `taori2023alpaca` is withheld from `lineage`. The owner's 2026-09-24 rulings (`_meta/decisions/0024` § Applied case, 2026-09-24) decided the analogous shape for a named architecture that a paper modifies and trains itself; they are the nearest precedent and do not by their terms decide a training recipe. The withholding rests on the sentences above. Q2 is not reached: its condition that the component's described mechanism does not contain the work fails, because the recipe contains Alpaca's scripts. Overview's sentence “Inspired by the Meta LLaMA and Stanford Alpaca project” is preserved; it names no idea of Alpaca's from which Vicuna's design came, it gives the same predicate to the base model, and under `_meta/decisions/0024` no such word decides a role by itself. Elsewhere the blog uses Alpaca as a comparator (Table 1 and the GPT-4 evaluation) and cites “the evaluation dataset used in Stanford’s Alpaca, self-instruct” as a benchmark that, it says, “can be effectively answered by SOTA chatbots”. The key would denote [Taori et al.'s official 2023 Alpaca source](https://crfm.stanford.edu/2023/03/13/alpaca.html). Alpaca is linked as a connection; it is a forward reference to a page the vault does not have. This is a role judgment on the source's sentences, not a claim that Alpaca was unimportant.
+**Grew out of**
 
-**Base-model ingredient: LLaMA.** Overview (“By fine-tuning a LLaMA base model on user-shared conversations collected from ShareGPT.com”) and Training (“Vicuna is created by fine-tuning a LLaMA base model”) describe the model being adapted. Overview's inspiration sentence is preserved, but the named model is present as a constituent. Under the same role test (`_meta/decisions/0024` Q1), `touvron2023llama` is withheld from `lineage`; fine-tuning a constituent does not turn it into an absent idea-source. [LLaMA (uses-base-model)](src-llama-2023.md) remains an explicit connection. This is a role judgment on the source's sentences, not a claim that LLaMA was unimportant.
+- Taori, 2023, Stanford Alpaca: an instruction-following LLaMA model (`taori2023alpaca`; method; no page here). For: Vicuna-13B, an open-source chatbot trained by fine-tuning LLaMA on user-shared conversations. Kept: The recipe and scripts for fine-tuning a LLaMA model. Changed: The loss is adjusted for conversations of several turns, the context is longer, and training runs on cheaper spot instances. “Our training recipe builds on top of Stanford’s alpaca with the following improvements.” (place not located)
+- [LLaMA](src-llama-2023.md) (`touvron2023llama`; weights). For: Vicuna-13B, an open-source chatbot trained by fine-tuning LLaMA on user-shared conversations. Kept: The trained base model. Changed: Trained further on conversations that users had shared, so that it answers as a chatbot. “We introduce Vicuna-13B, an open-source chatbot trained by fine-tuning LLaMA on user-shared conversations collected from ShareGPT.” (place not located)
 
-**Other roles.** ShareGPT supplies data; GPT-4 is the judge and a question-generation tool; ChatGPT/Bard are comparators and ChatGPT conversations supply training examples. Gradient checkpointing, FlashAttention, and SkyPilot are described as implementation tools. Those statements are not converted into per-work ancestor keys. The quoted/role evidence comes from the complete captured blog, especially Overview, Training, Serving, and How To Evaluate a Chatbot?.
+**Source not named**
 
-**Later work.** The captured editorial additions explicitly say the team extended the GPT-4 evaluation idea into [*Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena*](https://arxiv.org/abs/2306.05685), a separate later paper whose title/identifier were checked at arXiv. This records the source's own led-to statement; it imports none of that paper's results into Vicuna's blog evaluation.
+- The serving system with distributed workers: presented as the team's own, no source named.
+- The use of a language model as a judge of chatbot answers: no earlier work named.
+
+**Led to**
+
+- [LLaVA](src-llava-2023.md) (weights)
 
 ## Connections
 
-- [src-llama-2023](src-llama-2023.md) (uses-base-model) — the blog's named pretrained model being fine-tuned; the linked page is a separate source.
-- src-alpaca-2023 (uses) — Alpaca's training scripts and recipe, which the blog says it enhanced (multi-turn loss; context length from 512 to 2048); also a comparator in Table 1 and the GPT-4 evaluation.
-- [fine-tuning](../concepts/fine-tuning.md) (uses) — the described adaptation of an existing language model.
-- [instruction-tuning](../concepts/instruction-tuning.md) (illustrates) — Figure 2 explicitly describes supervised instruction fine-tuning; the linked concept page's own scope/caveats remain in force.
-- [language-model](../concepts/language-model.md) (uses) — background vocabulary for the chatbot's underlying model.
-- [prompting](../concepts/prompting.md) (uses) — instructions to GPT-4 for question generation and pairwise assessment.
+- [src-llama-2023](src-llama-2023.md) (builds-on) LLaMA: Vicuna is LLaMA trained further: the team took a LLaMA base model and fine-tuned it on conversations that users had shared, which made it a chatbot. LLaMA is also one of the models with which Vicuna is compared.
+- [src-flashattention-2022](src-flashattention-2022.md) (uses) FlashAttention: Training Vicuna on longer texts needs much more memory on the graphics cards. To cope with this the team uses FlashAttention, a fast and memory-saving way to compute exact attention, together with gradient checkpointing.
+- [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: Vicuna is made by fine-tuning: a LLaMA model that already exists is trained further on conversations shared by users, and only the chatbot's own answers count for the training loss.
+- [instruction-tuning](../concepts/instruction-tuning.md) (applies) Instruction tuning: Vicuna learns to answer users from examples: a base language model is trained further on conversations that people had with ChatGPT, and only the chatbot's answers count for the training loss.
+- [language-model](../concepts/language-model.md) (applies) Language model: Vicuna is a large language model turned into a chatbot by further training on conversations. It shares the limits of other such models: it is weak at reasoning and mathematics, and its answers can be factually wrong.
+- [prompting](../concepts/prompting.md) (related) Prompting: The evaluation of Vicuna works through prompts to GPT-4: with carefully written prompts GPT-4 makes up the test questions, and a single prompt that holds the answers of two models asks it which one is better.
+- [src-llava-2023](src-llava-2023.md) (led-to) LLaVA: A later paper whose core contribution grew out of this one.
+- [src-camel-2023](src-camel-2023.md) (later-work) CAMEL: A later paper that sets itself beside this work.
+- [src-gorilla-2023](src-gorilla-2023.md) (later-work) Gorilla: A later paper that sets itself beside this work.
+- [src-hugginggpt-2023](src-hugginggpt-2023.md) (later-work) HuggingGPT: A later paper that takes something from this work into its own.
+- [src-self-refine-2023](src-self-refine-2023.md) (later-work) Self-Refine: A later paper that takes something from this work into its own.
 
 ## Common confusions
 

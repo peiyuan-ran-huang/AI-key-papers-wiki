@@ -3,7 +3,7 @@ title: "A full life cycle biological clock based on routine clinical data and it
 type: source
 tags: [lifeclock, ehrformer, EHR, aging, biological-age, transformer, self-supervised, foundation-model, health-bio, disease-prediction]
 created: 2026-07-03
-last_updated: 2026-12-10
+last_updated: 2026-12-24
 status: cross-verified
 sources: [wang2025lifeclock]
 citation_key: wang2025lifeclock
@@ -13,7 +13,7 @@ category: health-bio
 architecture_family: transformer
 paradigm: self-supervised
 key_innovation: "A time-series, encoder–decoder transformer foundation model (EHRFormer) pretrained with self-supervision on subsets (CHAI-Training and CHAI-Tuning, from an 8:1:1 split) of a 24,633,025-visit routine longitudinal EHR corpus spanning 9,680,764 individuals to build LifeClock — a biological-age clock spanning the full human life cycle from infancy to old age — which distinguishes pediatric development from adult aging and predicts individuals' current and future risks of major pediatric and age-related diseases using only routine clinical and laboratory data."
-lineage: []
+lineage: [vaswani2017attention]
 task: biological-age-estimation-and-disease-risk-prediction
 venue: "Nature Medicine, Vol. 31, December 2025, pp. 4225–4235 (published online 27 October 2025; received 6 April 2025, accepted 11 September 2025). doi 10.1038/s41591-025-04006-w. Open Access (CC BY-NC-ND 4.0). Study registered at clinicaltrials.gov NCT06791486. Code: github.com/kaiwang13/EHRFormer."
 audit_scope: facts-and-teaching
@@ -127,16 +127,30 @@ Figures are handled **text-first** (consistent with the recent `health-bio`/`age
 3. **From representation to clinical risk.** Unsupervised **Leiden clustering** of the representations yields 64 clinically meaningful subgroups, and a fine-tuned model turns the BA "age gap" into accurate **current and future disease-risk** predictions (including 5- and 10-year incidence) that outperform XGBoost and RNN baselines.
 
 ## Lineage
-- **Builds on — nothing, and `lineage: []` is the measured answer rather than an empty field.** Both keys were **withdrawn 2026-08-25** (§2; ADR 0019/0021). `vaswani2017attention`: **the paper does not cite Vaswani at all** — zero hits for "vaswani" and for "attention is all you need", case-insensitive, across BOTH the main PDF and the supplement, against a working positive control; the capital-T token "Transformer" occurs three times, and the word occurs 12 times case-insensitively as a whole word; every one of them is the generic architecture term or a third-party title. A key naming a work the source never cites cannot stand. `devlin2019bert`: BERT **is** cited (ref. 58), at exactly one in-text site — "**Similar to a BERT's**⁵⁸ **embedding approach**, our embedding layer employed a dual representation strategy" — which predicates **resemblance**, not derivation. A sweep of every derivation predicate in the paper finds none with a named work as its object. What survives, unchanged, is the description: EHRFormer is a transformer encoder–decoder using multi-head self-attention and causal masking, and the paper models its within-visit examination-encoder embedding on "a BERT's embedding approach" (a dual token + type embedding strategy; the 50%-masked reconstruction is a separate pretraining objective). The self-supervised-pretraining-then-fine-tuning recipe is the foundation-model paradigm brought to structured clinical time-series.
-- **Led to** — As a 2025 Nature Medicine paper, downstream lineage is not yet established in this vault; it sits within the emerging line of **transformer foundation models for EHR / clinical time-series** and the wiki's `health-bio` bridge batch (alongside clinical-LLM and agentic-medicine papers such as [AMIE-DDx](src-amie-ddx-2025.md), [AMIE-Multimodal](src-amie-multimodal-2026.md) and [MARRVEL-MCP](src-marrvel-mcp-2026.md) — **all three now full vault pages**, called “registered in the queue” here until 2026-08-27).
+
+**Grew out of**
+
+- [Transformer](src-transformer-2017.md) (`vaswani2017attention`; method). For: EHRFormer, a time-series transformer-based model for longitudinal health records. Kept: the transformer with an encoder and a decoder as the overall design, with attention that is masked in the decoder. Changed: the encoder reads the laboratory values of one visit and the decoder follows the visits in their order, with the time between visits encoded; heads for the medical tasks and training against bias from missing values and from the cohort are added. “approach leverages EHRFormer, a time-series transformer-based model,” (PDF p. 1)
+
+**Source not named**
+
+- EHRFormer, adversarial training against cohort and missing-value bias: 'drawing inspiration from ... adversarial learning in other domains', no work named.
+- EHRFormer, masked reconstruction of test values and the variational objective: no source.
+- LifeClock, estimating biological age with a model that is trained on healthy people to predict their age in years: earlier clocks (PhenoAge, Klemera-Doubal, DOSI) are named only as limited, no source for the procedure.
 
 ## Connections
-- [Transformer](src-transformer-2017.md) — the base architecture (self-attention, encoder–decoder). Contrast: the Transformer processes token sequences for language; EHRFormer processes sequences of *clinical visits*, each visit itself a set of lab/vital features.
-- [BERT](src-bert-2018.md) — EHRFormer's within-visit encoder uses a **BERT-style dual token + type** embedding (bidirectional within a visit). Contrast: the *cross-visit* temporal decoder is **GPT-like / autoregressive** with causal masking — so EHRFormer combines a bidirectional intra-visit encoder with a unidirectional inter-visit decoder.
-- [Self-supervised learning](../concepts/self-supervised-learning.md) — `relates-to`; the pretraining objective (masked reconstruction + next-visit prediction + adversarial + healthy-only age regression) learns from unlabeled EHR data before any disease labels are used.
-- [Fine-tuning](../concepts/fine-tuning.md) — `relates-to`; the second stage adapts the pretrained representation to first-occurrence diagnosis, future prediction, and N-year incidence tasks.
-- [Embedding space](../concepts/embedding-space.md) — `relates-to`; each visit and patient is a point in a learned latent space whose structure (via PCA→UMAP→Leiden) yields clinically meaningful clusters.
-- [Attention](../concepts/attention.md) / [Self-attention](../concepts/self-attention.md) — `relates-to`; the mechanism the examination encoder uses to model interactions among clinical variables within a visit.
+
+- [src-transformer-2017](src-transformer-2017.md) (builds-on) Transformer: EHRFormer is built as a transformer with an encoder and a decoder: the encoder reads the single examination, the decoder follows the patient from visit to visit. The paper does not name the work that introduced the transformer.
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: EHRFormer is trained with the optimisation method Adam, both in its general first training and for the later tasks.
+- [src-bert-2018](src-bert-2018.md) (uses) BERT: The input layer of EHRFormer is modelled on BERT, where several embeddings (vectors) together describe each input. Here one stands for the size of a test result and one for the kind of test.
+- [embedding-space](../concepts/embedding-space.md) (applies) Embedding space: LifeClock projects patient representations drawn from visit records into a learned space. Healthy people in different age groups form distinct clusters there, and the authors discuss how clusters can signal future disease risk.
+- [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: EHRFormer is trained in two stages. In pre-training it learns general representations of health records; fine-tuning then adapts these to particular predictions, for example, with the help of disease labels, to the risk of a disease.
+- [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: EHRFormer first learns from health records without disease labels: part of the test results is hidden, and the model has to fill in the hidden values and predict those of the next visit.
+- [attention](../concepts/attention.md) (related) Attention: The authors name attention as what separates EHRFormer from a recurrent neural network, one of the models they compare it with: both read the visits in sequence, but only EHRFormer has an attention mechanism.
+- [self-attention](../concepts/self-attention.md) (related) Self-attention: EHRFormer uses self-attention to relate the clinical measurements taken during the same visit to one another.
+- [src-ai-multiomics-cancer-2026](src-ai-multiomics-cancer-2026.md) (later-work) AI for multi-omics in cancer research: A later review that describes this work.
+- [src-mochiagent-2026](src-mochiagent-2026.md) (later-work) MoChiAgent: A later paper that takes something from this work into its own.
+- [src-oncoformer-2026](src-oncoformer-2026.md) (later-work) Oncoformer: A later paper that takes something from this work into its own.
 
 ## Common confusions
 - **Biological age (BA) vs chronological age (CA) vs the "age gap."** CA is calendar age; BA is the model's age *prediction from labs*; the **age gap** is their (LOWESS-residual, then z-scored) difference and is the actual risk biomarker. A positive gap ("over-aged") flags higher disease risk.

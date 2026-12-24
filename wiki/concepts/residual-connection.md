@@ -3,7 +3,7 @@ title: "Residual connection: adding a block's input back to its output"
 type: concept
 tags: [residual-learning, skip-connection, CNN, CV, NLP, transformer]
 created: 2026-12-23
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [he2016resnet, ronneberger2015unet, vaswani2017attention, peebles2023dit, chen2026attnres]
 audit_scope: facts-and-teaching
@@ -102,7 +102,7 @@ A layer of the [Transformer](../sources/src-transformer-2017.md) encoder has two
 
 > "We employ a residual connection [11] around each of the two sub-layers, followed by layer normalization [1]."
 
-As a formula, the output of each sub-layer is $`\text{LayerNorm}(x + \text{Sublayer}(x))`$. The *layer normalisation* rescales the sum *(general background; see [normalization](normalization.md))*. To fit the addition, all sub-layers give vectors of the same length, 512 numbers in the base model. *(That the equal length serves the addition is this page's reading.)*
+As a formula, the output of each sub-layer is $`\text{LayerNorm}(x + \text{Sublayer}(x))`$. The *layer normalisation* rescales the sum *(general background; see [normalization](normalization.md))*. To fit the addition, all sub-layers give vectors of the same length, 512 numbers in the base model. *(The paper gives this purpose itself, in section 3.1: the equal length is there "[t]o facilitate these residual connections".)*
 
 ### In DiT: a block that starts by doing nothing
 
@@ -127,7 +127,7 @@ This is also called a skip connection, but the operation is another one. The cop
 
 Take the two lists of row A above. Adding them gives two numbers, (2.1, 0.7). Placing them side by side gives four, (2.0, 1.0, 0.1, −0.3), and the next layer has to learn how to combine them. *(This page's illustration; in U-Net the two lists would come from the two halves of the network.)*
 
-Combining early, detailed maps with later, enlarged ones was not new in U-Net. The paper describes it as part of the "fully convolutional network" that it builds upon.
+The paper does not claim the combining of early, detailed maps with later, enlarged ones as its own. It describes this step in its paragraph on the "fully convolutional network" that it builds upon, without saying outright whose step it is.
 
 One network can contain both kinds *(this page's reading)*. The DiT paper describes the U-Net of an earlier image generator as "comprised primarily of ResNet blocks".
 
@@ -168,8 +168,13 @@ The authors tested one kind of language model. The source page says that these e
 
 ## Connections
 
-- [src-resnet-2015](../sources/src-resnet-2015.md) (draws-on): the operation, the degradation problem and the comparison with plain networks. [src-transformer-2017](../sources/src-transformer-2017.md) (draws-on) and [src-dit-2023](../sources/src-dit-2023.md) (draws-on): its use around sub-layers and with a zero start. [src-attnres-2026](../sources/src-attnres-2026.md) (draws-on): the proposed replacement.
-- [src-u-net-2015](../sources/src-u-net-2015.md) (contrasts-with): joining by concatenation instead of addition.
-- [convolution](convolution.md) (see-also): the layers inside a ResNet block, and the bottleneck design. [normalization](normalization.md) (see-also): the step that stands beside the addition in these networks. [encoder-decoder](encoder-decoder.md) (see-also): the two halves of U-Net and of the Transformer.
-- [attention](attention.md) (see-also), [self-attention](self-attention.md) (see-also) and [softmax](softmax.md) (see-also): the mechanism that AttnRes turns towards depth.
-- [transformer-lineage](../lineages/transformer-lineage.md) (see-also): how models of the Transformer type relate to each other.
+- [src-attnres-2026](../sources/src-attnres-2026.md) (grounded-in) Attention Residuals: The report proposes a replacement for the fixed sum: each layer draws on the results of the earlier layers with learned weights that depend on the input, instead of counting every one of them equally.
+- [src-dit-2023](../sources/src-dit-2023.md) (grounded-in) DiT: The paper shows a special start: in its image generator, the change is multiplied by factors that are zero when training begins, so that each block at first hands on its input unchanged.
+- [src-resnet-2015](../sources/src-resnet-2015.md) (grounded-in) ResNet: The paper is the source for the operation and its purpose: the layers learn only a change, which is added to their input. Deep networks of this kind were easier to train than networks that simply stack layers.
+- [src-transformer-2017](../sources/src-transformer-2017.md) (grounded-in) Transformer: The paper shows residual connections in a translation model: one runs around each part of every encoder and decoder layer, and all these parts give results of the same length to make the additions easier.
+- [src-u-net-2015](../sources/src-u-net-2015.md) (grounded-in) U-Net: The paper is the source for a look-alike: detailed feature maps from the contracting path are cropped and placed beside those of the expansive path. A residual connection adds the values instead.
+- [attention](attention.md) (related) Attention: In a Transformer the two work together: attention gathers information from other parts of a sequence, and a residual connection adds the result to what entered the block.
+- [convolution](convolution.md) (related) Convolution: In image networks, the block that a residual connection goes around usually consists of convolution layers. Their result must have the same size as the input; otherwise the input is adapted before the addition.
+- [encoder-decoder](encoder-decoder.md) (related) Encoder and decoder: Some encoder–decoder networks pass features to the decoder through shortcuts. Residual connections can also appear inside either part, where they add a block's input to its result.
+- [normalization](normalization.md) (related) Normalisation: The two stand side by side in many deep networks. Normalisation rescales the numbers either after the addition or before the block; in the second case the running sum itself is not rescaled and can grow from layer to layer.
+- [self-attention](self-attention.md) (related) Self-attention: In a Transformer, a residual connection runs around each self-attention step. Self-attention gathers information from the other words, and the residual connection adds it to what the word already carried.

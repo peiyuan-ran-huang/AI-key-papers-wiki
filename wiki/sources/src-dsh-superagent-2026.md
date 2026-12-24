@@ -3,7 +3,7 @@ title: "Exploring Super-agent Design: Towards a More Autonomous Agent System"
 type: source
 tags: [agent, LLM, event-driven, multi-agent, context-management]
 created: 2026-11-24
-last_updated: 2026-12-21
+last_updated: 2026-12-24
 status: cross-verified
 sources: [qiao2026superagent]
 citation_key: qiao2026superagent
@@ -13,7 +13,7 @@ category: agent
 architecture_family: other
 paradigm: other
 key_innovation: "A persistent Router preserves continuity across channels while task-isolated Workers execute concurrently and receive follow-up events through subscriptions."
-lineage: []
+lineage: [yao2023react, anthropic2026decoupling]
 task: agent-orchestration
 venue: DeepSeek Harness design article on X
 author: Yujia Qiao
@@ -123,18 +123,23 @@ The architecture makes task isolation a system choice. A Router preserves the sh
 
 ## Lineage
 
-This page records no individual predecessor.
+**Grew out of**
 
-- **Computing ideas**. The article says that “this design applies classic engineering ideas from computer systems to building agent systems” (§9, L182:C131246). It borrows fast and slow paths, caching, speculative execution and compute-storage separation (L182:C79742, L182:C88039, L182:C93270, L182:C102197). It names no individual work as the source of these ideas.
-- **ReAct loop**. The article replaces time-consuming command and tool calls with asynchronous `start()` and `stop()` calls, “turning the loop into an asynchronous ReAct loop” (§4.1, L182:C98068). The classic ReAct loop is the part of the design that is changed here. The article's text cites no ReAct paper.
-- **Anthropic's *Decoupling the brain from the hands***. The article says that this piece “takes the same approach”, with a stateless harness and execution environments connected on demand, and that the difference is the target scenario (§5.2, L182:C106384). That describes a parallel design, not a source.
-- **DeepSeek Harness**. The team's internal Super-agent instance is “built on these ideas and on DeepSeek Harness” (§9, L182:C131246) and “runs on DeepSeek Harness” (§1, L182:C59615). This page reads DeepSeek Harness as the software that the instance runs on, not as a predecessor of the design.
+- [ReAct](src-react-2022.md) (`yao2023react`; method). For: Super-agent: one continuous agent and its system architecture, made of five modules (two-level architecture; event-driven design; full-duplex multi-channel interaction; separated compute, state and environments; Watchdog). Kept: The ReAct loop, in which the model calls a tool and goes on with the result that the tool returns, is kept. Changed: The agent no longer waits for a tool to finish: tools are started and stopped in the background, so that the exchange with users can continue. “we replace time-consuming command and tool calls with asynchronous start() and stop() calls, turning the loop into an asynchronous ReAct loop.” (place not located)
+- Anthropic, 2026, Decoupling the brain from the hands (`anthropic2026decoupling`; idea; no page here). For: Super-agent: one continuous agent and its system architecture, made of five modules (two-level architecture; event-driven design; full-duplex multi-channel interaction; separated compute, state and environments; Watchdog). Kept: a stateless harness, session logs stored outside it, and execution environments connected on demand. Changed: aimed at the personal machines people use every day: supports Bring Your Own Machine through a daemon on each device, beside cloud environments. “Anthropic's 'Decoupling the brain from the hands' takes the same approach: the harness stays stateless, session logs are stored outside it, and execution environments are connected on demand through a unified interface. The difference is the target scenario.” (place not located)
+
+**Source not named**
+
+- Two-level architecture (Router and Worker layers): no source named; the article only sets it apart from "a typical Agent Team", a general pattern without a work.
+- Event-driven design: Fast Path / Slow Path, Inline and Spill, locality and speculative execution are credited to computer systems and compiler optimization in general, no work named.
+- Separating compute, state and environments: compute-storage separation is credited to computer systems in general, no work named.
+- Watchdog: an independent control loop outside the main system; no source named.
 
 ## Connections
 
-- [Related method — ReAct](src-react-2022.md). Its interleaving of reasoning and actions describes a task loop. Qiao considers how to schedule asynchronous tools and many such loops at the system level. The article itself compares the classic ReAct loop with an asynchronous one (§4.1, L182:C96900–C98068). The link to the ReAct paper is this page's own.
-- [Related design — MemGPT](src-memgpt-2023.md). Both use ideas from computing to manage limited context. Here Chain of Recall follows explicit references among work objects and sessions. The comparison is this page's own, and the article does not mention MemGPT.
-- [Contrasting design — MetaGPT](src-metagpt-2023.md). There, five role-specialized agents pass structured outputs along an assembly line for one software project. Here, the Router dispatches separate tasks to isolated Workers. MetaGPT's agents subscribe by role to messages in a shared pool, whereas Workers subscribe to Threads of environmental events. The comparison is this page's own, and the article does not mention MetaGPT.
+- [src-react-2022](src-react-2022.md) (builds-on) ReAct: The article changes the ReAct loop, in which a model alternates between thinking and acting, into an asynchronous one: slow tool calls run in the background and report back as new events, so the agent can respond to people meanwhile.
+- [src-memgpt-2023](src-memgpt-2023.md) (contrasts-with) MemGPT: Both keep information outside the model's limited context window and let the model fetch it when needed. MemGPT moves data between memory levels modelled on an operating system; the super-agent follows identifiers that link events, threads and work sessions.
+- [src-metagpt-2023](src-metagpt-2023.md) (contrasts-with) MetaGPT: Both organise several agents, but differently. MetaGPT breaks one complex task into subtasks for agents with different roles, which work one after another; the super-agent hands whole tasks to separate workers, which run at the same time without sharing their context.
 
 ## Common confusions
 
@@ -142,7 +147,7 @@ This page records no individual predecessor.
 - **Router vs Worker**. The Router dispatches and owns external communication. Workers execute individual tasks in isolated contexts and send back conclusions.
 - **Worker vs subagent**. In the single-session designs that the article tested, the model decides whether to delegate work to a subagent. In the two-level design the Router does not execute work itself, and each Worker receives only messages from the Threads it subscribes to (§7.1, L182:C119252). A Worker can itself create subagents (§2.2, L182:C76569).
 - **Request time vs decision time**. A request is one model call. A routing decision can span several calls, and a call can process several queued Triggers.
-- **Design article vs prototype**. The article discusses architectural ideas and “is not an introduction to existing features of DeepSeek Harness” (L182:C56387). Parts of the design are implemented in the plugin dsh-superagent-prototype, which is “only a prototype for validating the technical approach, not an official DeepSeek product” (L182:C133097). The article also mentions an internal Super-agent instance, which it says is already running continuously (§9, L182:C131246).
+- **Design article vs prototype**. The article discusses architectural ideas and “is not an introduction to existing features of DeepSeek Harness” (L182:C56387). Parts of the design are implemented in the plugin dsh-superagent-prototype, which is “only a prototype for validating the technical approach, not an official DeepSeek product” (L182:C133097). The article also mentions an internal Super-agent instance, which it says is already running continuously (§9, L182:C131246). The team's internal Super-agent instance is “built on these ideas and on DeepSeek Harness” (§9, L182:C131246).
 
 ## Glossary terms
 

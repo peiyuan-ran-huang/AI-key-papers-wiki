@@ -3,7 +3,7 @@ title: "Proving and Improving the Platonic Representation Hypothesis with JEPAs"
 type: source
 tags: [SSL, JEPA, ViT, multimodal, alignment, representation-learning]
 created: 2026-11-25
-last_updated: 2026-12-11
+last_updated: 2026-12-24
 status: cross-verified
 sources: [balestriero2026platonic]
 citation_key: balestriero2026platonic
@@ -16,7 +16,7 @@ architecture_family: transformer
 paradigm: self-supervised
 task: cross-modal-representation-alignment
 key_innovation: "Derives sufficient conditions for separately trained JEPAs to agree up to an orthogonal map and tests how the choice of positive views changes cross-modal alignment."
-lineage: [huh2024platonic]
+lineage: [haochen2021spectral, lecun2022path, wang2022chaos, huh2024platonic]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-11
 audited_by: paper-audit-v0.25.0; claude-opus-5-5 (Claude Code orchestrator)
@@ -127,17 +127,32 @@ The paper makes the distribution of positive pairs explicit as the condition gov
 
 ## Lineage
 
-- **Builds on: Huh et al.'s Platonic Representation Hypothesis (ref. [22]), by the owner's ruling.** The paper names the hypothesis and its proposers: Huh et al. “hypothesized that they converge to a shared statistical model of reality–coined the Platonic Representation Hypothesis (PRH)” (§1), and “The PRH was formulated by Huh et al. [22]” (§6). It states its own result as turning that hypothesis into a theorem: “We turn the hypothesis into a theorem” (abstract), “Contribution 1: We turn the PRH into a theorem” (§1) and “We have turned the Platonic Representation Hypothesis into a Platonic Representation Theorem for JEPAs” (§7); the title reads “Proving and Improving the Platonic Representation Hypothesis with JEPAs”. The owner ruled on 2026-12-11 that these sentences emit a key for Huh et al. (2024), so `lineage:` carries `huh2024platonic` (`_meta/decisions/0024` § Applied case, 2026-12-11 (third)). The paper also uses [22] as a benchmark and protocol source: WIT-1024 is the PRH paper's benchmark, and the unbiased CKA score is computed “as in the released code of Huh et al. [22]” (Appendix C). Those uses alone would not emit a key. The paper tests a sufficient condition through a common population objective and cites the earlier contrastive argument as context (§§1 and 6).
-- **Collective foundations.** Section 6 says the “spectral view of self-supervised learning [3, 8, 19] underlies Proposition 1.” The three references are Balestriero and LeCun on spectral SSL, Belkin and Niyogi on Laplacian eigenmaps, and HaoChen et al. on spectral contrastive loss. The same section attributes the next-token interpretation collectively to “The density view of JEPA anti-collapse [4, 5]”, citing LeJEPA and *Gaussian embeddings*. By the owner's ruling of 2026-12-11 both sentences cite regions of literature and emit no key (`_meta/decisions/0024` § Applied case, 2026-12-11 (third)). The paper calls Theorem 4 “an analogue with world states in place of classes” (§6), after discussing prior work on augmentation-graph overlap (HaoChen et al. and Wang et al.), inductive bias, kernel eigenfunctions and multi-view redundancy. The cited work describes these lines of research collectively. LeJEPA supplies the experimental loss and the method of Schnaus et al. (ref. [54]) supplies the zero-pair fitting algorithm.
-- **Led to.** The preprint proposes experiments beyond vision and text and leaves future follow-up open (§7).
+**Grew out of**
+
+- HaoChen 2021, Provable Guarantees for Self-Supervised Deep Learning with Spectral Contrastive Loss (`haochen2021spectral`; method; no page here). For: Platonic Representation Theorem and its theory of positive views. Kept: the analysis by a graph that joins samples whose augmentations overlap, and the spectral embedding of that graph as what a model learns. Changed: world states take the place of classes, and a consequence across modalities is added (Theorem 4). “In the augmentation-graph analyses of contrastive learning, such overlaps are what connect samples of one class \[19, 66\]” (PDF p. 5)
+- LeCun 2022, A Path Towards Autonomous Machine Intelligence (`lecun2022path`; idea; no page here). For: Platonic Representation Theorem and its theory of positive views. Kept: the joint-embedding predictive architecture: predict the embedding of one view from that of another, with a term against collapse. Changed: the predictor is taken as the identity, and the class of models becomes the object of a theorem on several modalities. “For the self-supervised objectives used in practice, and in particular for Joint-Embedding Predictive Architectures (JEPAs) \[4, 30\], there is no proof” (PDF p. 2)
+- Wang 2022, Chaos Is a Ladder: A New Theoretical Understanding of Contrastive Learning via Augmentation Overlap (`wang2022chaos`; method; no page here). For: Platonic Representation Theorem and its theory of positive views. Kept: the idea that overlapping augmented views connect the samples of one class. Changed: world states take the place of classes, and a consequence across modalities is added (Theorem 4). “In the augmentation-graph analyses of contrastive learning, such overlaps are what connect samples of one class \[19, 66\]” (PDF p. 5)
+- Huh 2024, Position: The Platonic Representation Hypothesis (`huh2024platonic`; idea; no page here). For: Platonic Representation Theorem and its theory of positive views. Kept: the claim that models trained on different modalities come to represent one shared world in the same way. Changed: from an observed tendency with an idealised argument to a proved statement for JEPAs, with the condition on the positive pairs under which it holds. “The Platonic Representation Hypothesis (PRH) conjectures that they do as they scale, but without a proof it offers neither a guarantee nor a recipe. We turn the hypothesis into a theorem.” (PDF p. 1)
+
+**Line of research**
+
+- Spectral view of self-supervised learning (a mathematical analysis of what a model learns without labels), which 'underlies Proposition 1': Balestriero & LeCun 2022, Belkin & Niyogi 2003, HaoChen 2021; HaoChen 2021 is also named apart from the other two, for the analysis of how overlapping views (altered copies of the samples) connect samples.
+- Role of the model class in what augmentations connect, part of the background of Theorem 4: Cabannes 2023, Kiani 2022, Saunshi 2022.
 
 ## Connections
 
-- [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) — same-modality pairs furnish the training signal in each encoder.
-- [contrastive-learning](../concepts/contrastive-learning.md) (related-objective) — pair selection matters in both approaches. The LeJEPA runs bring selected views together and regularize the embedding distribution.
-- [src-bert-2018](src-bert-2018.md) (uses-encoder-family) and [src-vit-2020](src-vit-2020.md) (uses-encoder-family) — the text and vision backbones in the controlled experiments (§3, refs. [13, 15]).
-- [src-clip-2021](src-clip-2021.md) (compares-with) — jointly trained vision–text representations supply both comparison encoders and part of the provenance of the large-scale text views (§7).
-- [src-mae-2021](src-mae-2021.md) (compares-with) — a frozen pixel-reconstruction vision encoder is one of the alignment comparisons in Table 18.
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: The text encoders of this study, and the decoder that turns their output into captions, are trained with AdamW, a later version of the optimisation method Adam.
+- [src-bert-2018](src-bert-2018.md) (uses) BERT: The text encoders of the study have the architecture of BERT but are trained from scratch with other objectives: agreement between views of texts, or, in a version made causal, prediction of the next token.
+- [src-clip-2021](src-clip-2021.md) (uses) CLIP: The study uses frozen CLIP image encoders to measure how closely text models agree with vision models. Its text JEPA also agrees more closely with DINOv2 than CLIP’s text encoder does.
+- [src-dinov2-2023](src-dinov2-2023.md) (uses) DINOv2: The study mainly measures text encoders against frozen DINOv2 image representations. Its captioning experiments also use DINOv2 and DINOv3, connecting a frozen image encoder to a language model through a learned linear map.
+- [src-ijepa-2023](src-ijepa-2023.md) (uses) I-JEPA: I-JEPA, an image model that learns from blocks of one image, is one of the frozen vision encoders used to check the ranking of the text models. It aligns with them less than DINOv2.
+- [src-llava-2023](src-llava-2023.md) (uses) LLaVA: For each Recap-DataComp image, the text JEPA learns from the original web description and two captions generated by LLaVA based on LLaMA-3-8B.
+- [src-mae-2021](src-mae-2021.md) (uses) MAE: MAE, an image model trained by reconstructing pixels, is one of the frozen vision encoders used to check whether the ranking of the text models depends on the vision model. It does not.
+- [src-vit-2020](src-vit-2020.md) (uses) ViT: The study trains a Vision Transformer image encoder using different crops of the same image as views that the model learns to match.
+- [src-llama-2023](src-llama-2023.md) (compares-with) LLaMA: Llama 3, a later version of LLaMA, is one of the pretrained language models with which the text JEPA is compared: the much smaller JEPA agrees with the frozen vision models more closely.
+- [src-sentence-bert-2019](src-sentence-bert-2019.md) (compares-with) Sentence-BERT: The paper sets its own text model beside all-mpnet-base-v2, an existing one for which it cites Sentence-BERT. Its own model agrees more closely with the image model DINOv2 on one test and equally well on another.
+- [contrastive-learning](../concepts/contrastive-learning.md) (contrasts-with) Contrastive learning: Spectral contrastive learning is among the objectives that the theory covers. The encoders of this study are instead trained with LeJEPA, which makes views agree and has a second term, against collapse, that pushes the embeddings toward an even, bell-shaped distribution.
+- [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: The paper proves for an idealised setting that JEPAs, networks trained by self-supervision, learn the same representation up to a rotation when trained separately on images and on texts, provided that each learns from pairs of views of one scene, such as two photographs or two captions.
 
 ## Common confusions
 

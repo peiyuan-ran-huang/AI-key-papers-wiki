@@ -3,7 +3,7 @@ title: "MobileNets: efficient convolutional neural networks for mobile vision ap
 type: source
 tags: [CNN, CV, efficiency, mobile]
 created: 2026-06-07
-last_updated: 2026-12-09
+last_updated: 2026-12-24
 status: cross-verified
 sources: [howard2017mobilenet]
 audit_scope: facts-and-teaching
@@ -18,7 +18,7 @@ category: cv
 architecture_family: cnn
 paradigm: supervised
 key_innovation: "Builds an entire small, low-latency CNN from depthwise separable convolutions (per-channel filtering + 1×1 pointwise combining — 8 to 9 times less computation than standard 3×3 convolutions) and adds two global hyper-parameters, width multiplier α and resolution multiplier ρ, that smoothly trade accuracy for latency and size."
-lineage: []
+lineage: [sifre2014scattering]
 task: image-classification
 ---
 > **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. It passed its last audit on 2026-06-16, under the wiki's earlier rule, which let a page pass with up to two major problems outstanding; minor problems and claims the checkers could not confirm may also remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
@@ -226,25 +226,31 @@ All numbers verbatim from the source (transcribed from the visual PDF renders). 
 
 ## Lineage
 
-**Builds on** — **nothing: `lineage: []`, which asserts that the paper makes no *per-work* derivation claim** (§2 as narrowed by `_meta/decisions/0020`; the field records the paper's own claim, never what this vault holds). MobileNet says three times what it is built from and names **no work** at any of them: "MobileNets are based on a streamlined architecture that uses depthwise separable convolutions" (Abstract), "The MobileNet model is based on depthwise separable convolutions" (§3.1), and "We proposed a new model architecture called MobileNets based on depthwise separable convolutions" (§5). The object is an **operation**, not a work.
+**Grew out of**
 
-**The one sentence that does attach a citation to it — and why it still withholds.** §2 reads "MobileNets are built primarily from depthwise separable convolutions **initially introduced in [26]** and subsequently used in Inception models [13]", ref [26] being Sifre's rigid-motion-scattering PhD thesis. That is the shape §2 admits for *one named artifact whose citations identify who proposed that artifact* — but the artifact here is a **convolution operation the paper instantiates off the shelf**, which the same rule excludes "whether or not they are named" and "however central they are to the system that was built". Under the vault's inverted evidence burden the borderline resolves to **no key**. Recorded rather than left silent, so a reader can check the withholding instead of having to trust it.
+- Sifre, 2014, Rigid-motion scattering for image classification (`sifre2014scattering`; method; no page here). For: MobileNets, a class of efficient models with a streamlined architecture. Kept: The depthwise separable convolution: one filter for each input channel, then a one-by-one convolution that combines the results. Changed: It is made the building block of nearly the whole network; the first layer is an ordinary convolution. “MobileNets are built primarily from depthwise separable convolutions initially introduced in \[26\]” (PDF p. 1)
 
-**`ioffe2015batchnorm` WITHDRAWN 2026-08-25 — and the enumeration behind it is provable, not grep-bounded.** The bibliography's own back-reference list reads "[13] S. Ioffe and C. Szegedy. Batch normalization … 2015. **1, 3, 7**", so ref [13] is cited on exactly three pages, and all three fall in excluded classes: p.1 (§2) credits *Inception models* — not MobileNet — with having "subsequently used" depthwise separable convolutions; p.3 (§3.2) instantiates the component, "All layers are followed by a batchnorm [13] and ReLU nonlinearity"; and p.7 (§4.6) uses it as a **baseline label**, "MobileNet is compared to VGG and Inception V2 [13]". No site predicates a derivation of MobileNet on Ioffe & Szegedy. The page's own reading of ref [13]'s double duty was accurate and is kept above; only the key it was made to carry was not.
+**Source not named**
 
-**Cited, but not lineage** — Xception (Chollet, ref [3] — scaling depthwise separable filters), Inception V3 (ref [31] — training methodology, and the PlaNet backbone MobileNet replaces in §4.4), Hinton et al.'s distillation (ref [9]) for the §4.5 face-attribute experiments, and the compression/factorization literature.
-
-**Led to** — the efficient-on-device model family (MobileNetV2/V3 and successors) *(post-publication context — not in this source)*; within the vault, [src-efficientnet-2019](src-efficientnet-2019.md) (led-to) — EfficientNet cites MobileNets as a **width**-scaling precursor (its §2 *Model Scaling* and §3.2 *Width (w)* paragraphs; its §3.2 *Resolution (r)* paragraph cites other work, so MobileNet's own ρ multiplier is **not** among EfficientNet's cited resolution precursors — the "width and resolution" framing this page carried until 2026-08-25 over-attributed the second half) and compound-scales MobileNetV1 in its Table 3 (a forward, post-publication link). **The typed verb is retained deliberately, after EfficientNet's `howard2017mobilenet` key was withdrawn the same day**: this warrant is read off EfficientNet's own text and never off its `lineage:` field, so it is not the circular-warrant class that forced the [src-u-net-2015](src-u-net-2015.md) and Stable-Diffusion retypes. Whether `led-to` is strictly the reciprocal of a `lineage:` edge or an independent forward-influence claim is the open question annotated on [src-gan-2014](src-gan-2014.md), and only the first reading would force a retype here. MobileNet's comparisons position it against [src-vggnet-2014](src-vggnet-2014.md) (contrasts-with) and [src-googlenet-2014](src-googlenet-2014.md) (contrasts-with) (Table 8), and it plugs into [src-faster-rcnn-2015](src-faster-rcnn-2015.md)/SSD as a detection backbone (Table 13).
+- Width multiplier: no source named.
+- Resolution multiplier: no source named.
+- The overall layout of the network (which layers in which order): no source named.
 
 ## Connections
 
-- [src-batchnorm-2015](src-batchnorm-2015.md) — BN after every layer, a component instantiated off the shelf and **not** an ancestor (typed verb cut with the `lineage:` key on 2026-08-25, Convention 12); ref [13] doubles as the "Inception models" citation in §2's depthwise-separable history and as the "Inception V2" baseline label in §4.6.
-- [src-vggnet-2014](src-vggnet-2014.md) (contrasts-with) — "nearly as accurate as VGG16 while being 32 times smaller and 27 times less compute intensive" (Table 8).
-- [src-googlenet-2014](src-googlenet-2014.md) (contrasts-with) — more accurate than GoogleNet, smaller, >2.5× less computation (Table 8); the training regime follows the Inception line.
-- [src-alexnet-2012](src-alexnet-2012.md) (contrasts-with) — the historical anchor ("ever since AlexNet popularized…"); 0.50 MobileNet-160 beats it by 4% at 45× smaller (Table 9).
-- [src-faster-rcnn-2015](src-faster-rcnn-2015.md) — one of the two detection frameworks MobileNet is evaluated under (Table 13).
-- [src-efficientnet-2019](src-efficientnet-2019.md) (led-to) — EfficientNet cites MobileNets as a **width**-scaling precursor (not a resolution one) and compound-scales MobileNetV1 in its Table 3; post-publication forward link.
-- [convolution](../concepts/convolution.md) · depthwise-separable-convolution · object-detection · knowledge-distillation
+- [src-batchnorm-2015](src-batchnorm-2015.md) (uses) Batch normalization: MobileNet uses batch normalisation after every layer except the final fully connected layer.
+- [src-faster-rcnn-2015](src-faster-rcnn-2015.md) (uses) Faster R-CNN: MobileNet is tried as the base network inside Faster R-CNN, one of two object detection systems that serve as test beds. The paper reports results comparable to larger networks at a fraction of the computation.
+- [src-knowledge-distillation-2015](src-knowledge-distillation-2015.md) (uses) Knowledge distillation (the 2015 paper): The paper trains a MobileNet for classifying face attributes with knowledge distillation: the small network learns to imitate the outputs of a larger one instead of the true labels.
+- [src-alexnet-2012](src-alexnet-2012.md) (compares-with) AlexNet: In the reported comparison, MobileNet is more accurate than AlexNet, uses less computation and is much smaller. The paper also credits AlexNet with popularising deep convolutional networks in computer vision.
+- [src-googlenet-2014](src-googlenet-2014.md) (compares-with) GoogLeNet: MobileNet is set beside GoogLeNet, an earlier network that was also designed to use computing resources well: MobileNet is more accurate, smaller and needs less computation.
+- [src-vggnet-2014](src-vggnet-2014.md) (compares-with) VGGNet: MobileNet is set beside VGG-16, a deep network of small convolution filters: it is nearly as accurate, although it is far smaller and needs far less computation.
+- [convolution](../concepts/convolution.md) (applies) Convolution: MobileNets replace the ordinary convolution, which filters and combines its inputs in one step, by two cheaper steps: one filter for each input channel, then a one-by-one convolution that combines the results.
+- depthwise-separable-convolution (applies) Depthwise separable convolution: MobileNets are built almost entirely from depthwise separable convolutions, an operation that the paper credits to earlier work. It needs far less computation than ordinary convolution, at only a small loss of accuracy.
+- object-detection (applies) Object detection: The paper shows MobileNets at work in several applications, object detection among them: a MobileNet can serve as the base network of a modern object detection system.
+- knowledge-distillation (related) Knowledge distillation: The paper uses distillation to build a mobile FaceNet model by training it to imitate a larger model’s outputs. The authors describe this training method as complementary to MobileNet’s architecture.
+- [image-network-designs](../comparisons/image-network-designs.md) (treated-in) Image network designs: Sets this work beside others on the same question.
+- [src-efficientnet-2019](src-efficientnet-2019.md) (later-work) EfficientNet: A later paper that takes something from this work into its own.
+- [src-fl-field-guide-2021](src-fl-field-guide-2021.md) (later-work) Field guide to federated optimization: A later paper that takes something from this work into its own.
 
 ## Common confusions
 

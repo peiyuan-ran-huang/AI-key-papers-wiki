@@ -3,7 +3,7 @@ title: "Deformable DETR: Deformable Transformers for End-to-End Object Detection
 type: source
 tags: [CV, attention, object-detection, multi-scale, set-prediction]
 created: 2026-11-27
-last_updated: 2026-12-20
+last_updated: 2026-12-24
 status: cross-verified
 sources: [zhu2021deformabledetr]
 citation_key: zhu2021deformabledetr
@@ -15,7 +15,7 @@ paradigm: supervised
 task: object-detection
 venue: "International Conference on Learning Representations (ICLR 2021)"
 key_innovation: "Each image-facing attention head predicts a small set of sampling locations and weights across feature resolutions for each query."
-lineage: [dai2017deformable, teed2020raft]
+lineage: [dai2017deformable, zhu2019deformablev2, carion2020detr, teed2020raft]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-16
 audited_by: paper-audit-v0.25.0
@@ -134,23 +134,29 @@ The model makes the selection of a small set of image locations part of the lear
 
 ## Lineage
 
-**Builds on** — Two works carry a `lineage` key, by the owner's ruling of 2026-12-20: RAFT (`teed2020raft`) and Dai et al. (2017) on deformable convolution (`dai2017deformable`). The paper also describes its design with reference to the other works below, which carry none.
+**Grew out of**
 
-- **[RAFT](https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123470392.pdf) (Teed and Deng, 2020).** Section 4.2 says of iterative bounding box refinement “This is inspired by the iterative refinement developed in optical flow estimation (Teed & Deng, 2020)”. That sentence names the source of an idea. Appendix A.4 says of the same component “To stabilize training, similar to Teed & Deng (2020), the gradients only back propagate through” the predicted box changes. That sentence ties one rule of the component to RAFT. The key rests on the Section 4.2 sentence.
-- **[DETR](src-detr-2020.md) (Carion et al., 2020).** Section 4.1 says “We replace the Transformer attention modules processing feature maps in DETR with the proposed multi-scale deformable attention module” and “By replacing Transformer attention modules with deformable attention modules in DETR, we establish an efficient and fast converging detection system, dubbed as Deformable DETR”. The new model is still built from DETR, with some of its attention modules replaced. DETR gets no key, by the ruling below.
-- **Deformable convolution.** Section 4.1 says “Inspired by deformable convolution (Dai et al., 2017; Zhu et al., 2019b), the deformable attention module only attends to a small set of key sampling points around a reference point”. Section 2 also says “Our proposed deformable attention module is inspired by deformable convolution”. The two citations are [Deformable Convolutional Networks](https://openaccess.thecvf.com/content_ICCV_2017/papers/Dai_Deformable_Convolutional_Networks_ICCV_2017_paper.pdf) and its second version. Sections 1 and 4.1 also cite Dai et al. alone for the operator, and §4.1 says that the module “will degenerate to deformable convolution (Dai et al., 2017)” in a special case. The module applies bilinear interpolation “as in Dai et al. (2017)”, which is a borrowed ingredient. The key is for Dai et al. (2017) and rests on the “inspired by” sentences. The second version (Zhu et al., 2019b) carries none.
-- **[The Transformer](src-transformer-2017.md) (Vaswani et al., 2017).** Section 1 says of Deformable DETR “It combines the best of the sparse spatial sampling of deformable convolution, and the relation modeling capability of Transformers”. Section 4.1 says that the attention module “can also be perceived as an efficient variant of Transformer attention”.
-- **The owner's rulings on these works.** For RAFT and Dai et al. (2017), the ground put to the owner was that the paper names one work as what inspired a design of its own, or calls its model an instantiation of that work's architecture. DETR, the Transformer and the second version of deformable convolution get no key. The ground put to the owner, for all the works ruled this way together, was that each is cited as a part, a comparator, data, a class of methods or an evaluation design. On this page's reading, DETR supplies the detector whose attention modules are replaced, and the Transformer supplies the attention mechanism, of which the paper says the module “can also be perceived as an efficient variant”. The rulings decide these sentences only (`_meta/decisions/0024` § Applied case, 2026-12-20).
-- **Two-stage detectors.** Section 4.2 introduces the two-stage variant with “Inspired by two-stage object detectors”. This names a class of detectors and cites no single work, so it gives no key.
+- Dai et al., 2017, Deformable convolutional networks (`dai2017deformable`; idea; no page here). For: (multi-scale) deformable attention module. Kept: sparse sampling at a few learned positions around a reference point. Changed: moved from convolution into attention, with several weighted sampling points for each head, predicted from the query, over several scales. “Inspired by deformable convolution (Dai et al., 2017; Zhu et al., 2019b), the deformable attention module only attends to a small set of key sampling points around a reference point” (PDF p. 5)
+- Zhu et al., 2019, Deformable ConvNets v2: More deformable, better results (`zhu2019deformablev2`; idea; no page here). For: (multi-scale) deformable attention module. Kept: The idea is kept of looking only at a small number of chosen points in an image instead of at every location. Changed: The paper builds this idea into an attention module, which adds the Transformer's ability to relate elements to each other. “Inspired by deformable convolution (Dai et al., 2017; Zhu et al., 2019b), the deformable attention module only attends to a small set of key sampling points around a reference point” (PDF p. 5)
+- [DETR](src-detr-2020.md) (`carion2020detr`; method). For: Deformable DETR, an end-to-end object detector. Kept: the end-to-end detector with encoder, decoder, object queries and the set-based Hungarian loss. Changed: the attention modules that process image feature maps are replaced by deformable attention over several scales. “By replacing Transformer attention modules with deformable attention modules in DETR, we establish an efficient and fast converging detection system, dubbed as Deformable DETR” (PDF p. 7)
+- Teed & Deng, 2020, RAFT: Recurrent all-pairs field transforms for optical flow (`teed2020raft`; idea; no page here). For: iterative bounding box refinement mechanism. Kept: step-by-step refinement of an estimate, with gradients blocked at the previous estimate. Changed: moved from optical flow to bounding boxes; each decoder layer refines the boxes of the layer before. “Iterative Bounding Box Refinement. This is inspired by the iterative refinement developed in optical flow estimation (Teed & Deng, 2020).” (PDF p. 7)
 
-**Led to** — The paper names no later work. Section 6 says that the detector “enables us to explore more interesting and practical variants of end-to-end object detectors”.
+**Undecided**
+
+- Vaswani et al., 2017, Attention is all you need (Transformer). For: The paper says that its detector combines sparse sampling with the relation modeling capability of Transformers, and that its new attention module can be perceived as an efficient variant of Transformer attention. Against: The attention modules that the paper replaces are those of DETR, the detector it starts from, and it describes its module as a variant of Transformer attention only after presenting the finished design.
+
+**Source not named**
+
+- two-stage Deformable DETR: "inspired by two-stage object detectors", without naming a work.
 
 ## Connections
 
-- [src-detr-2020](src-detr-2020.md) (compares-with) — DETR is the main comparison in Table 1. Section 4.1 replaces the DETR attention modules that process image features.
-- [src-transformer-2017](src-transformer-2017.md) (uses) — The decoder keeps ordinary Transformer self-attention between object queries (§4.1).
-- [src-resnet-2015](src-resnet-2015.md) (uses-backbone) — ResNet supplies the image features for the default and ablation configurations (§§4.1, 5).
-- [src-faster-rcnn-2015](src-faster-rcnn-2015.md) (compares-with) — Faster R-CNN + FPN is the conventional proposal-based detector in the Table 1 comparison. The linked page describes the original detector without a feature pyramid network (FPN), so its COCO results are not the ones of this baseline.
+- [src-detr-2020](src-detr-2020.md) (builds-on) DETR: Deformable DETR is DETR with the attention modules that process image features replaced by deformable ones, which look only at a few sampled points. The aim is to cure the slow training and the weak detection of small objects of DETR.
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: Deformable DETR uses Adam to adjust its model weights during training.
+- [src-resnet-2015](src-resnet-2015.md) (uses) ResNet: In experiments that test its design choices, Deformable DETR uses a pretrained ResNet to turn images into feature maps. Its encoder takes maps from several ResNet stages.
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: The decoder of Deformable DETR keeps the ordinary self-attention of the Transformer. For image features the paper replaces Transformer attention with its own module, which it describes as an efficient variant that first selects the places to look at.
+- [src-faster-rcnn-2015](src-faster-rcnn-2015.md) (compares-with) Faster R-CNN: Faster R-CNN, combined with a feature pyramid network (FPN), is a baseline of the paper: Deformable DETR needs about the same amount of computation but runs somewhat slower.
+- [src-fpn-2016](src-fpn-2016.md) (compares-with) FPN: FPN combines image features across scales through a top-down path. Deformable DETR exchanges information across scales through deformable attention and leaves out that path.
 
 ## Common confusions
 

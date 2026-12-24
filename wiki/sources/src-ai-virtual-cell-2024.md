@@ -3,7 +3,7 @@ title: "How to build the virtual cell with artificial intelligence: Priorities a
 type: source
 tags: [AI, virtual-cell, cell-biology, foundation-model, multimodal]
 created: 2026-09-28
-last_updated: 2026-10-13
+last_updated: 2026-12-24
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-10-13
@@ -63,13 +63,33 @@ The authors explicitly leave major requirements unresolved: datasets should span
 The paper's contribution is to **organize a research agenda**, not to claim the first operational virtual cell. Its UR–VI split connects a reusable multi-scale representation to task-specific readouts and hypothetical state changes; the same agenda ties model building to data generation, evaluation, experimental feedback, and open access (PDF pp. 7–8, 12–15).
 
 ## Lineage
-The Introduction says, “Building on this vision, we use the term virtual cell” after citing several earlier virtual-cell approaches as a group (refs. 1–6; PDF p. 2). The cited works include Slepchenko et al. (2003), Johnson et al. (2023), Marx (2023), Goldberg et al. (2018), Georgouli et al. (2023), and Marucci et al. (2020; reference list, PDF p. 15). This is a collective background/vision claim, not an individual claim that the proposed AIVC architecture derives from any one of those works; no per-work `lineage` key is emitted. The paper also surveys transformers, CNNs, diffusion models, and GNNs as possible ingredients, rather than deriving its own implemented model from a particular one (Box 3, PDF pp. 10–11).
+
+**No parent**: This paper is a review or commentary, and none of its sources is a parent.
+
+**Line of research**
+
+- Virtual cell and whole-cell modelling (references 1 to 6: Slepchenko 2003, Johnson 2023, Marx 2023, Goldberg 2018, Georgouli 2023, Marucci 2020): the vision and the term 'virtual cell' are taken from this line.
+
+**Led to**
+
+- [VirTues](src-virtues-2026.md) (idea)
 
 ## Connections
-- [src-uce-2026](src-uce-2026.md) (contrasts-with) — UCE reports a trained universal cell embedding and quantitative tests; this Perspective proposes a broader future AIVC including reusable representations and virtual instruments. Calling the Perspective's proposed capability “already achieved by UCE” would conflate agenda and evidence.
-- [src-transcriptformer-2026](src-transcriptformer-2026.md) (relates-to) — a later cell-modeling paper in the vault; compare its implemented model and evaluations against the goals proposed here, without treating it as a cited ancestor of this 2024 Perspective.
-- [src-ai-multiomics-cancer-2026](src-ai-multiomics-cancer-2026.md) (relates-to) — a review of AI for multi-omics and clinical data in cancer whose “oncological digital twin” is a patient-level clinical model; this Perspective uses “digital twin” for a personalized AIVC in its diagnostics vignette (see Common confusions).
-- [embedding-space](../concepts/embedding-space.md) (relates-to), [self-supervised-learning](../concepts/self-supervised-learning.md) (relates-to), [attention](../concepts/attention.md) (relates-to) — concepts used to explain the proposed representations and candidate modeling approaches (PDF pp. 8–11).
+
+- [src-ddpm-2020](src-ddpm-2020.md) (reviews) DDPM: The perspective cites DDPM when introducing diffusion models and explains how they gradually turn random noise into a structured result.
+- [src-transformer-2017](src-transformer-2017.md) (reviews) Transformer: The perspective describes the Transformer as a network with several layers that take sequences of input elements, a design it says adapts to many tasks.
+- [src-vit-2020](src-vit-2020.md) (reviews) ViT: The perspective describes how the Vision Transformer uses attention to process an entire image in parallel.
+- [embedding-space](../concepts/embedding-space.md) (applies) Embedding space: The proposed virtual cell represents biological data as learned numerical descriptions in a continuous space. The paper calls these descriptions universal representations.
+- [src-ai-multiomics-cancer-2026](src-ai-multiomics-cancer-2026.md) (related) AI for multi-omics in cancer research: Both papers describe a digital twin, a computer copy of an individual patient that helps to choose treatment. In the virtual-cell paper it would represent the patient's cells; in the cancer paper it mirrors the biology of the patient's cancer.
+- [src-transcriptformer-2026](src-transcriptformer-2026.md) (related) TranscriptFormer: Both seek a common description of cell states across species and speak of virtual instruments that work on it. This paper outlines what a whole virtual cell should achieve; TranscriptFormer is a trained model for one part, the gene activity of cells.
+- [attention](../concepts/attention.md) (related) Attention: The paper explains self-attention, by which each element of an input takes up information from the others, and describes how it can model the interactions between genes.
+- [self-supervised-learning](../concepts/self-supervised-learning.md) (related) Self-supervised learning: To learn an initial representation of molecules, the perspective suggests exercises such as predicting letters hidden in a sequence.
+- [src-virtues-2026](src-virtues-2026.md) (led-to) VirTues: A later paper whose core contribution grew out of this one.
+- [src-ai-proteomics-2026](src-ai-proteomics-2026.md) (later-work) AI proteomics: A later review that describes this work.
+- [src-aido-2026](src-aido-2026.md) (later-work) AI-driven digital organism: A later paper that sets itself beside this work.
+- [src-biomedical-world-models-2026](src-biomedical-world-models-2026.md) (later-work) World models for biomedicine: A later paper that mentions this work.
+- [src-multimodal-ai-virtual-cells-2026](src-multimodal-ai-virtual-cells-2026.md) (later-work) Multimodal AI for virtual cells: A later review that describes this work.
+- [src-native-biological-lm-2026](src-native-biological-lm-2026.md) (later-work) Native biological language models: A later review that describes this work.
 
 ## Common confusions
 - **A research vision versus an implemented model.** “AIVC” in this Perspective names a desired learned simulator and its capabilities. It is not the name of a model trained and validated in this paper (PDF pp. 1, 6–8, 13–15).

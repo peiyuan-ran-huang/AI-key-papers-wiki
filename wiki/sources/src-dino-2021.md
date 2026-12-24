@@ -3,7 +3,7 @@ title: "Emerging Properties in Self-Supervised Vision Transformers"
 type: source
 tags: [ViT, CV, SSL, self-distillation, pretraining, self-attention]
 created: 2026-11-27
-last_updated: 2026-12-17
+last_updated: 2026-12-24
 status: cross-verified
 sources: [caron2021dino]
 citation_key: caron2021dino
@@ -15,7 +15,7 @@ paradigm: self-supervised
 task: self-supervised-image-pretraining
 venue: "ICCV 2021"
 key_innovation: "DINO uses cross-view self-distillation from a momentum teacher with centered, sharpened targets to train a vision backbone on unlabeled images."
-lineage: [grill2020byol, caron2020swav, xie2020noisystudent]
+lineage: [hinton2015distilling, he2020moco, dosovitskiy2021vit, grill2020byol, xie2020noisystudent]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-17
 audited_by: paper-audit-v0.25.0
@@ -50,7 +50,7 @@ Mathilde Caron, Hugo Touvron, Ishan Misra, Hervé Jegou, Julien Mairal, Piotr Bo
 
 **Views and gradients.** With two global crops $`x_1^g,x_2^g`$ at $`224\times224`$ and smaller local crops at $`96\times96`$, the student sees all views in $`V`$ and the teacher sees the globals. For each teacher global view $`x`$, the student matches the target on every other view $`x'\in V`$, using $`H(P_t(x),P_s(x'))`$ in Eq. 3. Here $`H(a,b)=-\sum_i a_i\log b_i`$. Stop-gradient on the teacher makes the student loss update the student alone (§3.1, Fig. 2, Algorithm 1).
 
-**Two moving averages.** The teacher starts from the student's parameters. The parameter update is $`\theta_t\leftarrow\lambda\theta_t+(1-\lambda)\theta_s`$, with $`\lambda`$ increasing from 0.996 to 1 on a cosine schedule. The logit-center update is $`c\leftarrow mc+(1-m)B^{-1}\sum_{i=1}^B g_{\theta_t}(x_i)`$ in Eq. 4. Algorithm 1 subtracts its running center from raw teacher logits before softmax, and this page follows it. The prose of §3.1 prints the opposite sign, $`g_t(x)\leftarrow g_t(x)+c`$, and describes centering as adding a bias term. A lower teacher temperature sharpens the distribution. In the tested momentum-teacher setting, centering counteracts dominance by one output dimension and sharpening counteracts a uniform distribution (§3.1 and Supplement §D).
+**Two moving averages.** The teacher starts from the student's parameters. The parameter update is $`\theta_t\leftarrow\lambda\theta_t+(1-\lambda)\theta_s`$, with $`\lambda`$ increasing from 0.996 to 1 on a cosine schedule. The authors compare this averaging to Polyak–Ruppert averaging, a form of model ensembling. They observe that the teacher performs better than the student throughout training and so gives it targets of higher quality (§3.1). The logit-center update is $`c\leftarrow mc+(1-m)B^{-1}\sum_{i=1}^B g_{\theta_t}(x_i)`$ in Eq. 4. Algorithm 1 subtracts its running center from raw teacher logits before softmax, and this page follows it. The prose of §3.1 prints the opposite sign, $`g_t(x)\leftarrow g_t(x)+c`$, and describes centering as adding a bias term. A lower teacher temperature sharpens the distribution. In the tested momentum-teacher setting, centering counteracts dominance by one output dimension and sharpening counteracts a uniform distribution (§3.1 and Supplement §D).
 
 **Backbone and head.** The paper primarily studies ViT and also trains ResNet-50. The ViT uses the summary [CLS] token as input to the head. The default head has a three-layer MLP, an $`\ell_2`$-normalized bottleneck and a weight-normalized output layer. DINO's student and teacher share the head architecture. The setup described for ViT uses no batch normalization and no additional student predictor. Downstream evaluation uses backbone features (§§3.1–3.2 and Supplement §C).
 
@@ -112,26 +112,47 @@ DINO makes the cross-view agreement of centered, sharpened teacher probabilities
 
 ## Lineage
 
-**Builds on.**
+**Grew out of**
 
-- [src-byol-2020](src-byol-2020.md) (builds-on) — BYOL (Grill et al., main ref. 23) is the authors' explicit inspiration for matching learned targets. DINO changes the matching loss and uses a symmetric network architecture with different teacher and student weights (§2).
-- [SwAV](src-swav-2020.md) (Caron et al., main ref. 9 and Supplement ref. 5) supplies the projection-head design inspiration named in Supplement §C. Its multi-crop strategy is also used in §3.1 and varied experimentally in Supplement §E.
-- *Self-training with Noisy Student improves ImageNet classification* (Xie et al., main ref. 62) showed that distillation can spread soft pseudo-labels to unlabeled data, which the authors call “an essential connection between self-training and knowledge distillation”. They write that their work “builds on this relation and extends knowledge distillation to the case where no labels are available” (§2). Self-training starts from a small set of labeled examples, and DINO starts from none. Its teacher is also built during training, not trained beforehand. The `lineage` key for Xie et al. rests on the “builds on this relation” clause. The other clause names knowledge distillation as a general approach, which the paper cites to Buciluă et al. and Hinton et al. (main refs. 6 and 28). It does not say that DINO extends either of those works, so neither gets a key.
+- [Knowledge distillation (the 2015 paper)](src-knowledge-distillation-2015.md) (`hinton2015distilling`; method). For: DINO, a simple self-supervised method that can be interpreted as knowledge distillation with no labels. Kept: a student network is trained to match the softened output distribution of a teacher network with a cross-entropy loss. Changed: no labels and no teacher trained beforehand: the teacher is built during training from past versions of the student. “Our work builds on this relation and extends knowledge distillation to the case where no labels are available.” (PDF p. 3)
+- [MoCo](src-moco-2019.md) (`he2020moco`; method). For: DINO, a simple self-supervised method that can be interpreted as knowledge distillation with no labels. Kept: the momentum encoder: a second network whose weights are a moving average of the first. Changed: it serves as the teacher whose output is predicted; there is no queue and no contrastive loss. “DINO, simplifies self-supervised training by directly predicting the output of a teacher network—built with a momentum encoder—by using a standard cross-entropy loss.” (PDF p. 2)
+- [ViT](src-vit-2020.md) (`dosovitskiy2021vit`; method). For: Vision Transformers trained without labels by DINO (ViT-Small, ViT-Base), the models built to show the synergy between DINO and ViTs. Kept: the Vision Transformer architecture, unchanged: an image is cut into patches that are treated as a sequence. Changed: trained without labels by DINO instead of with labels; smaller patches are studied. “We show the synergy between DINO and ViTs by achieving 80.1% top-1 on ImageNet in linear evaluation with ViT-Base.” (PDF p. 1)
+- [BYOL](src-byol-2020.md) (`grill2020byol`; method). For: DINO, a simple self-supervised method that can be interpreted as knowledge distillation with no labels. Kept: one network learns to match the output that a slowly averaged copy of itself gives for another view of the same image, without comparing different images. Changed: another loss (cross-entropy on softmax outputs), no extra predictor, so that both networks have the same architecture, and centering and sharpening of the teacher output against collapse. “Our approach takes its inspiration from BYOL but operates with a different similarity matching” (PDF p. 2)
+- Xie, 2020, Self-training with noisy student improves ImageNet classification (`xie2020noisystudent`; idea; no page here). For: DINO, a simple self-supervised method that can be interpreted as knowledge distillation with no labels. Kept: the connection between self-training and knowledge distillation: the soft outputs of a teacher network can serve as training targets for images that have no labels. Changed: there are no labels at all, where self-training starts from a small set of labelled images; distillation itself becomes the self-supervised training objective. “Xie ... \[62\] have recently shown that distillation could be used to propagate soft pseudo-labels to unlabelled data in a self-training pipeline, drawing an essential connection between self-training and knowledge distillation.” (PDF p. 3)
 
-The introduction says the work was “inspired from these methods” after discussing the convnet self-supervision work of SwAV, SimCLR, BYOL and MoCo (§1, refs. 9, 11, 23 and 26). This is a collective statement of inspiration. The individual claims above have their own passages. ViT and the DeiT implementation supply a backbone. The paper compares the teacher's role to Mean Teacher and its averaging to Polyak–Ruppert averaging (§§2–3).
+**Line of research**
 
-**Led to.** The authors propose image retrieval and weakly supervised segmentation as directions for using these features (§6). Those are proposed applications within this source's historical scope.
+- Self-supervised training of image networks (SwAV, SimSiam, SimCLR, BYOL, MoCo): the overall structure of two networks that see different views of one image; DINO says that it shares it with these works. BYOL is also named on its own, as the work from which DINO takes its inspiration.
+
+**Source not named**
+
+- Centering and sharpening of the teacher output, the means against collapse named in the introduction: no source given.
+- The use of small image patches with ViTs: offered as a finding of the study, no source given.
+
+**Led to**
+
+- [DINOv2](src-dinov2-2023.md) (method)
 
 ## Connections
 
-- [src-vit-2020](src-vit-2020.md) (uses-backbone) — the paper's principal architecture is a ViT, evaluated with multiple patch sizes.
-- [src-byol-2020](src-byol-2020.md) (builds-on) — DINO takes its inspiration from BYOL. It uses a different matching loss and the same architecture for student and teacher, with no predictor (§§2, 3.1).
-- [src-swav-2020](src-swav-2020.md) (builds-on) — the design of DINO's projection head is inspired by SwAV's (Supplement §C). DINO also uses multi-crop. It applies centering to the teacher output where SwAV uses Sinkhorn-Knopp (Supplement §B).
-- [src-moco-2019](src-moco-2019.md) (shares-momentum-update) — both methods maintain a moving-average encoder. MoCo pairs its encoder with a contrastive dictionary, and DINO uses the teacher output as the distributional target.
-- [src-simsiam-2021](src-simsiam-2021.md) (compares-with) — both methods stop gradients through target outputs. SimSiam uses a predictor and the same shared encoder weights on both sides. DINO uses a separate momentum teacher with centered and sharpened logits.
-- [contrastive-learning](../concepts/contrastive-learning.md) (contrasts-with) — DINO has neither a queue nor a contrastive loss (§3.1). The ablations compare its cross-entropy matching with the InfoNCE recipe used by MoCo-v2.
-- [data-augmentation](../concepts/data-augmentation.md) (uses) — the views come from BYOL's color jittering, Gaussian blur and solarization, and from multi-crop (§3.2).
-- [fine-tuning](../concepts/fine-tuning.md) (evaluated-with) — downstream adaptation in §4.2.3 is a separate test from frozen-feature classification in §4.1.
+- [src-byol-2020](src-byol-2020.md) (builds-on) BYOL: DINO takes its inspiration from BYOL, in which one network learns to predict the output of a second one that is a slow average of the first. DINO matches the outputs with another loss and has no extra predictor, so that both networks have the same architecture.
+- [src-knowledge-distillation-2015](src-knowledge-distillation-2015.md) (builds-on) Knowledge distillation (the 2015 paper): DINO extends knowledge distillation, in which a small network learns from the softened outputs of a larger trained one, to the case without labels. Its teacher is not given beforehand but is built during training from past versions of the student.
+- [src-moco-2019](src-moco-2019.md) (builds-on) MoCo: DINO uses the momentum encoder of MoCo, a second network whose weights are a moving average of the first, as the teacher whose output the student has to predict. It has neither MoCo's queue of examples nor its contrastive loss.
+- [src-vit-2020](src-vit-2020.md) (builds-on) ViT: The paper builds its label-free vision models by training Vision Transformers with DINO. It keeps the original architecture, which processes image patches as a sequence.
+- [src-bert-2018](src-bert-2018.md) (uses) BERT: The success of self-supervised pretraining in language models such as BERT is a motive for DINO. As in BERT and ViT, an extra learnable token gathers information from the whole input; DINO attaches its output head there.
+- [src-deit-2020](src-deit-2020.md) (uses) DeiT: DINO follows DeiT’s Vision Transformer implementation and tests its method on DeiT’s small architecture. It also follows DeiT’s protocol for further training on downstream tasks.
+- [src-resnet-2015](src-resnet-2015.md) (uses) ResNet: Beside Vision Transformers, DINO is tried on the convolutional network ResNet-50, which shows that the method also works in the standard setting and does not depend on one kind of network.
+- [src-swav-2020](src-swav-2020.md) (uses) SwAV: DINO takes multi-crop training from SwAV: small crops of an image are used beside large ones, and in DINO only the large ones pass through the teacher. Instead of SwAV's clustering, centering and sharpening the teacher output prevent trivial solutions.
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: The Vision Transformer that DINO trains represents image patches as tokens and processes them with the Transformer architecture described by Vaswani and colleagues.
+- [src-barlow-twins-2021](src-barlow-twins-2021.md) (compares-with) Barlow Twins: Barlow Twins is one of the self-supervised methods with which DINO is compared. It makes the outputs for distorted versions of an image similar while reducing the redundancy between the components of the output; DINO lets a student predict a teacher's output.
+- [src-simclr-2020](src-simclr-2020.md) (compares-with) SimCLR: SimCLR is one of the self-supervised methods with which DINO is compared. The paper says that both share the same overall structure; SimCLR trains with a contrastive loss, which DINO does not use.
+- [src-simsiam-2021](src-simsiam-2021.md) (compares-with) SimSiam: Both methods learn by matching the outputs for different views of one image. DINO differs from SimSiam in that it uses no predictor; its second network is a slow average of the first, while SimSiam works without such a momentum encoder.
+- [contrastive-learning](../concepts/contrastive-learning.md) (contrasts-with) Contrastive learning: DINO is an alternative to contrastive learning, which compares the features of many different images with each other. In DINO the student only has to match the teacher's output, without a queue of other images and without a contrastive loss.
+- [data-augmentation](../concepts/data-augmentation.md) (applies) Data augmentation: DINO uses colour changes, blurring and cropping to vary its training images. The student network sees all crops and the teacher sees only the larger views, and the paper identifies training with multiple crops as one ingredient in good nearest-neighbour classification performance.
+- [fine-tuning](../concepts/fine-tuning.md) (related) Fine-tuning: To test DINO on later tasks, the study trains the networks further and compares them with networks of the same architecture initially trained on labelled images.
+- [src-dinov2-2023](src-dinov2-2023.md) (led-to) DINOv2: A later paper whose core contribution grew out of this one.
+- [src-ijepa-2023](src-ijepa-2023.md) (later-work) I-JEPA: A later paper that sets itself beside this work.
+- [src-mae-2021](src-mae-2021.md) (later-work) MAE: A later paper that sets itself beside this work.
 
 ## Common confusions
 

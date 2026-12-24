@@ -3,7 +3,7 @@ title: "Attention"
 type: concept
 tags: [attention, self-attention, cross-attention, transformer, NLP, CV, softmax]
 created: 2026-06-23
-last_updated: 2026-12-10
+last_updated: 2026-12-24
 status: cross-verified
 sources: [vaswani2017attention, dosovitskiy2021vit, devlin2019bert, bahdanau2015neural]
 audit_scope: facts-and-teaching
@@ -17,7 +17,7 @@ cross_model_verified_on: 2026-08-23
 
 # Attention
 
-> **Status: `cross-verified`.** A `concept` page synthesised from the vault's `cross-verified` source pages (the `/paper-query` "compound the answer back" design); it cleared the non-source audit path (source-grounding gate + Gate 3). Every claim is grounded in the four `sources:` pages. A scope note is declared in *Open questions*: these sources define and use attention but do not give a standalone historical survey of the mechanism. One predecessor the [Transformer](../sources/src-transformer-2017.md) page credits at second hand now has a `cross-verified` page of its own here — [Bahdanau attention](../sources/src-bahdanau-attention-2014.md), added to `sources:` — so that one paper is cited directly; a general history of attention is still not grounded.
+> **Status: `cross-verified`.** A `concept` page synthesised from the vault's `cross-verified` source pages (the `/paper-query` "compound the answer back" design); it cleared the non-source audit path (source-grounding gate + Gate 3). Every claim is grounded in the four `sources:` pages. A scope note is declared in *Open questions*: these sources define and use attention but do not give a standalone historical survey of the mechanism. One earlier work that the [Transformer](../sources/src-transformer-2017.md) paper cites, [Bahdanau attention](../sources/src-bahdanau-attention-2014.md), has a page of its own here and is in `sources:`, so that one paper is cited directly; a general history of attention is still not grounded.
 
 ## TL;DR
 Attention is a **soft, similarity-weighted lookup**: a **query** vector is compared against a set of **key** vectors, the resulting similarities are turned into weights by a [softmax](softmax.md), and those weights average the corresponding **value** vectors. It is the single operation underlying the [Transformer](../sources/src-transformer-2017.md) and its descendants — [self-attention](self-attention.md) (queries, keys, values from the *same* sequence) and [cross-attention](cross-attention.md) (queries from one sequence, keys/values from another) are both specialisations of this one mechanism.
@@ -65,16 +65,17 @@ The four source pages exhibit attention in different settings, all the same unde
 - **Additive vs dot-product attention.** This vault's definition is the **scaled dot-product** form. The Transformer page notes additive attention is an alternative with similar theoretical cost, but dot-product attention is faster in practice; the "scaled" qualifier (the $`1/\sqrt{d_k}`$ factor) is the Transformer's specific addition.
 
 ## Connections
-- [src-transformer-2017](../sources/src-transformer-2017.md) (introduces) — scaled dot-product attention, multi-head attention, and the three uses of attention; also records that attention predates it (Bahdanau et al., 2014).
-- [self-attention](self-attention.md) (see-also) — the same-sequence specialisation of this mechanism.
-- [src-bahdanau-attention-2014](../sources/src-bahdanau-attention-2014.md) (see-also) — the earliest use of the mechanism among this page's sources: attention alongside a recurrent encoder–decoder, with an MLP scorer rather than the scaled dot product. Reciprocal with that page's `[[attention|relates-to]]` link.
-- [cross-attention](cross-attention.md) (see-also) — the cross-sequence specialisation (queries from one sequence, keys/values from another).
-- [softmax](softmax.md) (relies-on) — the step that turns query–key similarities into weights that sum to 1.
-- [src-vit-2020](../sources/src-vit-2020.md) (see-also) — self-attention applied to image-patch tokens.
-- [src-bert-2018](../sources/src-bert-2018.md) (see-also) — bidirectional self-attention for language understanding.
+
+- [src-bahdanau-attention-2014](../sources/src-bahdanau-attention-2014.md) (grounded-in) Bahdanau attention: In this translation network, each output word gets a fresh summary of the source sentence. The decoder combines the encoded source information using weights from a neural network trained with the rest of the system.
+- [src-bert-2018](../sources/src-bert-2018.md) (grounded-in) BERT: The paper contrasts two ways of using attention: in BERT, each piece of text can use the context on its left and on its right, while in GPT it can use only the context on its left.
+- [src-transformer-2017](../sources/src-transformer-2017.md) (grounded-in) Transformer: The paper is the source for the basic formula: a query is compared with the key, or label, of every entry, and the scores become weights for averaging the entries' values. Several such steps run in parallel.
+- [src-vit-2020](../sources/src-vit-2020.md) (grounded-in) ViT: The paper applies attention to images: it cuts a picture into small patches and treats them like words in a sentence, so that information from the whole picture can be combined even in the lowest layers.
+- [cross-attention](cross-attention.md) (includes) Cross-attention: Cross-attention is the special case in which one sequence reads from another: the queries come from the first, the keys and values from the second. A translation can thus consult the original sentence.
+- [self-attention](self-attention.md) (includes) Self-attention: Self-attention is the special case in which a sequence consults itself: queries, keys and values all come from the same sentence or image, so that each element can gather information from the others.
+- [softmax](softmax.md) (includes) Softmax: Softmax is one of the building blocks of attention. It turns the raw scores, which say how well a query matches each key, into positive weights that add up to one and can be used for averaging.
 
 ## Open questions (declared gaps — not grounded in the four `sources:`)
-- **A full pre-Transformer history of attention — narrowed, not closed.** One predecessor is now grounded first-hand instead of by attribution: [Bahdanau attention](../sources/src-bahdanau-attention-2014.md) has its own page and is a `sources:` entry here. The gap that remains is the rest of it — these sources still provide no standalone account of attention's origins, its variants, or its earlier uses beyond that one paper, so a general "history of attention" is **still not grounded here**.
+- **A full pre-Transformer history of attention — narrowed, not closed.** One earlier work is now grounded first-hand instead of by attribution: [Bahdanau attention](../sources/src-bahdanau-attention-2014.md) has its own page and is a `sources:` entry here. The gap that remains is the rest of it — these sources still provide no standalone account of attention's origins, its variants, or its earlier uses beyond that one paper, so a general "history of attention" is **still not grounded here**.
 - **Attention variants outside these pages.** Additive attention is mentioned by the Transformer page only as a contrast; other variants (e.g. local/sparse/axial attention patterns, which the ViT page mentions in passing as prior vision work but does not document in detail) are not grounded by these four pages.
 - **The `[[self-attention]]` vs `[[cross-attention]]` split.** This page treats both as specialisations of attention; each now has its own dedicated concept page ([self-attention](self-attention.md), [cross-attention](cross-attention.md)) that develops it further.
 - **Attention in generative / diffusion / other multimodal models** (e.g. the conditioning attention in latent diffusion, or attention inside other architectures in the vault) is exhibited on those pages but not grounded by *these four* sources.

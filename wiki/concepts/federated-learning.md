@@ -3,7 +3,7 @@ title: "Federated learning"
 type: concept
 tags: [federated-learning, distributed-learning, optimization, SGD, heterogeneity, privacy, data-governance, health-bio]
 created: 2026-12-23
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [mcmahan2017communication, li2020federated, wang2021field, kairouz2021advances, rieke2020future, eden2025scoping]
 audit_scope: facts-and-teaching
@@ -232,9 +232,15 @@ The authors describe limits to the evidence behind the framework. Only 7 of the 
 
 ## Connections
 
-- [src-fedavg-2016](../sources/src-fedavg-2016.md) (explains) — the averaging procedure and its experiments.
-- [src-fl-challenges-2019](../sources/src-fl-challenges-2019.md) (draws-on) and [src-fl-open-problems-2019](../sources/src-fl-open-problems-2019.md) (draws-on) — two surveys of the challenges and open problems.
-- [src-fl-field-guide-2021](../sources/src-fl-field-guide-2021.md) (draws-on) — a practical guide to choosing and evaluating the optimisation.
-- [src-fl-digital-health-2020](../sources/src-fl-digital-health-2020.md) (draws-on) and [src-fl-governance-2025](../sources/src-fl-governance-2025.md) (draws-on) — the healthcare perspective and the review of governance.
-- [fine-tuning](fine-tuning.md) — one way to adapt a shared model to a client's own data.
-- stochastic-gradient-descent, differential-privacy, secure-aggregation, non-iid-data and data-governance — background topics.
+- [src-fedavg-2016](../sources/src-fedavg-2016.md) (grounded-in) FedAvg: The paper is the source for the name and for the basic procedure: each device trains the shared model on its own data, which never leave it, and a server averages the resulting models.
+- [src-fl-challenges-2019](../sources/src-fl-challenges-2019.md) (grounded-in) Federated learning, challenges and methods: The paper is the source for what makes this training hard: sending models back and forth is slow, the devices and their data differ, and even without the raw data the messages can reveal sensitive information.
+- [src-fl-digital-health-2020](../sources/src-fl-digital-health-2020.md) (grounded-in) Federated learning in digital health: The paper is the source for why medicine is interested: privacy concerns keep health data in separate places, and here several parties train together without exchanging them. It also names difficulties, such as data that differ between sites.
+- [src-fl-field-guide-2021](../sources/src-fl-field-guide-2021.md) (grounded-in) Field guide to federated optimization: The paper is the source for practical advice on designing and testing the training procedure, and for client drift: participants with different data pull their copies of the model apart, which makes extra local training less useful.
+- [src-fl-governance-2025](../sources/src-fl-governance-2025.md) (grounded-in) Governance of federated learning in healthcare: The review explains that training together without pooling health records still leaves ethical and privacy concerns. It describes governance in terms of procedures, relationships and organisational structures.
+- [src-fl-open-problems-2019](../sources/src-fl-open-problems-2019.md) (grounded-in) Open problems in federated learning: The paper defines federated learning broadly as collaboration coordinated by a central service, including when only a few organisations train together. It also collects open problems.
+- data-governance (related) Data governance: Data governance means the rules and roles that settle who may do what with data and who answers for it. Joint training without pooling the data still needs it, because several institutions must agree.
+- differential-privacy (related) Differential privacy: Keeping data at home gives no formal guarantee of privacy. Differential privacy can add one: random noise limits what the shared results can reveal about any one person, often at some cost in accuracy.
+- [fine-tuning](fine-tuning.md) (related) Fine-tuning: After the joint training, a participant can train the shared model a little further on its own data so that it fits them better. This extra step is fine-tuning; it may not help every participant.
+- non-iid-data (related) Non-IID data: Hospitals or devices can supply data from different populations or collect observations that depend on one another. Such data are non-IID and can make joint training harder.
+- secure-aggregation (related) Secure aggregation: Secure aggregation is a protection that can be added to the joint training: the server sees only the combined contribution of all participants and not what each one sent. The combined result may still reveal something.
+- stochastic-gradient-descent (related) Stochastic gradient descent: Stochastic gradient descent is training by small steps, each meant to reduce the error a little. In the usual procedure every participant trains this way on its own data before the results are combined.

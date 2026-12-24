@@ -3,7 +3,7 @@ title: "A Classification of Safety Risks in Medical AI"
 type: source
 tags: [health-bio, medical, AI, safety, governance, surveillance, LLM]
 created: 2026-10-05
-last_updated: 2026-12-10
+last_updated: 2026-12-24
 status: cross-verified
 sources: [sheng2026safety]
 citation_key: sheng2026safety
@@ -13,7 +13,7 @@ category: health-bio
 architecture_family: other
 paradigm: other
 key_innovation: "A deployment-specific S1–S4 clinical safety classification that links the detectability and timing of harm to clinician actions, oversight and surveillance."
-lineage: []
+lineage: [li2026decidability]
 audit_scope: facts-and-teaching
 audited_on: 2026-10-19
 audited_by: paper-audit-v0.20.0
@@ -40,7 +40,7 @@ Sheng et al. propose **S1–S4 safety levels for medical AI deployments**, disti
 ## 🎓 For the newcomer
 
 - **Intuition.** A correct-looking recommendation is only one part of safe care. Ask who reviews it, what happens next, whether an error can be detected in time, and whether the consequences can be reversed. The proposed label tells the clinical team what safeguards that particular deployment needs.
-- **Prerequisites.** [Language model](../concepts/language-model.md) provides background for the image–language example. Clinical AI risk classification and Postdeployment surveillance are forward references for the distinction between testing a bounded task and monitoring harm after real-world use; neither concept page exists at this ingest.
+- **Prerequisites.** [Language model](../concepts/language-model.md) provides background for the image–language example. Clinical AI risk classification and Postdeployment surveillance stand for the distinction between testing a bounded task and monitoring harm after real-world use.
 - **Analogy — explicitly an analogy.** Think of the distinction between checking a treatment's immediate delivery and following its adverse outcomes after use. A successful encounter does not settle later safety; linked follow-up can reveal consequences that were invisible initially. The paper itself draws an AI analogy with postapproval safety evaluation. This does not make an AI system a drug, or establish identical approval requirements.
 - **Why it mattered.** The proposed framework makes the **timing of harm and the care workflow** explicit in risk governance. It separates clinician review at the encounter from the further duty to verify referral completion and later outcomes. Its effectiveness as a classification system is not empirically established in this Perspective.
 
@@ -110,19 +110,15 @@ The contribution is a **deployment-specific safety label with corresponding clin
 
 ## Lineage
 
-The authors “adapt the R1–R3 distinction from a decidability-based AI safety taxonomy” (p. 2; typographic hyphenation normalized). This sentence cites a bundle, references 6–9: Sipser, *Introduction to the Theory of Computation*; Li, *A Safety Risk Taxonomy of AI Systems Based on Decidability Theory*; Hopcroft, Motwani and Ullman, *Introduction to Automata Theory, Languages, and Computation*; and Rice, *Classes of Recursively Enumerable Sets and Their Decision Problems*.
+**Grew out of**
 
-The collective warrant is retained in prose. It does not separately predicate this paper's derivation on each referenced work, so `lineage: []` records no individual per-work claim from that bundle. Whether the R1–R3 terminology supplies a narrower named-artifact warrant should be examined in a later audit; this page does not silently assign the entire bundle to Li alone. These bibliographic titles are transcribed from this paper's reference list; the underlying works were not independently read during this ingest.
-
-DeepDR-LLM is an illustrative clinical system, while the regulatory and governance documents are complementary frameworks discussed by the authors. They are not emitted as individual architectural ancestors. No later descendant is established by the supplied article.
+- Li, 2026, A safety risk taxonomy of AI systems based on decidability theory (`li2026decidability`; method; no page here). For: A four-level clinical safety classification for medical AI (S1 to S4). Kept: the three risk classes R1 to R3: those where safety can be decided within a set scope; those where an example of harm can be found, but safety cannot be proved once and for all; and serious harms whose discovery cannot be guaranteed. Changed: the classes serve as a rule of thumb for clinical oversight and are translated into four safety levels; the middle class is split into harm that a review before acting can catch and harm that shows only at follow-up. “To address this gap, we ... adapt the R1–R3 distinction from a decidability-based AI safety taxonomy6-9” (PDF p. 3)
 
 ## Connections
 
-- [language-model](../concepts/language-model.md) (uses-as-background) — the language-model component of the DeepDR-LLM illustration; this classification is about clinical use, rather than a language-model training objective.
-- clinical-ai-risk-classification (introduces-deployment-labels) — forward reference for the proposed S1–S4 classification.
-- postdeployment-surveillance (motivates) — forward reference for outcome linkage, multiple monitoring windows and intervention authority.
-
-The two forward references above are intentional, uncreated concept pages. These connections organize learning; they do not claim that the linked concept page grounds this page's scientific content.
+- clinical-ai-risk-classification (introduces) Clinical AI risk classification: The paper proposes a classification of its own with four safety levels, from narrow, testable uses to risky autonomous actions. The level depends on how a system is used in the clinic, not on the model alone.
+- postdeployment-surveillance (applies) Postdeployment surveillance: Because harm from medical AI can appear years later, the paper asks for monitoring after introduction in several time windows: quick signals, planned follow-up checks and long-term observation.
+- [language-model](../concepts/language-model.md) (related) Language model: The system on which the paper explains its safety levels, a tool for diabetes care, joins a large language model with image analysis. How it is used in the clinic decides its level.
 
 ## Common confusions
 
@@ -153,5 +149,4 @@ The two forward references above are intentional, uncreated concept pages. These
 - **Validation gap:** How reproducibly can different local governance teams assign an S level, and does the classification improve safety? The supplied Perspective reports no evaluation of these properties.
 - **Implementation gap:** Which outcomes, stop thresholds and linkage procedures should a particular deployment use? The authors prescribe tailored windows and governance, not one universal surveillance protocol.
 - **Attribution gap:** How should delayed harm be adjudicated when several clinical decisions intervene between AI advice and outcome? The paper stresses linkage and independent oversight without specifying an identification estimator.
-- **Lineage uncertainty:** Does the paper's R1–R3 sentence establish a per-work derivation from the named taxonomy beyond its bundled citation? The quoted warrant is retained for later examination.
 - **Source completeness:** Can the publisher's online supplement/disclosure listing and canonical external metadata be checked once accessible? Only the supplied article and its full reference list were available for content ingest.

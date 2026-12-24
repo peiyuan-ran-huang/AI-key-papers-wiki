@@ -3,7 +3,7 @@ title: "World model"
 type: concept
 tags: [world-model, RL, latent-dynamics, planning, simulation, health-bio, causal-inference]
 created: 2026-12-23
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [ha2018worldmodels, hafner2020dreamer, schrittwieser2020muzero, bruce2024genie, noori2026worldmodels, liu2026medical, wang2026world]
 audit_scope: facts-and-teaching
@@ -120,14 +120,21 @@ The physiological and the disease correlations belong to different outcomes and 
 
 ## What these pages do not answer
 
-- Who first used the term. The 2018 paper says that it combines ideas "from a series of papers from 1990–2015 on RNN-based world models and controllers" (§1), and the pages used here do not trace the name further.
+- Who first used the term. The 2018 paper says that it combines ideas "from a series of papers from 1990–2015 on RNN-based world models and controllers" (§1). Noori et al. tell the history of the term from earlier work on model-based reinforcement learning (Sutton 1981, 1985, 1990; Schmidhuber 1990, 1991). None of the pages used here says who coined the name.
 - Whether HealthFlux meets the Perspective's definition. HealthFlux cites the Perspective, but the pages used here record no assessment of it by the Perspective or by the review.
 - Whether success in games says anything about patients. The page on MuZero says that its game experiments provide no evidence about the causal effects of clinical decisions. The page on the 2018 paper says that use in patient care would require separate evidence.
 - How the models compare with each other. They were mostly tested on different tasks and with different measures, so this page does not rank them.
 
-## Related pages
+## Connections
 
-- [embedding-space](embedding-space.md): how images and text become lists of numbers.
-- [self-supervised-learning](self-supervised-learning.md): learning from the data themselves, without human labels.
-- [ehr-foundation-model](ehr-foundation-model.md): models pretrained on health records.
-- [transfer-learning](transfer-learning.md): reusing a trained model, of which fitting a disease predictor on HealthFlux's frozen state is one example (*this page's reading*).
+- [src-biomedical-world-models-2026](../sources/src-biomedical-world-models-2026.md) (grounded-in) World models for biomedicine: The article is the source for the idea of a world model in biomedicine: it simulates how a living system could develop under alternative actions. Its usefulness has to be shown by experiments with predictions fixed beforehand.
+- [src-dreamer-2019](../sources/src-dreamer-2019.md) (grounded-in) Dreamer: The paper is the source for practice in the imagination: a program learns a model from its past experience, imagines how its actions would turn out, and improves its behaviour on these imagined sequences.
+- [src-genie-2024](../sources/src-genie-2024.md) (grounded-in) Genie: Genie learns from online videos without labels identifying the players’ actions. A person can then act in a scene the model generates, one frame at a time.
+- [src-healthflux-2026](../sources/src-healthflux-2026.md) (grounded-in) HealthFlux: The paper is the source for a trained example in health: a model carries a person's hidden health state forward in time and revises it when new measurements arrive. Its simulated drug effects were compared with results of trials.
+- [src-medical-world-models-2026](../sources/src-medical-world-models-2026.md) (grounded-in) Medical world models: The review is the source for a central warning: a model trained on patient records may learn how clinicians acted for certain patients, not what would have happened to these patients under another treatment.
+- [src-muzero-2020](../sources/src-muzero-2020.md) (grounded-in) MuZero: Before each move, MuZero searches through possible actions using a learned model. The model predicts rewards and helps estimate which actions and positions are promising, without being given how the game state changes.
+- [src-world-models-2018](../sources/src-world-models-2018.md) (grounded-in) World Models: The paper shows how an agent can practise entirely inside a learned simulation and then act in the real setting. It also warns that behaviour that works in the simulation can fail outside it.
+- [ehr-foundation-model](ehr-foundation-model.md) (contrasts-with) EHR foundation model: An EHR foundation model learns from health records so it can be reused across tasks. A medical world model has a specific goal: predicting how a patient’s health changes over time, potentially under different treatments.
+- [embedding-space](embedding-space.md) (related) Embedding space: Many world models describe the state of a system by a list of numbers, which is a point in an embedding space. A simulated step then leads from one such point to the next.
+- [self-supervised-learning](self-supervised-learning.md) (related) Self-supervised learning: World models often learn without human labels, by predicting what comes next in a recorded sequence. Taking the learning signal from the data themselves in this way is called self-supervised learning.
+- [transfer-learning](transfer-learning.md) (related) Transfer learning: A world model can supply information about a patient’s current health state to a separate disease predictor. The predictor can be trained while the world model’s settings stay fixed.

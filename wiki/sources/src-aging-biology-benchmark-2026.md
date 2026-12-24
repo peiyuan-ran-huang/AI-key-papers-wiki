@@ -3,7 +3,7 @@ title: "An open benchmark and language models for AI in aging biology"
 type: source
 tags: [LLM, aging, benchmark, multi-omics, fine-tuning, clinical-prediction, agent]
 created: 2026-11-08
-last_updated: 2026-12-10
+last_updated: 2026-12-24
 status: cross-verified
 sources: [zhavoronkov2026agingbenchmark]
 audit_scope: facts-and-teaching
@@ -20,7 +20,7 @@ paradigm: supervised
 task: aging-biology-benchmarking
 venue: "Cell 189(19):5980–5994.e8"
 key_innovation: "LongevityBench tests text-based language models on structured aging data and supports evaluating compact, domain-tuned multitask models against frontier systems and feature-matched classical predictors."
-lineage: []
+lineage: [amini2025lfm2, yang2025qwen3, kuznetsov2026mmaigym, qwenteam2026qwen35omni]
 ---
 > **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
@@ -166,14 +166,30 @@ The paper combines a measurement-grounded, cross-domain evaluation suite with a 
 
 ## Lineage
 
-`lineage: []` records that no per-work conceptual derivation warrant was identified in this reading; it does not mean that the models were trained from scratch or that predecessors are absent from the vault. The STAR Methods say that "Our biggest L-LLM, L-Qwen3.5-9B, was built by LoRA fine-tuning Qwen3.5-9B" (p.e4) and that "After training, the adapters were merged into the base model weights to produce the final checkpoint" (p.e5): a named base model fine-tuned with LoRA is a constituent of the resulting model, so the p.e4 sentence emits no Qwen3.5 key, as the owner ruled on 2026-12-09 (ADR 0024, § Applied case, 2026-12-09 (second)). Qwen3, Qwen3.5 and LFM2 are instantiated base models; LoRA and MMAI Gym are used training components/frameworks; the specialist clocks and other evaluated systems are comparators. Their roles are described in Method and Connections rather than converted into per-work derivation claims. No downstream influence claim is made from this single paper.
+**Grew out of**
+
+- Amini, 2025, LFM2 Technical Report (`amini2025lfm2`; weights; no page here). For: Longevity-LLMs. Kept: the trained weights of the 1.2B and 2.6B base models. Changed: further trained in three supervised variants on aging data, which were merged into one model. “The four remaining L-LLMs (L-LFM2-1.2B, L-LFM2-2.6B, L-Qwen3-0.6B, and L-Qwen3-1.7B) were trained using full-parameter supervised fine-tuning on the same dataset collection” (PDF p. 21)
+- Yang, 2025, Qwen3 Technical Report (`yang2025qwen3`; weights; no page here). For: Longevity-LLMs. Kept: the trained weights of the 0.6B and 1.7B base models. Changed: further trained by full-parameter supervised fine-tuning on the aging data collection. “The four remaining L-LLMs (L-LFM2-1.2B, L-LFM2-2.6B, L-Qwen3-0.6B, and L-Qwen3-1.7B) were trained using full-parameter supervised fine-tuning on the same dataset collection” (PDF p. 21)
+- Kuznetsov, 2026, MMAI Gym for Science: Training Liquid Foundation Models for Drug Discovery (`kuznetsov2026mmaigym`; method; no page here). For: Longevity-LLMs. Kept: the training framework: fine-tuning open general-purpose language models on verbalised structured biological data with reasoning traces. Changed: moved from drug discovery to aging biology, with new aging data sets and LongevityBench as its measuring layer. “we present the results of applying the MMAI Gym framework to open-source base models to produce a family of five multitask Longevity-LLMs” (PDF p. 4)
+- Qwen Team, 2026, Qwen3.5 (cited as Qwen3.5-Omni Technical Report) (`qwenteam2026qwen35omni`; weights; no page here). For: Longevity-LLMs. Kept: the trained weights of the 9-billion-parameter base model. Changed: further trained in two LoRA stages on aging data (continued pretraining, then supervised fine-tuning). “Our biggest L-LLM, L-Qwen3.5-9B, was built by LoRA fine-tuning Qwen3.5-9B \[78\] (Apache license 2.0)” (PDF p. 20)
+
+**Source not named**
+
+- LongevityBench: the paper names the data sources but no earlier benchmark whose design it takes over.
+- Longevity Claw: the paper names no source for the design of the agentic interface.
 
 ## Connections
 
-- [fine-tuning](../concepts/fine-tuning.md) (uses) — domain adaptation of already trained language models.
-- [src-lora-2021](src-lora-2021.md) (uses) — parameter-efficient adaptation for L-Qwen3.5-9B; the present paper targets all linear layers in its specified base architecture.
-- [language-model](../concepts/language-model.md) (see-also) — biological measurements and answers are represented through a text interface.
-- [zero-shot](../concepts/zero-shot.md) (see-also) — the paper's "zero-shot" means no few-shot examples in the prompt; the Longevity-LLMs' fine-tuning on training counterparts of the same tasks means their results are not zero-shot in the vault's sense.
+- [src-deepseek-r1-2025](src-deepseek-r1-2025.md) (evaluates) DeepSeek-R1: DeepSeek-R1 was among the frontier models tested on LongevityBench and produced internal reasoning under its default settings.
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: Four of the five language models that the study trains on data about ageing and longevity are trained with AdamW, a later version of the optimisation method Adam.
+- [src-flashattention-2022](src-flashattention-2022.md) (uses) FlashAttention: The authors used FlashAttention-2 to compute self-attention. The FlashAttention method speeds up this calculation by reducing how often it reads from and writes to the graphics processor’s memory.
+- [src-lora-2021](src-lora-2021.md) (uses) LoRA: The largest Longevity-LLM was trained with LoRA, which freezes the weights of an already trained model and learns only added matrices with far fewer parameters. The authors chose it to reduce computing cost.
+- [src-evo2-2026](src-evo2-2026.md) (compares-with) Evo 2: Evo 2 is a foundation model trained on DNA sequences. The authors name it among specialised models that represent one kind of data well but cannot converse as flexibly; they instead fine-tune general language models on several kinds of data.
+- [src-scgpt-2024](src-scgpt-2024.md) (compares-with) scGPT: scGPT is a foundation model for single-cell biology. The authors name it among specialised models that represent one kind of data well but cannot converse as flexibly; they instead fine-tune general language models on several kinds of data.
+- [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: The Longevity-LLMs are general-purpose language models fine-tuned on aging data. The largest was trained through added adapters that were then merged into it; for the four smaller ones all parameters were trained.
+- [language-model](../concepts/language-model.md) (applies) Language model: The paper tests whether language models can interpret aging data: clinical values and molecular profiles are written out as text prompts, which both frontier models and the authors' own fine-tuned models answer.
+- [src-ai-co-scientist-2026](src-ai-co-scientist-2026.md) (cites) Co-Scientist: The paper cites Co-Scientist as an example of a dedicated research application. It describes such applications as typically using several steps and tools, while LongevityBench asks for a biological conclusion in one exchange.
+- [zero-shot](../concepts/zero-shot.md) (related) Zero-shot learning: All models answered the benchmark without worked examples in the prompt, which the authors call zero-shot. The Longevity-LLMs had been fine-tuned on training tasks in the same format, so the kind of question was not new to them.
 
 ## Common confusions
 

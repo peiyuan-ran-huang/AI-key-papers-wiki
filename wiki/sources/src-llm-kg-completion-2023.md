@@ -3,7 +3,7 @@ title: "Exploring large language models for knowledge graph completion"
 type: source
 tags: [NLP, LLM, knowledge-graphs, instruction-tuning]
 created: 2026-11-25
-last_updated: 2026-12-11
+last_updated: 2026-12-24
 status: cross-verified
 sources: [yao2025kgcompletion]
 citation_key: yao2025kgcompletion
@@ -15,7 +15,7 @@ architecture_family: transformer
 paradigm: supervised
 task: knowledge-graph-completion
 key_innovation: "KG-LLM turns graph-completion tasks into factual question-and-answer pairs for instruction-tuning language models."
-lineage: []
+lineage: [chen2022kgs2s, du2022glm, saxena2022kgt5, touvron2023llama]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-10
 audited_by: paper-audit-v0.23.0; claude-code (claude-opus-5-5)
@@ -62,7 +62,7 @@ The paper illustrates the tasks with the triple $`(\text{Steve Jobs}, \text{foun
 
 ## Results
 
-**Benchmarks (Table I, p. 2).** Printed counts for the full datasets follow. The authors randomly selected 100 test examples each from FB13 and YAGO3-10 because access to GPT-4 was limited. They report the subsets as FB13-100 and YAGO3-10-100 (Section IV.A).
+**Benchmarks (Table I, p. 2).** Printed counts for the full datasets follow. The authors randomly selected 100 test examples each from FB13 and YAGO3-10 because access to GPT-4 was limited. They report the subsets as FB13-100 and YAGO3-10-100 (Section IV.A). The paper reports using the same entity and relation descriptions as KG-BERT [13] (Section IV.A).
 
 | Dataset | Entities | Relations | Train | Dev | Test |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -101,15 +101,29 @@ The paper applies one instruction-tuning approach to three kinds of graph-comple
 
 ## Lineage
 
-**Builds on.** The authors say “Our study is inspired by these works” about the three studies in references [32]–[34] (Section II.B, p. 2), namely LambdaKG, *Llms for knowledge graph construction and reasoning: Recent capabilities and future opportunities*, and KICGPT. This is a collective attribution. Section II.A discusses KGT5 and KG-S2S as earlier sequence-to-sequence formulations. Section III.B uses LLaMA and ChatGLM as backbones. Section IV.A reports using the same entity and relation descriptions as KG-BERT [13].
+**Grew out of**
 
-**Led to.** Section II.B identifies the follow-on work by Liu et al. [35], which incorporated structural information from knowledge graph embeddings during instruction fine-tuning. The authors add that [35] “only focused on the link prediction task, while we also explored the tasks of triple classification and relation classification.”
+- Chen, 2022, Knowledge is flat: a seq2seq generative framework for various knowledge graph completion (KG-S2S) (`chen2022kgs2s`; idea; no page here). For: Knowledge Graph LLM (KG-LLM), a framework that treats triples as text and tunes a large language model on them. Kept: Filling gaps in a knowledge graph (a network of facts) is treated as a text task: one sequence of words goes in, another comes out. Changed: Larger and more capable language models take the place of the relatively small ones used before. “Similar to this work, KGT5 \[30\] and KG-S2S \[31\] treat KG completion as sequence-to-sequence tasks. However, the pre-trained language models used in these studies are relatively small.” (PDF p. 2)
+- Du, 2022, GLM: General language model pretraining with autoregressive blank infilling (ChatGLM-6B) (`du2022glm`; weights; no page here). For: the tuned models KG-LLaMA and KG-ChatGLM-6B. Kept: the trained language model ChatGLM-6B. Changed: tuned further on prompts and answers made from the triples of a knowledge graph. “We perform instruction tuning with open LLMs (LLaMA \[21\] and ChatGLM \[22\]) on these sequences for predicting the plausibility of a triple or a candidate entity/relation.” (PDF p. 1)
+- Saxena, 2022, Sequence-to-sequence knowledge graph completion and question answering (KGT5) (`saxena2022kgt5`; idea; no page here). For: Knowledge Graph LLM (KG-LLM), a framework that treats triples as text and tunes a large language model on them. Kept: Filling gaps in a knowledge graph (a network of facts) is treated as a text task: one sequence of words goes in, another comes out. Changed: Larger and more capable language models take the place of the relatively small ones used before. “Similar to this work, KGT5 \[30\] and KG-S2S \[31\] treat KG completion as sequence-to-sequence tasks. However, the pre-trained language models used in these studies are relatively small.” (PDF p. 2)
+- [LLaMA](src-llama-2023.md) (`touvron2023llama`; weights). For: the tuned models KG-LLaMA and KG-ChatGLM-6B. Kept: the trained language models LLaMA, versions 1 and 2. Changed: tuned further on prompts and answers made from the triples of a knowledge graph. “We perform instruction tuning with open LLMs (LLaMA \[21\] and ChatGLM \[22\]) on these sequences for predicting the plausibility of a triple or a candidate entity/relation.” (PDF p. 1)
+
+**Line of research**
+
+- Testing ChatGPT and GPT-4 on completing knowledge graphs, by which the study says it is inspired: Xie 2023 (LambdaKG), Zhu 2023 (LLMs for knowledge graph construction and reasoning) and Wei 2023 (KICGPT), cited as [32]–[34].
+
+**Source not named**
+
+- Instruction tuning, by which the models are trained: no source is given.
 
 ## Connections
 
-- [instruction-tuning](../concepts/instruction-tuning.md) (applies) — adapts a pretrained model with task-formatted prompt–response pairs.
-- [src-llama-2023](src-llama-2023.md) (uses) — uses LLaMA-family backbones in the KG-LLaMA models.
-- [prompting](../concepts/prompting.md) (applies) — expresses each missing-triple task as a textual instruction.
+- [src-llama-2023](src-llama-2023.md) (builds-on) LLaMA: The KG-LLaMA models of this paper are LLaMA models, of the first and the second version, that were trained further on questions and answers made from the facts of a knowledge graph. Untuned LLaMA serves as a comparison and does much worse.
+- [src-lora-2021](src-lora-2021.md) (uses) LoRA: The paper uses LoRA to adapt LLaMA to knowledge graphs. LoRA leaves the trained weights of a model unchanged and trains only small added matrices, so that far fewer numbers have to be learned.
+- [src-bert-2018](src-bert-2018.md) (compares-with) BERT: The study sets its approach with large language models apart from smaller ones like BERT, and tests it against earlier systems for completing knowledge graphs that were built on BERT.
+- [src-t5-2019](src-t5-2019.md) (compares-with) T5: KGT5, a version of T5, fills gaps in a knowledge graph by turning one text into another, as this study does. The study compares its results with those of KGT5 and notes that the language model used there is relatively small.
+- [instruction-tuning](../concepts/instruction-tuning.md) (applies) Instruction tuning: KG-LLM applies instruction tuning to knowledge graphs, which store facts as links between two things. Trained language models are trained further on questions about such facts together with the right answers, so that they can judge or complete a fact.
+- [prompting](../concepts/prompting.md) (applies) Prompting: KG-LLM turns each task on a knowledge graph into a prompt: a possible fact becomes a simple question in words, for example whether a statement is true, and the reply of the language model is read as the prediction.
 
 ## Common confusions
 

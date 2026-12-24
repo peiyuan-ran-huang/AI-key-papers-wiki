@@ -3,7 +3,7 @@ title: Auto-encoding variational Bayes (the VAE)
 type: source
 tags: [VAE, SGVB, ELBO, generative, variational-inference, reparameterization, autoencoder, unsupervised, latent-variable-models]
 created: 2026-06-16
-last_updated: 2026-12-09
+last_updated: 2026-12-24
 status: cross-verified
 sources: [kingma2013vae]
 citation_key: kingma2013vae
@@ -13,7 +13,7 @@ category: generative
 architecture_family: vae
 paradigm: generative
 key_innovation: "The reparameterization trick — writing a latent sample z ~ q(z|x) as the deterministic z = μ + σ⊙ε with fixed noise ε ~ N(0,I) — turns the variational lower bound (ELBO) into a low-variance, differentiable objective trainable end-to-end by ordinary SGD; paired with a neural 'recognition model' (encoder) for fast amortized posterior inference (the AEVB algorithm)."
-lineage: []
+lineage: [kavukcuoglu2008psd]
 task: generative-modeling
 venue: ICLR 2014
 audit_scope: facts-and-teaching
@@ -153,7 +153,7 @@ Common experimental settings (verbatim):
 - **Optimization:** stochastic gradient ascent on the lower bound plus a small weight-decay term corresponding to a prior $`p(\theta) = \mathcal{N}(0, I)`$ — equivalent to approximate MAP estimation. Stepsizes adapted with **Adagrad**, with the Adagrad global stepsize chosen from $`\{0.01, 0.02, 0.1\}`$ based on early training-set performance.
 - **Minibatches:** $`M = 100`$, with $`L = 1`$ sample per datapoint.
 
-**Likelihood lower bound (Figure 2).** Models had **500 hidden units** for MNIST and **200 hidden units** for the (smaller) Frey Face dataset. AEVB was compared to the **wake-sleep** algorithm across latent dimensionalities $`N_z`$ — $`\{3, 5, 10, 20, 200\}`$ for MNIST and $`\{2, 5, 10, 20\}`$ for Frey Face. The reported finding: AEVB **converged considerably faster and reached a better solution in all experiments**, and, notably, *superfluous latent variables did not cause overfitting* — attributed to the regularizing effect of the lower bound. (The estimator variance was small, $`< 1`$, and omitted from the plots. Computation took roughly **20–40 minutes per million training samples** on an Intel Xeon CPU at an effective ~40 GFLOPS.)
+**Likelihood lower bound (Figure 2).** Models had **500 hidden units** for MNIST and **200 hidden units** for the (smaller) Frey Face dataset. AEVB was compared to the **wake-sleep** algorithm across latent dimensionalities $`N_z`$ — $`\{3, 5, 10, 20, 200\}`$ for MNIST and $`\{2, 5, 10, 20\}`$ for Frey Face. The paper calls wake-sleep (Hinton, Dayan, Frey & Neal, 1995), "to the best of our knowledge, the only other on-line learning method in the literature that is applicable to the same general class of continuous latent variable models" (§4). The reported finding: AEVB **converged considerably faster and reached a better solution in all experiments**, and, notably, *superfluous latent variables did not cause overfitting* — attributed to the regularizing effect of the lower bound. (The estimator variance was small, $`< 1`$, and omitted from the plots. Computation took roughly **20–40 minutes per million training samples** on an Intel Xeon CPU at an effective ~40 GFLOPS.)
 
 **Marginal likelihood (Figure 3).** For low-dimensional latent spaces — the MCMC estimator gives good estimates only when the sampled space is low-dimensional, "less [than] 5 dimensions" (Appendix D) — the marginal likelihood of the learned models was estimated with an MCMC estimator; here the networks used **100 hidden units and 3 latent variables**, on MNIST. AEVB and wake-sleep were compared to **Monte Carlo EM (MCEM)** with a **Hybrid Monte Carlo (HMC)** sampler, for small ($`N_{train}=1000`$) and large ($`N_{train}=50000`$) training sets. AEVB reached the best estimated marginal likelihood fastest; MCEM, not being an on-line algorithm, could not be applied efficiently to the full MNIST dataset.
 
@@ -176,14 +176,31 @@ Two tightly coupled ideas:
 2. **The AEVB algorithm / recognition model.** Learning a neural **encoder** $`q_\phi(z|x)`$ jointly with the generative model gives **amortized** approximate posterior inference: inference for a new datapoint is one forward pass, eliminating per-datapoint MCMC/iterative schemes. When the recognition model is a neural network, the result is the **variational auto-encoder**.
 
 ## Lineage
-**Builds on** — **nothing the paper claims to derive from**, which is why `lineage:` is empty (an empty `lineage:` records the absence of a derivation claim, not the absence of vault pages). The paper positions SGVB and AEVB as its own contributions against *textbook* variational Bayes / mean-field variational inference — "the common mean-field approach requires analytical solutions... We show how a reparameterization of the variational lower bound yields a simple differentiable unbiased estimator" — and every named predecessor sits in its **§4 Related work** rather than its derivation: the **wake-sleep** algorithm (Hinton, Dayan, Frey & Neal, 1995), "the only other on-line learning method in the literature that is applicable to the same general class" and also an experimental baseline (§5 compares AEVB against it); the linear-Gaussian / PCA connection (Roweis, 1998), which the paper says "has long been known"; and classical **autoencoders** / the auto-encoder–infomax view. The paper further notes that Rezende, Mohamed & Wierstra (2014) *concurrently and independently* made the same auto-encoder ↔ directed-model ↔ reparameterization connection — a contemporary, not an ancestor.
 
-**Led to** — the broad family of deep latent-variable generative models and amortized variational inference; the reparameterization trick as a general-purpose tool; and the encode-to-latent / decode-from-latent template later central to, e.g., latent-space diffusion models.
+**Grew out of**
+
+- Kavukcuoglu, 2008, Fast inference in sparse coding algorithms (predictive sparse decomposition, PSD) (`kavukcuoglu2008psd`; idea; no page here). For: the variational auto-encoder. Kept: the pairing of an encoder with a decoder; the paper calls PSD such an architecture and speaks of some inspiration, but does not say what exactly it took. Changed: not stated as a change to PSD; in the paper's own model encoder and decoder are probabilistic and are trained jointly on the variational lower bound. “Related are also encoder-decoder architectures such as the predictive sparse decomposition (PSD) \[KRL08\], from which we drew some inspiration.” (PDF p. 6)
 
 ## Connections
-- [src-gan-2014](src-gan-2014.md) (contrasts-with) — Generative Adversarial Nets (Goodfellow et al., 2014), the other foundational 2014 deep generative family. The VAE maximizes an explicit likelihood lower bound and trains a single objective by gradient ascent; the GAN optimizes an implicit adversarial minimax game with no explicit likelihood. (The GAN page already links back to this page.)
-- [src-stable-diffusion-2022](src-stable-diffusion-2022.md) (relates-to) — Stable Diffusion / LDM (Rombach et al., 2022): its first stage is a **KL-regularized autoencoder** — the VAE's encode-to-latent / decode-from-latent template with a KL-to-prior penalty — that compresses images into the latent space the diffusion model then runs in. **Corrected 2026-08-19**: this read “SD's page lists `kingma2013vae` in its `builds-on` lineage”, which stopped being true when that key was removed from SD's array. The LDM paper says only that its KL penalty is “similar to a VAE [46, 69]” — a comparison, not a derivation claim — and grounds the first stage in VQGAN instead (“based on previous work [23]”), so the edge is typed `relates-to` and carries no key. The technical description above is unaffected and stands.
-- variational-inference (builds-on), kl-divergence (uses), reparameterization-trick (introduces), autoencoder (extends), amortized-inference (introduces) — *forward links to concept pages not yet written.*
+
+- reparameterization-trick (introduces) Reparameterization trick: The paper presents, as a contribution of its own, a way of rewriting its training objective (reparameterization) that yields an estimate which standard gradient methods can optimize.
+- amortized-inference (applies) Amortized inference: The paper trains one recognition network to estimate the distribution of hidden codes for each data point. Reusing it avoids a separate, costly search for each point.
+- autoencoder (applies) Autoencoder: The paper’s autoencoder uses a neural network to estimate a distribution over hidden codes for each data point. Its generative model uses codes to produce data, allowing it to generate new examples.
+- kl-divergence (applies) KL divergence: The paper uses Kullback–Leibler divergence to compare the distribution inferred for the hidden variables with the model’s assumed distribution before seeing the data. Training encourages these distributions to be close while also rewarding good reconstruction.
+- variational-inference (applies) Variational inference: Variational inference replaces a probability distribution that cannot be computed by an approximation, which is improved until it fits as well as possible. The paper is a method of this kind; it makes the approach work for large data sets with ordinary gradient steps.
+- [gan-vs-vae-vs-diffusion](../comparisons/gan-vs-vae-vs-diffusion.md) (treated-in) GAN, VAE and diffusion: Sets this work beside others on the same question.
+- [src-adam-2014](src-adam-2014.md) (later-work) Adam: A later paper that takes something from this work into its own.
+- [src-dall-e-2021](src-dall-e-2021.md) (later-work) DALL-E: A later paper that takes something from this work into its own.
+- [src-ddpm-2020](src-ddpm-2020.md) (later-work) DDPM: A later paper that sets itself beside this work.
+- [src-dit-2023](src-dit-2023.md) (later-work) DiT: A later paper that takes something from this work into its own.
+- [src-dreamer-2019](src-dreamer-2019.md) (later-work) Dreamer: A later paper that takes something from this work into its own.
+- [src-drifting-2026](src-drifting-2026.md) (later-work) Generative modeling via drifting: A later paper that takes something from this work into its own.
+- [src-gan-2014](src-gan-2014.md) (later-work) GAN: A later paper that mentions this work.
+- [src-ncsn-2019](src-ncsn-2019.md) (later-work) NCSN: A later paper that sets itself beside this work.
+- [src-oncoformer-2026](src-oncoformer-2026.md) (later-work) Oncoformer: A later paper that takes something from this work into its own.
+- [src-s1-omni-2026](src-s1-omni-2026.md) (later-work) S1-Omni: A later paper that takes something from this work into its own.
+- [src-stable-diffusion-2022](src-stable-diffusion-2022.md) (later-work) Latent diffusion (Stable Diffusion): A later paper that takes something from this work into its own.
+- [src-world-models-2018](src-world-models-2018.md) (later-work) World Models: A later paper that takes something from this work into its own.
 
 ## Common confusions
 - **VAE vs ordinary autoencoder.** A plain autoencoder maps each input to a single deterministic code and is trained on reconstruction alone; it has no generative semantics. A VAE maps each input to a *distribution* over codes, adds the KL-to-prior regularizer, and is a proper probabilistic generative model you can sample from.

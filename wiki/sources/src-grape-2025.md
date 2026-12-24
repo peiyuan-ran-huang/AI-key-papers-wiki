@@ -3,7 +3,7 @@ title: "AI-based large-scale screening of gastric cancer from noncontrast CT ima
 type: source
 tags: [GRAPE, CT, CNN, segmentation, health-bio]
 created: 2026-09-28
-last_updated: 2026-10-16
+last_updated: 2026-12-24
 status: cross-verified
 sources: [hu2025grape]
 citation_key: hu2025grape
@@ -15,7 +15,7 @@ architecture_family: cnn
 paradigm: supervised
 task: gastric-cancer-detection-on-noncontrast-ct
 key_innovation: "GRAPE combines stomach localization with joint tumor segmentation and patient-level classification to flag gastric cancer on noncontrast CT scans acquired in routine care."
-lineage: []
+lineage: [isensee2021nnunet]
 audit_scope: facts-and-teaching
 audited_on: 2026-10-16
 audited_by: paper-audit-v0.19.2
@@ -48,7 +48,7 @@ The distinction between **finding a high-risk person on CT** and **confirming GC
 
 **Population and reference information.** The development set contained 3,470 GC and 3,250 non-GC participants from two Chinese centers. Internal validation comprised 650 GC and 648 non-GC participants; external validation enrolled 18,160 participants from 16 centers. GC inclusion required gastroscopic pathology and pretreatment noncontrast CT. Non-GC inclusion used gastroscopy or a one-year follow-up route, with specified CT timing. The two later retrospective real-world cohorts comprised 41,178 consecutive regional-hospital patients and 37,415 cancer-center patients (main PDF pp. 1–2, 10; Fig. 1).
 
-**Labels and image preparation.** For tumor outlines, two radiologists delineated lesions on portal venous-phase contrast CT; DEEDS registration transferred the outlines to noncontrast images, followed by further review. At inference, GRAPE takes noncontrast CT. The authors resampled scans to the training-set median voxel spacing of 0.717 mm × 0.717 mm × 5.0 mm, normalized intensities using training-set statistics, used 256 × 256 × 28 training patches and injected Gaussian noise (main PDF p. 10).
+**Labels and image preparation.** For tumor outlines, two radiologists delineated lesions on portal venous-phase contrast CT; DEEDS registration transferred the outlines to noncontrast images, followed by further review. At inference, GRAPE takes noncontrast CT. The authors resampled scans to the training-set median voxel spacing of 0.717 mm × 0.717 mm × 5.0 mm, normalized intensities using training-set statistics, used 256 × 256 × 28 training patches and injected Gaussian noise (main PDF p. 10). The training scans also covered a wide range of stomach filling, from fasting to over-distended, because differences in filling make GC harder to recognize (main PDF p. 10).
 
 **Two-stage model.** A 3D full-resolution nnU-Net first segments the stomach and defines a three-dimensional crop. Within that crop, a second network jointly segments tumors and classifies the patient as GC or non-GC, with its classification branch integrating multilevel features from the segmentation branch. Five models were trained in fivefold cross-validation; at testing, classification probabilities were averaged and segmentation outputs combined by pixel-level voting. The paper also uses Grad-CAM heatmaps to inspect model attention. This is a supervised convolutional imaging system; the semi-supervised step mentioned in Methods concerns preparation of stomach-segmentation labels (main PDF pp. 2, 10; Extended Data Fig. 1).
 
@@ -85,13 +85,21 @@ GRAPE combines organ localization, lesion segmentation and patient-level classif
 
 ## Lineage
 
-The paper cites Cao et al.'s PANDA study as earlier noncontrast-CT cancer-screening work (reference 15) and uses nnU-Net as a model backbone (reference 38). Those passages present related work and an instantiated component, respectively; they do not individually claim that GRAPE's contribution derives from either paper under this vault's `lineage` rule. Accordingly, `lineage: []` is a statement about the paper's per-work derivation claims, not about whether those works have wiki pages (main PDF pp. 2, 8, 10–11).
+**Grew out of**
+
+- Isensee, 2021, nnU-Net (`isensee2021nnunet`; method; no page here). For: GRAPE. Kept: the nnU-Net segmentation network, used as it is to find the stomach and as the backbone of the second stage. Changed: a second branch is joined to the backbone, which turns its feature maps into a score for cancer or no cancer beside the tumour outline. “By adapting the nnUNet backbone—a proven architecture known for its robust and high-performance visual feature extraction capabilities—our model achieved enhanced capacity” (PDF p. 8)
+
+**Source not named**
+
+- the design of the second stage, a network that outlines the tumour and classifies the patient at once: only its backbone has a source.
 
 ## Connections
 
-- [PANDA](src-panda-2023.md): compare different cancer targets, model stages, and screening cohorts for noncontrast CT; the GRAPE paper cites PANDA as context, not as a stated design ancestor (main PDF p. 2, reference 15).
-- [Convolution](../concepts/convolution.md): nnU-Net-based image features and the joint segmentation/classification network (main PDF pp. 8, 10).
-- [Data augmentation](../concepts/data-augmentation.md): Gaussian noise in training and varied stomach filling in the development data (main PDF p. 10).
+- [src-u-net-2015](src-u-net-2015.md) (uses) U-Net: GRAPE uses a U-Net twice, in the form of nnU-Net: one finds the stomach on the scan, another is the backbone of the second stage, which outlines the tumour and classifies the patient.
+- [src-panda-2023](src-panda-2023.md) (cites) PANDA: The paper names pancreatic cancer detection, citing PANDA, as an example that artificial intelligence can find cancer on CT scans taken without contrast medium. PANDA looks for lesions of the pancreas, GRAPE for gastric cancer.
+- [convolution](../concepts/convolution.md) (related) Convolution: GRAPE's classification branch works with convolutional feature maps. The authors draw one of them as a heatmap to show which regions of the scan counted most for the classification.
+- [data-augmentation](../concepts/data-augmentation.md) (related) Data augmentation: During training, GRAPE is shown randomly chosen pieces of the scans with random noise added, a simple form of data augmentation meant to make the model more robust.
+- [src-eagle-2026](src-eagle-2026.md) (later-work) EAGLE: A later paper that mentions this work.
 
 ## Common confusions
 

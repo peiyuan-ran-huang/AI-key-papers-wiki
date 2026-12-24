@@ -3,7 +3,7 @@ title: "Dream to Control: Learning Behaviors by Latent Imagination"
 type: source
 tags: [RL, RNN, CNN, actor-critic, world-model, latent-dynamics, continuous-control]
 created: 2026-11-28
-last_updated: 2026-12-17
+last_updated: 2026-12-24
 status: cross-verified
 sources: [hafner2020dreamer]
 citation_key: hafner2020dreamer
@@ -13,7 +13,7 @@ category: rl
 architecture_family: hybrid
 paradigm: reinforcement-learning
 key_innovation: "Train an actor and a critic on imagined latent trajectories, using state values to bootstrap beyond the rollout and gradients through the learned dynamics to update the actor."
-lineage: []
+lineage: [sutton1991dyna, hafner2018planet]
 task: visual-control
 venue: ICLR 2020
 audit_scope: facts-and-teaching
@@ -128,16 +128,33 @@ Dreamer couples finite latent rollouts with a learned state-value function that 
 
 ## Lineage
 
-- **PlaNet and World Models.** Appendix A says: “We use the convolutional encoder and decoder networks from Ha and Schmidhuber (2018), the RSSM of Hafner et al. (2018)”. Section 6 says that PlaNet “learns the same world model as Dreamer and selects actions via online planning without an action model”. Both works supply working parts of Dreamer's world model, so they are described here as components and the `lineage:` field is empty. The paper also says that Dreamer “inherits the data-efficiency of PlaNet” (§6). What is inherited there is a measured property, not a design. The paper cites PlaNet as a 2018 arXiv preprint; it later appeared in the [ICML proceedings](https://proceedings.mlr.press/v97/hafner19a.html).
-- **Dyna and actor–critic methods.** Section 2 cites Sutton for the classical three-part workflow. Section 3 credits Sutton and Barto for the value-estimation framework and uses two cited ingredients: reparameterized sampling (Kingma and Welling, 2013; Rezende et al., 2014) and the tanh-transformed Gaussian (Haarnoja et al., 2018). The paper's described contribution is the actor–critic update through imagined latent dynamics.
+**Grew out of**
+
+- Sutton 1991, Dyna, an integrated architecture for learning, planning, and reacting (`sutton1991dyna`; idea; no page here). For: Dreamer, a reinforcement learning agent that learns by latent imagination in a learned world model. Kept: The basic plan of an agent that learns in imagination is kept: learn how the environment behaves, learn how to act, and interact with the environment. Changed: Dreamer learns how to act from imagined sequences of events in the compact internal representation of its world model. “The classical components of agents that learn in imagination are dynamics learning, behavior learning, and environment interaction (Sutton, 1991). In the case of Dreamer, the behavior is learned by predicting hypothetical trajectories in the compact latent space” (PDF p. 2)
+- Hafner 2018, Learning latent dynamics for planning from pixels (PlaNet) (`hafner2018planet`; method; no page here). For: Dreamer, a reinforcement learning agent that learns by latent imagination in a learned world model. Kept: The world model of PlaNet is kept: a learned simulation of the environment with which the agent predicts what will happen next. Changed: Dreamer has a learned action model that chooses its actions, where PlaNet plans each action anew while it is acting. “PlaNet (Hafner et al., 2018) learns the same world model as Dreamer and selects actions via online planning without an action model” (PDF p. 8)
+
+**Line of research**
+
+- Maximising imagined rewards with a parametric policy: Sutton 1991; Ha and Schmidhuber 2018; Zhang et al. 2019, cited together.
+- Representation model that turns observations and actions into model states with Markovian transitions (the next state depends only on the present state and the action): Watter et al. 2015; Zhang et al. 2019; Hafner et al. 2018 (cited together; Hafner et al. 2018, PlaNet, is also named on its own, for the whole world model).
+
+**Source not named**
+
+- Actor critic algorithm: only similar and differing methods are named, none as its source.
+- Value model that looks beyond the imagination horizon: no source named.
 
 ## Connections
 
-- [component source](src-world-models-2018.md): Appendix A takes the convolutional encoder and decoder from Ha and Schmidhuber's arXiv preprint *World models* (2018). The linked page covers a separately titled NeurIPS 2018 paper by the same authors.
-- [src-vae-2013](src-vae-2013.md) (uses) — the VAE paper (Kingma and Welling, 2013) is cited in §3 for reparameterized sampling and in §§3–4 for stochastic backpropagation.
-- [src-muzero-2020](src-muzero-2020.md) (contrasts-with) — MuZero also uses a learned model for control. Dreamer discusses it as related work in §5 while directing its own computation toward training a parametric policy in imagination.
-- [src-ppo-2017](src-ppo-2017.md) (contrasts-with) — PPO is named in §3 among the agents that use Reinforce gradients. Dreamer differentiates through its learned dynamics and state values.
-- [related concept](../concepts/contrastive-learning.md) explains the general learning pattern used by one of the alternative world-model objectives in §4.
+- [src-vae-2013](src-vae-2013.md) (uses) VAE: Dreamer draws its actions with a sampling method for which it cites the variational autoencoder paper and one other. The method lets training work out how a change in the network's output would change the sampled action.
+- [src-world-models-2018](src-world-models-2018.md) (uses) World Models: Dreamer takes over the image encoder and decoder networks of World Models. The two train behaviour in imagination differently: World Models learns its dynamics in a two-stage process and evolves linear controllers, Dreamer learns its behaviour with analytic gradients.
+- [src-alphago-2016](src-alphago-2016.md) (compares-with) AlphaGo: The AlphaGo version described in “Mastering the game of go without human knowledge” predicts moves and how promising positions are, and plans using the game’s known rules. Dreamer learns how its environment behaves from experience and uses that model to learn what to do.
+- [src-dqn-2013](src-dqn-2013.md) (compares-with) DQN: Dreamer gives DQN results from another study as a reference point for its own tests on selected Atari games.
+- [src-muzero-2020](src-muzero-2020.md) (compares-with) MuZero: Dreamer sets itself apart from MuZero in its related work: MuZero learns reward and value models specific to the task and, in the words of the authors, requires large amounts of experience, while Dreamer learns behaviour by gradients through imagined paths.
+- [src-ppo-2017](src-ppo-2017.md) (compares-with) PPO: Dreamer contrasts its way of learning with agents such as PPO: these use value estimates as a baseline that reduces the variance of the gradient, while Dreamer passes gradients back through its value model.
+- [contrastive-learning](../concepts/contrastive-learning.md) (related) Contrastive learning: A contrastive objective is one of three ways in which Dreamer is tried out for learning its world model: instead of redrawing the image, the model state is made predictable from the current image and kept diverse to prevent collapse.
+- [src-biomedical-world-models-2026](src-biomedical-world-models-2026.md) (later-work) World models for biomedicine: A later review that describes this work.
+- [src-dream-rsi-2026](src-dream-rsi-2026.md) (later-work) Dream-RSI: A later paper that mentions this work.
+- [src-medical-world-models-2026](src-medical-world-models-2026.md) (later-work) Medical world models: A later review that describes this work.
 
 ## Common confusions
 

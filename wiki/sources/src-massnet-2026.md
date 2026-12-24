@@ -3,7 +3,7 @@ title: "MassNet: billion-scale AI-ready mass spectral corpus empowering scalable
 type: source
 tags: [MS, proteomics, corpus, transformer, curriculum-learning, de-novo-sequencing]
 created: 2026-11-09
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [a2026massnet]
 citation_key: a2026massnet
@@ -13,7 +13,7 @@ category: health-bio
 architecture_family: transformer
 paradigm: supervised
 key_innovation: "A standardized multispecies mass-spectrometry corpus and Parquet-based representation support large-scale proteomics learning, demonstrated with curriculum-trained nonautoregressive peptide sequencing."
-lineage: []
+lineage: [bengio2009curriculum, zhang2025piprimenovo]
 task: de-novo-peptide-sequencing
 venue: Nature Methods
 audit_scope: facts-and-teaching
@@ -127,20 +127,30 @@ The central data contribution is a spectrum-level representation that joins spec
 
 ## Lineage
 
-This page records no individual predecessor. The sentences in the paper that come closest are these.
+**Grew out of**
 
-- **π-PrimeNovo (ref. 10).** The paper writes: “XuanjiNovo was developed by extending the π-PrimeNovo framework with a NAT architecture and progressive curriculum learning” (main p. 5, L418–420); “Building on the success of nonautoregressive de novo models such as π-PrimeNovo, we adopt a nonautoregressive transformer (NAT) backbone” (main p. 2, L86–88); “XuanjiNovo used a NAT architecture based on π-PrimeNovo” (main p. 14, L1205); and “we use the CTC loss, following its successful application in π-PrimeNovo” (main p. 15, L1212–1213). Superscript reference markers are omitted. The first sentence can be read as naming an origin, with stated additions. The two Methods sentences name π-PrimeNovo for things that XuanjiNovo itself contains: the architecture that it “used” and the loss that “we use”. This page follows that second reading and takes π-PrimeNovo as a constituent of the model, which gives no predecessor entry; where a work is both an origin and a constituent, the constituent reading decides (`_meta/decisions/0024`, Q1 before Q2). The paper's wording leaves room for the other reading, so this is the page's judgement and not a statement of the paper.
-- **Methods with one cited work each.** The Discussion says “we introduce a curriculum learning paradigm” (ref. 32, Bengio et al., 2009) and “The model adopts a NAT architecture” (ref. 33, Liu et al., 2022), reference markers omitted. These sentences name techniques that the model uses and do not say that it was derived from either work. (Main pp. 10, 12; L963–965, L1080–1085.)
-- **Text and image corpora.** The abstract calls MassNet “inspired by large-scale data corpora of text and images” (main p. 1, L16–17). That sentence names a class of resources and no individual work. The Discussion likens MassNet's role to that of WordNet and OpenWebText in natural language processing and of ImageNet in computer vision (main p. 9, L899–902); that is a comparison of roles, not a statement of derivation.
+- Bengio, 2009, Curriculum learning (`bengio2009curriculum`; method; no page here). For: XuanjiNovo. Kept: training that starts with an easy form of the task and raises the difficulty step by step. Changed: difficulty is set by how much of the correct peptide is revealed along a chosen CTC path, and follows the model's progress. “Here we introduce a curriculum learning paradigm \[32\] to address training challenges on complex or imbalanced datasets.” (PDF p. 10)
+- Zhang, 2025, pi-PrimeNovo: a non-autoregressive deep learning model for de novo peptide sequencing (`zhang2025piprimenovo`; method; no page here). For: XuanjiNovo. Kept: a transformer encoder for the spectrum and a decoder that predicts the whole peptide at once, trained with the CTC loss. Changed: training in stages of growing difficulty with partly revealed answers, and repeated refinement of the predicted peptide. “XuanjiNovo was developed by extending the π-PrimeNovo \[10\] framework with a NAT architecture and progressive curriculum learning.” (PDF p. 5)
 
-Bibliographic reference: Xiang Zhang et al., *π-PrimeNovo: an accurate and efficient non-autoregressive deep learning model for de novo peptide sequencing*, *Nature Communications* 16, 267 (2025), DOI [10.1038/s41467-024-55021-3](https://doi.org/10.1038/s41467-024-55021-3). The main paper lists it as ref. 10 (main p. 11, L1013–1015); see the [PubMed record](https://pubmed.ncbi.nlm.nih.gov/39747823/) for the author, publication year and identifier.
+**Undecided**
+
+- Apache Parquet file format, no author or year given (named in this paper of 2026). For: The paper says that its new data format MSDT is a structured, columnar representation based on Apache Parquet, with fields laid out for mass spectra. Against: The paper chose Parquet as the storage format after comparing seven existing formats, and names no change to Parquet itself.
+
+**Line of research**
+
+- Large data corpora of text and images as the model for MassNet: WordNet (Miller 1995), OpenWebText (Gokaslan 2019) and ImageNet (Deng 2009), named together.
+
+**Source not named**
+
+- Lightning Memory-Mapped Database (LMDB), named in the abstract as the optional form for fast loading: no reference.
+- Sequence-level self-refinement and precise mass control, two modules of XuanjiNovo: the introduction names them without a source.
 
 ## Connections
 
-- [uses transformer mechanisms](src-transformer-2017.md) — XuanjiNovo's spectrum encoder and peptide decoder use self-attention and cross-attention; this is a mechanism connection, not a per-work derivation claim. (Main p. 15, L1257–1283.)
-- [relates-to bidirectional encoding](src-bert-2018.md) — the paper's separate PSM-rescoring demonstration uses DDA-BERT, described in Fig. 1's caption as based on the BERT architecture. This does not classify XuanjiNovo as BERT. (Main p. 2, L121–123; p. 17, L1376–1378.)
-- [cites as background](src-ai-proteomics-2026.md) — the introduction cites the proteomics Perspective for limits involving heterogeneity, metadata, quality and biological coverage; the reference list identifies it as ref. 23. (Main p. 2, L61–63; p. 12, L1056–1057.)
-- [illustrates fine-tuning](../concepts/fine-tuning.md) — XuanjiNovo-130M is the base model trained further on 30 million MassIVE-KB PSMs. The task stays peptide sequencing; what changes is the data source. (Main pp. 7–9, L658–663, L776–789, L881–887.)
+- [src-bert-2018](src-bert-2018.md) (uses) BERT: To test the corpus, the authors train a model that scores matches between spectra and peptides anew. It has the design of DDA-BERT, which the paper describes as based on the BERT architecture.
+- [src-ai-proteomics-2026](src-ai-proteomics-2026.md) (cites) AI proteomics: MassNet cites this perspective for what holds back AI in proteomics: mixed formats, incomplete descriptions of the data and uneven quality. MassNet is meant to fill the lack of a large collection that is ready for AI.
+- [src-transformer-2017](src-transformer-2017.md) (related) Transformer: XuanjiNovo, the model developed on the MassNet corpus, is a transformer, the kind of attention-based network that the Transformer paper proposed. It predicts all positions of its output at once, while the original writes one symbol after another.
+- [fine-tuning](../concepts/fine-tuning.md) (related) Fine-tuning: The authors further trained XuanjiNovo on matches between peptides and spectra from MassIVE-KB. The resulting model performed better than the base model across the species tested.
 
 ## Common confusions
 

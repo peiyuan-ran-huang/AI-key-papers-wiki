@@ -3,7 +3,7 @@ title: "ToolGen: Unified Tool Retrieval and Calling via Generation"
 type: source
 tags: [NLP, agent, tool-use, retrieval, LLM, fine-tuning, generative-retrieval]
 created: 2026-07-02
-last_updated: 2026-10-06
+last_updated: 2026-12-24
 status: cross-verified
 sources: [wang2025toolgen]
 citation_key: wang2025toolgen
@@ -15,7 +15,7 @@ paradigm: supervised
 task: tool-retrieval-and-calling
 venue: "ICLR 2025 (arXiv:2410.03439; v1 4 Oct 2024, in-hand v3 29 Mar 2025, ICLR camera-ready stamped 'Published as a conference paper at ICLR 2025' on every page; cs.CL). Slug year = 2024 (arXiv v1); citation_key/frontmatter year = 2025 (venue), per the react/lats/bert preprint-vs-venue precedent."
 key_innovation: "Tool-as-token: each of ~47k real-world tools is added to the LLM's vocabulary as one unique 'virtual' token (atomic indexing, embedding initialised as the average embedding of the tool name), so tool retrieval and tool calling both become ordinary next-token generation — no separate retriever, no listing tools in the prompt. A three-stage finetune (tool memorization → retrieval training → end-to-end agent-tuning) on Llama-3-8B, with constrained beam search restricting outputs to the tool-token set, matches or beats dedicated retrievers and agent baselines while driving tool-name hallucination to zero."
-lineage: [schick2023toolformer, patil2023gorilla]
+lineage: [hao2023toolkengpt]
 audit_scope: facts-and-teaching
 audited_on: 2026-07-02
 audited_by: paper-audit-v0.7.1
@@ -123,22 +123,30 @@ In-Domain, ToolGen outperforms ToolRetriever by a large margin on every metric a
 
 ## Lineage
 
-**Builds on / extends:**
-- [Toolformer](src-toolformer-2023.md) — *extends*: Toolformer (Schick et al., 2023) is the self-supervised, small-scale end of the tool-use line — a 6.7B GPT-J that teaches *itself* to call **five** tools by keeping API calls that reduce its own loss. ToolGen scales the same "model calls tools itself" goal to **47k** real-world tools via a different mechanism: full-parameter *supervised* finetuning with each tool as a generated vocabulary token (not self-supervised text-span insertion).
-- [Gorilla](src-gorilla-2023.md) — *extends / contrasts*: Gorilla (Patil et al., 2023) is a retriever-aware finetuned LLaMA-7B that writes API-call *text* and can consult a *retrieved* document at inference (a retriever-plus-generator pipeline). ToolGen **unifies retrieval and calling into one generative model** — the tool is a token the model generates, with no separate retriever — so it removes exactly the retrieval hand-off Gorilla still relies on.
+**Grew out of**
 
-**Builds on:** **ToolkenGPT** (Hao et al., 2023) — the *closest* prior work, which also adds tool-specific tokens ("toolkens"), but on a **frozen** model via few-shot prompting, for **13–300** simpler tools; ToolGen differs by targeting real-world flexible-parameter tools, full-parameter finetuning, and a 47k tool set. Also: **ToolBench / ToolLLM** and the **ToolLlama** baseline (Qin et al., 2023); **Llama-3-8B** base (Dubey et al., 2024); **Agent-Flan** (Chen et al., 2024c) for the decomposed Thought→Action→Arguments trajectory format; the **generative retrieval** line (the Neural Corpus Indexer, Wang et al., 2022; and DSI++, Mehta et al., 2023); **StableToolBench** (Guo et al., 2024) for evaluation.
+- Hao, 2023, ToolkenGPT: augmenting frozen language models with massive tools via tool embeddings (`hao2023toolkengpt`; idea; no page here). For: ToolGen, a framework that integrates tool retrieval and execution into the LLM's generative process using virtual tokens. Kept: Tools are represented by tokens of their own, added to the vocabulary of the language model, which calls a tool by producing its token. Changed: All parameters of the model are trained so that it knows each tool, and the token also serves to find the right tool among a very large number. “ToolkenGPT (Hao et al., 2023) introduces tool-specific tokens to trigger tool usage, a concept closest to our approach.” (PDF p. 3)
 
-**Led to:** none recorded.
+**Line of research**
+
+- Generative retrieval, where a model generates the identifier of a document instead of searching for it, for the use of one token per tool: Wang 2022, Sun 2023, Kishore 2023, Mehta 2023, Chen 2023.
+
+**Source not named**
+
+- The three-stage training process: no source is named for the stages of tool memorization and retrieval training.
 
 ## Connections
 
-- [src-toolformer-2023](src-toolformer-2023.md) (extends) — carries the "an LLM learns to call tools itself" idea from Toolformer's 5-tool self-supervised setting to 47k tools via supervised tool-as-token generation.
-- [src-gorilla-2023](src-gorilla-2023.md) (contrasts-with) — Gorilla keeps a retriever-plus-generator pipeline and writes API-call text; ToolGen removes the retriever by making the tool a generated token (Gorilla's own page forward-links here, describing ToolGen as unifying retrieval and calling by generating tool tokens).
-- [src-react-2022](src-react-2022.md) (contrasts-with) — ReAct interleaves Thought/Action/Observation in a single round via few-shot prompting; ToolGen's agent stage instead **decomposes** each step into separate Thought → Action-token → Arguments turns (Agent-Flan style) and the action is a generated tool token, but ToolGen is explicitly described as integrable with ReAct-style reasoning.
-- [src-cot-2022](src-cot-2022.md) (integrates-with) — the paper positions ToolGen's unified generation as combinable with chain-of-thought reasoning.
-- [src-reflexion-2023](src-reflexion-2023.md) (contrasts-with) — feedback/verbal-RL agent methods like Reflexion are noted as *not* compared (they use feedback mechanisms) but *integrable* with ToolGen in future work.
-- [fine-tuning](../concepts/fine-tuning.md) — ToolGen is full-parameter supervised finetuning of Llama-3-8B across three stages.
+- [src-flashattention-2022](src-flashattention-2022.md) (uses) FlashAttention: ToolGen uses FlashAttention to save memory during training. FlashAttention computes attention exactly while moving less data between parts of the graphics card’s memory.
+- [src-llama-2023](src-llama-2023.md) (uses) LLaMA: ToolGen starts from a pretrained Llama 3 model, a later version of LLaMA. The study trains its ToolLlama-3 baseline on ToolBench using the same base model.
+- [src-react-2022](src-react-2022.md) (uses) ReAct: ToolGen's agent takes over ReAct's pattern of alternating reasoning and actions, but splits each step into three turns of a conversation: first the thought, then the token of the tool, then the inputs for that tool.
+- [src-gorilla-2023](src-gorilla-2023.md) (compares-with) Gorilla: Gorilla stands for the usual way that ToolGen wants to replace: a separate search step first finds fitting tools, then the language model uses them. ToolGen's model names the tool itself by producing its token, without a search step.
+- [src-gpt-3-2020](src-gpt-3-2020.md) (compares-with) GPT-3: An agent built on GPT-3.5, a later version of GPT-3, is one of the baselines in the test of whole tasks; ToolGen gets the higher score.
+- [src-reflexion-2023](src-reflexion-2023.md) (compares-with) Reflexion: Agents that improve by reflecting in words on feedback, as Reflexion does, are set apart from ToolGen, which is tested without such feedback. The authors see no conflict: the two could be combined.
+- [src-toolformer-2023](src-toolformer-2023.md) (compares-with) Toolformer: Both train a language model to call tools itself. Toolformer handles a handful of tools and, as this paper describes it, has them listed in its prompt; ToolGen covers a very large collection without naming any tool in the prompt.
+- [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: ToolGen fine-tunes all the parameters of a pretrained language model in three stages. The model learns about the tools, learns to select a tool for a request, and learns to use tools to complete tasks.
+- [src-cot-2022](src-cot-2022.md) (cites) Chain-of-thought prompting: Chain-of-thought reasoning, where a model writes out intermediate steps before its answer, is named as a technique that can be combined with ToolGen, because choosing a tool is there part of ordinary text generation.
+- [llm-agent-lineage](../lineages/llm-agent-lineage.md) (treated-in) Lineage of language-model agents: Shows the descent of this work among related ones.
 
 ## Common confusions
 

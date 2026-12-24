@@ -3,7 +3,7 @@ title: "AI research agents"
 type: concept
 tags: [AI, LLM, agent, research-automation, scientific-discovery, evaluation, autonomy, human-AI-collaboration, health-bio]
 created: 2026-12-23
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [gottweis2026coscientist, ghareeb2026robin, huang2026biomni, lu2026researchautomation, miao2026paper2agent, yang2026aris, tie2026autoresearch, guo2026autonomousscience]
 audit_scope: facts-and-teaching
@@ -166,13 +166,16 @@ The survey finds that current systems concentrate in L1 and L2. A system that li
 
 ## Connections
 
-- [src-ai-co-scientist-2026](../sources/src-ai-co-scientist-2026.md) (draws-on) — hypotheses from debate and ranking, and three laboratory studies.
-- [src-robin-2025](../sources/src-robin-2025.md) (draws-on) — a cycle of proposals, human experiments and automated analysis.
-- [src-biomni-2026](../sources/src-biomni-2026.md) (draws-on) — code as the way to act, benchmarks and case studies.
-- [src-ai-research-automation-2026](../sources/src-ai-research-automation-2026.md) (draws-on) — automated machine learning papers and the workshop test.
-- [src-paper2agent-2026](../sources/src-paper2agent-2026.md) (draws-on) — papers turned into tools, and tests of faithful execution.
-- [src-aris-2026](../sources/src-aris-2026.md) (draws-on) — checks between evidence, claims and manuscript.
-- [src-autoresearch-2026](../sources/src-autoresearch-2026.md) (draws-on) — five stages, five levels and five quality questions.
-- [src-autonomous-science-agentic-ai-2026](../sources/src-autonomous-science-agentic-ai-2026.md) (draws-on) — selection by people, and what to report.
-- [llm-assisted-evidence-synthesis](llm-assisted-evidence-synthesis.md), [medical-agent-evaluation](../comparisons/medical-agent-evaluation.md) and [tool-use](tool-use.md) — related topics.
-- [language-model](language-model.md) and [prompting](prompting.md) — background for the models inside these agents.
+- [src-ai-co-scientist-2026](../sources/src-ai-co-scientist-2026.md) (grounded-in) Co-Scientist: The paper is the source for agents that propose research ideas and improve them through simulated debates and a tournament. Expert scientists then set the priorities for the laboratory experiments that tested some of the ideas.
+- [src-ai-research-automation-2026](../sources/src-ai-research-automation-2026.md) (grounded-in) The AI Scientist: The paper is the source for a system that takes machine learning studies from the idea to the finished manuscript. One manuscript passed a first round of review for a workshop, after people had picked the most promising outputs.
+- [src-aris-2026](../sources/src-aris-2026.md) (grounded-in) ARIS: ARIS recommends a second model to critique the work in progress. A separate check traces claims in the manuscript back to the evidence that supports them.
+- [src-autonomous-science-agentic-ai-2026](../sources/src-autonomous-science-agentic-ai-2026.md) (grounded-in) Autonomous science with agentic AI: The article is the source for the point that a success is not yet proof of autonomy: where people choose which ideas are tested, the result supports the system and the people together, not the system's own ranking.
+- [src-autoresearch-2026](../sources/src-autoresearch-2026.md) (grounded-in) AutoResearch AI: The survey identifies recurring elements of scientific work and sets out a scale of autonomy. It says current practice is mostly guided by people, through limited AI assistance or human checks on AI work.
+- [src-biomni-2026](../sources/src-biomni-2026.md) (grounded-in) Biomni: Biomni uses code to carry out biomedical research tasks. The paper tests it on a range of tasks and describes a laboratory experiment in which people followed its protocol exactly.
+- [src-paper2agent-2026](../sources/src-paper2agent-2026.md) (grounded-in) Paper2Agent: Paper2Agent turns a paper’s methods into tools a chat agent can use. The authors say agreement with a single reference answer mainly tests whether the method was followed faithfully.
+- [src-robin-2025](../sources/src-robin-2025.md) (grounded-in) Robin: The paper is the source for a research cycle shared with people: the system proposes ideas and experiments, scientists carry the experiments out in the laboratory, and the system analyses the results and proposes new ideas.
+- [language-model](language-model.md) (includes) Language model: A language model is the core around which a research agent is built. It reads the goal and decides what to do, while the software around it carries out searches and programs.
+- [tool-use](tool-use.md) (includes) Tool use: Calling outside programs is one of the abilities from which a research agent is built. Through such calls it searches the literature or runs an analysis, reads the result and decides on the next step.
+- [llm-assisted-evidence-synthesis](llm-assisted-evidence-synthesis.md) (related) LLM-assisted evidence synthesis: A research agent can help synthesise evidence by finding, screening and summarising existing studies. Some agents also support other research tasks, such as proposing experiments.
+- [medical-agent-evaluation](../comparisons/medical-agent-evaluation.md) (related) Medical agent evaluation: Both concern systems that are built on a language model and act in several steps. Medical agents are tested in simulated consultations and patient records, research agents on set tasks, by reviewers or in the laboratory.
+- [prompting](prompting.md) (related) Prompting: The language model inside a research agent receives its goal and instructions as text. This steering through the input, without changing the model, is called prompting.

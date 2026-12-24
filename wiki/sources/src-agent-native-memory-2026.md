@@ -3,7 +3,7 @@ title: "Are we ready for an agent-native memory system?"
 type: source
 tags: [LLM, agent, memory, evaluation, benchmark, retrieval, RAG]
 created: 2026-07-07
-last_updated: 2026-12-09
+last_updated: 2026-12-24
 status: cross-verified
 sources: [zhou2026agentmemory]
 citation_key: zhou2026agentmemory
@@ -66,7 +66,7 @@ The paper also draws two scope boundaries (§2): agent memory is distinguished f
 **Taxonomy (§3, Table 1).** For each module the paper builds a structured taxonomy of representative component methods, grouping systems into **three** families: **Sequential Context**, **Structural Topological**, and **Multi-Paradigm Hybrid**. The evaluation figures' legends (Figs 7–12) add a **fourth** category, **Reference Baselines**, which is **not** a Table 1 system family — it groups the no-memory/full-context reference conditions those charts plot against. (Until 2026-08-27 this sentence listed all four as Table 1 families.) Four archetypal architectures are named in §1:
 1. **Stream-and-Reflection Memory System** (e.g., MemoryBank) — timestamped memory streams periodically summarized into higher-level reflections.
 2. **Hierarchical Tiered Memory System** (e.g., MemGPT) — memory in multiple levels with explicit movement (eviction, promotion) across tiers, separating core memory from archival storage.
-3. **Knowledge Graph Memory System** (e.g., Mem0, Zep) — entities, relations, and temporal evolution in structured (e.g., temporal knowledge graph) form, often with entity disambiguation and conflict resolution.
+3. **Knowledge Graph Memory System** (e.g., Mem0's graph variant, Zep) — entities, relations, and temporal evolution in structured (e.g., temporal knowledge graph) form, often with entity disambiguation and conflict resolution.
 4. **Composite Hybrid Memory System** (e.g., A-MEM) — schema-aware memory objects routed across multiple storage substrates, separating runtime state (e.g., KV caches) from long-term storage (vector, graph, keyword indexes).
 
 **Testbed.** End-to-end evaluations run "under a unified and fair testbed (e.g., unified time-overhead traces)" across five benchmark workloads and 11 datasets, over 12 representative memory systems, from five perspectives: task effectiveness (RQ1), retrieval fidelity (RQ2), dynamic update robustness (RQ3), long-horizon stability (RQ4), and operational cost (RQ5). Component analysis (§5) generates "controlled variants that modify one module at a time" to isolate each module's contribution (M1–M4). Code: `github.com/OpenDataBox/MemoryData`; taxonomy list: `github.com/OpenDataBox/awesome-agent-memory`.
@@ -176,22 +176,22 @@ Two linked contributions. **(1) A data-management reframing of agent memory** in
 
 ## Lineage
 
-**Builds on — nothing: `lineage: []`, which asserts that the paper makes no *per-work* derivation claim** (§2 as narrowed by `_meta/decisions/0020`). All three keys were withdrawn on 2026-08-25. **The old heading contained its own refutation**: it read "the memory systems **it evaluates** and the framing it extends", and a system a paper evaluates is §2's *measured against* class. This is a benchmarking study; it has **two** sentence-initial "Based on" sentences — the abstract's "**Based on these findings**, we identify promising directions towards building truly agent-native memory systems" and §1's "**Based on our experimental results and in-depth analysis**, we distill a set of insightful findings" (this page said "only" until 2026-08-27). **Both take the paper's own results as their object, so `lineage: []` is unaffected** — what was wrong is the count, not the conclusion. The first, whose object is the paper's own results.
-- [src-memgpt-2023](src-memgpt-2023.md) — MemGPT / Letta (ref [25]), the hierarchical tiered (OS-inspired) memory design, **evaluated here** as "Letta (MemGPT)" and appearing as a system row in the results tables.
-- [src-mem0-2025](src-mem0-2025.md) — Mem0 (ref [5]), the production knowledge-graph / fact-extraction memory, **a central system across every RQ** — i.e. one of the benchmarked systems, not an ancestor.
-- [src-memorybank-2023](src-memorybank-2023.md) — MemoryBank (ref [39]) has one prose site, §1's taxonomy: "(1) **Stream-and-Reflection Memory System (e.g., MemoryBank [39])** maintains experiences as timestamped memory streams…" — an example naming a class of system, which this page's own `## Connections` already recorded as "cited only as the §1 'Stream-and-Reflection' archetype, **not** part of the evaluated roster".
+**No parent**: This paper evaluates existing systems and does not present them as its own.
 
-**The page contradicted itself, and the `## Connections` half was right.** The same two relations that `## Lineage` typed `builds-on` were typed [src-memgpt-2023](src-memgpt-2023.md) (evaluates) and [src-mem0-2025](src-mem0-2025.md) (evaluates) in `## Connections`, described there as "the two vault memory pages this study directly **benchmarks**". All three `builds-on` verbs here were **cut** with the keys (Convention 12); the `evaluates` typing stands.
+**Source not named**
 
-**Led to** — (forward-looking) a call for "truly agent-native memory systems", plus a *promised* release of the testbed and evaluation framework (as of the preprint only the code repo is public). Related vault siblings: the 2025 memory-orchestration papers ENGRAM (arXiv 2511.12960) and ENGRAM-R (arXiv 2511.12987).
+- The four-module decomposition and its taxonomy: the paper presents them as its own and names no source for them beyond "a data systems perspective".
+- The study design (end-to-end questions plus one-module-at-a-time variants): no source named.
 
 ## Connections
 
-- [src-memgpt-2023](src-memgpt-2023.md) (evaluates) · [src-mem0-2025](src-mem0-2025.md) (evaluates) — the two vault memory pages this study directly benchmarks (as "Letta (MemGPT)" and Mem0, both in Table 2). [src-memorybank-2023](src-memorybank-2023.md) — MemoryBank (ref [39]) is cited only as the §1 "Stream-and-Reflection" archetype, **not** part of the evaluated roster (the `builds-on` verb was cut here too on 2026-08-25, with the `lineage:` key).
-- [src-generative-agents-2023](src-generative-agents-2023.md) (contrasts-with) — Generative Agents pioneered the memory-stream + reflection idea that this paper's "Stream-and-Reflection" archetype generalizes; note it is **not** directly cited by this paper (link is a conceptual sibling, not a citation).
-- [prompting](../concepts/prompting.md) — how retrieved memory is injected back into the agent's context each turn; [in-context-learning](../concepts/in-context-learning.md) — the capability by which the model then *uses* that injected context (no weight updates).
-- [embedding-space](../concepts/embedding-space.md) — the dense-vector substrate underlying "Semantic-Based Dense Retrieval".
-- [language-model](../concepts/language-model.md) — the backbone the memory systems wrap; RQ3's backbone ablation varies exactly this.
+- [src-mem0-2025](src-mem0-2025.md) (evaluates) Mem0: Mem0, which extracts separate factual statements from conversations and stores them, is one of the memory systems this study tests: on questions about updated facts, on questions about time, and for the time its operations take.
+- [src-memgpt-2023](src-memgpt-2023.md) (evaluates) MemGPT: MemGPT, listed under the name Letta, is one of the memory systems this study tests. It stands for the tiered type: a core memory kept apart from archival storage, with explicit movement between the tiers.
+- [src-rag-2020](src-rag-2020.md) (compares-with) RAG: The study sets agent memory systems apart from retrieval-augmented generation (RAG), which only looks up passages in a fixed collection for a single answer, and runs a simple form of RAG as a baseline in its tests.
+- [language-model](../concepts/language-model.md) (applies) Language model: The memory systems tested serve agents driven by large language models. One experiment exchanges only the language model behind the memory system, and finds that this changes the ranking of the memory systems only modestly.
+- [src-memorybank-2023](src-memorybank-2023.md) (cites) MemoryBank: MemoryBank is the example this paper gives for its first class of agent memory: experiences are kept as a time-stamped stream and summarised periodically into higher-level reflections.
+- [src-generative-agents-2023](src-generative-agents-2023.md) (related) Generative agents: Generative Agents keeps a record of an agent’s experiences and generates higher-level reflections. This study describes a class of memory systems that also combine a stream of experiences with reflections.
+- [embedding-space](../concepts/embedding-space.md) (related) Embedding space: In the taxonomy’s dense retrieval category, queries and stored memories are represented as vectors in the same space. This lets the system fetch memories whose vectors are closest to the query.
 
 ## Common confusions
 
@@ -209,7 +209,7 @@ Two linked contributions. **(1) A data-management reframing of agent memory** in
 - **Extraction ($`S`$)** — turning raw input streams into logical memory primitives (raw concatenation, schema-free, schema-constrained).
 - **Retrieval & Routing ($`Q`$)** — selecting relevant memory (attention-based, dense semantic, subgraph traversal, agentic routing, multi-stage hybrid).
 - **Maintenance ($`U`$)** — lifecycle policies: conflict resolution & versioning, capacity management (eviction), semantic consolidation.
-- **Temporal knowledge graph** — graph memory encoding entities, relations, and their temporal validity (e.g., Zep, Mem0).
+- **Temporal knowledge graph** — graph memory encoding entities, relations, and their temporal validity (e.g., Zep, Mem0's graph variant).
 - **"Hallucinations of the past"** — the paper's term for a system returning stale facts because it lacks lifecycle management to retire superseded information.
 - **Normalized Utility** — RQ5 metric: mean of six min–max normalized answer-quality metrics from LoCoMo and LongMemEval.
 - **Evidence distance gap** — session distance between a query's final session and its earliest supporting evidence (RQ2/RQ4 binning).

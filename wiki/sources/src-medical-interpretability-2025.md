@@ -3,14 +3,14 @@ title: 'Medical interpretability and knowledge maps of large language models'
 type: source
 tags: [interpretability, health-bio, LLM, mechanistic-interpretability, medical, knowledge-maps, activation-patching, UMAP, transformer]
 created: 2026-07-07
-last_updated: 2026-11-03
+last_updated: 2026-12-24
 status: cross-verified
 sources: [marinescu2026medinterp]
 citation_key: marinescu2026medinterp
 arxiv_id: "2510.11390"
 year: 2026
 category: health-bio
-architecture_family: transformer   # the paper proposes no architecture; it is a mechanistic-interpretability study whose SUBJECT models (Llama3.3-70B, Gemma3-27B, MedGemma-27B, Qwen-32B, GPT-OSS-120B + 6 medical LLMs) are all decoder-only Transformers, and its methods (layer lesioning; activation patching of attention heads and MLP blocks) operate on Transformer components. Alt reading `other` (matching the vault's "trains-nothing → other" convention) is less informative here; `transformer` chosen as the faithful, cross-linkable class.
+architecture_family: transformer   # the paper proposes no architecture; it is a mechanistic-interpretability study whose SUBJECT models (Llama3.3-70B, Gemma3-27B, MedGemma-27B, Qwen-32B, GPT-OSS-120B + 6 medical LLMs) are all large language models, and its methods (layer lesioning; activation patching of attention heads and MLP blocks) operate on Transformer components. Alt reading `other` (matching the vault's "trains-nothing → other" convention) is less informative here; `transformer` chosen as the faithful, cross-linkable class.
 paradigm: other   # an interpretability/analysis study — it trains no model (matching the vault convention: AutoResearch survey / HuggingGPT / RAP / OmicOS etc. → paradigm:other). The models it dissects are self-supervised autoregressive LLMs, but the PAPER performs no learning paradigm of its own.
 key_innovation: "A systematic medical-domain interpretability study of LLMs (positioned as more comprehensive than prior single-technique, single-model medical-interpretability work): it triangulates four interpretability methods — UMAP projections of intermediate activations, gradient-based weight saliency, layer lesioning, and activation patching — to build per-model 'knowledge maps' localizing where five open LLMs store knowledge about patient age, symptoms, diseases, drugs and dosages across their layers; for Llama3.3-70B most medical knowledge is processed in the first half of the layers, and the study surfaces age encoding that is often non-linear and sometimes discontinuous at intermediate layers, disease-progression representations that are circular and non-monotonic at certain layers (shown for Llama3.3-70B), drug clustering by medical specialty over mechanism of action (in Llama3.3-70B; across most models at the best layer), and intermediate-layer activation collapse in Gemma3-27B/MedGemma-27B."
 lineage: []
@@ -108,26 +108,27 @@ where $`r, r'`$ are single-token responses (e.g. *Angina* vs *Pneumonia*). $`P`$
 The paper's contribution is **methodological triangulation applied to medical knowledge**: instead of one interpretability probe on one model, it **integrates four complementary probes** (UMAP/Silhouette, weight saliency, layer lesioning, activation patching) across **five open LLMs** (Llama3.3-70B, Gemma3-27B, MedGemma-27B, Qwen-32B, GPT-OSS-120B) and distils them into a single, readable **per-model "knowledge map"** for each — for six further medical and life-science LLMs it reports only quantitative metrics (Table 3), with no saliency, lesioning or map — of *where* medical knowledge (age, symptoms, diseases, drugs, dosages) is stored across layers. The value is twofold: (1) using the four methods together **helps give confidence** in the localization despite the absence of ground truth; and (2) the map is **actionable** — it points to the specific layers to target for fine-tuning, unlearning or de-biasing, and it exposes concrete representational phenomena (age often non-linear at intermediate layers, with an 18-year discontinuity in Llama3.3-70B; circular disease progression at certain layers, shown for Llama3.3-70B; specialty-over-mechanism drug clustering, in Llama3.3-70B and across most models at the best layer; Gemma/MedGemma collapse) that motivate specific training-time regularizers.
 
 ## Lineage
-**`lineage: []`, settled 2026-08-19 — `vaswani2017attention` REMOVED, nothing replaces it.** The paper predicates no derivation of its own work on any cited work: enumerated over the full text, its one statement that it *follows* cited work is “we follow the best practices from Heimersheim & Nanda (2024); Zhang & Nanda (2023)” — a **two-work bundle** of procedure, excluded twice over (collective, `_meta/decisions/0020`; procedure adoption, `0019`). “Vaswani” and “attention is all you need” occur **zero** times.
 
-**Cited interpretability work — no key emitted for any of it:**
-- **Mechanistic-interpretability background** (the parenthetical here read “**not yet vault pages**” until 2026-08-19; §2 forbids page existence as the criterion, and none of these is a work this paper derives from). Four different relations, kept apart:
-  - **Methods it applies:** **UMAP** (McInnes et al. 2018), the **Silhouette score** (Shahapure & Nicholas 2020) and **activation-patching best practices** (Heimersheim & Nanda 2024; Zhang & Nanda 2023).
-  - **Prior use cited for a technique class:** gradient-based saliency, which Dai et al. (2021) used to identify knowledge neurons; the paper cites it among the techniques' "previous use in the literature" and computes its own per-layer weight saliency.
-  - **Framing references:** the linear-representation-hypothesis line (Bricken et al. 2023; Gurnee & Tegmark 2023) and its non-linear rebuttal (Engels et al. 2024, "circular" features), which set up the question in the Introduction; Engels et al. is also the Discussion's point of comparison for the circular disease-progression manifold.
-  - **Recommended, not applied:** the **uniformity loss** on a hypersphere (Wang & Isola 2020), proposed in §4.1 as a future training-time fix for the Gemma/MedGemma collapse; the paper does not use it in its own analysis.
+**No parent**: This paper evaluates existing systems and does not present them as its own.
 
-**Studies / dissects (architecture):**
-- [Transformer](src-transformer-2017.md) (`studies`) — the architecture family the paper *dissects rather than extends*. Every model examined is a decoder-only Transformer, and the methods (per-layer lesioning, patching of attention heads and MLP blocks) operate directly on Transformer components; the Transformer is the shared substrate this interpretability work presupposes. *(**Corrected 2026-08-19.** This read “The frontmatter `lineage: [vaswani2017attention]` records this architectural-substrate link — an ‘analyses’ relationship, not an architectural descent.” That sentence **refuted the key it was explaining**: `lineage:` is the vault's **builds-on** array (§2), so a field entry cannot record a relationship the same sentence says is “not an architectural descent”. The key is removed and `lineage:` is now `[]`; the `studies` verb on this bullet was already the right typing and is unchanged, which is exactly the point — the prose had it right and the machine-readable field did not.)*
+**Line of research**
 
-**Led to / enables (as claimed):** layer-targeted **fine-tuning / unlearning / de-biasing** of LLMs for medical tasks; focused **causal interventions** to edit medical concepts; and the three proposed training-time regularizers (age-linearity, uniformity-against-collapse, disease-progression monotonicity).
+- The four interpretability techniques: chosen for 'their simplicity as well as their significant previous use in the literature' (McInnes 2018, Gana 2024, Zhang 2025, Dai 2021).
+
+**Source not named**
+
+- The step of the design that joins the layer intervals of the four techniques into a knowledge map: no source given.
+- Layer lesioning (a layer replaced by the identity function): neuroscience and several earlier studies are described, none is named as the source.
 
 ## Connections
-- [Transformer](src-transformer-2017.md) (`studies`) — the models studied and the layer/head/MLP objects being probed.
-- [Attention](../concepts/attention.md) / [Self-attention](../concepts/self-attention.md) — activation patching operates on attention heads (and MLP blocks) at each layer.
-- [Language model](../concepts/language-model.md) — the study's subjects are autoregressive LLMs.
-- [Evo 2](src-evo2-2026.md) (`contrasts-with`) — another health-bio page that uses **sparse autoencoders (SAEs)** for mechanistic interpretability of a *DNA* foundation model; this paper instead uses UMAP/saliency/lesioning/patching on *text* LLMs to localize *medical* knowledge. Complementary interpretability toolkits for different biomedical model families.
-- [AMIE](src-amie-ddx-2025.md) (`contrasts-with`) — a health-bio page about an LLM built to *perform* clinical diagnosis; this paper instead *looks inside* general/medical LLMs to see how such medical knowledge is represented. Capability vs interpretability.
+
+- [src-gemma-2-2024](src-gemma-2-2024.md) (evaluates) Gemma 2: The study examines Gemma 3-27B, a later model in the Gemma family. In the study’s plots, its internal signals bunch together in some middle layers and spread out again in later layers.
+- [src-llama-2023](src-llama-2023.md) (evaluates) LLaMA: The study maps medical knowledge in Llama 3.3-70B, a later LLaMA model. Its map places most of that knowledge in the first half of the model’s layers.
+- [src-open-medical-vlm-2026](src-open-medical-vlm-2026.md) (evaluates) MedGemma: The paper examines MedGemma as one of five language models, to see in which of its layers medical knowledge is stored, and finds that its inner signals bunch together in the middle layers and spread out again later.
+- [language-model](../concepts/language-model.md) (applies) Language model: Large language models are the subject of the study: it looks inside several of them to see how they represent and process medical knowledge.
+- [src-evo2-2026](src-evo2-2026.md) (related) Evo 2: Both studies examine what trained models have learned. The Evo 2 study uses sparse autoencoders to separate features in a DNA model’s internal signals, while the medical study maps where language models store medical knowledge.
+- [src-transformer-2017](src-transformer-2017.md) (related) Transformer: The original Transformer describes stacked layers with attention heads. The medical study removes layers or replaces signals from attention heads to investigate where language models store medical knowledge.
+- [attention](../concepts/attention.md) (related) Attention: The study replaces signals from attention heads layer by layer and measures how the replacements change the model’s performance.
 
 ## Common confusions
 - **This is an interpretability study, not a new model.** It **trains nothing** and proposes **no architecture** (hence frontmatter `paradigm: other`). It analyses five off-the-shelf open LLMs (plus six medical LLMs). `architecture_family: transformer` marks that all analysed models — and the methods — are Transformer-specific, not that a Transformer is introduced.

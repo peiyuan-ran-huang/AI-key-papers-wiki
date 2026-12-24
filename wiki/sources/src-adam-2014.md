@@ -3,7 +3,7 @@ title: "Adam: A method for stochastic optimization"
 type: source
 tags: [optimization, gradients, momentum, learning-rate, CNN]
 created: 2026-11-26
-last_updated: 2026-12-14
+last_updated: 2026-12-24
 status: cross-verified
 sources: [kingma2015adam]
 citation_key: kingma2015adam
@@ -16,7 +16,7 @@ architecture_family: other
 paradigm: other
 task: stochastic-optimization
 key_innovation: "Adam divides a running estimate of the gradient's mean (first moment) by the square root of a running estimate of its uncentered second moment, with corrections for their zero initialization."
-lineage: [duchi2011adaptive, tieleman2012rmsprop]
+lineage: [duchi2011adagrad, tieleman2012rmsprop]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-14
 audited_by: paper-audit-v0.25.0
@@ -97,16 +97,66 @@ The update combines a smoothed **gradient mean** (the first moment, which keeps 
 
 ## Lineage
 
-**Builds on.** Sections 1 and 7 name **AdaGrad** (Duchi, Hazan and Singer, 2011, *Adaptive Subgradient Methods for Online Learning and Stochastic Optimization*, `duchi2011adaptive`) and **RMSProp** (Tieleman and Hinton, 2012, *Lecture 6.5 - RMSProp*, `tieleman2012rmsprop`) as the two individually specified sources of design ideas. AdaGrad supplies the motivation for adapting to sparse gradients, and RMSProp supplies the motivation for adapting to changing objectives. Section 5 develops a separate relationship to each. Graves (2013) is cited for a momentum version of RMSProp. Zinkevich (2003) supplies the online convex analysis setting, and the VAE of Kingma and Welling supplies an experimental model.
+**Grew out of**
 
-**Led to.** Adam is a training optimizer in [BERT](src-bert-2018.md). The architecture and training objective belong to BERT, while the optimizer determines how gradient information changes its parameters.
+- Duchi, 2011, Adaptive subgradient methods for online learning and stochastic optimization (AdaGrad) (`duchi2011adagrad`; method; no page here). For: Adam, a method for stochastic optimization. Kept: A step size of its own for each parameter, scaled by the square root of the squared gradients seen so far, which suits sparse gradients. Changed: The sum over all past squared gradients becomes a running average that forgets old values, with a correction for its start at zero; a running average of the gradient itself is added. “Our method is designed to combine the advantages of two recently popular methods: AdaGrad (Duchi et al., 2011), which works well with sparse gradients, and RMSProp (Tieleman & Hinton, 2012), which works well in on-line and non-stationary settings” (PDF p. 1)
+- Tieleman and Hinton, 2012, Lecture 6.5: RMSProp (`tieleman2012rmsprop`; method; no page here). For: Adam, a method for stochastic optimization. Kept: Dividing the step by the root of a running average of squared gradients, which suits objectives that change over time. Changed: The update comes from running averages of the gradient and of its square, and both are corrected for their start at zero. “Our method is designed to combine the advantages of two recently popular methods: AdaGrad (Duchi et al., 2011), which works well with sparse gradients, and RMSProp (Tieleman & Hinton, 2012), which works well in on-line and non-stationary settings” (PDF p. 1)
+
+**Source not named**
+
+- Adam, a method for stochastic optimization: the correction for the start of the running averages at zero, and the running average of the gradient itself (momentum), are described without a source.
 
 ## Connections
 
-- [src-vae-2013](src-vae-2013.md) (used-as-testbed) — the VAE architecture is used in the bias-correction experiment (§6.4).
-- [dropout](../concepts/dropout.md) (uses) — dropout adds stochasticity to the training cost used to compare optimizers (§§6.1–6.3).
-- [convolution](../concepts/convolution.md) (evaluated-on) — the CNN experiment applies Adam to a model with weight sharing (§6.3).
-- [src-bert-2018](src-bert-2018.md) (used-by) — BERT Appendix A.2 provides an example of applying Adam to language-model pretraining.
+- [src-vae-2013](src-vae-2013.md) (uses) VAE: Adam is tried out on a variational autoencoder with the same architecture as in the paper by Kingma and Welling. With some settings, training becomes unstable, above all early on, when Adam's correction for estimates that start too close to zero is left out.
+- [convolution](../concepts/convolution.md) (related) Convolution: The paper compares optimizers on deep convolutional networks and reports that Adam does only slightly better than stochastic gradient descent with momentum.
+- [dropout](../concepts/dropout.md) (related) Dropout: The Adam paper compares optimizers on networks trained with dropout. Dropout introduces randomness during training to help prevent a model from fitting its training data too closely.
+- [src-aging-biology-benchmark-2026](src-aging-biology-benchmark-2026.md) (later-work) Open benchmark for AI in aging biology: A later paper that takes something from this work into its own.
+- [src-aladynoulli-2026](src-aladynoulli-2026.md) (later-work) ALADYNOULLI: A later paper that takes something from this work into its own.
+- [src-alphagenome-atlas-2026](src-alphagenome-atlas-2026.md) (later-work) AlphaGenome Atlas: A later paper that takes something from this work into its own.
+- [src-bert-2018](src-bert-2018.md) (later-work) BERT: A later paper that takes something from this work into its own.
+- [src-blip-2022](src-blip-2022.md) (later-work) BLIP: A later paper that takes something from this work into its own.
+- [src-chinchilla-2022](src-chinchilla-2022.md) (later-work) Chinchilla: A later paper that sets itself beside this work.
+- [src-clip-2021](src-clip-2021.md) (later-work) CLIP: A later paper that takes something from this work into its own.
+- [src-computable-patient-journeys-2026](src-computable-patient-journeys-2026.md) (later-work) Computable patient journeys: A later paper that takes something from this work into its own.
+- [src-dall-e-2021](src-dall-e-2021.md) (later-work) DALL-E: A later paper that takes something from this work into its own.
+- [src-deformable-detr-2021](src-deformable-detr-2021.md) (later-work) Deformable DETR: A later paper that takes something from this work into its own.
+- [src-deit-2020](src-deit-2020.md) (later-work) DeiT: A later paper that takes something from this work into its own.
+- [src-delphi-2m-2025](src-delphi-2m-2025.md) (later-work) Delphi-2M: A later paper that takes something from this work into its own.
+- [src-detr-2020](src-detr-2020.md) (later-work) DETR: A later paper that takes something from this work into its own.
+- [src-dinov2-2023](src-dinov2-2023.md) (later-work) DINOv2: A later paper that takes something from this work into its own.
+- [src-dit-2023](src-dit-2023.md) (later-work) DiT: A later paper that takes something from this work into its own.
+- [src-e5-2022](src-e5-2022.md) (later-work) E5: A later paper that takes something from this work into its own.
+- [src-ehrformer-lifeclock-2025](src-ehrformer-lifeclock-2025.md) (later-work) LifeClock: A later paper that takes something from this work into its own.
+- [src-embedding-inversion-2023](src-embedding-inversion-2023.md) (later-work) Embedding inversion: A later paper that takes something from this work into its own.
+- [src-fl-field-guide-2021](src-fl-field-guide-2021.md) (later-work) Field guide to federated optimization: A later paper that takes something from this work into its own.
+- [src-gat-2017](src-gat-2017.md) (later-work) GAT: A later paper that takes something from this work into its own.
+- [src-gcn-2016](src-gcn-2016.md) (later-work) GCN: A later paper that takes something from this work into its own.
+- [src-geneformer-2023](src-geneformer-2023.md) (later-work) Geneformer: A later paper that takes something from this work into its own.
+- [src-gpt-1-2018](src-gpt-1-2018.md) (later-work) GPT-1: A later paper that takes something from this work into its own.
+- [src-healthflux-2026](src-healthflux-2026.md) (later-work) HealthFlux: A later paper that takes something from this work into its own.
+- [src-llama-2023](src-llama-2023.md) (later-work) LLaMA: A later paper that takes something from this work into its own.
+- [src-llm-ehr-encoders-2026](src-llm-ehr-encoders-2026.md) (later-work) LLMs as electronic health record encoders: A later paper that takes something from this work into its own.
+- [src-lora-2021](src-lora-2021.md) (later-work) LoRA: A later paper that takes something from this work into its own.
+- [src-medical-literature-mining-fm-2025](src-medical-literature-mining-fm-2025.md) (later-work) LEADS: A later paper that takes something from this work into its own.
+- [src-metabolite-anticipation-2026](src-metabolite-anticipation-2026.md) (later-work) DeepMet: A later paper that takes something from this work into its own.
+- [src-mochiagent-2026](src-mochiagent-2026.md) (later-work) MoChiAgent: A later paper that takes something from this work into its own.
+- [src-oncoformer-2026](src-oncoformer-2026.md) (later-work) Oncoformer: A later paper that takes something from this work into its own.
+- [src-pathology-fm-ensemble-2026](src-pathology-fm-ensemble-2026.md) (later-work) Ensemble of pathology foundation models: A later paper that takes something from this work into its own.
+- [src-platonic-representation-jepa-2026](src-platonic-representation-jepa-2026.md) (later-work) Platonic Representation Hypothesis with JEPAs: A later paper that takes something from this work into its own.
+- [src-ppo-2017](src-ppo-2017.md) (later-work) PPO: A later paper that takes something from this work into its own.
+- [src-prism2-2026](src-prism2-2026.md) (later-work) PRISM2: A later paper that takes something from this work into its own.
+- [src-radar-2026](src-radar-2026.md) (later-work) RADAR: A later paper that takes something from this work into its own.
+- [src-rag-2020](src-rag-2020.md) (later-work) RAG: A later paper that takes something from this work into its own.
+- [src-roberta-2019](src-roberta-2019.md) (later-work) RoBERTa: A later paper that takes something from this work into its own.
+- [src-scaling-laws-2020](src-scaling-laws-2020.md) (later-work) Scaling laws for neural language models: A later paper that takes something from this work into its own.
+- [src-scgpt-2024](src-scgpt-2024.md) (later-work) scGPT: A later paper that takes something from this work into its own.
+- [src-sentence-bert-2019](src-sentence-bert-2019.md) (later-work) Sentence-BERT: A later paper that takes something from this work into its own.
+- [src-swin-2021](src-swin-2021.md) (later-work) Swin Transformer: A later paper that takes something from this work into its own.
+- [src-transformer-2017](src-transformer-2017.md) (later-work) Transformer: A later paper that takes something from this work into its own.
+- [src-virtues-2026](src-virtues-2026.md) (later-work) VirTues: A later paper that takes something from this work into its own.
+- [src-vit-2020](src-vit-2020.md) (later-work) ViT: A later paper that takes something from this work into its own.
+- [src-xunzi-2026](src-xunzi-2026.md) (later-work) XunZi: A later paper that takes something from this work into its own.
 
 ## Common confusions
 

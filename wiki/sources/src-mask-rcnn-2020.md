@@ -3,7 +3,7 @@ title: Mask R-CNN
 type: source
 tags: [CNN, CV, instance-segmentation, object-detection, pose-estimation]
 created: 2026-11-27
-last_updated: 2026-12-20
+last_updated: 2026-12-24
 status: cross-verified
 sources: [he2020maskrcnn]
 citation_key: he2020maskrcnn
@@ -15,7 +15,7 @@ paradigm: supervised
 task: instance-segmentation
 venue: "IEEE Transactions on Pattern Analysis and Machine Intelligence 42(2):386–397"
 key_innovation: "Mask R-CNN extends Faster R-CNN with a parallel per-instance mask head and uses RoIAlign to preserve spatial alignment."
-lineage: []
+lineage: [he2014sppnet, girshick2015fastrcnn, long2015fcn, ren2015fasterrcnn]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-16
 audited_by: paper-audit-v0.25.0
@@ -56,7 +56,7 @@ A proposed box can fall between feature-map grid points. RoIPool (RoI pooling) r
 
 ### Separate classification from the mask loss
 
-For each sampled RoI, the multi-task loss is $`L = L_{cls} + L_{box} + L_{mask}`$. The fully convolutional mask head preserves spatial layout and predicts $`K`$ masks of resolution $`m \times m`$, one per class. On a positive RoI associated with ground-truth class $`k`$, the mask loss is the average pixelwise binary cross-entropy on the $`k`$th mask after sigmoid, using the intersection of the RoI with its matched ground-truth mask as the target. The other class masks receive no mask-loss contribution for that RoI. An RoI is positive when its box has IoU of at least 0.5 with a ground-truth box (§§3–3.1, pp. 387–389).
+For each sampled RoI, the multi-task loss is $`L = L_{cls} + L_{box} + L_{mask}`$. The classification and bounding-box losses are identical to those defined in the Fast R-CNN paper (§3). The fully convolutional mask head preserves spatial layout and predicts $`K`$ masks of resolution $`m \times m`$, one per class. On a positive RoI associated with ground-truth class $`k`$, the mask loss is the average pixelwise binary cross-entropy on the $`k`$th mask after sigmoid, using the intersection of the RoI with its matched ground-truth mask as the target. The other class masks receive no mask-loss contribution for that RoI. An RoI is positive when its box has IoU of at least 0.5 with a ground-truth box (§§3–3.1, pp. 387–389).
 
 At inference, the detector runs the class and box outputs, applies non-maximum suppression, and runs the mask head on the highest-scoring 100 detection boxes. For each box, it selects the mask for the **predicted** class, resizes it to the RoI size and binarizes it at 0.5 (§3.1, p. 389).
 
@@ -123,19 +123,31 @@ The paper makes pixel alignment explicit in a region-based detector and gives th
 
 ## Lineage
 
-- **Faster R-CNN, with no key recorded.** Section 1 says that Mask R-CNN “extends Faster R-CNN [2] by adding a branch for predicting segmentation masks on each Region of Interest (RoI), in parallel with the existing branch for classification and bounding box regression” and that “In principle Mask R-CNN is an intuitive extension of Faster R-CNN, yet constructing the mask branch properly is critical for good results” (p. 386). The paper also describes parts of that detector as parts of Mask R-CNN. Mask R-CNN “adopts the same two-stage procedure, with an identical first stage (which is RPN)” (§3, p. 387), and §5.2 equates the box-only version with Faster R-CNN (p. 394). Reference [2] is Ren et al., [Faster R-CNN](src-faster-rcnn-2015.md). The first two statements read as an origin and the others as a component. The owner ruled on 2026-12-20 that they give Faster R-CNN no `lineage` key. The ground put to the owner, for all the works ruled this way together, was that each is cited as a part, a comparator, data, a class of methods or an evaluation design, and that where the paper takes over the work's parts the reading as a part wins. On this page's reading, Mask R-CNN takes over the detector's two-stage procedure with its first stage. The owner was told that the “extends” sentence is the most debatable of these cases. The ruling decides only the sentences recorded for it (`_meta/decisions/0024` § Applied case, 2026-12-20 (second)).
-- **The detection heads from the ResNet and FPN papers, with no key recorded.** Section 3 says “we extend the Faster R-CNN box heads from the ResNet [4] and FPN [14] papers” (p. 389). References [4] and [14] are [ResNet](src-resnet-2015.md) and [Feature Pyramid Networks](src-fpn-2016.md). The same passage and Fig. 4 describe the existing heads as what the mask branch is added to. The head on the ResNet-C4 backbone “includes the 5th stage of ResNet”, with its first convolution altered as Fig. 4 explains. These statements point to components, and by the same ruling neither work gets a key.
-- **Fast R-CNN, with no key recorded.** Section 3 says “Our approach follows the spirit of Fast R-CNN [1] that applies bounding-box classification and regression in parallel” (p. 387). It also says that the classification and bounding-box losses “are identical as those defined in [1]”. Reference [1] is Girshick, *Fast R-CNN* (ICCV 2015). By the same ruling the sentence gives no key: on this page's reading, the paper takes over parts of Fast R-CNN, its parallel heads and losses.
-- **Later uptake reported by the paper.** The journal version says that the three winning teams in the COCO 2017 instance-segmentation competition used Mask R-CNN as their framework (§1, p. 387) and that they were “all reportedly based on an extension of the Mask R-CNN framework” (§4.5, p. 393).
+**Grew out of**
+
+- He 2014, Spatial pyramid pooling in deep convolutional networks (SPPnet) (`he2014sppnet`; method; no page here). For: RoIAlign. Kept: Taking features for each region from one shared feature map. Changed: The rounding of region borders and bins is removed; values are computed by bilinear interpolation. “This is most evident in how RoIPool \[1\], \[5\], the de facto core operation for attending to instances, performs coarse spatial quantization for feature extraction.” (PDF p. 1)
+- Girshick 2015, Fast R-CNN (`girshick2015fastrcnn`; method; no page here). For: RoIAlign. Kept: Pooling a small feature map of fixed size from each region; predicting several outputs for a region in parallel. Changed: No rounding of region borders or bins; values are computed by bilinear interpolation. A mask is added to the parallel outputs. “RoIPool \[1\] is a standard operation for extracting a small feature map” (PDF p. 3)
+- Long 2015, Fully convolutional networks for semantic segmentation (FCN) (`long2015fcn`; method; no page here). For: Mask R-CNN. Kept: A network of convolutions only, which predicts a mask pixel by pixel and keeps the spatial layout. Changed: Applied to each region instead of the whole image; one independent binary mask per class with a per-pixel sigmoid, instead of a per-pixel choice among all classes. “The mask branch is a small FCN applied to each RoI, predicting a segmentation mask in a pixel-to-pixel manner.” (PDF p. 1)
+- [Faster R-CNN](src-faster-rcnn-2015.md) (`ren2015fasterrcnn`; method). For: Mask R-CNN. Kept: The two-stage detector: region proposal network, then class and box prediction for each region. Changed: A third branch predicts a mask for each region in parallel with class and box; RoIPool is replaced by RoIAlign. “The method, called Mask R-CNN, extends Faster R-CNN by adding a branch for predicting an object mask in parallel with the existing branch for bounding box recognition.” (PDF p. 1)
+
+**Source not named**
+
+- Mask R-CNN: for viewing a body keypoint as a one-hot mask (pose estimation in the same framework) the paper names no source.
 
 ## Connections
 
-- [src-faster-rcnn-2015](src-faster-rcnn-2015.md) (uses) — Faster R-CNN supplies the two-stage procedure, the RPN and the box and class outputs. It is also the box-detection baseline in Table 3.
-- [src-resnet-2015](src-resnet-2015.md) (uses) — ResNet is a backbone, and its fifth stage is part of the C4 head.
-- [src-fpn-2016](src-fpn-2016.md) (uses) — FPN is a backbone, and its box head is the one to which the FPN variant adds the mask branch.
-- [src-u-net-2015](src-u-net-2015.md) (contrasts-with) — U-Net does semantic segmentation, which labels pixels by class. Mask R-CNN gives each detected instance its own mask.
-- [src-detr-2020](src-detr-2020.md) (contrasts-with) — DETR uses object queries and set prediction where Mask R-CNN uses learned proposals and per-region heads.
-- [src-segment-anything-2023](src-segment-anything-2023.md) (contrasts-with) — Mask R-CNN learns class and instance-mask predictions from images annotated with boxes, classes and masks. Segment Anything returns masks for a prompt and gives them no class label.
+- [src-faster-rcnn-2015](src-faster-rcnn-2015.md) (builds-on) Faster R-CNN: Mask R-CNN extends Faster R-CNN. It keeps its two stages, which first propose regions and then predict a class and a box for each, and adds a branch that predicts a mask of the object in parallel.
+- [src-fpn-2016](src-fpn-2016.md) (uses) FPN: Mask R-CNN uses the Feature Pyramid Network to extract image details at several scales. It takes the paper’s box-prediction component and adds a component that marks which pixels belong to each object.
+- [src-resnet-2015](src-resnet-2015.md) (uses) ResNet: Mask R-CNN uses ResNet to extract features from the whole image. In one design, it also uses ResNet’s fifth stage to process each proposed object region.
+- [src-googlenet-2014](src-googlenet-2014.md) (compares-with) GoogLeNet: Some of the object detectors beside which Mask R-CNN is set are built on Inception-ResNet-v2, a later version of Inception. One of them held the best earlier result of a single model, which Mask R-CNN surpasses.
+- [src-segment-anything-2023](src-segment-anything-2023.md) (contrasts-with) Segment Anything: Mask R-CNN detects and labels objects in an image and predicts a mask for each. Segment Anything predicts a mask in response to a prompt, such as a point or a text description.
+- [src-u-net-2015](src-u-net-2015.md) (contrasts-with) U-Net: U-Net assigns a class label to each pixel. Mask R-CNN predicts a separate mask for each object alongside its class and bounding box.
+- [src-barlow-twins-2021](src-barlow-twins-2021.md) (later-work) Barlow Twins: A later paper that takes something from this work into its own.
+- [src-detr-2020](src-detr-2020.md) (later-work) DETR: A later paper that takes something from this work into its own.
+- [src-mae-2021](src-mae-2021.md) (later-work) MAE: A later paper that takes something from this work into its own.
+- [src-moco-2019](src-moco-2019.md) (later-work) MoCo: A later paper that takes something from this work into its own.
+- [src-simsiam-2021](src-simsiam-2021.md) (later-work) SimSiam: A later paper that takes something from this work into its own.
+- [src-swin-2021](src-swin-2021.md) (later-work) Swin Transformer: A later paper that takes something from this work into its own.
 
 ## Common confusions
 

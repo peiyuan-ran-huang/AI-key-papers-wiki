@@ -3,7 +3,7 @@ title: "MedRSI: Recursive Self-Improvement for Medical Agents via Clinically Ali
 type: source
 tags: [medical-agents, recursive-self-improvement, tool-use, glaucoma, echocardiography, clinical-evaluation]
 created: 2026-11-23
-last_updated: 2026-12-11
+last_updated: 2026-12-24
 status: cross-verified
 sources: [wu2026medrsi]
 citation_key: wu2026medrsi
@@ -46,7 +46,7 @@ Wu et al. motivate the study with medical agents that coordinate a general reaso
 
 ## Method
 
-**What changes.** The stable agent is $`H_r=(M,P,\mathcal{T}_r^S)`$, where $`M`$ is its multimodal reasoning model, $`P`$ its execution workflow and $`\mathcal{T}_r^S`$ its stable tool registry (Eq. 1). The parameters of $`M`$ and execution rules of $`P`$ are fixed within a trajectory. The agent diagnoses an experience batch with its stable tools and saves its calls, findings and predictions. The evaluator sees the reference labels after predictions are committed. Reflection groups related high-priority errors into hypotheses about missing capabilities. A builder can write a function, compose existing tools or train a task-specific model with permitted development data. Candidate packages record their code, applicable weights, calling interfaces, dependencies and version hashes (§2.1).
+**What changes.** The stable agent is $`H_r=(M,P,\mathcal{T}_r^S)`$, where $`M`$ is its multimodal reasoning model, $`P`$ its execution workflow and $`\mathcal{T}_r^S`$ its stable tool registry (Eq. 1). The parameters of $`M`$ and execution rules of $`P`$ are fixed within a trajectory. The agent diagnoses an experience batch with its stable tools and saves its calls, findings and predictions. The evaluator sees the reference labels after predictions are committed. Reflection groups related high-priority errors into hypotheses about missing capabilities. A builder can write a function, compose existing tools or train a task-specific model with permitted development data. For model training the agent selects from an architecture library of U-Net, nnU-Net, ResNet-50, a three-branch fusion transformer and a CycleGAN-style translation network. Candidate packages record their code, applicable weights, calling interfaces, dependencies and version hashes (§2.1).
 
 **What to improve.** For classification, the error indicator is $`e_i=\mathbf{1}(\hat y_i\ne y_i)`$. A task-specific clinical judge grades potential consequences on the paper's $`s_i`$ scale of 0 through 4, from negligible to critical. The judge is a separately prompted instance of GPT-4o, the model the agents use for reasoning, with the fixed rubric (§3.2). MedRSI defines $`c_i=s_i/4`$ and $`q_i=e_i(1+\lambda c_i)`$ (Eqs. 6–9). Examples with inadequate evidence for consequence grading are held out of consequence-based prioritization pending adjudication. Clinicians independently score a calibration set, adjudicate disagreements and review discrepancies between the judge and the adjudicated references. The paper names weighted κ as the summary of ordinal agreement but reports no κ value. The judge configuration is frozen. The selector takes one high-priority representative per failure cluster before giving further slots to that cluster. The default $`\lambda=2`$ adds weight to consequential failures, and $`\lambda=0`$ produces uniform error priority (§§2.2 and 3.2).
 
@@ -69,7 +69,7 @@ Selected cells from Tables 1–2. Balanced accuracy, F1 and severe error frequen
 
 The MedAgent-Pro balanced accuracies carried over in Table 1 are 90.4% and 77.8% for glaucoma and heart disease, respectively. The separate matched MedAgent-Pro reruns used for paired permutation testing attain 89.6% and 77.1%. The reported round-20 MedRSI comparisons against these reruns give $`P=0.004`$ and $`P=0.011`$, respectively (§§3.2–3.5).
 
-Across the public tasks, a trajectory averages 118 candidate attempts, 41 candidates reaching the experimental pool and 16 registered tools. The study reports 212 accelerator hours and 1.9 billion reasoning tokens per public-task trajectory (§§3.5 and 3.10, Table 7). In the illustrated glaucoma progression, optic cup and disc segmentation registers at round 4 and vertical cup-to-disc ratio measurement at round 5 (§3.5, Table 3 and Fig. 3a). Coverage of the five prespecified expert-designed capability categories reaches 100% at round 14 (§3.6 and Fig. 3b). The coverage measure asks whether a registered tool can execute each function on held-out cases.
+Across the public tasks, a trajectory averages 118 candidate attempts, 41 candidates reaching the experimental pool and 16 registered tools. The study reports 212 accelerator hours and 1.9 billion reasoning tokens per public-task trajectory (§§3.5 and 3.10, Table 7). In the illustrated glaucoma progression, optic cup and disc segmentation registers at round 4 and vertical cup-to-disc ratio measurement at round 5 (§3.5, Table 3 and Fig. 3a). Coverage of the five prespecified expert-designed capability categories reaches 100% at round 14 (§3.6 and Fig. 3b). These categories were written from the description of the MedAgent-Pro toolkit before any generated tool was reviewed. The coverage measure asks whether a registered tool can execute each function on held-out cases.
 
 ### Private clinical tasks
 
@@ -117,13 +117,25 @@ MedRSI controls two different decisions. A consequence-weighted error signal cho
 
 ## Lineage
 
-OpenHands and MedAgent-Pro are the starting agents in different experiments. MedAgent-Pro also supplies public benchmark context and a prespecified set of expert-tool categories for the coverage analysis. U-Net, nnU-Net, ResNet-50 and CycleGAN-style translation appear as architecture options or implementations within the experiments. The paper presents the improvement and registration procedures as MedRSI's contribution and describes these works in their respective host, benchmark or component roles.
+**No parent**: The paper credits a line of research, not single works.
+
+**Line of research**
+
+- Recursive self-improvement (an agent evaluates its failures, proposes changes to itself and keeps those that help): Zelikman et al. 2023, Yin et al. 2024, Zhang et al. 2025; its results also Hu et al. 2025, Zhang et al. 2025, Novikov et al. 2025.
+- Agents that write new tools or reusable skills for themselves: Cai et al. 2024, Qian et al. 2023, Wang et al. 2024 (Voyager).
+
+**Source not named**
+
+- Clinical-cost-aware failure prioritization: no work named; motivated by how clinical practice weighs patient risk.
+- Fast discovery with slow registration: no work named; motivated by the staged evaluation of new medical devices and interventions.
 
 ## Connections
 
-- [Reflexion](src-reflexion-2023.md) is cited in §1 as prior agent refinement from feedback. MedRSI uses reflection to specify candidates for the tool registry.
-- [U-Net](src-u-net-2015.md) supplies a generic segmentation template in the optic cup and disc example (§3.6).
-- [MedAgentBench](src-medagentbench-2025.md) is a separate benchmark in a virtual electronic health record environment. MedRSI's public evaluations are on imaging datasets.
+- [src-resnet-2015](src-resnet-2015.md) (uses) ResNet: ResNet-50 belongs to the library of network designs from which the MedRSI agent chooses when it trains its own tools.
+- [src-u-net-2015](src-u-net-2015.md) (uses) U-Net: U-Net is one of the network designs from which the MedRSI agent can choose when it trains its own tools. With it the agent builds a model that outlines the optic cup and disc in eye photographs.
+- [src-clip-2021](src-clip-2021.md) (compares-with) CLIP: BioMedCLIP, a version of CLIP for biomedical images and texts, is one of the general models beside which MedRSI is set in recognizing glaucoma and heart disease. Its results were taken over from another paper.
+- [src-llava-2023](src-llava-2023.md) (compares-with) LLaVA: LLaVA-Med, a version of LLaVA for medicine, is one of the general models for images and text beside which MedRSI is set in recognizing glaucoma and heart disease. Its results were taken over from another paper.
+- [src-medagentbench-2025](src-medagentbench-2025.md) (related) MedAgentBench: Both are about medical AI agents. MedAgentBench tests how well language models act as agents in medical records, while MedRSI lets a diagnostic agent for medical images improve itself by building new tools.
 
 ## Common confusions
 

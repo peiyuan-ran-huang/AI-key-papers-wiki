@@ -3,7 +3,7 @@ title: "A multi-agent system for automating scientific discovery"
 type: source
 tags: [AI, agent, health-bio, drug-discovery, scientific-discovery]
 created: 2026-10-19
-last_updated: 2026-11-01
+last_updated: 2026-12-24
 status: cross-verified
 sources: [ghareeb2026robin]
 citation_key: ghareeb2026robin
@@ -15,7 +15,7 @@ paradigm: other
 key_innovation: "Robin links literature-grounded therapeutic hypothesis generation to analysis of human-run experiments, allowing the results to inform another hypothesis cycle."
 venue: "Nature 655 (2026), 497–505"
 task: drug-repurposing
-lineage: []
+lineage: [skarlinski2024paperqa2]
 audit_scope: facts-and-teaching
 audited_on: 2026-11-01
 audited_by: paper-audit-v0.21.5
@@ -94,20 +94,36 @@ Robin joins literature-grounded suggestions with autonomous analysis of new expe
 
 ## Lineage
 
-`lineage: []` records no individually named work that the paper claims as the *idea-source* of Robin's contribution under the vault's lineage rule. Crow and Falcon are described as **based on PaperQA2**, which they instantiate as literature-search components; Finch uses an Aviary environment and “an agentic prompting strategy based on the ReAct approach”. These are ingredients of the implemented agents rather than asserted origins of the feedback-loop idea: the ReAct sentence says only that Finch's prompting strategy uses that approach, and the paper's ablation, which replaced calls to Crow and Falcon with calls to o4-mini (Methods, “Crow and Falcon ablation experiments”), treats the literature agents as swappable components. Prior AI-discovery systems appear in background and comparison, not as individual derivation claims for Robin (Introduction, p. 498; the Deep Research comparison, p. 503, and its Methods).
+**Grew out of**
+
+- Skarlinski, 2024, Language agents achieve superhuman synthesis of scientific knowledge (PaperQA2) (`skarlinski2024paperqa2`; method; no page here). For: Robin, a multi-agent system that automates hypothesis generation and data analysis for experimental biology by integrating literature search agents with data analysis agents. Kept: PaperQA2, a language model system that finds and summarises scientific literature. Changed: Two search agents are built on it, Crow for concise and Falcon for deep literature summaries, and they work inside Robin together with an agent for data analysis. “Crow and Falcon are literature search agents based on PaperQA2 that conduct concise and deep literature summaries, respectively” (PDF p. 3)
+
+**Undecided**
+
+- Mitchener, 2025, BixBench: a comprehensive benchmark for LLM-based agents in computational biology. For: The paper cites this work where it introduces Finch, the agent for data analysis that is one of the named parts of Robin. Against: The title of the cited work names a benchmark, the paper uses it as a set of test questions for Finch, and it says that Finch was designed with a different framework, Aviary.
+
+**Line of research**
+
+- LLM systems for generating hypotheses (Boiko 2023, TxGemma, AI co-scientist, Huang 2025, Lu 2026, Ifargan 2025, AI Scientist-v2): credited with showing that dividing scientific reasoning among agents, fine-tuning, tools and human feedback gives reasonable hypotheses; Robin is set against them as covering all key steps.
+
+**Source not named**
+
+- Joining hypothesis generation with experimental data analysis in one continuous workflow: no source named.
+- The tournament in which a language model ranks the hypotheses: only the statistical model behind the ranking is credited.
 
 ## Connections
 
-- [src-autonomous-science-agentic-ai-2026](src-autonomous-science-agentic-ai-2026.md) (discussed-by) — the later Perspective uses Robin to distinguish agent reasoning and analysis from autonomous laboratory execution; its counts are a secondary account. Its count of 2 confirmed hits is consistent with this paper: the two compounds the Perspective names as Robin's findings, ripasudil and KL001, are the two this paper's abstract and Discussion name, while the RPE-SC screen also re-identified the first-round hit Y-27632.
-- [src-ai-co-scientist-2026](src-ai-co-scientist-2026.md) (contrasts-with) — another general-purpose multi-agent hypothesis system, validated on biomedical problems, with its own ranking and validation setup.
-- [src-biomni-2026](src-biomni-2026.md) (contrasts-with) — broad biomedical code-and-tool execution rather than Robin's specific literature-to-human-lab feedback demonstration.
-- [language-model](../concepts/language-model.md) (uses) — language models under agent orchestration, with experimental measurements needed to test proposed hypotheses.
-- [src-react-2022](src-react-2022.md) (uses) — Finch's agentic prompting strategy is based on the ReAct approach (Methods, “Finch implementation”).
+- [src-react-2022](src-react-2022.md) (uses) ReAct: Finch, the agent that analyses the experimental data for Robin, is instructed in a way based on ReAct, which the paper describes as balancing logical reasoning with practical execution.
+- [src-ai-co-scientist-2026](src-ai-co-scientist-2026.md) (compares-with) Co-Scientist: The paper names Co-Scientist for dividing scientific reasoning into smaller tasks for several agents. It says that no such earlier system automates all key steps of research; Robin joins the forming of hypotheses with the analysis of experimental results.
+- [src-biomni-2026](src-biomni-2026.md) (contrasts-with) Biomni: Both are AI agents for biomedical research, built in different ways: Biomni is a general-purpose agent that puts together its workflow for diverse research tasks, whereas Robin joins specialised agents in one continuous workflow from hypothesis to the analysis of experimental data.
+- [language-model](../concepts/language-model.md) (applies) Language model: Robin runs on language models: one summarises the literature and writes the hypotheses, another compares the hypotheses in pairs to rank them, and specialised agents search papers and analyse experimental data.
+- [src-autonomous-science-agentic-ai-2026](src-autonomous-science-agentic-ai-2026.md) (later-work) Autonomous science with agentic AI: A later review that describes this work.
+- [src-autoresearch-2026](src-autoresearch-2026.md) (later-work) AutoResearch AI: A later review that describes this work.
 
 ## Common confusions
 
 - **Automated reasoning versus an autonomous laboratory.** Robin proposes experiments and analyses data. Humans choose candidates, make executable protocols, perform the wet-lab assays and supply measurements. On the analysis side they upload raw or semi-processed data, name the desired analysis approach and, for RNA-seq, perform read demultiplexing and alignment before Finch's differential-expression analysis.
-- **New indication versus new biology.** The phagocytosis-enhancing effect of ROCK inhibition in RPE cells was already reported, and ROCK inhibitors had already been suggested for wet AMD. The paper's novelty claims are narrower: for the drug class it calls Robin “one of the first” to propose ROCK inhibitors for dAMD via phagocytosis enhancement, for ripasudil it says the drug has, to the authors' knowledge, never been proposed for dAMD, and for KL001 it claims, to its knowledge, a new phagocytosis role. None of these is the discovery of the phagocytosis effect or the first retinal use of ROCK inhibitors (abstract, p. 497; main pp. 500 and 503). The later Perspective also questions the novelty of the successful validations.
+- **New indication versus new biology.** The phagocytosis-enhancing effect of ROCK inhibition in RPE cells was already reported, and ROCK inhibitors had already been suggested for wet AMD. The paper's novelty claims are narrower: for the drug class it calls Robin “one of the first” to propose ROCK inhibitors for dAMD via phagocytosis enhancement, for ripasudil it says the drug has, to the authors' knowledge, never been proposed for dAMD, and for KL001 it claims, to its knowledge, a new phagocytosis role. None of these is the discovery of the phagocytosis effect or the first retinal use of ROCK inhibitors (abstract, p. 497; main pp. 500 and 503). A later Perspective, [Toward autonomous science with agentic artificial intelligence](src-autonomous-science-agentic-ai-2026.md), also questions the novelty of the successful validations.
 - **Assay effect versus treatment effect.** Bead or rod-outer-segment uptake in cultured cells is a phagocytosis readout. It does not establish efficacy, safety or visual benefit in patients with dAMD.
 - **Agent-produced literature report versus verified source.** The long drug proposals in Supplementary Tables 6–8 contain generated biomedical assertions and citations. The paper's human reference checks are sampled quality evaluations, not validation of each biological claim.
 - **Task-specific rubric versus general benchmark.** High task-rubric adherence with expert-designed prompts and lower BixBench accuracy without them describe different evaluations. The paper adds that Finch is “reliant on prompt engineering by domain experts” and that its results “can vary between runs” even with identical prompts and data, a diversity it says it leverages by launching multiple analysis trajectories and synthesizing their outputs into a consensus-driven conclusion.

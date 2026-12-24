@@ -3,7 +3,7 @@ title: 'Large language models can predict the results of social science experime
 type: source
 tags: [NLP, LLM, social-science, experiment-prediction, forecasting, simulation, evaluation, GPT-4]
 created: 2026-07-19
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [ashokkumar2026socialsci]
 citation_key: ashokkumar2026socialsci
@@ -75,6 +75,7 @@ A **simulation-and-aggregate** approach, applied uniformly across all experiment
 - *Flagging effects needing replication (Fig. 3b).* The test split the original samples: hypothesized contrasts that were significant in 20% of a sample were tested again in the other 80%. The larger the effect the LLM predicted, the better the odds that a contrast replicated: in a logistic regression, b = 0.22 (P < 0.01), i.e. **25% higher odds** for each extra percentage point. The signal held (b = 0.27, P < 0.001) after controlling for the measures commonly used to spot fragile effects: original sample size (b = 0.0008, P > 0.05), effect size (b = −0.12, P > 0.05) and test statistic (b = 0.02, P < 0.001).
 - *Selecting effective interventions (Fig. 3c).* In 11 megastudies with expert forecasts (nine of effect size, two only as rankings), the authors compared two ways of picking the top 20% of interventions: by an expert's own forecast, or by the average of that forecast and the LLM's. The second did modestly but significantly better: the interventions chosen had **6% larger** effects on average. When only the single most effective one was to be picked, the pick was on average about **8% more effective**.
 - *Adoption survey (Fig. 3d).* On a scale from 0 to 100, the 460 social scientists thought it most likely that they would use such tools for power analysis (mean 65.9, s.d. 32.1), followed by choosing interventions (58.4, s.d. 31.7), pilot testing (57.5, s.d. 32.9) and finding published effects that need replication (51.7, s.d. 31.5). For at least one of the applications listed, **76.30%** put the likelihood above 50%.
+- *Web tool.* For academic research the authors built a web tool (treatmenteffect.app) that produces AI-based forecasts of experimental effects by the paper's method.
 
 **Risk — demographic accuracy gaps.** This archive limits what can be said about bias, because the original effects hardly differed between groups: only 7.7%, 8.8% and 18.3% of them were significantly moderated by gender, ethnicity and party, respectively. Accuracy did not differ significantly between women (r = 0.83; r.m.s.e.adj 11.61 pp; b = 0.56) and men (r = 0.79; r.m.s.e.adj 11.68 pp; b = 0.53). Two small but significant gaps appeared. Predictions had a smaller error for **Republicans** (r = 0.74, r.m.s.e.adj 12.87 pp) than for Democrats (r = 0.72, r.m.s.e.adj 16.10 pp): Pr.m.s.e.adj = 0.001 for the error, while the correlations did not differ significantly (Pradj = 0.277). They were also better for **white** (r = 0.84, radj = 0.90, r.m.s.e.adj 10.63 pp) than for **Black** participants (r = 0.62, radj = 0.86, r.m.s.e.adj 14.79 pp), in the adjusted correlation as well as the adjusted error (Pradj = 0.044; Pr.m.s.e.adj < 0.001). The low raw correlation for Black participants is, however, largely a matter of the smaller Black samples in the original studies (average nBlack = 179.5 vs nwhite = 1,169.7).
 
@@ -95,15 +96,26 @@ A **simulation-and-aggregate** approach, applied uniformly across all experiment
 Reframing LLM forecasting as **participant simulation rather than direct prediction**: instead of asking a model to guess an effect size, the method has the model impersonate many demographically-specified respondents under each experimental condition and then derives treatment effects from the simulated data exactly as from a real study. Combined with a purpose-built archive of well-powered, preregistered experiments — many of them unpublished at the model's training cutoff — this yields the paper's central result — off-the-shelf LLMs can predict *new* causal effects at human-forecaster-level accuracy — together with the practically important caveat that predictions discriminate well but are miscalibrated (systematic ~2× overestimation) and therefore need recalibration for absolute-magnitude use.
 
 ## Lineage
-- **Builds on** — **nothing the paper claims to derive from**, which is why `lineage:` is empty (an empty `lineage:` records the absence of a derivation claim, not the absence of vault pages). The paper introduces no architecture; it *uses* the GPT model line whose generational scaling drives the accuracy trend it reports ([src-gpt-3-2020](src-gpt-3-2020.md) — GPT-3 Davinci is the earliest generation it benchmarks, up to GPT-4), and it relates to the broader line of work using LLMs to simulate human respondents (e.g. Argyle et al.; Filippas et al.'s "homo silicus" economic agents) as *tools and prior methods*, not as models it extends.
-- **Led to** — a public web tool (treatmenteffect.app) that produces forecasts by the paper's method; and an agenda for validating LLM experiment-prediction across non-US contexts, field experiments, and standardized effect scales.
+
+**No parent**: This paper evaluates existing systems and does not present them as its own.
+
+**Line of research**
+
+- Setting predicted against measured effects by correlation is said to follow earlier work: Coppock 2018, Milkman 2021, Open Science Collaboration 2015, Milkman 2024, Milkman 2022, Zickfeld 2025, Broockman 2024.
+- Averaging over many prompt formats, to reduce idiosyncratic answers to a single format: Wang 2023 (self-consistency), Arora 2023, Voronov 2024, Hou 2023.
+
+**Source not named**
+
+- For the design as a whole (simulating the participants of an experiment and comparing the conditions) the paper names no work that it repeats or extends.
 
 ## Connections
-- [src-gpt-3-2020](src-gpt-3-2020.md) — GPT-3 (Davinci) is the earliest-generation model in the paper's cross-generation comparison (Fig. 1b); benchmarked here, not architecturally extended.
-- [language-model](../concepts/language-model.md) (uses) and [in-context-learning](../concepts/in-context-learning.md) — the method is pure prompting of pretrained LLMs, no fine-tuning.
-- [prompting](../concepts/prompting.md), [zero-shot](../concepts/zero-shot.md), [few-shot](../concepts/few-shot.md) — the simulation is elicited entirely through prompt design and ensembling.
-- [src-generative-agents-2023](src-generative-agents-2023.md) (relates-to) — Park et al.'s generative agents (cited here as ref. 15) likewise simulate human behaviour with LLMs, but for interactive agent behaviour rather than quantitative experiment-effect prediction.
-- [src-llm-vs-clinical-ai-2026](src-llm-vs-clinical-ai-2026.md) (contrasts-with) — a sibling "what can off-the-shelf LLMs do?" evaluation study, in clinical decision support rather than social-science forecasting.
+
+- [src-gemma-2-2024](src-gemma-2-2024.md) (evaluates) Gemma 2: The study tests Gemma-3, a later Gemma model whose trained weights are public, on the same prediction task as GPT-4. Including Gemma-3 addresses concerns about reproducing the results.
+- [src-gpt-3-2020](src-gpt-3-2020.md) (evaluates) GPT-3: The study tests GPT-3 (Davinci) on social science experiments. Predictions agreed more closely with measured effects across model generations, from GPT-3 to GPT-4.
+- [language-model](../concepts/language-model.md) (applies) Language model: Language models are the subject of the study: it asks whether models trained on large amounts of text can predict the results of social science experiments.
+- [prompting](../concepts/prompting.md) (applies) Prompting: The study prompts a language model with a participant profile, the material shown to that participant and the outcome question. It averages answers across prompt versions and compares them across experimental conditions.
+- [src-self-consistency-2022](src-self-consistency-2022.md) (cites) Self-consistency: The study averages a language model’s answers over many prompts, so that the peculiarities of a single prompt format weigh less, and cites the self-consistency paper, among others, for this step.
+- [zero-shot](../concepts/zero-shot.md) (related) Zero-shot learning: The prompts of this study are made of an introduction, a participant profile, the text of the experiment and the outcome question; worked examples are not among the parts listed, and the model is not fine-tuned.
 
 ## Common confusions
 - **Category placement (`nlp` vs standalone application).** This page is filed under `category: nlp` per the owner's deliberate grouping — it is an LLM-capability/application study (what can be done with natural-language prompting of LLMs). It does **not** introduce a new NLP architecture or method; its contribution is an empirical/methodological result about *using* off-the-shelf models. The grouping is a lens choice, not a factual claim; recorded here so the dual nature is explicit.

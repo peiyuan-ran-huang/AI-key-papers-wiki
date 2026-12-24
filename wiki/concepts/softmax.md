@@ -3,7 +3,7 @@ title: "Softmax"
 type: concept
 tags: [softmax, attention, CNN, NLP, image-classification]
 created: 2026-06-23
-last_updated: 2026-11-04
+last_updated: 2026-12-24
 status: cross-verified
 sources: [vaswani2017attention, krizhevsky2012imagenet]
 audit_scope: facts-and-teaching
@@ -26,7 +26,7 @@ Softmax turns a vector of real-valued scores into a probability distribution —
 - **Intuition.** A neural network often produces a list of raw scores — one per class at its final layer, or one per position inside an attention step — and those scores can be any real numbers, positive or negative. Softmax converts that list into a set of *probabilities*: it makes every value positive (by exponentiating) and forces the whole set to add up to 1 (by dividing each by the total). The largest score becomes the largest probability, but every real-valued score still contributes something *(general background, not stated by either source — see the status note above)*; a position receives *exactly* zero weight only when its score is $`-\infty`$, which is what the Transformer's masking does (see *Common confusions*). It is the standard way to ask a network "of these options, how much weight does each one get?" — whether the options are the 1000 ImageNet categories or the positions a query may attend to.
 - **Prerequisites.** [attention](attention.md) (where softmax produces the attention weights); [embedding-space](embedding-space.md) (the scores being normalised are computed from vectors). Helpful background: what a probability distribution is (non-negative values summing to 1).
 - **Analogy** (grounded in the owner's field — it *illuminates*, it is **not** an identity). Softmax is like turning a set of un-normalised likelihoods into posterior weights that sum to 1: each raw score is exponentiated and then divided by the total, so the outputs behave like relative weights across mutually exclusive options — much as you might normalise a set of model weights so they sum to 1 before taking a weighted average. (Analogy only: softmax has no prior, no estimand, and the exponentiation is a fixed transform, not a statistical inference — it is a structural parallel to "normalise scores into weights that sum to one," not a Bayesian procedure.)
-- **Why it matters.** Softmax is the join point between a network's internal real-valued scores and a usable probability distribution. In this vault it appears at two load-bearing places: it is the **output** that lets a classifier report class probabilities (AlexNet), and it is the **gate inside attention** that lets the Transformer decide how much each position contributes — so it is foundational to both the CV-classification and the attention lineages the vault is built around.
+- **Why it matters.** Softmax is the join point between a network's internal real-valued scores and a usable probability distribution. In this vault it appears at two load-bearing places: it is the **output** that lets a classifier report class probabilities (AlexNet), and it is the **gate inside attention** that lets the Transformer decide how much each position contributes — so it is foundational to both the image classifiers and the attention-based models that the wiki covers.
 
 ## What it is
 Neither source devotes a section to defining softmax in isolation — both treat it as a standard, known function — so this page describes it only as far as the sources' usage makes explicit. By its standard mathematical definition (general background, not spelled out in either source), softmax maps a vector of real-valued scores to a probability distribution: it exponentiates each score (making it positive) and normalises by the sum of the exponentials (so the results sum to 1). The result is interpretable as a probability over a fixed set of options — the class labels of a classifier, or the positions a query attends over. The mathematical closed-form definition of the function itself is not written out in either source page (declared in *Open questions*).
@@ -51,16 +51,18 @@ The common thread across both: softmax is the step that converts arbitrary real-
 - **Softmax as an output layer vs softmax inside attention.** AlexNet's 1000-way softmax is the model's *final* layer producing class probabilities; the Transformer's softmax is an *internal* step inside every attention computation producing position weights. Same function, two structurally different roles — both appear in this vault.
 
 ## Connections
-- [src-alexnet-2012](../sources/src-alexnet-2012.md) (builds-on) — the 1000-way softmax classification output over ImageNet classes, the multinomial-logistic-regression objective, and the softmax-averaging at test time.
-- [src-transformer-2017](../sources/src-transformer-2017.md) (builds-on) — softmax inside scaled dot-product attention ($`\text{softmax}(QK^\top/\sqrt{d_k})V`$), the $`1/\sqrt{d_k}`$ gradient-scaling rationale, and pre-softmax masking in the decoder.
-- [attention](attention.md) (see-also) — softmax is the step that produces the attention weights; the [attention](attention.md) page treats the mechanism softmax sits inside.
+
+- [src-alexnet-2012](../sources/src-alexnet-2012.md) (grounded-in) AlexNet: The paper shows softmax as the last step of an image classifier: it turns the output of the final layer into a distribution over the classes. At test time, the predictions for several patches of an image are averaged.
+- [src-transformer-2017](../sources/src-transformer-2017.md) (grounded-in) Transformer: The paper shows softmax inside attention, where it turns the comparison of a query with all keys into weights. Connections that are not allowed are blocked beforehand by setting their scores to minus infinity.
+- [attention](attention.md) (part-of) Attention: In standard attention, softmax turns scores for the allowed entries into positive weights that add up to one. Attention uses those weights to combine the information from the entries.
+- [normalization](normalization.md) (contrasts-with) Normalisation: Both rescale a list of numbers, but for different ends. Softmax turns scores into positive weights that add up to one; the normalisation layers of a network bring numbers to a common scale so that the next calculation receives them steadily.
 
 ## Open questions (declared gaps — not grounded in the two `sources:`)
 - **The closed-form definition of softmax.** Neither source page writes out the explicit formula $`\sigma(z)_i = e^{z_i}/\sum_j e^{z_j}`$; both treat softmax as a standard known function. A formal boxed definition is therefore not grounded by these two pages.
 - **Temperature, log-softmax, and numerical-stability tricks** (e.g. subtracting the max before exponentiating) are standard in practice but are not discussed on either source page — not grounded here.
 - **The softmax–cross-entropy pairing.** AlexNet's page states it maximises the multinomial logistic regression objective but does not, on the page, lay out the softmax + cross-entropy loss derivation; the precise loss formulation is not grounded by these sources.
 - **Relation to the sigmoid / logistic function** (softmax as a multi-class generalisation of the logistic) is a common framing but is not stated on either source page.
-- **Softmax usage elsewhere in the vault** (e.g. in the GAN/diffusion or other transformer-descendant pages) is not grounded by *these two* pages.
+- **Softmax usage elsewhere in the vault** (e.g. in the GAN/diffusion pages or on other pages about Transformer models) is not grounded by *these two* pages.
 
 ## Wiki Log
 

@@ -3,7 +3,7 @@ title: "Autonomous biomedical research with an artificial intelligence agent"
 type: source
 tags: [agent, LLM, biomedical, tool-use, code-execution, retrieval, RL, benchmark, wet-lab, health-bio]
 created: 2026-07-19
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 audit_scope: facts-and-teaching
 audited_on: 2026-07-19
 audited_by: paper-audit-v0.10.0
@@ -91,19 +91,31 @@ Biomni has two components plus an optional trained model.
 Treating the **action space itself as the artefact to be built, and building it with AI**. Prior biomedical agents hard-code a narrow, hand-specified set of actions, which is exactly what confines them to one task. Biomni instead *discovers* the action space — an LLM agent reads 2,500 papers and extracts what practising researchers actually use, humans validate it, and the result (Biomni-E1) becomes a reusable substrate. Paired with an architecture whose action interface is **executable code** rather than a fixed function menu, this is what lets a single system compose novel workflows across subfields without predefined templates. Two further observations are consistent with this framing, though the paper does not present them as evidence for it: the same environment lifts a *different* agent (the ReAct baseline reaches 44% when equipped with Biomni-E1, against a 30% base LLM), and it supports RL improvement on top (Biomni-R0). What the paper *does* argue explicitly is backbone-independence — across frontier backbones the scaffold yields 6–12 pp gains, "indicating that the observed improvements are not driven by a particular underlying model but by the Biomni A1 agent scaffold and E1 environment" (scaffold and environment jointly; the paper does not decompose the two).
 
 ## Lineage
-**Builds on** — the supplement states plainly that "the Biomni agent is a general-purpose biomedical AI agent **built upon the CodeAct framework**" (ref. 40, Wang et al., *Executable code actions elicit better LLM agents*, ICML 2024) — the source of the code-as-action-interface design that Biomni-A1 extends into the biomedical setting. CodeAct has **no vault page yet**, so the `lineage:` entry `wang2024codeact` is a forward link. Biomni also depends operationally on external models rather than deriving from them: **AlphaFold-2** (ref. 2) and **ThermoMPNN** (ref. 35) in the protein case study, **Qwen3** (ref. 37) as the Biomni-R0 base model, and frontier LLMs as interchangeable backbones.
 
-**Explicitly NOT builds-on** — [ReAct](src-react-2022.md) appears twice: once as ref. 27, anchoring the *action-execution* half of the paper's reasoning-plus-action framing, and once (unnumbered) as a **baseline Biomni outperforms** (a ReAct agent equipped with Biomni-E1 scores 44% vs Biomni's 57%). The paper never states an architectural derivation from ReAct, so it is recorded in `## Connections` as a contrast, not in `lineage:`. The same holds for the specialist agents surveyed in the Background (Virtual Lab, BioDiscoveryAgent, CellAgent, scBaseCount, SpatialAgent) and for the TxAgent baseline, which are related work and comparison arms.
+**Grew out of**
 
-**Led to** — too recent to assess (first release 9 July 2026; `n_citations_approx: 0` as of ingest).
+- Wang, 2024, Executable code actions elicit better LLM agents (CodeAct) (`wang2024codeact`; method; no page here). For: Biomni-A1, the general-purpose agent architecture. Kept: the agent acts by writing code, which is run in an interactive environment whose observations go back to the language model. Changed: Biomni adds a first plan kept as a checklist, a language-model retriever that selects tools, data and software, and the biomedical environment Biomni-E1. “The Biomni agent is a general-purpose biomedical AI agent built upon the CodeAct \[40\] framework, designed to systematically solve biomedical tasks by combining LLMs with an interactive coding environment.” (supplement, PDF p. 3)
+
+**Source not named**
+
+- Retrieval-augmented planning (Biomni-A1): the language-model retriever that selects tools, data and software is described without a source.
+- Action-discovery agent: the paper names no earlier work for mining tools and databases from publications with a language model.
+- Biomni-E1: no earlier environment or tool collection is named as its model; the paper cites only the single databases and packages it contains.
 
 ## Connections
-- [src-ai-co-scientist-2026](src-ai-co-scientist-2026.md) (contrasts-with) — **AI Co-Scientist** (cited as ref. 18 in this paper): both are 2026 agentic systems aimed at accelerating biomedical discovery, and both generate hypotheses — Biomni's Introduction states it "formulates hypotheses, performs complex bioinformatics analyses, and designs rigorous experimental protocols". The discriminator is what happens next: Co-Scientist stops at hypotheses and plans, orchestrating multiple frozen-LLM agents to *generate and rank* them, and trains nothing; Biomni *additionally executes* the analyses, from raw data to wet-lab protocol, and ships an RL-trained model.
-- [src-react-2022](src-react-2022.md) (contrasts-with) — **ReAct**, used here as a baseline agent rather than a parent: given the identical Biomni-E1 environment it reaches 44% against Biomni-A1's 57%. The paper reports this figure among its baselines without drawing a conclusion from it; the 13-point gap is consistent with the architecture contributing beyond the environment, but that reading is this page's, not an argument the paper makes.
-- [src-omicos-2026](src-omicos-2026.md) (contrasts-with) — **OmicOS**, the vault's other "action space as the artefact" page, approached from the opposite end: OmicOS bounds and *types* an existing omics ecosystem via capability contracts, whereas Biomni *discovers* its action space from the literature. OmicOS lists Biomni Lab among its BixBench-Verified-50 baselines and reports BiomniBench-DA comparisons.
-- [src-cot-2022](src-cot-2022.md) (relates-to) — **chain-of-thought** reasoning (ref. 26), cited for the "advanced reasoning" half of the reasoning-plus-action coupling the paper sets out to achieve.
-- [src-transcriptformer-2026](src-transcriptformer-2026.md) (relates-to) and [src-uce-2026](src-uce-2026.md) (relates-to) — the same 2026 health-bio batch approached from the opposite direction: those build *foundation models of cells*, whereas Biomni is an *agent that would call such models as tools*. Biomni's single-cell case study runs conventional pipelines (pySCENIC, GRNBoost2, cisTarget, AUCell) rather than cell foundation models.
-- **Application thread for the owner's world** — the action-discovery step (LLM extraction from a defined literature sample, followed by expert validation) is structurally a systematic-review protocol, and the expert comparison is structurally a reader study. Both are transferable framings, not claims of the paper.
+
+- [src-alphafold2-2021](src-alphafold2-2021.md) (uses) AlphaFold 2: In a case study on protein design, the Biomni agent calls AlphaFold 2 as a tool: it predicts the initial 3D structure of a protein from its sequence, before mutations that should make the protein more heat-stable are proposed and evaluated.
+- [src-uce-2026](src-uce-2026.md) (uses) UCE: UCE, a foundation model that turns single-cell measurements into embeddings, is one of the tools in the Biomni environment: the agent can call it to identify cell types and to map cells to reference datasets.
+- [src-react-2022](src-react-2022.md) (compares-with) ReAct: ReAct, a way of prompting that interleaves reasoning traces with actions, serves as a baseline: an agent that uses ReAct inside the same Biomni-E1 environment is set beside the complete Biomni agent on the test tasks of the paper.
+- [src-scbasecount-2026](src-scbasecount-2026.md) (compares-with) scBaseCount: The Biomni paper names scBaseCount, whose agents curate and continually expand a repository of single-cell data, as an earlier or concurrent agent system that is powerful but confined to one field, whereas Biomni is meant to work across many biomedical fields.
+- [src-cot-2022](src-cot-2022.md) (cites) Chain-of-thought prompting: Chain-of-thought prompting, where a language model writes out intermediate reasoning steps, is the reference for the advanced reasoning that, in the view of the Biomni paper, a biomedical agent must couple with the ability to carry out highly specialized actions.
+- [src-autonomous-science-agentic-ai-2026](src-autonomous-science-agentic-ai-2026.md) (later-work) Autonomous science with agentic AI: A later review that describes this work.
+- [src-autoresearch-2026](src-autoresearch-2026.md) (later-work) AutoResearch AI: A later review that describes this work.
+- [src-deepevidence-2026](src-deepevidence-2026.md) (later-work) DeepEvidence: A later paper that sets itself beside this work.
+- [src-drugtargetworld-2026](src-drugtargetworld-2026.md) (later-work) DrugTargetWorld: A later paper that mentions this work.
+- [src-marrvel-mcp-2026](src-marrvel-mcp-2026.md) (later-work) MARRVEL-MCP: A later paper that sets itself beside this work.
+- [src-omicos-2026](src-omicos-2026.md) (later-work) OmicOS: A later paper that sets itself beside this work.
+- [src-paper2agent-2026](src-paper2agent-2026.md) (later-work) Paper2Agent: A later paper that sets itself beside this work.
 
 ## Common confusions
 - **Biomni-E1 vs Biomni-A1 vs Biomni-R0.** E1 is the *environment* (150 tools, 105 packages, 59 databases). A1 is the *agent architecture* (retrieval + code-as-action + adaptive planning). R0 is an *RL-trained open-source model* (8B and 32B) that operates within E1. The headline "Biomni" results use A1 over frontier LLM backbones, **not** R0.

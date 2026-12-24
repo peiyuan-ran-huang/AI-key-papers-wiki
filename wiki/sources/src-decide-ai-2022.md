@@ -3,7 +3,7 @@ title: "Reporting guideline for the early stage clinical evaluation of decision 
 type: source
 tags: [AI, reporting-guidelines, clinical-evaluation, human-factors, safety, health-bio]
 created: 2026-11-06
-last_updated: 2026-11-10
+last_updated: 2026-12-24
 status: cross-verified
 sources: [vasey2022decideai]
 audit_scope: facts-and-teaching
@@ -21,7 +21,7 @@ paradigm: other
 task: early-live-clinical-AI-evaluation-reporting
 venue: "BMJ 377:e070904"
 key_innovation: "A stage-specific minimum reporting guideline for early live clinical AI decision support evaluation, integrating clinical utility, safety, human factors and preparation for larger trials."
-lineage: []
+lineage: [mcculloch2009ideal]
 ---
 > **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
@@ -35,7 +35,7 @@ DECIDE-AI specifies what to report when an AI decision support system is first e
 ## 🎓 For the newcomer
 
 - **Intuition.** A model can perform well on stored cases yet be difficult to use, change clinicians' decisions in harmful ways, or fail when clinical data arrive differently. Early live evaluation asks how the system works with actual users and patients before a larger comparative trial. DECIDE-AI makes the information from that stage visible to readers (main PDF pp. 1–3).
-- **Prerequisites.** Clinical decision support, Human factors and Dataset shift are forward references. The key distinctions are advice versus the final clinical decision, usability versus model accuracy, and stored-data testing versus use that affects care.
+- **Prerequisites.** Clinical decision support, Human factors and Dataset shift help here. The key distinctions are advice versus the final clinical decision, usability versus model accuracy, and stored-data testing versus use that affects care.
 - **Analogy — explicitly an analogy.** Think of introducing a decision aid into a clinical service. Describing its predictive performance is like describing one component of a complex intervention; readers also need to know who used it, their training, where it entered the care pathway and what changed. This analogy illustrates the paper's complex-intervention framing; it does not establish treatment effectiveness or make AI evaluation identical to a drug trial (main PDF pp. 1–3, Fig. 1).
 - **Why it mattered.** The authors identified a reporting gap between preclinical/offline validation and larger comparative evaluation. They supplied a stage-specific checklist for that intermediate, formative clinical work, across study designs and decision support modalities (main PDF pp. 3, 6–8).
 
@@ -167,20 +167,30 @@ Source for all figures described here: Vasey et al. (2022), *Reporting guideline
 
 ## Lineage
 
-**Builds on:** the paper says its stage-specific approach “echoes recognised development pathways for complex interventions” and “aligns conceptually with proposed frameworks for clinical AI, although no commonly agreed nomenclature or definition has so far been published for the stages of evaluation in this field” (main PDF p. 6), and it relates early AI evaluation to the IDEAL framework for surgical innovation (main PDF p. 2). Table 1 and Fig. 1 position it against other AI reporting guidelines (main PDF pp. 2–3). Its initial item generation also uses literature, expert recommendations and institutional documents (main PDF pp. 2–3, 6, 8). These are stated conceptual alignments and inputs; they do not establish an explicit per-work derivation of DECIDE-AI under this wiki's lineage criterion. Accordingly, `lineage: []` does not mean that prior literature is absent.
+**Grew out of**
 
-**Led to:** no downstream derivation is asserted here. Later reporting guidelines can be navigational connections without being retroactively attributed to this 2022 paper.
+- McCulloch, 2009, No surgical innovation without evaluation: the IDEAL recommendations (with Hirst, 2019, further development of the IDEAL Framework) (`mcculloch2009ideal`; idea; no page here). For: the DECIDE-AI reporting guideline (checklist with Explanation & Elaboration) for the early stage live clinical evaluation of AI-based decision support systems. Kept: The idea of giving recommendations for a particular stage of evaluation is kept, together with the names of the stages, developmental and exploratory. Changed: The paper moves this idea from the evaluation of new surgical procedures to the reporting of early clinical studies of decision support systems driven by AI. “the IDEAL framework offers readily implementable and stage specific recommendations for the evaluation of surgical innovations under development. IDEAL stages 2a/2b, for example, are described as development and exploratory stages” (PDF p. 2)
+
+**Line of research**
+
+- Literature recommended by the Steering Group that informed the initial item list: Sujan 2019, Nagendran 2020, Vollmer 2020, Bilbro 2021, Morley 2020, Xie 2020, Norgeot 2020 (MI-CLAIM); institutional documents beside them.
+- Recognised development pathways for complex interventions that the stage specific approach echoes: Skivington 2021, McCulloch 2009, Hirst 2019, Sedrakyan 2016 (IDEAL-D); the IDEAL framework (McCulloch 2009) is also described on its own, for its stage specific recommendations.
+
+**Source not named**
+
+- The 17 AI specific items: they are said to come from the Delphi and consensus process; no single earlier guideline is named as their source.
 
 ## Connections
 
-These are wiki navigation links, not claims that DECIDE-AI cited the later works:
-
-- human-factors (emphasises) — user interaction, usability and learning during implementation; forward reference.
-- dataset-shift (motivates-reporting-of) — differences between development data and the clinical evaluation population; forward reference.
-- [src-medical-ai-safety-risks-2026](src-medical-ai-safety-risks-2026.md) (connects-to) — a later perspective on safety in clinical deployment; the two pages have different evaluation/governance scopes.
-- [src-clinical-agent-benchmark-2026](src-clinical-agent-benchmark-2026.md) (contrasts-with) — navigate from controlled benchmark evaluation to the distinct question of live clinical use.
-- [src-tripod-ai-2024](src-tripod-ai-2024.md) (related-reporting-guideline) and [src-tripod-llm-2025](src-tripod-llm-2025.md) (related-reporting-guideline) — later reporting-guideline pages. The paper's Table 1 and Fig. 1 name an upcoming “TRIPOD-AI” for prediction model evaluation at preclinical development (main PDF pp. 2–3); TRIPOD+AI was published in 2024, after this paper.
-- [src-consort-ai-2020](src-consort-ai-2020.md) (contrasts-with) and [src-spirit-ai-2020](src-spirit-ai-2020.md) (contrasts-with) — CONSORT-AI and SPIRIT-AI, which Table 1 assigns to randomised controlled trials and their protocols at the comparative prospective evaluation stage, as against DECIDE-AI's early live clinical evaluation (main PDF p. 3).
+- [src-consort-ai-2020](src-consort-ai-2020.md) (uses) CONSORT-AI: DECIDE-AI asks studies to report which patients and input data qualify, echoing CONSORT-AI’s recommendation on input data. CONSORT-AI covers reports of randomised trials, while DECIDE-AI covers early live evaluation.
+- [src-spirit-ai-2020](src-spirit-ai-2020.md) (compares-with) SPIRIT-AI: DECIDE-AI sets itself beside SPIRIT-AI: SPIRIT-AI is for the protocols of randomised trials of AI systems, whereas DECIDE-AI is tied to a stage, the early live evaluation, and does not prescribe a study design.
+- [src-tripod-ai-2024](src-tripod-ai-2024.md) (compares-with) TRIPOD+AI: The paper sets itself beside this guideline, which it calls TRIPOD-AI: that one is specific to a particular study design, while DECIDE-AI is focused on a stage of evaluation, the early clinical use of AI-based decision support systems.
+- human-factors (applies) Human factors: Human factors are one of the main subjects of DECIDE-AI: studies are asked to report which human factors methods and users they included, how usable the system was, and how users' performance changed as they learned to use it.
+- [src-clinical-agent-benchmark-2026](src-clinical-agent-benchmark-2026.md) (related) Benchmark of agent systems for clinical decisions: The benchmark tests AI agents on clinical questions and assesses safety in controlled simulations. DECIDE-AI sets out what to report in early studies of AI decision support in live clinical care.
+- [src-medical-ai-safety-risks-2026](src-medical-ai-safety-risks-2026.md) (related) Safety risks in medical AI: DECIDE-AI asks early clinical studies to report safety risks and harm. The other paper proposes a classification of such risks in four levels and discusses long-term monitoring.
+- dataset-shift (related) Dataset shift: DECIDE-AI flags dataset shift when moving from model development to clinical evaluation, because changes in the data can affect how well a system works in patient care.
+- [ai-reporting-guidelines](../comparisons/ai-reporting-guidelines.md) (treated-in) Reporting guidelines for medical-AI studies: Sets this work beside others on the same question.
+- [src-jama-summit-ai-2025](src-jama-summit-ai-2025.md) (later-work) JAMA Summit report on artificial intelligence: A later paper that mentions this work.
 
 ## Common confusions
 

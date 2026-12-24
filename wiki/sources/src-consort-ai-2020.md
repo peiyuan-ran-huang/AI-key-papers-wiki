@@ -3,7 +3,7 @@ title: "Reporting guidelines for clinical trial reports for interventions involv
 type: source
 tags: [health-bio, AI, reporting, clinical-trials, consensus, human-ai-interaction, reproducibility]
 created: 2026-11-06
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [liu2020consortai]
 audit_scope: facts-and-teaching
@@ -18,7 +18,7 @@ category: health-bio
 architecture_family: other
 paradigm: other
 key_innovation: "An AI-specific extension to CONSORT 2010 that makes the algorithm, its inputs and outputs, human interaction, clinical integration and performance errors explicit in trial reports."
-lineage: []
+lineage: [moher2010consort]
 task: reporting-ai-intervention-trials
 venue: "Nature Medicine 26, 1364–1374 (2020), Consensus Statement"
 ---
@@ -38,7 +38,7 @@ CONSORT-AI adds **14 items** to the existing CONSORT 2010 guidance for reporting
 ## 🎓 For the newcomer
 
 - **Intuition.** Reporting that an AI system produced accurate predictions leaves important trial questions unanswered. A report should also explain which patients and data were eligible, what staff did with the system, and how its recommendations led to clinical actions. CONSORT-AI adds these AI-specific details to the ordinary randomized-trial report.
-- **Prerequisites.** Randomized controlled trial, clinical prediction model and human–AI interaction are intentional forward references. They distinguish evaluating a care intervention from testing a model's predictions, and identify the human steps through which an output can affect an outcome.
+- **Prerequisites.** Randomized controlled trial, clinical prediction model and human–AI interaction help here. They distinguish evaluating a care intervention from testing a model's predictions, and identify the human steps through which an output can affect an outcome.
 - **Analogy — explicitly an analogy.** In a treatment trial, naming the medicine without reporting how it was given would leave the intervention poorly specified. Here, the corresponding teaching analogy is to report the AI version, input preparation, user instructions and response to its output. This analogy explains the reporting problem; it does not assert that AI and medicines share identical mechanisms or regulatory requirements.
 - **Why it mattered.** In the paper's 2020 context, much recent AI evidence concerned early validation, while clinical trials were emerging. The extension supplied a common way to report the AI-specific parts of those trials, alongside the simultaneously developed SPIRIT-AI guidance for protocols (pp. 1364–1366).
 
@@ -48,7 +48,7 @@ CONSORT 2010 provides a **25-item** checklist of the minimum reporting content a
 
 An **AI intervention** is a health intervention relying on an AI/ML component to serve its purpose (Box 1). The object of the report is therefore more than the model alone. The same AI intervention “could theoretically be replacing, augmenting or adjudicating components of clinical decision-making”; the report should state which use and users were evaluated in the trial (p. 1369).
 
-CONSORT-AI concerns **trial reports**; its companion SPIRIT-AI concerns **trial protocols**. The authors recommend using the extension with the core CONSORT guidance and other relevant extensions, rather than substituting the AI items for the original reporting requirements (pp. 1371–1372).
+CONSORT-AI concerns **trial reports**; its companion SPIRIT-AI concerns **trial protocols**. The authors recommend using the extension with the core CONSORT guidance and other relevant extensions, rather than substituting the AI items for the original reporting requirements (pp. 1371–1372). They also “strongly recommend” reading it together with the CONSORT 2010 Explanation and Elaboration “for important clarifications on all the items” (p. 1369, Table 1 footnote a).
 
 ## Method
 
@@ -136,21 +136,19 @@ The extension makes **the algorithm-in-workflow** reportable: version, input sel
 
 ## Lineage
 
-**Builds on.** No `lineage:` key; the ground is an owner ruling, read against the paper's own sentences quoted here. The paper presents itself as an extension of CONSORT 2010: CONSORT-AI is an initiative “to evaluate the existing CONSORT 2010 statement and to extend or elaborate this guidance where necessary, to support the reporting of clinical trials for AI interventions” (p. 1365), and “The CONSORT-AI extension recommends that 14 new checklists items be added to the existing CONSORT 2010 statement (11 extensions and 3 elaborations)” (p. 1366; “checklists” as printed). These items are to be “routinely reported in addition to the core CONSORT 2010 checklist items” (p. 1366), and Table 1 asks readers to use the predecessor's guidance alongside it: “We strongly recommend reading this statement in conjunction with the CONSORT 2010 Explanation and Elaboration for important clarifications on all the items” (p. 1369, Table 1 footnote a). Main Fig. 1 is titled “CONSORT 2010 flow diagram — adapted for AI clinical trials” (p. 1370). The paper runs no ablation. The predecessor guideline is described here and not entered as a `lineage:` key because on 2026-11-10 the owner ruled that this page, as a successor reporting guideline, withholds its predecessor guideline's key (`moher2010consort`) and describes it only in this prose; `_meta/decisions/0024` § Applied case, 2026-11-10 records that ruling as an owner decision on the framing presented, not as a verdict established from these quotations.
+**Grew out of**
 
-The paper's reference list gives the CONSORT 2010 statement itself no entry. Its reference 5 is the companion document, Moher et al. (2010), *CONSORT 2010 explanation and elaboration: updated guidelines for reporting parallel group randomised trials*, BMJ **340**, **c869**, [doi:10.1136/bmj.c869](https://doi.org/10.1136/bmj.c869) ([PubMed record](https://pubmed.ncbi.nlm.nih.gov/20332511/)), cited on p. 1364 (for example, after the statement that CONSORT “has since been widely endorsed by medical journals internationally”). The p. 1365 sentence quoted above carries references 35 and 36, and Table 1 footnote a carries no reference number. No derivation from SPIRIT-AI is asserted: the paper says CONSORT-AI “was developed in parallel with its companion statement for clinical trial protocols: SPIRIT-AI” (p. 1364). EQUATOR's framework is used procedurally (both guidelines were developed “in accordance with the EQUATOR Network’s methodological framework”, p. 1365) and is not entered as an ancestor.
-
-**Led to:** No later descendant is established by this 2020 article. Later papers may provide retrospective relationships; they are not inferred here.
+- Moher, 2010, CONSORT 2010 (statement with explanation and elaboration) (`moher2010consort`; method; no page here). For: CONSORT-AI, the reporting guideline for trials of AI interventions. Kept: The complete CONSORT 2010 checklist for reports of randomised trials, with its item numbers and its flow diagram. Changed: New items are added and existing ones elaborated for trials of AI interventions, for instance on the version of the algorithm, the input data, human-AI interaction and error analysis; the flow diagram is adapted. “includes 14 new items that were considered sufficiently important for AI interventions that they should be routinely reported in addition to the core CONSORT 2010 items” (PDF p. 1)
 
 ## Connections
 
-- [src-spirit-ai-2020](src-spirit-ai-2020.md) (companion-for-protocols) — the companion explicitly named by the article; protocols and completed-trial reports serve different reporting purposes.
-- human-ai-interaction (requires-reporting) — intentional forward reference for input handling, user expertise and use of outputs.
-- clinical-prediction-model (distinguishes-from-intervention-evaluation) — intentional forward reference for the difference between prediction validation and trials of care involving the AI.
-- [src-tripod-ai-2024](src-tripod-ai-2024.md) (contrasts-with) — wiki navigation link, not a claim that this 2020 paper cited the 2024 statement; that page reports its own map of which guideline fits which study type. No succession from TRIPOD-ML to TRIPOD+AI is asserted here.
-- [src-decide-ai-2022](src-decide-ai-2022.md) (contrasts-with) — wiki navigation link; this paper does not name DECIDE-AI. That page reports its own map of evaluation stages and their guidelines.
-
-These links organize learning. The scientific content of this page is grounded in its own main paper and supplement; the forward targets are not represented as already trusted pages.
+- [src-spirit-ai-2020](src-spirit-ai-2020.md) (same-family) SPIRIT-AI: The two guidelines are companions, developed at the same time by the same consensus process. SPIRIT-AI says what the protocol of a trial of an AI intervention should contain, CONSORT-AI what the report of the trial should contain.
+- human-ai-interaction (applies) Human-AI interaction: CONSORT-AI asks trial reports to describe how people and the AI work together: whether users handle the input data, what expertise they need, and how the output of the AI enters clinical decisions.
+- clinical-prediction-model (related) Clinical prediction model: CONSORT-AI covers reports of trials that test AI interventions. It directs authors to TRIPOD-ML for studies that develop AI models and check how well they diagnose or predict.
+- [ai-reporting-guidelines](../comparisons/ai-reporting-guidelines.md) (treated-in) Reporting guidelines for medical-AI studies: Sets this work beside others on the same question.
+- [src-decide-ai-2022](src-decide-ai-2022.md) (later-work) DECIDE-AI: A later paper that takes something from this work into its own.
+- [src-jama-summit-ai-2025](src-jama-summit-ai-2025.md) (later-work) JAMA Summit report on artificial intelligence: A later paper that mentions this work.
+- [src-tripod-ai-2024](src-tripod-ai-2024.md) (later-work) TRIPOD+AI: A later paper that takes something from this work into its own.
 
 ## Common confusions
 

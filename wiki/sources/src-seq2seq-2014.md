@@ -3,7 +3,7 @@ title: "Sequence to sequence learning with neural networks (Seq2Seq)"
 type: source
 tags: [NLP, RNN, LSTM, encoder-decoder, machine-translation]
 created: 2026-11-26
-last_updated: 2026-12-14
+last_updated: 2026-12-24
 status: cross-verified
 sources: [sutskever2014seq2seq]
 citation_key: sutskever2014seq2seq
@@ -15,7 +15,7 @@ architecture_family: rnn-lstm
 paradigm: supervised
 task: machine-translation
 key_innovation: "A deep LSTM encodes a variable-length source sentence into a fixed-size vector, and a separate deep LSTM uses that vector to generate a variable-length translation."
-lineage: []
+lineage: [hochreiter1997lstm, kalchbrenner2013translation, cho2014rnnencdec]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-14
 audited_by: paper-audit-v0.25.0
@@ -106,13 +106,32 @@ A fixed-dimensional handoff between separate deep LSTMs allows the source and ta
 
 ## Lineage
 
-The paper applies the LSTM architecture of Hochreiter and Schmidhuber [16] and explicitly uses the LSTM formulation from Graves [10] (§§1–2). It describes the Kalchbrenner–Blunsom and Cho encoder–decoder approaches as close relatives and notes that Cho et al. also took the two-RNN strategy (§§1–2, 4). These passages identify architectural ingredients and related designs. The explicit per-work derivation array is empty.
+**Grew out of**
+
+- [LSTM](src-lstm-1997.md) (`hochreiter1997lstm`; method). For: general end-to-end approach to sequence learning (one LSTM reads, another writes). Kept: the LSTM, a recurrent network that keeps information over long distances in a sequence. Changed: two deep LSTMs are joined: one turns the input sequence into a vector, the other writes the output sequence from it. “In this paper, we show that a straightforward application of the Long Short-Term Memory (LSTM) architecture \[16\] can solve general sequence to sequence problems.” (PDF p. 2)
+- Kalchbrenner and Blunsom, 2013, Recurrent continuous translation models (`kalchbrenner2013translation`; idea; no page here). For: general end-to-end approach to sequence learning (one LSTM reads, another writes). Kept: the idea of mapping an input sentence into one vector and from there back to a sentence. Changed: LSTMs take the place of the convolutional network that loses the order of the words. “closely related to Kalchbrenner and Blunsom \[18\], who were the first to map the input sentence into a vector and then back to a sentence, although they map sentences to vectors using convolutional neural networks, which lose the ordering of the words.” (PDF p. 8)
+- Cho, 2014, Learning phrase representations using RNN encoder-decoder for statistical machine translation (`cho2014rnnencdec`; method; no page here). For: general end-to-end approach to sequence learning (one LSTM reads, another writes). Kept: One recurrent network (a network that reads word by word) turns the input sentence into a list of numbers of fixed length, and a second one turns this into the output sentence. Changed: An LSTM, a recurrent network that copes better with long sequences, is used, and the aim is no longer mainly to add the network to an existing statistical translation system. “Our approach is closely related to Kalchbrenner and Blunsom \[18\] who were the first to map the entire input sentence to vector, and is very similar to Cho et al. \[5\].” (PDF p. 2)
+
+**Line of research**
+
+- recurrent neural network language models: the decoding LSTM is described as such a model conditioned on the input sequence (Rumelhart 1986, Mikolov 2010, Sundermeyer 2010, cited together).
+
+**Source not named**
+
+- reversing the words of the source sentence: presented as the paper's own finding, no source.
+- several layers of LSTM (deep LSTM): no source is given.
+
+**Led to**
+
+- [Bahdanau attention](src-bahdanau-attention-2014.md) (method)
 
 ## Connections
 
-- [Uses Long Short-Term Memory](src-lstm-1997.md) as the recurrent architecture (§§1–2).
-- [Contrasts with Bahdanau attention](src-bahdanau-attention-2014.md), which gives the decoder a source-dependent context for each target word. Sutskever et al. discuss this related translation method in §§1 and 4.
-- [Compare the Transformer](src-transformer-2017.md) for a later encoder–decoder with attention over encoder outputs.
+- [src-lstm-1997](src-lstm-1997.md) (builds-on) LSTM: The method is made of LSTMs, networks that can learn links over long stretches of a sequence: one LSTM turns the input sequence into a vector, a second one writes the output sequence from that vector.
+- [src-bahdanau-attention-2014](src-bahdanau-attention-2014.md) (led-to) Bahdanau attention: A later paper whose core contribution grew out of this one.
+- [src-gpt-2-2019](src-gpt-2-2019.md) (later-work) GPT-2: A later paper that sets itself beside this work.
+- [src-t5-2019](src-t5-2019.md) (later-work) T5: A later paper that takes something from this work into its own.
+- [src-transformer-2017](src-transformer-2017.md) (later-work) Transformer: A later paper that takes something from this work into its own.
 
 ## Common confusions
 

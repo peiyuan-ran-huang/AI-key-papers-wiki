@@ -3,7 +3,7 @@ title: "You only look once: unified, real-time object detection (YOLO)"
 type: source
 tags: [CNN, CV, object-detection, real-time]
 created: 2026-06-07
-last_updated: 2026-12-09
+last_updated: 2026-12-24
 status: cross-verified
 sources: [redmon2016yolo]
 audit_scope: facts-and-teaching
@@ -18,7 +18,7 @@ category: cv
 architecture_family: cnn
 paradigm: supervised
 key_innovation: "Reframes object detection as a single regression problem: one convolutional network maps the full image directly to an S×S×(B∗5+C) tensor of bounding boxes and class probabilities in a single evaluation — base YOLO runs at 45 fps (Fast YOLO 155 fps at more than twice the mAP of other real-time detectors)."
-lineage: [szegedy2014googlenet, redmon2014multigrasp, ren2015noc]
+lineage: [redmon2014multigrasp, szegedy2014googlenet]
 task: object-detection
 venue: "CVPR 2016, pp. 779–788 (external context, CVF Open Access-verified; the in-hand source is arXiv:1506.02640v5, 9 May 2016, which carries no venue stamp)"
 ---
@@ -174,16 +174,28 @@ R-CNN "drops off considerably when applied to artwork" (its Selective Search pro
 
 ## Lineage
 
-**Builds on** — [src-googlenet-2014](src-googlenet-2014.md) (builds-on): the 24-layer backbone is "inspired by the GoogLeNet model for image classification", swapping inception modules for $`1 \times 1`$ reduction + $`3 \times 3`$ conv layers in the style of Network in Network (the paper says only "similar to Lin et al [22]", a resemblance rather than a derivation claim, so no `lineage:` key). **`szegedy2014googlenet` was re-derived first-hand against §2 on 2026-08-25 and HELD, on an enumeration that is provable rather than grep-bounded**: the bibliography's own back-reference list reads "[34] C. Szegedy, W. Liu, Y. Jia … Going deeper with convolutions. CoRR, abs/1409.4842, 2014. **2**", so ref [34] is cited on exactly one page, and that site is §2.1's "**Our network architecture is inspired by the GoogLeNet model for image classification [34].**" — subject *our network architecture*, one named work as its source — followed, two sentences later, by the paper's own stated delta, "**Instead of the inception modules used by GoogLeNet, we simply use $`1 \times 1`$ reduction layers followed by $`3 \times 3`$ convolutional layers**". Two nearby mentions are **not** this reference and were checked: §2.2's ImageNet-accuracy comparison names GoogLeNet but cites only [24] (the Caffe Model Zoo accuracy table), not [34], and §4.1's "Szegedy et al. **[8]**" is Erhan et al.'s MultiBox, a different work. **`redmon2014multigrasp` is emitted** (Redmon & Angelova, "Real-Time Grasp Detection Using Convolutional Neural Networks", arXiv 1412.3128, 2014; no vault page yet, a legitimate forward reference): §3 states "Our grid approach to bounding box prediction is based on the MultiGrasp system for regression to grasps", one named work as the source of the paper's own grid approach, and then states the paper's delta — MultiGrasp "only needs to predict a single graspable region for an image containing one object", while YOLO predicts boxes and class probabilities for multiple objects of multiple classes. ImageNet pretraining follows the standard transfer recipe. **`ren2015noc` is emitted** (Ren, He, Girshick, Zhang & Sun, "Object Detection Networks on Convolutional Feature Maps", arXiv 1504.06066, 2015 — ref [29], the "NoC" row of Table 3; not the Faster R-CNN paper [28], which shares its first author; no vault page yet, a legitimate forward reference): §2.2 states "Ren et al. show that adding both convolutional and connected layers to pretrained networks can improve performance [29]. Following their example, we add four convolutional layers and two fully connected layers with randomly initialized weights", one named work as the source of the paper's own detection-head design. The head contains no layer or weights from that work, which is why it is the source of the idea rather than an ingredient.
+**Grew out of**
 
-**Led to** — the one-stage detector line: the authors' own later YOLO versions carried the direct-regression design forward, and the later single-shot detector SSD (Liu et al.) discusses YOLO, alongside OverFeat, as earlier work that likewise skips the proposal stage *(post-publication context — not in this source)*. Within the vault: [src-faster-rcnn-2015](src-faster-rcnn-2015.md) (contrasts-with) — the contemporaneous two-stage champion this paper benchmarks against (73.2 mAP at 7 fps vs YOLO's 63.4 at 45 fps).
+- Redmon, 2014, Real-time grasp detection using convolutional neural networks (MultiGrasp) (`redmon2014multigrasp`; method; no page here). For: YOLO, a detector that treats detection as one regression from the full image to boxes and class probabilities. Kept: The grid approach to prediction by regression. Changed: From one graspable region in an image with one object to boxes and class probabilities for many objects of many classes. “Our work is similar in design to work on grasp detection by Redmon et al \[27\]. Our grid approach to bounding box prediction is based on the MultiGrasp system for regression to grasps.” (PDF p. 5)
+- [GoogLeNet](src-googlenet-2014.md) (`szegedy2014googlenet`; method). For: YOLO, a detector that treats detection as one regression from the full image to boxes and class probabilities. Kept: The design of an image classification network, taken as the example for the detection network. Changed: The inception modules are replaced by 1 × 1 reduction layers followed by 3 × 3 convolutional layers. “Our network architecture is inspired by the GoogLeNet model for image classification \[34\].” (PDF p. 2)
+
+**Source not named**
+
+- Training objective of YOLO (the multi-part sum-squared error loss): no source named.
 
 ## Connections
 
-- [src-googlenet-2014](src-googlenet-2014.md) (builds-on) — backbone architecture inspiration (24 conv layers; 1×1 reductions instead of inception modules).
-- [src-faster-rcnn-2015](src-faster-rcnn-2015.md) (contrasts-with) — one-stage single regression vs two-stage propose-then-classify; YOLO trades ~10 mAP for ~6× speed against Faster R-CNN VGG-16 (Table 1), and the two papers' pages each record the other as the principal design contrast.
-- [src-vggnet-2014](src-vggnet-2014.md) — VGG-16 appears as an alternative YOLO backbone (66.4 mAP, 21 fps) and inside the compared systems (Faster R-CNN VGG-16, R-CNN VGG).
-- object-detection · non-maximum-suppression · intersection-over-union · [convolution](../concepts/convolution.md) · [transfer-learning](../concepts/transfer-learning.md) · [dropout](../concepts/dropout.md)
+- [src-googlenet-2014](src-googlenet-2014.md) (builds-on) GoogLeNet: The network of YOLO is inspired by GoogLeNet, a network for classifying images; the inception modules of GoogLeNet are replaced by a simpler sequence of small convolutional layers.
+- [src-vggnet-2014](src-vggnet-2014.md) (uses) VGGNet: Besides their own network, the authors also train YOLO on the VGG-16 network. That version is more accurate but slower, so the rest of the paper keeps to the faster networks.
+- [src-faster-rcnn-2015](src-faster-rcnn-2015.md) (compares-with) Faster R-CNN: YOLO predicts boxes and object classes in one pass, while Faster R-CNN first proposes boxes. In the paper’s test, YOLO ran faster and the VGG-16 version of Faster R-CNN scored higher on detection.
+- [convolution](../concepts/convolution.md) (applies) Convolution: YOLO is one convolutional network: its first, convolutional layers draw features from the image, and fully connected layers turn these into boxes and class probabilities.
+- intersection-over-union (applies) Intersection over union: YOLO gives each box a confidence that should equal the overlap between that box and the true one, measured as intersection over union. In training, the same measure decides which predictor is responsible for an object.
+- non-maximum-suppression (applies) Non-maximum suppression: YOLO can use non-maximum suppression at the end to remove repeated detections of one object; the paper says that this step matters less for YOLO than for R-CNN or DPM.
+- object-detection (applies) Object detection: YOLO is a method for object detection: from one look at an image, a single network predicts boxes around the objects and says to which class each belongs.
+- [dropout](../concepts/dropout.md) (related) Dropout: YOLO uses dropout after its first fully connected layer, together with altered copies of the training images, to avoid fitting the training data too closely.
+- [transfer-learning](../concepts/transfer-learning.md) (related) Transfer learning: The convolutional layers of YOLO are first trained to classify the images of ImageNet. The network is then converted to a detector by adding new layers.
+- [src-detr-2020](src-detr-2020.md) (later-work) DETR: A later paper that sets itself beside this work.
+- [src-swin-2021](src-swin-2021.md) (later-work) Swin Transformer: A later paper that sets itself beside this work.
 
 ## Common confusions
 

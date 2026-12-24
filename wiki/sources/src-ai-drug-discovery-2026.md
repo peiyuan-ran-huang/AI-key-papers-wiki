@@ -3,7 +3,7 @@ title: "Artificial intelligence in drug discovery — what it is, where we stand
 type: source
 tags: [AI, ML, drug-discovery, clinical-translation, predictive-validity, benchmarking, biological-data]
 created: 2026-10-04
-last_updated: 2026-12-10
+last_updated: 2026-12-24
 status: cross-verified
 sources: [bender2026drugdiscovery]
 citation_key: bender2026drugdiscovery
@@ -57,7 +57,7 @@ Much current small-molecule work focuses on hit discovery and optimization, wher
 
 This is a critical methodological Perspective, not the report of a newly trained AI architecture or a trial demonstrating AI efficacy. The `other` architecture and paradigm classifications describe that article-level scope; the reviewed applications span several model classes.
 
-Figure 1 examines capitalized cost per successful drug launch. Its first panel changes duration, failure or cost at a development stage by **20%**; the failure-rate change is relative. The caption fixes capital costs at **11%**. The notebook uses `cost_of_capital = 1.11`, a baseline `TOTAL_TIME = 13.5`, and stage inputs matching the workbook's `Figure 1a_DD_cost_savings_in` sheet (notebook cells 2 and 5).
+Figure 1 examines capitalized cost per successful drug launch. Its first panel changes duration, failure or cost at a development stage by **20%**; the failure-rate change is relative. The caption fixes capital costs at **11%**. The calculation in this first panel (Figure 1a) is a corrected version of one that Bender and Cortés-Ciriano published in 2021. The notebook uses `cost_of_capital = 1.11`, a baseline `TOTAL_TIME = 13.5`, and stage inputs matching the workbook's `Figure 1a_DD_cost_savings_in` sheet (notebook cells 2 and 5).
 
 Reading the notebook code without executing it:
 
@@ -164,21 +164,15 @@ The article's contribution is a clinically oriented evaluation framework: judge 
 
 ## Lineage
 
-`lineage: []` withholds formal per-work derivation keys for the relationships below. The cited data are inputs, and the earlier calculations and diagrams are reused illustrative components. Where the wording does not separate an idea's origin from a component being reused, the conservative empty array does not settle that ambiguity; the explicit relationships are retained:
-
-- Figure 1a is identified as a corrected calculation of the one in the authors' reference 22, Bender and Cortés-Ciriano's 2021 Part 1 article. The earlier calculation is the explicit predecessor of this illustration; whether that correction warrants an idea-source key rather than a reused-component relationship remains a draft interpretation question.
-- Figure 1b uses previously reported data from reference 27; those data are an input to the calculation.
-- Figure 4's model/process illustration is based on Kearnes's earlier work (reference 64); Figure 3a is adapted from reference 66. These are acknowledged illustration/framework relationships.
-- [src-alphafold2-2021](src-alphafold2-2021.md) is a discussed example of a technical capability, not a method instantiated by this Perspective.
-
-No downstream work is asserted here: the page does not infer a later influence from the article's recommendations.
+**No parent**: This paper is a review or commentary, and none of its sources is a parent.
 
 ## Connections
 
-- [src-alphafold2-2021](src-alphafold2-2021.md) — connects the paper's discussion of protein structure prediction to a primary technical paper; folding accuracy and successful drug-development decisions remain different endpoints.
-- [src-ai-ready-biological-data-2026](src-ai-ready-biological-data-2026.md) — related reading on biological data for AI. This is a thematic reading link, not an attribution that Bender et al. cite that article.
-- [src-ai-multiomics-cancer-2026](src-ai-multiomics-cancer-2026.md) — related reading on biological and clinical data integration; the present Perspective stresses the need for readouts and systems that predict the intended clinical outcome.
-- [src-ai-virtual-cell-2024](src-ai-virtual-cell-2024.md) — related reading on virtual cells; the present paper discusses virtual cells as a possible longer-term connection from perturbations to phenotypes, not an established general solution.
+- [src-alphafold2-2021](src-alphafold2-2021.md) (reviews) AlphaFold 2: The perspective counts AlphaFold among the most impactful uses of AI, made possible by decades of measured protein structures. It adds that predicted structures gave mixed results when used to search for active compounds, so good folding does not yet mean better drug discovery.
+- [src-alphafold3-2024](src-alphafold3-2024.md) (reviews) AlphaFold 3: The perspective describes AlphaFold 3 as an advance because it models molecular interactions, including interactions with molecules that bind to proteins. It warns that current methods of this kind still miss physical aspects of binding.
+- [src-ai-multiomics-cancer-2026](src-ai-multiomics-cancer-2026.md) (related) AI for multi-omics in cancer research: Both papers discuss explainable AI in medical research. The drug discovery perspective warns that biased training data can cause problems for explainable models, while the cancer review stresses the importance of explanations for clinical trust.
+- [src-ai-ready-biological-data-2026](src-ai-ready-biological-data-2026.md) (related) Four questions for AI-ready biological data: Both ask what makes biological data fit for AI. The perspective stresses that a result depends on the conditions of the experiment; the comment stresses that labels and reference knowledge change over time, so that fitness is no property of a data set alone.
+- [src-ai-virtual-cell-2024](src-ai-virtual-cell-2024.md) (related) AI virtual cell: Both deal with virtual cells. The perspective mentions them in passing, as something that may in the long term connect a disturbance, by disease or drug, with its outcome; the other paper is a plan for building such an AI model of the cell.
 
 ## Common confusions
 

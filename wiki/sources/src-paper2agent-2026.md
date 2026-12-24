@@ -3,7 +3,7 @@ title: "Reimagining research papers as interactive and reliable AI agents"
 type: source
 tags: [agent, MCP, LLM, reproducibility, genomics, single-cell, tool-use]
 created: 2026-09-28
-last_updated: 2026-10-13
+last_updated: 2026-12-24
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-10-13
@@ -74,15 +74,29 @@ Paper2Agent makes the **paper-specific MCP server** the reusable object: it comb
 
 ## Lineage
 
-The authors place Paper2Agent after executable papers, Papers with Code, Binder, CodeOcean and paper-to-code systems, writing that it “substantially extends this trajectory” (main text, p. 2). That is a collective claim about an area of work, not a per-paper derivation claim, so `lineage: []` does not emit a key for every cited predecessor. MCP is the protocol used to expose the paper's capabilities, and AlphaGenome, Scanpy and TISSUE are case-study methods the system packages; their use alone does not make their papers derivational parents of Paper2Agent.
+**No parent**: The paper credits a line of research, not single works.
+
+**Line of research**
+
+- Earlier efforts to make papers executable, which Paper2Agent says it extends ("this trajectory"): executable papers and notebooks (Nowakowski 2011; Rule 2019), Papers with Code (Stojnic 2019), Binder (Ragan-Kelley 2018), CodeOcean (Staubitz 2016), Paper2Code (Seo 2025).
+- Scientist agents whose paradigm it says it complements by generalising the concept: general-purpose (refs 8-12: Lu 2026, Swanson 2025, Gottweis 2026, Ghareeb 2026, Huang 2026) and domain-specialised (refs 13, 14: CellVoyager, CRISPR-GPT).
+
+**Source not named**
+
+- The division of the conversion among an environment, an extraction and a testing agent: no source given.
+- The loop that generates and runs tests to refine the server: no source given.
+- Model context protocol (MCP): for this standard, which the paper names as the form of its result, it cites only an overview by other authors (Hou 2025), not the work that introduced it.
 
 ## Connections
 
-- [src-react-2022](src-react-2022.md) (relates-to) — an earlier reasoning-and-acting agent paper cited as background, not a claimed per-work ancestor.
-- [src-biomni-2026](src-biomni-2026.md) (contrasts-with) — Biomni is a biomedical task agent used as a benchmark comparator in the AlphaGenome experiments; Paper2Agent constructs paper-specific interfaces.
-- [src-marrvel-mcp-2026](src-marrvel-mcp-2026.md) (relates-to) — another biomedical use of MCP, with a different source and application; the relationship here is thematic.
-- [src-agentic-scientific-computing-2026](src-agentic-scientific-computing-2026.md) (relates-to) — a separate field report on coding agents in scientific software; its emphasis on external validation is relevant to reading Paper2Agent's tutorial tests.
-- [src-agent-skills-2026](src-agent-skills-2026.md) (relates-to) — a survey of agent skills (instruction folders an agent loads), which treats skills and MCP as complementary layers; Paper2Agent's own ablation instead substitutes skill files for its MCP tools (see Common confusions).
+- [src-segment-anything-2023](src-segment-anything-2023.md) (uses) Segment Anything: SAM 2, a later version of Segment Anything that marks out objects in images and videos, is one of the works from outside biology that Paper2Agent turns into an agent to test whether its method works beyond biology.
+- [src-tabpfn-2023](src-tabpfn-2023.md) (uses) TabPFN: Paper2Agent was tried on papers from outside biology, among them the later TabPFN paper, "Accurate predictions on small data with a tabular foundation model". TabPFN is a trained model that makes predictions from small tables.
+- [src-biomni-2026](src-biomni-2026.md) (compares-with) Biomni: The authors compared their AlphaGenome agent with Biomni, a general-purpose biomedical research agent. Paper2Agent builds a tool server from an individual paper’s code.
+- [src-rag-2020](src-rag-2020.md) (compares-with) RAG: The paper says that its approach goes beyond retrieval-augmented generation, in which a language model looks up text passages and uses them for its answer. Paper2Agent also makes a paper’s code, data and analysis steps usable, not only its text.
+- [src-react-2022](src-react-2022.md) (cites) ReAct: Paper2Agent cites ReAct where it says what an AI agent is: a system that reasons about a task and acts to reach a goal, with the help of outside tools.
+- [src-agent-skills-2026](src-agent-skills-2026.md) (related) Agent skills for large language models: Both concern ways to give a language-model agent special abilities. The survey treats skills (packages of instructions an agent loads) and tool servers as complementary layers; Paper2Agent builds tool servers and, in one test, replaces their tools by skill files.
+- [src-agentic-scientific-computing-2026](src-agentic-scientific-computing-2026.md) (related) Scientific computing in the age of agentic AI: Paper2Agent checks the tools it builds from a paper’s software against reported results. The field report describes agents maintaining or rewriting scientific software and checking their work against a reference implementation or a measurable target.
+- [src-marrvel-mcp-2026](src-marrvel-mcp-2026.md) (related) MARRVEL-MCP: Both give language models biomedical tools through a server that follows the Model Context Protocol, a common interface standard. MARRVEL-MCP offers purpose-built tools for judging gene variants in rare diseases; Paper2Agent makes such servers automatically from papers and their code.
 
 ## Common confusions
 

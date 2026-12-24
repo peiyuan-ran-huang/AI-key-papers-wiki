@@ -3,7 +3,7 @@ title: "Introducing Quine: An AI research system designed for the complexity of 
 type: source
 tags: [biology, world-model, multimodal, agent, experimental-design, PDAC]
 created: 2026-10-06
-last_updated: 2026-10-21
+last_updated: 2026-12-24
 status: cross-verified
 sources: [fusi2026quine]
 citation_key: fusi2026quine
@@ -115,22 +115,25 @@ The proposed contribution is an integrated research process: jointly learned bio
 
 ## Lineage
 
-**Collective foundation.** The homepage says, “Quine builds on years of research at Microsoft”, then names proteins, regulatory genomics, cancer cell state, pathology, microscopy and biological data. Its linked research journey explains those lines of inquiry and the map preserves the named related works. The announcement likewise says “Quine grew out of our own research” (*Learning through discovery – an invitation*), and the research journey describes “the work across biology and machine learning that shaped it”. Each of these claims refers to a research portfolio; it does not individually predicate Quine's derivation on each linked paper. No individual ancestor key is emitted from that portfolio-level statement. `lineage: []` records this bounded reading, not an absence of prior work or missing wiki pages.
+**No parent**: The paper credits a line of research, not single works.
 
-**Component-level relationships.** Statements that one earlier work extends another (the Virchow line and PRISM in pathology; FLIP2 expanding the FLIP benchmark in proteins) concern those earlier works, rather than a Quine-specific per-work derivation. They remain in the archived journey; they are not automatically Quine ancestry. The overview VTT's statement that the harness builds on the biological model names Quine's own components, rather than a separately identified publication.
+**Line of research**
 
-**Prospective direction.** The announcement expects to expand access through products like Microsoft Discovery as the technology matures. This is a future access direction, not an established successor-paper relation.
+- For the whole system: years of the group's own work on proteins (FLIP, EvoDiff, Dayhoff Atlas), regulatory genome (EnhancAR), tumour microenvironment, tissue pathology (Virchow, PRISM, PRISM2), microscopy (Vermeer, MICON) and biological data; what was taken from each is not said.
 
-**Scope of this reading.** The announcement, the project homepage, the research-journey narrative and its map records, and the overview captions were read for statements about what Quine grew from or builds on, with Quine as subject or object. Those found include the portfolio-level sentences quoted above, the homepage's account of “how we arrived at Quine”, the announcement's wish to “continue building on that foundation”, and the captions' component-level statement. None names an individual work.
+**Source not named**
+
+- The world model: neither its architecture nor its training objective is described, and no source is named.
+- The term "world model" is defined without a source.
+- The harness that connects the model to orchestration and reasoning models: no source named.
 
 ## Connections
 
-- [embedding-space](../concepts/embedding-space.md) (see-also) — conceptual prerequisite for learned representations; this link does not claim that Quine uses the architectures or losses on that concept page.
-- multimodal-learning (see-also) — joint biological evidence across modalities, as described in the announcement.
-- [world-model](../concepts/world-model.md) (see-also) — the announcement's state-and-intervention modeling ambition.
-- [tool-use](../concepts/tool-use.md) (see-also) — the harness connects models, scientific tools and researchers. This is a topic connection, not a claim that a named agent paper is Quine's ancestor.
-- [src-aido-2026](src-aido-2026.md) (contrasts-with) — a proposed biological world model of intervention-conditioned dynamics, contrasted under *Common confusions*.
-- [src-prism2-2026](src-prism2-2026.md) (see-also) — Quine's research map lists a PRISM2 record (Vorontsov et al., arXiv 2025); this vault page shares the name and first author. Whether they are the same work is not established here, and no lineage claim is made.
+- [src-aido-2026](src-aido-2026.md) (contrasts-with) AI-driven digital organism: Both aim at simulating biology across its scales to guide laboratory work. AIDO is a proposal for a system of connected foundation models built from modules; Quine is an early research system with first working components, whose world model is trained jointly on all its kinds of data.
+- multimodal-learning (applies) Multimodal learning: Quine's world model is multimodal: one model is trained jointly on genomes, proteins, chemistry, cell state and images, instead of joining separate specialist models, so that evidence at one level can inform predictions at another.
+- [world-model](../concepts/world-model.md) (applies) World model: The core of Quine is a world model of biology. The authors mean by this a system that represents the state of a biological system, predicts how it changes after an intervention, and reasons several steps ahead.
+- [src-prism2-2026](src-prism2-2026.md) (cites) PRISM2: Quine's project pages name PRISM2 among the group's earlier work on tissue images that shaped Quine: a model that reads whole pathology slides and describes its findings in clinical language.
+- [tool-use](../concepts/tool-use.md) (related) Tool use: Quine's harness connects its biology model with reasoning models, scientific tools, the literature and researchers. A tool layer, still being developed, is meant to help researchers break questions into steps, use models and tools, compare evidence and revise a plan.
 
 ## Common confusions
 

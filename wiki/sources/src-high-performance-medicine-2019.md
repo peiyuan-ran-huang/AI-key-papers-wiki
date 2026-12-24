@@ -3,7 +3,7 @@ title: "High-performance medicine: the convergence of human and artificial intel
 type: source
 tags: [healthcare, clinical-validation, deep-learning, diagnostic-accuracy, workflow, safety]
 created: 2026-11-26
-last_updated: 2026-12-13
+last_updated: 2026-12-24
 status: cross-verified
 sources: [topol2019highperformancemedicine]
 citation_key: topol2019highperformancemedicine
@@ -85,13 +85,16 @@ The review's contribution is a clinical framing. It connects three settings for 
 
 ## Lineage
 
-The review synthesizes earlier studies and clinical arguments. It attributes the term “AI chasm” to Keane and Topol's earlier discussion (p. 45, ref. 30); the paper cites that framing when explaining the evidence gap. It makes no per-work derivation claim; ref. 30 is cited as the source of the term, a framing reference.
+**No parent**: This paper is a review or commentary, and none of its sources is a parent.
 
 ## Connections
 
-- [Esteva et al.](src-skin-cancer-classification-2017.md) and [Gulshan et al.](src-diabetic-retinopathy-2016.md) are imaging studies cited by the review (refs. 47 and 51). Their source pages give study-specific endpoints and test conditions.
-- [Rajkomar et al.](src-fhir-ehr-prediction-2018.md) is a hospital prediction study summarized in Table 3 (ref. 96). Its source page distinguishes hospitalizations from unique patients and breaks out metrics by hospital and prediction time.
-- [DECIDE-AI](src-decide-ai-2022.md) is a later reporting guideline for early live evaluation of decision support. [TRIPOD+AI](src-tripod-ai-2024.md) is later guidance for reporting clinical prediction model studies.
+- [src-alexnet-2012](src-alexnet-2012.md) (reviews) AlexNet: The review describes AlexNet’s record-low error rate on ImageNet as a milestone in the wider acceptance of deep learning.
+- [src-diabetic-retinopathy-2016](src-diabetic-retinopathy-2016.md) (reviews) Deep learning for diabetic retinopathy: The review describes the study on diabetic retinopathy: a neural network was trained on photographs of the retina labelled by ophthalmologists, and its grading of diabetic eye disease was then compared with that of ophthalmologists.
+- [src-fhir-ehr-prediction-2018](src-fhir-ehr-prediction-2018.md) (reviews) Deep learning with electronic health records (FHIR): The review lists the work of Rajkomar and co-authors among the algorithms that predict clinical outcomes from electronic health records, here death in hospital, unplanned readmission, a prolonged stay and discharge diagnoses, and notes that all such reports are retrospective.
+- [src-skin-cancer-classification-2017](src-skin-cancer-classification-2017.md) (reviews) Skin cancer classification with deep networks: The review describes the study on skin cancer as one in which an algorithm that classifies skin cancer from images at least matched dermatologists, and adds that it was not carried out in a clinical setting.
+- [src-decide-ai-2022](src-decide-ai-2022.md) (related) DECIDE-AI: Both deal with testing medical AI in real care before wide use. The review calls for clinical validation before AI is introduced; DECIDE-AI is a reporting guideline for the early, small-scale clinical evaluation of AI decision support.
+- [src-tripod-ai-2024](src-tripod-ai-2024.md) (related) TRIPOD+AI: The review calls for rigorous validation of clinical AI in real care. TRIPOD+AI guides reporting of studies that develop or evaluate clinical prediction models.
 
 ## Common confusions
 
@@ -104,7 +107,7 @@ The review synthesizes earlier studies and clinical arguments. It attributes the
 - **Deep neural network (DNN)** — a neural network with multiple layers that transform inputs before generating an output (Box 1 and Fig. 1).
 - **ROC AUC** — area under the receiver operating characteristic curve, a summary of how well scores separate positive from negative cases across thresholds (discrimination, the standard term). The review says AUC “is used to express the level of accuracy” and that ROC and AUC metrics are not necessarily indicative of clinical utility (pp. 44–45).
 - **In silico validation** — evaluation of an algorithm on previously generated data, not prospectively in real-world clinical conditions (Box 1, p. 45). It is the first stage of the sequence proposed in Fig. 4, before clinical validation in real-world medicine. The review's “in silico labeling” (p. 50) is a different use of the term.
-- **AI chasm** — the gap between measured algorithm performance and demonstrated clinical efficacy (p. 45).
+- **AI chasm** — the gap between measured algorithm performance and demonstrated clinical efficacy (p. 45). The review credits the term to an earlier article by Keane and Topol (ref. 30).
 
 ## Quotes
 

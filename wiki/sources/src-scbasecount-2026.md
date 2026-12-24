@@ -3,7 +3,7 @@ title: "scBaseCount: An AI agent-curated, standardized, auto-updated single-cell
 type: source
 tags: [AI, LLM, single-cell, transcriptomics, data-curation, agents, health-bio]
 created: 2026-10-18
-last_updated: 2026-11-01
+last_updated: 2026-12-24
 status: cross-verified
 sources: [youngblut2026scbasecount]
 citation_key: youngblut2026scbasecount
@@ -133,21 +133,27 @@ Collective attribution: Youngblut et al. (2026), *scBaseCount: An AI agent-curat
 
 ## Key innovation
 
-The paper couples agent-driven interpretation of public archive metadata with uniform, repeatable processing of raw sequencing measurements. Automated updating and multiple count representations make the repository useful beyond the particular downstream model comparison. In this page's reading, a practical lesson is to separate finding and organizing data from validating the biological labels attached to them; the paper itself frames scBaseCount as "a blueprint for building large, uniformly processed repositories in other areas of biology" (Discussion).
+The paper couples agent-driven interpretation of public archive metadata with uniform, repeatable processing of raw sequencing measurements. Automated updating and multiple count representations make the repository useful beyond the particular downstream model comparison. The Discussion names uses of the released data for pretraining foundation models, plus example notebooks for a Huntington's disease atlas and a cross-species query of embryonic data. In this page's reading, a practical lesson is to separate finding and organizing data from validating the biological labels attached to them; the paper itself frames scBaseCount as "a blueprint for building large, uniformly processed repositories in other areas of biology" (Discussion).
 
 ## Lineage
 
-**Builds on — ReCount (`frazee2011recount`, bibliographic-only reference).** The Introduction draws lessons from standardized bulk RNA-seq reprocessing, and the Discussion explicitly says scBaseCount was “Inspired by the ReCount initiative” (pp. 5934, 5941). This is an origin claim for the repository design, not a claim that scBaseCount runs the ReCount software. The cited work is Frazee, Langmead and Leek (2011), [*ReCount: A multi-experiment resource of analysis-ready RNA-seq gene count datasets*](https://doi.org/10.1186/1471-2105-12-449), reference 16.
+**Grew out of**
 
-**Used components, excluded from the lineage array.** The paper says SRAgent “employs a hierarchical workflow of ReAct agents” (p. 5936). ReAct is thus an instantiated agent component. STARsolo/Nextflow are processing tools, and State is the model used for representation learning and evaluation. Their importance is described in Method and Connections; importance alone does not assert derivation under the wiki's lineage rule.
+- Frazee, 2011, ReCount: a multi-experiment resource of analysis-ready RNA-seq gene count datasets (`frazee2011recount`; idea; no page here). For: scBaseCount, a database of public single-cell data that uses an AI agent for discovery and metadata and processes all data uniformly. Kept: a public repository in which published sequencing data are reprocessed with one uniform pipeline. Changed: moved from bulk to single-cell RNA sequencing, spanning many species, with an AI agent that finds and annotates the datasets. “Inspired by the ReCount initiative, which demonstrated the value of uniformly processed bulk RNA-seq data” (PDF p. 11)
 
-**Led to.** The Discussion names uses of the released data for pretraining foundation models, plus example notebooks for a Huntington's disease atlas and a cross-species query of embryonic data. These are reported uses, not a verified inventory of later descendants; no further lineage edge is inferred here.
+**Source not named**
+
+- The AI agent that finds and annotates datasets (SRAgent), a hierarchy of a supervisor and worker agents: no source is given for this design; only its parts are named (ReAct agents, LangGraph).
 
 ## Connections
 
-- [src-react-2022](src-react-2022.md) (uses) — SRAgent instantiates a hierarchy of reasoning/tool-using agents for archive discovery and metadata extraction.
-- [prompting](../concepts/prompting.md) (uses) — prompts support metadata interpretation and disease-confidence classification; the data used to tune the latter's prompt must not be confused with held-out evaluation.
-- [embedding-space](../concepts/embedding-space.md) (uses) — State embeddings supply inputs for tissue-specific cell classifiers and downstream probes. Their usefulness is evaluated for particular labels and datasets, not guaranteed by vector proximity alone.
+- [src-esmfold-2023](src-esmfold-2023.md) (uses) ESMFold: A model in this work takes a numerical description of each gene as input. The authors compute these descriptions with ESM-2, the family of protein language models presented in the ESMFold paper.
+- [src-react-2022](src-react-2022.md) (uses) ReAct: SRAgent, the AI agent behind scBaseCount, is a hierarchy of ReAct agents, which interleave reasoning with actions. The task was too complicated for a single such agent, so the authors split it into sub-tasks shared between supervisor and worker agents.
+- [src-sentence-bert-2019](src-sentence-bert-2019.md) (uses) Sentence-BERT: To match the tissue names found by its AI agent with those of reference atlases, the study uses sentence transformers, the software published with Sentence-BERT, which finds the label closest in meaning.
+- [embedding-space](../concepts/embedding-space.md) (related) Embedding space: To test what their data are worth, the authors train a model that turns the gene activity of a cell into an embedding, a compact representation, and check what simple classifiers can read from it. Embeddings also serve to label cell types.
+- [prompting](../concepts/prompting.md) (related) Prompting: The authors tune a prompt for a model that classifies confidence in disease labels and ask another model to give clusters short names based on what they contain.
+- [src-biomni-2026](src-biomni-2026.md) (later-work) Biomni: A later paper that sets itself beside this work.
+- [src-multimodal-ai-virtual-cells-2026](src-multimodal-ai-virtual-cells-2026.md) (later-work) Multimodal AI for virtual cells: A later review that describes this work.
 
 ## Common confusions
 

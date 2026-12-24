@@ -3,7 +3,7 @@ title: "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learnin
 type: source
 tags: [LLM, RL, reasoning, post-training, distillation]
 created: 2026-11-27
-last_updated: 2026-12-20
+last_updated: 2026-12-24
 status: cross-verified
 sources: [guo2025deepseekr1]
 citation_key: guo2025deepseekr1
@@ -15,7 +15,7 @@ paradigm: reinforcement-learning
 task: language-model-reasoning
 venue: Nature
 key_innovation: "Outcome-based reinforcement learning on a pretrained base model elicited longer and more reflective reasoning behaviour, which a multistage pipeline combined with supervised data and preference alignment."
-lineage: []
+lineage: [hinton2015distilling, grattafiori2024llama3, deepseekai2024deepseekv3, qwenteam2024qwen25, shao2024deepseekmath]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-16
 audited_by: paper-audit-v0.25.0
@@ -61,7 +61,7 @@ The objective averages a clipped surrogate over outputs and subtracts a KL-diver
 
 1. **Dev1.** SFT on DeepSeek-V3 Base with a small cold-start set of long reasoning traces. The authors sampled and filtered R1-Zero traces, then refined the traces for readability and language consistency with human input and DeepSeek-V3.
 2. **Dev2.** Apply reasoning-focused RL to Dev1 using rule-based rewards and a language consistency reward. The language term is the proportion of target-language words in the chain of thought (Methods, Eq. (7)).
-3. **Dev3.** Sample reasoning trajectories from the first-stage RL checkpoint and retain correct, readable outputs. Supplement these with general-purpose and software-engineering examples. Run SFT on DeepSeek-V3 Base using the resulting data. Supplementary Table 2 reports **804745** samples across mathematics, code, STEM, logic and general tasks.
+3. **Dev3.** Sample reasoning trajectories from the first-stage RL checkpoint and retain correct, readable outputs. Supplement these with general-purpose and software-engineering examples. Run SFT on DeepSeek-V3 Base using the resulting data. Supplementary Table 2 reports **804745** samples across mathematics, code, STEM, logic and general tasks. For the non-reasoning SFT data the authors “adopt the DeepSeek-V3 pipeline and reuse portions of the SFT dataset of DeepSeek-V3” (Supplementary Information §2.3.3).
 4. **R1.** Apply a second RL stage to Dev3. Reasoning cases retain rule-based feedback. General cases use a helpfulness or safety reward model as applicable, with a format term. The helpfulness model scores the final summary, and the safety model evaluates the full response. The language consistency term also contributes (Methods, Eqs. (8)–(10)). The authors report **1,700** updates, with general instruction data and preference rewards included only in the final **400** updates. They found that more steps with the model-based preference reward may lead to reward hacking.
 
 **Distillation.** The authors train Qwen and Llama student checkpoints by SFT on the curated data described in Supplementary Information §2.3.3. Supplementary Table 3 identifies the student initializations and learning rates. The reported distilled checkpoints use SFT alone (§§2.4.3 and 6).
@@ -117,24 +117,34 @@ The study combines an outcome-verifiable RL experiment on a pretrained model wit
 
 ## Lineage
 
-**DeepSeek-V3, AlphaGo Zero (the paper's “AlphaGo”, Silver et al., 2017b) and AlphaZero, with no key recorded.** The owner ruled on 2026-12-20 that the two first-person sentences below, and the AlphaGo and AlphaZero sentence at the end of this section, give no `lineage` key. The ground put to the owner, for all the works ruled this way together, was that each is cited as a part, a comparator, data, a class of methods or an evaluation design. On this page's reading, DeepSeek-V3 supplies parts: the starting checkpoint, and a pipeline with some of its data. The ruling decides only the sentences recorded for it (`_meta/decisions/0024` § Applied case, 2026-12-20 (second)).
+**Grew out of**
 
-- DeepSeek-V3 Base (ref. 8): “we build on DeepSeek-V3 Base and use Group Relative Policy Optimization (GRPO) as our RL framework” (p. 633, citation numbers omitted). The supplement says that R1 and R1-Zero “are trained on top of DeepSeek-V3-Base” (§1.1), and main Fig. 2 shows it as the starting checkpoint.
-- The DeepSeek-V3 pipeline: “We build on the DeepSeek-V3 pipeline and use a similar distribution of preference pairs and training prompts” (Methods, “Model-based rewards”). For the non-reasoning SFT data the authors also “adopt the DeepSeek-V3 pipeline and reuse portions of the SFT dataset of DeepSeek-V3” (§2.3.3).
+- [Knowledge distillation (the 2015 paper)](src-knowledge-distillation-2015.md) (`hinton2015distilling`; method). For: Distilled smaller models (DeepSeek-R1-Distill). Kept: Distillation: a smaller model learns from the output of a larger one. Changed: The small models are fine-tuned on a large set of reasoning answers written by DeepSeek-R1. “we adopt a model distillation approach, a well-established technique for efficient knowledge transfer that has demonstrated strong empirical performance in prior work (Busbridge et al, 2025; Hinton et al, 2015)” (supplement, PDF p. 53)
+- AI@Meta, 2024, Llama 3.1 model card (`grattafiori2024llama3`; weights; no page here). For: Distilled smaller models (DeepSeek-R1-Distill). Kept: The weights and architecture of the open Llama models (3.1 with 8B, and 3.3 with 70B parameters). Changed: They are fine-tuned on reasoning answers generated with DeepSeek-R1. “we fine-tune open-source foundation models such as Qwen (Qwen, 2024a) and LLaMA (Touvron et al, 2023; AI@Meta, 2024) using a curated dataset” (supplement, PDF p. 53)
+- DeepSeek-AI, 2024, DeepSeek-V3 technical report (`deepseekai2024deepseekv3`; weights; no page here). For: DeepSeek-R1-Zero; DeepSeek-R1 and its multistage learning framework. Kept: The pre-trained base model DeepSeek-V3-Base, with its weights and architecture. Changed: It is trained further: with reinforcement learning alone for DeepSeek-R1-Zero, and with alternating supervised fine-tuning and reinforcement learning for DeepSeek-R1. “we build on DeepSeek-V3 Base \[8\] and use Group Relative Policy Optimization (GRPO) \[9\] as our RL framework” (PDF p. 1)
+- Qwen, 2024, Qwen2.5: a party of foundation models (`qwenteam2024qwen25`; weights; no page here). For: Distilled smaller models (DeepSeek-R1-Distill). Kept: The weights and architecture of the open Qwen2.5 models (general and mathematics versions). Changed: They are fine-tuned on reasoning answers generated with DeepSeek-R1. “we fine-tune open-source foundation models such as Qwen (Qwen, 2024a) and LLaMA (Touvron et al, 2023; AI@Meta, 2024) using a curated dataset” (supplement, PDF p. 53)
+- Shao, 2024, DeepSeekMath: pushing the limits of mathematical reasoning in open language models (GRPO) (`shao2024deepseekmath`; method; no page here). For: RL framework that brings out reasoning without human-labelled reasoning traces; DeepSeek-R1-Zero; DeepSeek-R1 and its multistage learning framework. Kept: Group Relative Policy Optimization, the reinforcement learning algorithm that compares a group of sampled answers with one another instead of training a separate value model. Changed: It is applied at large scale directly to a base model, with rule-based rewards for correct answers and format and without a preceding supervised stage. “we build on DeepSeek-V3 Base \[8\] and use Group Relative Policy Optimization (GRPO) \[9\] as our RL framework” (PDF p. 1)
 
-The paper uses GRPO, from Shao et al.'s *DeepSeekMath* (ref. 9), as its training algorithm: “GRPO is the RL algorithm that we use to train DeepSeek-R1-Zero and DeepSeek-R1” (Methods, citation number omitted). The authors say that they use and adopt this algorithm, so no builds-on key is recorded for it.
+**Source not named**
 
-The supplement also says: “Inspired by AlphaGo (Silver et al, 2017b) and AlphaZero (Silver et al, 2017a), we explored using Monte Carlo Tree Search (MCTS)” (§7.2). That attempt is reported as unsuccessful and is not part of R1. No key is recorded, by the ruling above.
-
-**Led to.** Supplementary Information §8.3 cites follow-on work by Pan et al., Liu et al. and the Hugging Face Open R1 project as examples of subsequent exploration.
+- DeepSeek-R1 and its multistage learning framework: no source is given for rejection sampling, or for the sequence of supervised and reinforcement learning stages as a whole.
+- RL framework that brings out reasoning without human-labelled reasoning traces: the rule-based reward for accuracy and format is presented without a source.
 
 ## Connections
 
-- [src-ppo-2017](src-ppo-2017.md) (compares-with) — the supplement distinguishes grouped reward normalization from the learned value function and generalized advantage estimation used in its PPO comparison.
-- [src-cot-2022](src-cot-2022.md) (relates-to) — CoT prompting elicits intermediate text at inference. R1-Zero changes the model through training that scores sampled attempts.
-- [src-self-consistency-2022](src-self-consistency-2022.md) (uses) — R1-Zero also reports results from aggregation across independently generated answers (main Fig. 1a, ref. 10).
-- [src-instructgpt-2022](src-instructgpt-2022.md) (contrasts-with) — the supplement cites InstructGPT for the conventional sequence of SFT followed by RL on human preferences (§1.2). R1-Zero skips the SFT stage and uses rule-based rewards.
-- [src-ehr-r1-2025](src-ehr-r1-2025.md) (relates-to) — a reasoning model for health records whose third training stage also uses GRPO. Its paper evaluates DeepSeek-R1 as a baseline, and its base models are Qwen models.
+- [src-knowledge-distillation-2015](src-knowledge-distillation-2015.md) (builds-on) Knowledge distillation (the 2015 paper): Distillation passes the knowledge of a large model on to a small one. DeepSeek-R1 applies this idea to reasoning: smaller open models are fine-tuned on answers written by DeepSeek-R1 and released beside it.
+- [src-cot-2022](src-cot-2022.md) (uses) Chain-of-thought prompting: The paper credits the work on chain-of-thought prompting with prompting models to write intermediate steps before a final answer. Its own model uses long chains of such steps to refine its reasoning, which is strengthened by reinforcement learning without reasoning examples labelled by people.
+- [src-lets-verify-step-by-step-2023](src-lets-verify-step-by-step-2023.md) (uses) Let's Verify Step by Step: The paper tests smaller models trained from DeepSeek-R1 on the MATH-500 problems credited to the paper Let's Verify Step by Step. It avoids learned models that reward each reasoning step, citing the risk of manipulation and the cost of retraining.
+- [src-llama-2023](src-llama-2023.md) (uses) LLaMA: Two of the smaller models released with DeepSeek-R1 start from later versions of LLaMA, Llama 3.1 and Llama 3.3, and are fine-tuned on reasoning answers that DeepSeek-R1 wrote.
+- [src-self-consistency-2022](src-self-consistency-2022.md) (uses) Self-consistency: The paper uses self-consistency on a mathematics competition benchmark. The model answers each problem several times, and the most frequent answer counts, which can improve performance.
+- [src-instructgpt-2022](src-instructgpt-2022.md) (compares-with) InstructGPT: The paper names InstructGPT as an example of training first on human-written answers and then with reinforcement learning. DeepSeek-R1-Zero skips the first stage to give the model more room to explore ways of reasoning.
+- [src-ppo-2017](src-ppo-2017.md) (compares-with) PPO: DeepSeek-R1 uses GRPO, which estimates how well answers did from scores within a group. The paper compares it with PPO, which typically uses a separate model to predict future rewards and requires extra tuning.
+- [src-aging-biology-benchmark-2026](src-aging-biology-benchmark-2026.md) (later-work) Open benchmark for AI in aging biology: A later paper that studies or tests this work.
+- [src-ai-co-scientist-2026](src-ai-co-scientist-2026.md) (later-work) Co-Scientist: A later paper that sets itself beside this work.
+- [src-ehr-r1-2025](src-ehr-r1-2025.md) (later-work) EHR-R1: A later paper that sets itself beside this work.
+- [src-open-medical-vlm-2026](src-open-medical-vlm-2026.md) (later-work) MedGemma: A later paper that sets itself beside this work.
+- [src-pubmind-2026](src-pubmind-2026.md) (later-work) PubMind: A later paper that takes something from this work into its own.
+- [src-xunzi-2026](src-xunzi-2026.md) (later-work) XunZi: A later paper that sets itself beside this work.
 
 ## Common confusions
 

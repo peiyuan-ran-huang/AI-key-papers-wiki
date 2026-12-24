@@ -3,7 +3,7 @@ title: 'Agent skills for large language models: Architecture, acquisition, secur
 type: source
 tags: [agentskills, agent, LLM, MCP, skill-engineering, progressive-disclosure, computer-use-agents, security, governance, survey, tool-use]
 created: 2026-07-03
-last_updated: 2026-10-06
+last_updated: 2026-12-24
 status: cross-verified
 sources: [xu2026agentskills]
 citation_key: xu2026agentskills
@@ -103,18 +103,18 @@ Figures are described in text (text-first, agent-batch convention — no figure-
 2. **The first consolidated security treatment + an original governance framework.** It synthesizes three concurrent empirical security studies (headline: **26.1% of community skills are vulnerable**) and contributes the **Skill Trust and Lifecycle Governance Framework** — verification gates G1–G4 mapping to graduated trust tiers T1–T4 under least-privilege, architecture-aware (tiers align with the three disclosure levels) and lifecycle-based (runtime promotion/demotion). This reframes skill trust from a binary safe/unsafe decision into a graduated, provenance-and-verification-aligned policy.
 
 ## Lineage
-- **Builds on** — as a survey, it has no architectural parent; its `lineage` frontmatter is empty (consistent with the agent-batch convention on [CAMEL](src-camel-2023.md) / [AutoGen](src-autogen-2023.md)). It explicitly situates the paradigm as *descending from* prompt engineering → tool use → skill engineering, and names precursors it builds conceptual continuity with: Voyager (embodied skill library), CREATOR / "LLMs as Tool Makers" (LLM-created tools), and [Toolformer](src-toolformer-2023.md) (self-taught tool use).
-- **Led to** — as a 2026 survey it is a synthesis rather than a seeded line; it proposes a research agenda (seven open challenges) and a governance framework intended to shape the "pre-governance" skill ecosystem.
+
+**No parent**: This paper is a review or commentary, and none of its sources is a parent.
 
 ## Connections
-- [Toolformer](src-toolformer-2023.md) — `relates-to`; cited as a precursor (self-taught tool use). Contrast: Toolformer teaches a model to invoke *tools* (atomic execute→return); agent skills package *procedural knowledge* that reshapes the agent's preparation, loaded on demand.
-- [Gorilla](src-gorilla-2023.md) — `relates-to`; the survey's tool-use/function-calling context includes the Berkeley Function-Calling Leaderboard (BFCL, a benchmark in Table 3); Gorilla is the LLM-connected-to-APIs line adjacent to skills' tool layer.
-- [AutoGen](src-autogen-2023.md) — `contrasts-with`; the survey's §4.6 "skill compilation" finding (multi-agent systems can be *compiled into single-agent skill libraries*) directly contrasts with AutoGen's multi-agent-conversation framework — a countercurrent to multi-agent orchestration.
-- [CAMEL](src-camel-2023.md) — `relates-to`; another multi-agent framework in the same era; the single-vs-multi-agent tension the survey raises (§4.6) is the backdrop CAMEL/AutoGen sit in.
-- [ReAct](src-react-2022.md) — `relates-to`; the reasoning-and-acting agent line whose CUAs (computer-use agents) the survey's §5 deployment axis studies.
-- [HuggingGPT](src-hugginggpt-2023.md) — `relates-to`; an earlier tool-orchestration system; skills+MCP generalize the "agent coordinates tools/models" pattern with a governed packaging layer.
-- [Fine-tuning](../concepts/fine-tuning.md) — `relates-to`; the survey positions skills as an alternative to fine-tuning (procedural knowledge on demand vs baked into weights).
-- [Prompting](../concepts/prompting.md), [In-context learning](../concepts/in-context-learning.md) — `relates-to`; a skill's instructions are injected into the context window, the third stage of the "prompt engineering → tool use → skill engineering" progression.
+
+- [src-toolformer-2023](src-toolformer-2023.md) (reviews) Toolformer: The survey names Toolformer among the works that anticipated agent skills, because it showed self-taught tool use by a language model. It sets agent skills apart: these are packages written by people, portable and governed, for use in practice.
+- [src-autogen-2023](src-autogen-2023.md) (contrasts-with) AutoGen: AutoGen has several agents talk to each other to solve a task; the survey is about giving an agent packages of instructions that it loads when needed. One study that the survey describes found that multi-agent systems can often be turned into a single agent with skills.
+- [fine-tuning](../concepts/fine-tuning.md) (contrasts-with) Fine-tuning: Skills are presented as another way to give a model special knowledge. Finetuning, the survey says, does so only partly, at significant cost, and its results are hard to combine; skills are loaded when needed, without retraining the model.
+- [prompting](../concepts/prompting.md) (contrasts-with) Prompting: The survey sets skills apart from prompts. Prompts are short-lived and hard to share; a skill is a package of instructions, optionally with scripts and reference documents, that an agent finds and loads when a task calls for it.
+- [src-gorilla-2023](src-gorilla-2023.md) (related) Gorilla: Gorilla is trained to write calls to outside software. The survey describes skills that guide an agent through a whole task, which may require several calls.
+- [src-hugginggpt-2023](src-hugginggpt-2023.md) (related) HuggingGPT: Both let a language model call in outside help by matching a request to short descriptions. HuggingGPT picks other AI models in this way; the agents in the survey load packages of instructions.
+- [in-context-learning](../concepts/in-context-learning.md) (related) In-context learning: A skill works through the context of a model: its instructions are placed in the conversation, and the agent can then do something new without any retraining.
 
 ## Common confusions
 - **Skill vs tool.** A **tool** executes and returns a result (atomic function call). A **skill** *prepares* the agent — it injects procedural knowledge and modifies execution context (which tools/permissions are active) **before** the agent responds. Skills modify preparation, not output directly.

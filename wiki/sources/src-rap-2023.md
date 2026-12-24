@@ -3,7 +3,7 @@ title: "Reasoning with language model is planning with world model (RAP)"
 type: source
 tags: [RAP, LLM, agent, reasoning, planning, MCTS, world-model, tree-search, self-evaluation, NLP]
 created: 2026-07-01
-last_updated: 2026-10-06
+last_updated: 2026-12-24
 status: cross-verified
 sources: [hao2023rap]
 citation_key: hao2023rap
@@ -13,7 +13,7 @@ category: agent
 architecture_family: other
 paradigm: other
 key_innovation: "A reasoning-as-planning framework (RAP) that repurposes a single frozen LLM as both a world model (predicting the next reasoning state after an action) and a reasoning agent (proposing actions), and guides it with Monte-Carlo Tree Search (MCTS) over a reward function (action likelihood / confidence of the state / LLM self-evaluation / task-specific heuristics) — turning the usual left-to-right chain-of-thought into deliberate look-ahead planning that explores a reasoning tree, balances exploration vs exploitation, and returns a high-reward trace; with a frozen LLaMA-33B it surpasses Chain-of-Thought with GPT-4 on Blocksworld plan generation by a stated 33% relative improvement."
-lineage: [wei2022chain, wang2023selfconsistency]
+lineage: [kocsis2006uct, coulom2006mcts]
 task: "llm-reasoning (plan generation, math reasoning, logical inference)"
 venue: "arXiv:2305.14992 (v2, 23 Oct 2023; cs.CL); no publication venue stated in the source PDF"
 audit_scope: facts-and-teaching
@@ -28,7 +28,7 @@ cross_model_verified_on: 2026-07-01
 # Reasoning with Language Model is Planning with World Model (RAP) (2023)
 
 ## TL;DR
-**RAP (Reasoning via Planning)** reframes multi-step LLM reasoning as **planning with a world model**. It takes a *single frozen* LLM (mainly **LLaMA-33B**) and **repurposes it in two roles at once**: as a **world model** that predicts "if I take reasoning step *a* from state *s*, what is the next state *s′*?", and as a **reasoning agent** that proposes candidate actions. Reasoning is then cast as a **Markov decision process** (state / action / reward) and solved with **Monte Carlo Tree Search (MCTS)**, which builds a reasoning **tree**, looks ahead by simulating future states, back-propagates rewards, and returns a high-reward reasoning trace — with an explicit balance between **exploration** (untried steps) and **exploitation** (high-value steps). The step-quality **reward** is assembled from up to four signals: **action likelihood** (log-prob of the proposed step), **confidence of the state** (agreement across sampled answers), **LLM self-evaluation** (the next-token probability of "Yes" to "Is this reasoning step correct?"), and **task-specific heuristics** (e.g. how many goal conditions a Blocksworld state meets). For tasks needing only a final answer (math), **RAP-Aggregation** ensembles multiple traces (self-consistency-style majority voting). Nothing is trained — RAP is inference-time planning over a frozen LLM via prompting. Across **plan generation** (Blocksworld), **math reasoning** (GSM8K), and **logical reasoning** (PrOntoQA) it consistently beats Chain-of-Thought and its variants; most strikingly, **RAP with LLaMA-33B surpasses Chain-of-Thought with GPT-4 on Blocksworld plan generation**, which the paper states as a **33% relative improvement**.
+**RAP (Reasoning via Planning)** reframes multi-step LLM reasoning as **planning with a world model**. It takes a *single frozen* LLM (mainly **LLaMA-33B**) and **repurposes it in two roles at once**: as a **world model** that predicts "if I take reasoning step *a* from state *s*, what is the next state *s′*?", and as a **reasoning agent** that proposes candidate actions. Reasoning is then cast as a **Markov decision process** (state / action / reward) and solved with **Monte Carlo Tree Search (MCTS)**, which builds a reasoning **tree**, looks ahead by simulating future states, back-propagates rewards, and returns a high-reward reasoning trace — with an explicit balance between **exploration** (untried steps) and **exploitation** (high-value steps). The step-quality **reward** is assembled from up to four signals: **action likelihood** (log-prob of the proposed step), **confidence of the state** (agreement across sampled answers), **LLM self-evaluation** (the next-token probability of "Yes" to "Is this reasoning step correct?"), and **task-specific heuristics** (e.g. how many goal conditions a Blocksworld state meets). For tasks needing only a final answer (math), **RAP-Aggregation** aggregates the answers of multiple traces into one final answer. Nothing is trained — RAP is inference-time planning over a frozen LLM via prompting. Across **plan generation** (Blocksworld), **math reasoning** (GSM8K), and **logical reasoning** (PrOntoQA) it consistently beats Chain-of-Thought and its variants; most strikingly, **RAP with LLaMA-33B surpasses Chain-of-Thought with GPT-4 on Blocksworld plan generation**, which the paper states as a **33% relative improvement**.
 
 ## 🎓 For the newcomer
 
@@ -69,7 +69,7 @@ In math reasoning the paper combines the LLM self-evaluation `r_{t,1}` and state
 
 After a set number of iterations, RAP selects the final trace from the tree. The paper notes several selection strategies (highest-`Q` root-to-terminal path; the iteration's highest-reward path; the most-visited leaf's path) and observes the **highest-reward-iteration** strategy "often yields the best results." Appendix A gives the full pseudocode (**Algorithm 1, RAP-MCTS**), and Appendix E describes an **adaptive prompting** trick (pre-computing demonstration intermediate states and truncating the trace as the tree deepens) used for the full Blocksworld experiment.
 
-**§3.4 — RAP-Aggregation.** For tasks where only the **final answer** matters (math reasoning), RAP can produce multiple traces/answers from different MCTS iterations and **aggregate** them into one answer (majority-style). RAP-Aggregation is **not** applied to plan generation or logical inference, which require a **complete reasoning trace** as output.
+**§3.4 — RAP-Aggregation.** For tasks where only the **final answer** matters (math reasoning), RAP can produce multiple traces/answers from different MCTS iterations and **aggregate** them into one answer. RAP-Aggregation is **not** applied to plan generation or logical inference, which require a **complete reasoning trace** as output.
 
 **Settings (§4, Appendix B).** Base LLM = **LLaMA-33B** by default (both RAP and baselines), sampling **temperature 0.8**, generation cut off at max length **2048** or a newline. The full Blocksworld analysis (§5.1) uses the larger **Llama-2 70B**. GPT-4 is used as a CoT baseline where resources allow. All experiments ran on **4 × NVIDIA A5000 (24 GB)** GPUs. All prompts are listed in Appendix C.
 
@@ -140,25 +140,38 @@ RAP maintains a "relatively high success rate" as CoT drops sharply on ≥6-step
 
 ## Lineage
 
-**Builds on** *(the two frontmatter-`lineage` links):*
-- **[Chain-of-Thought](src-cot-2022.md)** (Wei et al., 2022) — the linear multi-step reasoning paradigm RAP **generalises**: CoT's chain is a single left-to-right sequence of *actions*; RAP augments it with an explicit *world state* per step and replaces "generate the chain in one go" with **tree search over states**. CoT is also RAP's primary baseline across all three tasks.
-- **[Self-Consistency](src-self-consistency-2022.md)** (Wang et al., 2022) — RAP reuses its **sample-and-aggregate** idea in two places: **RAP-Aggregation** majority-votes over multiple MCTS traces (self-consistency-style voting), and the **confidence-of-state** reward samples multiple answers and takes the most-frequent proportion. RAP additionally *compares against* Self-Consistency as a baseline. *(The paper's phrase "also known as self-consistency" refers to the general practice of ensembling multiple reasoning paths — as used by the baselines — not to RAP-Aggregation as a named method.)*
+**Grew out of**
 
-**Concurrent / situates among** *(explicitly not a predecessor):*
-- **[Tree of Thoughts](src-tot-2023.md)** (Yao et al., 2023) — the paper flags this as **concurrent work** ("Concurrently to our work, Yao et al. (2023) apply heuristic-based search, like depth-/breadth-first search"); both build reasoning **trees**, but RAP argues it is "a more principled framework" by formally introducing a **world model** and unifying **reward and state** with **MCTS**, versus ToT's heuristic DFS/BFS. It is a **sibling**, not an ancestor.
-- **MCTS planning lineage** — RAP borrows the MCTS family that powers game-playing systems; Appendix D cites **AlphaZero** (Silver et al., 2017) and **MuZero** (Schrittwieser et al., 2020), and RAP applies MCTS at **inference over a frozen LLM** rather than training a policy/value network by self-play. (The vault's [AlphaGo](src-alphago-2016.md) is the nearest MCTS exemplar; note RAP does **not** cite AlphaGo (2016) specifically.)
-- Released as the **`llm-reasoners`** library (`github.com/Ber666/llm-reasoners`, on the paper's first page). *External context, not claimed in this 2023 paper:* it became an influential entry in the "LLM reasoning as deliberate search/planning" line the vault's `agent` batch collects.
+- Kocsis, 2006, Bandit based Monte-Carlo planning (UCT) (`kocsis2006uct`; method; no page here). For: Reasoning via Planning (RAP), an LLM reasoning framework that uses the LLM as world model and agent and plans with Monte Carlo Tree Search. Kept: Monte Carlo Tree Search, a planning method that explores a tree of possible steps, with its rule (UCT) for balancing new paths against paths that already look good. Changed: The search is adapted to the reasoning of a language model: the possible next steps are sampled from the language model, because they cannot all be listed. “We adopt Monte Carlo Tree Search (MCTS) (Kocsis and Szepesvári, 2006; Coulom, 2007), a powerful planning algorithm” (PDF p. 4)
+- Coulom, 2007, Efficient selectivity and backup operators in Monte-Carlo tree search (`coulom2006mcts`; method; no page here). For: Reasoning via Planning (RAP). Kept: the tree search with its four phases (selection, expansion, simulation, back-propagation). Changed: the tree holds reasoning steps; actions are sampled from a language model, next states are predicted by the same model, and first visits are ranked by light local rewards. “We adopt Monte Carlo Tree Search (MCTS) (Kocsis and Szepesvári, 2006; Coulom, 2007), a powerful planning algorithm that strategically explores the space of reasoning trees and strikes a proper balance between exploration and exploitation to find high-reward reasoning traces efficiently.” (PDF p. 4)
+
+**Line of research**
+
+- internal world model of humans, mental models: Johnson-Laird 1983 and 2010; Gentner and Stevens 2014.
+
+**Source not named**
+
+- the language model used as its own world model: no source named for this step.
+- reward design (likelihood of the action, confidence of the state, self-evaluation): no source named.
+
+**Led to**
+
+- [LATS](src-lats-2023.md) (method)
 
 ## Connections
 
-- [src-cot-2022](src-cot-2022.md) (extends) — **Chain-of-Thought**: RAP generalises CoT's linear chain into an MCTS-searched tree with an explicit world model and rewards; CoT is the main baseline it beats.
-- [src-self-consistency-2022](src-self-consistency-2022.md) (builds-on) — **Self-Consistency**: RAP-Aggregation is self-consistency-style majority voting over MCTS traces, and the confidence-of-state reward uses SC-style multi-sampling.
-- [src-tot-2023](src-tot-2023.md) (contrasts-with) — **Tree of Thoughts**: **concurrent** tree-based reasoning; RAP differs by adding a formal world model + reward + MCTS (a "more principled" search) vs ToT's heuristic DFS/BFS.
-- [src-alphago-2016](src-alphago-2016.md) (relates-to) — **AlphaGo**: RAP borrows the **MCTS** planning-algorithm family that powers AlphaGo/AlphaZero/MuZero, but runs MCTS at **inference** over a **frozen** LLM (no self-play training, no learned policy/value nets); the paper cites AlphaZero (2017) & MuZero, not AlphaGo (2016).
-- [src-zero-shot-planners-2022](src-zero-shot-planners-2022.md) (relates-to) — **Zero-Shot Planners**: another "LLM as planner" line — there the plan is grounded into an embodied environment's admissible actions; here it is grounded into a self-simulated reasoning **MDP** with rewards.
-- [src-plan-and-solve-2023](src-plan-and-solve-2023.md) (relates-to) — **Plan-and-Solve**: both foreground "planning," but PS's plan is a **single-prompt** reasoning decomposition for a text answer, whereas RAP does explicit **tree search with look-ahead simulation**.
-- [src-self-refine-2023](src-self-refine-2023.md) (relates-to) — **Self-Refine**: RAP's **self-evaluation reward** ("Is this reasoning step correct?") is kin to self-feedback/self-critique, but RAP uses it as a **search signal** for MCTS rather than to iteratively rewrite a single answer.
-- [in-context-learning](../concepts/in-context-learning.md) (relates-to) — **in-context learning**: the world model, action proposal, and rewards are all obtained by **prompting the frozen LLM in-context** — no weight updates anywhere.
+- [src-llama-2023](src-llama-2023.md) (uses) LLaMA: LLaMA is by default the language model that RAP prompts, both for its own method and for the methods it is compared with. Llama 2, a later version, is used for the harder planning problems.
+- [src-cot-2022](src-cot-2022.md) (compares-with) Chain-of-thought prompting: Chain-of-thought prompting, which has a model write out intermediate reasoning steps, is the main method RAP is compared with. RAP adds a predicted state of the world to the steps and searches a tree of possible steps.
+- [src-self-consistency-2022](src-self-consistency-2022.md) (compares-with) Self-consistency: Self-consistency, which samples several reasoning chains and takes the answer most of them give, is added to the baselines in the experiments. RAP instead searches a tree of reasoning steps, guided by rewards.
+- [src-tot-2023](src-tot-2023.md) (compares-with) Tree of Thoughts: The paper names Tree of Thoughts as concurrent work that searches for better reasoning paths, either following one path to its end or trying several side by side. It says that, unlike RAP, Tree of Thoughts does not formally introduce a world model, a model that predicts the state after each step.
+- [src-world-models-2018](src-world-models-2018.md) (compares-with) World Models: RAP cites the paper World Models for what a world model is: it predicts the next state after an action. Earlier work of this kind learns the model and trains a rule for choosing actions inside it; RAP uses a general language model as world model.
+- [src-plan-and-solve-2023](src-plan-and-solve-2023.md) (contrasts-with) Plan-and-Solve Prompting: Both speak of planning before a language model answers. Plan-and-Solve prompts the model to divide the task into subtasks and carry them out; RAP searches a tree of possible steps and predicts where each would lead.
+- [src-self-refine-2023](src-self-refine-2023.md) (contrasts-with) Self-Refine: In both, a language model judges its own output. Self-Refine uses the feedback to rewrite the output again and again; RAP turns the judgement of a reasoning step into a reward that guides its search.
+- [src-zero-shot-planners-2022](src-zero-shot-planners-2022.md) (contrasts-with) Language models as zero-shot planners: Both let a language model make plans without further training. Zero-Shot Planners translates the plan of the model into actions that the environment admits; RAP lets the model predict the outcome of each step and searches for a good sequence.
+- [src-alphago-2016](src-alphago-2016.md) (related) AlphaGo: Both look ahead with Monte Carlo tree search, a method that explores promising branches of a tree of possible steps. AlphaGo searches moves in the game of Go with trained networks; RAP searches reasoning steps with a language model.
+- [in-context-learning](../concepts/in-context-learning.md) (related) In-context learning: RAP can give the model worked examples when asking it to propose possible next steps. A separate prompt asks the same model to predict what follows a chosen step.
+- [llm-agent-lineage](../lineages/llm-agent-lineage.md) (treated-in) Lineage of language-model agents: Shows the descent of this work among related ones.
+- [src-lats-2023](src-lats-2023.md) (led-to) LATS: A later paper whose core contribution grew out of this one.
 
 ## Common confusions
 
@@ -180,7 +193,7 @@ RAP maintains a "relatively high success rate" as CoT drops sharply on ≥6-step
 - **Reward (RAP)** — a step-quality signal composed from **action likelihood**, **confidence of the state**, **LLM self-evaluation** ("Is this reasoning step correct?" → P("Yes")), and **task-specific heuristics**.
 - **MCTS (Monte Carlo Tree Search)** — the planning algorithm RAP uses: iterate **selection → expansion → simulation → back-propagation** to grow a reasoning tree and update state-action values `Q(s, a)`.
 - **UCT (Upper Confidence bounds applied to Trees)** — the selection rule (Eq. 1) balancing exploitation (`Q`) and exploration (visit-count uncertainty), weighted by `w`.
-- **RAP-Aggregation** — majority-style ensembling of multiple MCTS traces/answers; used only when a single final answer is required (math), not for plan generation or logic.
+- **RAP-Aggregation** — aggregating the answers of multiple MCTS traces into one final answer; used only when a single final answer is required (math), not for plan generation or logic.
 - **Blocksworld / GSM8K / PrOntoQA** — the plan-generation / math-reasoning / logical-reasoning benchmarks used for evaluation.
 
 ## Quotes

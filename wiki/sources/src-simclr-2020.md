@@ -3,7 +3,7 @@ title: "A simple framework for contrastive learning of visual representations (S
 type: source
 tags: [SSL, CV, CNN, contrastive, self-supervised, data-augmentation, representation-learning]
 created: 2026-06-21
-last_updated: 2026-12-09
+last_updated: 2026-12-24
 status: cross-verified
 sources: [chen2020simclr]
 citation_key: chen2020simclr
@@ -15,7 +15,7 @@ paradigm: contrastive
 task: self-supervised-representation-learning
 venue: "ICML 2020 (PMLR 119)"
 key_innovation: "A simple contrastive self-supervised framework — composition of data augmentations + a learnable nonlinear projection head + a large-batch normalized temperature-scaled cross-entropy loss (NT-Xent) — that learns visual representations matching a supervised ResNet-50, with no specialized architecture and no memory bank."
-lineage: [he2016resnet]
+lineage: [becker1992stereograms]
 audit_scope: facts-and-teaching
 audited_on: 2026-06-22
 audited_by: paper-audit-v0.6.0
@@ -57,7 +57,7 @@ SimCLR learns by **maximizing agreement between two differently-augmented views 
 
 1. **A stochastic data-augmentation module** that turns any example into two correlated views $`\tilde{x}_i, \tilde{x}_j`$ (a *positive pair*). SimCLR sequentially applies three augmentations: **random crop + resize** (back to original size), **random colour distortion**, and **random Gaussian blur**. (Section 3 shows the crop+colour combination is the crucial one.)
 2. **A base encoder** $`f(\cdot)`$ extracting representation vectors: $`h_i = f(\tilde{x}_i) = \text{ResNet}(\tilde{x}_i)`$, where $`h_i \in \mathbb{R}^d`$ is the output *after* the average-pooling layer. The framework allows any encoder; the paper uses ResNet.
-3. **A small projection head** $`g(\cdot)`$ — an MLP with one hidden layer — mapping representations to the space where the loss is applied: $`z_i = g(h_i) = W^{(2)}\sigma(W^{(1)}h_i)`$ with $`\sigma`$ a ReLU. The loss is defined on the $`z`$'s, not the $`h`$'s.
+3. **A small projection head** $`g(\cdot)`$ — an MLP with one hidden layer — mapping representations to the space where the loss is applied: $`z_i = g(h_i) = W^{(2)}\sigma(W^{(1)}h_i)`$ with $`\sigma`$ a ReLU. The loss is defined on the $`z`$'s, not the $`h`$'s. The paper describes this nonlinear projection head as "similar to Bachman et al. (2019)", so it does not present the head as its own invention.
 4. **A contrastive loss** over a contrastive prediction task: given a set $`\{\tilde{x}_k\}`$ containing a positive pair $`\tilde{x}_i, \tilde{x}_j`$, identify $`\tilde{x}_j`$ among the others for a given $`\tilde{x}_i`$.
 
 ### The NT-Xent loss
@@ -259,21 +259,50 @@ All 17 figures from the paper are embedded — the 9 main-text figures (Figs 1�
 Not a new architecture or a new loss in isolation — the paper is explicit that "almost all individual components of our framework have appeared in previous work." The contribution is the **simplification and the empirical recipe**: showing that *composition of augmentations* (especially crop + colour) defines the contrastive task, that a *learnable nonlinear projection head* (kept only during pretraining) markedly improves the retained representation, and that a *large-batch NT-Xent* loss with normalized embeddings removes the need for specialized architectures and memory banks — together enough to match supervised ResNet-50. Its design choices became the default template for subsequent contrastive SSL.
 
 ## Lineage
-- **Builds on**: [src-resnet-2015](src-resnet-2015.md) (builds-on) — the encoder `f(·)` is a standard ResNet (ResNet-50 and width-scaled 2×/4×); SimCLR's case for *not* needing specialized architectures rests on ordinary ResNets working well. Conceptually it builds on the **contrastive-learning** line (Hadsell et al., 2006; instance discrimination, Dosovitskiy et al., 2014 / Wu et al., 2018; CPC, Oord et al., 2018 / Hénaff et al., 2019; CMC, Tian et al., 2019; MoCo, He et al., 2019; PIRL, Misra & van der Maaten, 2019; AMDIM/DIM, Hjelm et al., 2018 / Bachman et al., 2019) — [MoCo](src-moco-2019.md) is the registered sibling. The nonlinear projection head is credited as "similar to Bachman et al. (2019)" — SimCLR *studied and popularized* it, it did not introduce it.
-- **Led to**: its augmentation policy and projection head were adopted by later contrastive/self-distillation methods — MoCo v2, BYOL, SimSiam, SwAV (post-2020). Note the *chronology*: SimCLR (Feb 2020) **precedes** [MAE](src-mae-2021.md) (Nov 2021); the vault's `vit-ssl` reading order (ViT → MAE → SimCLR → MoCo) is a curation sequence, not a build-order.
+
+**Grew out of**
+
+- Becker, 1992, Self-organizing neural network that discovers surfaces in random-dot stereograms (`becker1992stereograms`; idea; no page here). For: SimCLR, a simple framework for contrastive learning of visual representations. Kept: The idea that the representations of two slightly changed versions of the same image should agree. Changed: It is carried out with strong composed image changes, a deep network with a small extra head, and a contrastive loss. “The idea of making representations of an image agree with each other under small transformations dates back to Becker & Hinton (1992)” (PDF p. 8)
+
+**Line of research**
+
+- The approach as a whole: "Inspired by recent contrastive learning algorithms (see Section 7 for an overview)"; the abstract says that they are simplified by leaving out special architectures (Bachman et al. 2019, Henaff et al. 2019) and the memory bank (Wu et al. 2018, Tian et al. 2019, He et al. 2019, Misra and van der Maaten 2019).
+- The contrastive loss (NT-Xent): used before by Sohn 2016, Wu et al. 2018 and Oord et al. 2018.
+
+**Source not named**
+
+- Composition of several image changes as the way to define the prediction task: the single changes have references, their systematic composition is presented as own work.
+
+**Led to**
+
+- [SimSiam](src-simsiam-2021.md) (method)
+- [E5](src-e5-2022.md) (method)
 
 ## Connections
-- [src-mae-2021](src-mae-2021.md) (contrasts-with) — the two dominant SSL paradigms. SimCLR is **contrastive** (needs heavy augmentation, two views, in-batch negatives); MAE is **generative/reconstructive masked-image modeling** (minimal augmentation, no negatives). SimCLR's strength is linear separability of features; MAE trades lower linear-probe accuracy for stronger fine-tuning/transfer.
-- [src-moco-2019](src-moco-2019.md) (contrasts-with) — MoCo solves the "need many negatives" problem with a **momentum encoder + a queue** of past-batch features (the SimCLR paper groups this under "memory bank" methods); SimCLR solves it with a **large batch** instead (no memory bank or queue). MoCo appears in SimCLR's Table 6 as a ResNet-50 baseline (60.6 top-1).
-- [src-resnet-2015](src-resnet-2015.md) (builds-on) — the backbone encoder.
-- [src-batchnorm-2015](src-batchnorm-2015.md) — SimCLR requires *global* batch-norm (aggregating BN stats across devices) to stop the model exploiting per-device information leakage.
-- [src-clip-2021](src-clip-2021.md) (contrasts-with) — CLIP is also contrastive but cross-modal (image↔text) with an InfoNCE-style objective; it deliberately *drops* the nonlinear projection head and uses a single crop, diverging from SimCLR's image-only recipe.
+
+- [src-batchnorm-2015](src-batchnorm-2015.md) (uses) Batch normalization: SimCLR adapts batch normalisation by computing batch statistics across all devices. This prevents the model from exploiting statistics from a single device to improve its predictions without learning better image representations.
+- [src-googlenet-2014](src-googlenet-2014.md) (uses) GoogLeNet: One of the image changes with which SimCLR makes two views of an image is the random cropping known from GoogLeNet (Inception): a patch of random size and shape is cut out and resized.
+- [src-resnet-2015](src-resnet-2015.md) (uses) ResNet: SimCLR uses a ResNet to turn each altered view of an image into a representation. Its results suggest that a larger ResNet helps SimCLR more than it helps supervised training.
+- [src-alexnet-2012](src-alexnet-2012.md) (compares-with) AlexNet: SimCLR measures itself against AlexNet: after learning from unlabelled images and fine-tuning with a small share of the labels, it classifies better than AlexNet, which was trained with labelled images.
+- [src-moco-2019](src-moco-2019.md) (compares-with) MoCo: Both methods learn by comparing matching and non-matching views of unlabelled images. MoCo draws non-matching examples from a queue of representations made by a slowly changing encoder, while SimCLR draws them from the current batch.
+- [src-word2vec-2013](src-word2vec-2013.md) (compares-with) Word2Vec: SimCLR also tries out the logistic loss, a training objective for which it cites Word2Vec, as an alternative to its own contrastive loss. Its own choice gave much better results.
+- [src-e5-2022](src-e5-2022.md) (led-to) E5: A later paper whose core contribution grew out of this one.
+- [src-simsiam-2021](src-simsiam-2021.md) (led-to) SimSiam: A later paper whose core contribution grew out of this one.
+- [src-barlow-twins-2021](src-barlow-twins-2021.md) (later-work) Barlow Twins: A later paper that sets itself beside this work.
+- [src-byol-2020](src-byol-2020.md) (later-work) BYOL: A later paper that takes something from this work into its own.
+- [src-clip-2021](src-clip-2021.md) (later-work) CLIP: A later paper that sets itself beside this work.
+- [src-dino-2021](src-dino-2021.md) (later-work) DINO: A later paper that sets itself beside this work.
+- [src-dinov2-2023](src-dinov2-2023.md) (later-work) DINOv2: A later paper that takes something from this work into its own.
+- [src-drifting-2026](src-drifting-2026.md) (later-work) Generative modeling via drifting: A later paper that takes something from this work into its own.
+- [src-ijepa-2023](src-ijepa-2023.md) (later-work) I-JEPA: A later paper that sets itself beside this work.
+- [src-mae-2021](src-mae-2021.md) (later-work) MAE: A later paper that sets itself beside this work.
+- [src-swav-2020](src-swav-2020.md) (later-work) SwAV: A later paper that takes something from this work into its own.
 
 ## Common confusions
 - **Contrastive (SimCLR) vs masked-image modeling ([MAE](src-mae-2021.md)).** Both are self-supervised, but SimCLR *discriminates* between augmented views (needs negatives + strong augmentation); MAE *reconstructs* masked pixels (no negatives, little augmentation). Don't equate "self-supervised" with "contrastive" — SimCLR is contrastive, MAE is not.
 - **SimCLR vs MoCo.** Same family (instance-level contrastive), different negative-sourcing: SimCLR = big batch + in-batch negatives + global BN; MoCo = momentum encoder + a queue. SimCLR is simpler but compute-hungry; MoCo decouples negative count from batch size.
 - **The projection head is for training only.** Downstream tasks use $`h`$ (before $`g`$), *not* $`z=g(h)`$. A common mistake is to keep/transfer the projected features — the paper shows $`h`$ is >10% better.
-- **NT-Xent vs "InfoNCE".** NT-Xent is the normalized, temperature-scaled, cosine-similarity instantiation of the same softmax-over-negatives idea also called InfoNCE / N-pair loss; SimCLR did not invent the form (cf. Sohn 2016; Oord et al. 2018) but normalized + temperature-scaled it.
+- **NT-Xent vs "InfoNCE".** NT-Xent is the normalized, temperature-scaled, cosine-similarity instantiation of the same softmax-over-negatives idea also called InfoNCE / N-pair loss; SimCLR did not invent the form, which had been used before (cf. Sohn 2016; Wu et al. 2018; Oord et al. 2018); it gives the loss this name and studies what makes it work, normalization and temperature included.
 - **SimCLR is not a new network.** It is a *training framework*; the network is a vanilla ResNet. The "Sim" is for *simple*.
 
 ## Glossary terms

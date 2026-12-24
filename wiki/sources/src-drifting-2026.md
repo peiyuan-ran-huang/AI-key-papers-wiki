@@ -3,7 +3,7 @@ title: "Generative modeling via drifting"
 type: source
 tags: [generative, drifting, transformer, kernel, image-generation, robotics]
 created: 2026-10-05
-last_updated: 2026-12-10
+last_updated: 2026-12-24
 status: cross-verified
 sources: [deng2026drifting]
 citation_key: deng2026drifting
@@ -16,7 +16,7 @@ paradigm: generative
 task: class-conditional-image-generation
 venue: "arXiv preprint, v2 (2026-02-06)"
 key_innovation: "Train a single-pass generator toward frozen targets supplied by a distribution-dependent drifting field, moving distribution evolution into training rather than iterative inference."
-lineage: [sauer2022styleganxl]
+lineage: [cheng1995meanshift]
 audit_scope: facts-and-teaching
 audited_on: 2026-10-20
 audited_by: paper-audit-v0.20.0
@@ -186,27 +186,27 @@ The feature-space and training-time CFG constructions turn that idea into the re
 
 ## Lineage
 
-**Array interpretation.** `lineage` records the paper's own per-work derivation claims, not the full set of related work or the vault's coverage. The entire report, including Appendix A's “following/inspired by” sites and Appendix C's MMD discussion, was read for such claims; one is emitted.
+**Grew out of**
 
-**Builds on — style tokens.** Appendix A.2 (p. 12) says: “Inspired by StyleGAN (Sauer et al., 2022), we introduce an additional 32 “style tokens”: each of which is a random index into a codebook of 64 learnable embeddings.” The paper names that work as the inspiration for a component it introduces itself and describes the component's mechanism in its own terms, so `sauer2022styleganxl` is emitted. The cited work is Sauer, Schwarz and Geiger, *StyleGAN-XL: Scaling StyleGAN to large diverse datasets* (SIGGRAPH 2022), which is also a pixel-space baseline in Table 6; it is not Karras et al.'s original StyleGAN. No vault page for StyleGAN-XL exists, so the key is a bibliographic-only forward reference.
-
-**Mean shift — a constituent, so no key.** §3.3, p. 3 says: “We define the following fields inspired by the mean-shift method (Cheng, 1995)”. Figure 2 then names what the field is made of: $`V_p^+`$ “is the mean-shift vector of the positive samples (blue)” and $`V_q^-`$ the mean-shift vector of the negative samples, and Eq. 10 takes their difference. Because the field is built from mean-shift vectors, the cited method is part of the component rather than only its inspiration, so no key is emitted. Appendices C.1 and C.2 treat mean shift as an instance and an interpretation within the paper's own framework; neither makes a separate design-origin claim. The bibliography names Cheng's *Mean shift, mode seeking, and clustering* (1995). (§3.3; Figure 2; Appendices C.1–C.2.)
-
-**Other implemented ingredients.** The report says “We adopt a DiT-style Transformer” (A.2) and “we develop a customized ResNet-style MAE model as the feature encoder for drifting loss” (A.3): named architectures it instantiates and modifies. A.2's “Following (Li & He, 2025), we prepend 16 learnable tokens” and “Following (Yao et al., 2025), we use SwiGLU …” adopt published recipes as generator components. A.8's cached queue is “similar to the queue used in MoCo (He et al., 2020)”, a comparison for an implementation device. §3.2's stop-gradient target is formed “following (Chen & He, 2021; Song & Dhariwal, 2023)”, two works cited together for one recipe. CFG conditioning is adopted (“We follow (Geng et al., 2025b) and adopt CFG-conditioning”, §4), and §3.5's “This follows the spirit of original CFG” describes the paper's own Eq. 16 result rather than deriving it from a named work. None of these is emitted.
-
-**Comparisons and demonstrations.** DDPM/flow models and iMF are contrasts/baselines. The robotics experiment follows Diffusion Policy's protocol and replaces its generator to demonstrate drifting on control; it does not make every protocol component an ancestor of the drifting formulation. Appendix C.2 derives an MMD-related special case and distinguishes the formulations, rather than claiming a per-work extension of a named MMD paper. These relationships remain in prose and Connections. **Led to:** no descendant work is asserted from this source alone.
-
-**Bibliographic note.** The titles and years of Cheng (1995) and Sauer et al. (2022) above are transcribed from this report's reference list, and no DOI is given for either. The main paper's arXiv identifier and author-based citation key were verified against canonical arXiv and the author project page.
+- Cheng, 1995, Mean shift, mode seeking, and clustering (`cheng1995meanshift`; method; no page here). For: the drifting field that governs the sample movement. Kept: the mean-shift vector: a kernel-weighted mean of the differences between a sample and its neighbours. Changed: one vector towards the data minus one towards the generated samples, so that the field vanishes when both distributions agree; used as a training signal for a generator. “We define the following fields inspired by the mean-shift method (Cheng, 1995)” (PDF p. 3)
 
 ## Connections
 
-- [src-ddpm-2020](src-ddpm-2020.md) (contrasts-with) — the report contrasts training-time drift with diffusion's iterative inference; the symbols $`p,q`$ play different roles.
-- [src-dit-2023](src-dit-2023.md) (uses-architecture) — a DiT-style image generator is an ingredient; sharing the architecture does not make the drifting objective a diffusion objective.
-- [src-stable-diffusion-2022](src-stable-diffusion-2022.md) (uses-tokenizer) — the latent variant uses SD-VAE, while the pixel variant outputs images directly.
-- [src-mae-2021](src-mae-2021.md) (uses-objective) — a customized convolutional MAE supplies feature space; it differs from the standard ViT-based MAE.
-- [src-moco-2019](src-moco-2019.md) (uses-encoder-or-queue) and [src-simclr-2020](src-simclr-2020.md) (uses-encoder) — representation-learning encoders and queue comparisons, not claimed derivation of the drifting paradigm.
-- [softmax](../concepts/softmax.md) (uses) and [embedding-space](../concepts/embedding-space.md) (uses) — distance-based weighting and representation-space geometry support the implemented field.
-- [contrastive-learning](../concepts/contrastive-learning.md) (contrasts-with) — the paper relates its positive and negative samples to contrastive representation learning (§2) and its kernel softmax to InfoNCE (§3.3), but here positives and negatives are real and generated samples for distribution matching; see Common confusions.
+- [src-dit-2023](src-dit-2023.md) (uses) DiT: The generator uses a transformer design similar to DiT’s, with extra random style inputs. It learns through the paper’s drifting objective and generates an image in one step.
+- [src-mae-2021](src-mae-2021.md) (uses) MAE: The paper borrows MAE’s objective of reconstructing hidden inputs and applies it to compressed image representations. Its encoder is a convolutional network, while standard MAE uses a vision transformer.
+- [src-moco-2019](src-moco-2019.md) (uses) MoCo: The paper tests a pretrained MoCo v2 image encoder. It also describes its data cache as similar to MoCo’s queue.
+- [src-resnet-2015](src-resnet-2015.md) (uses) ResNet: The paper uses a ResNet-style encoder to compare real and generated images during training.
+- [src-simclr-2020](src-simclr-2020.md) (uses) SimCLR: The paper tries an image encoder trained with SimCLR as the network in whose feature space real and generated images are compared. It works, but an encoder that the authors trained themselves gives better images.
+- [src-simsiam-2021](src-simsiam-2021.md) (uses) SimSiam: In its training objective the paper follows SimSiam in treating one side of the comparison as fixed (stop-gradient): the network is moved towards a target that is held still during the step.
+- [src-stable-diffusion-2022](src-stable-diffusion-2022.md) (uses) Latent diffusion (Stable Diffusion): By default, the generator uses Stable Diffusion’s encoder and decoder to move between pixels and a compressed image representation.
+- [src-stylegan-2019](src-stylegan-2019.md) (uses) StyleGAN: The paper names StyleGAN, for which it cites the later version StyleGAN-XL, as the inspiration for the extra random style inputs of its generator. It also compares its image generation results with those of StyleGAN-XL.
+- [src-vae-2013](src-vae-2013.md) (uses) VAE: For its default setup, the paper uses Stable Diffusion’s variational autoencoder to move between pixels and a compressed image representation.
+- [src-ddpm-2020](src-ddpm-2020.md) (compares-with) DDPM: Diffusion models such as DDPM improve an image in many small steps each time they are used. The paper sets itself apart from them: its generator is improved step by step during training and afterwards needs a single step.
+- [src-gan-2014](src-gan-2014.md) (compares-with) GAN: Both methods turn noise into new samples in a single pass. GANs train through competition, while the drifting model trains by reducing the drift of its generated samples.
+- [src-vit-2020](src-vit-2020.md) (compares-with) ViT: The paper trains an encoder of the masked-autoencoder kind to describe pictures by their features. It says that the standard one is based on ViT, whereas its own is a convolutional network that gives features at several scales.
+- [contrastive-learning](../concepts/contrastive-learning.md) (contrasts-with) Contrastive learning: Both methods use positive and negative examples. Contrastive learning uses them to learn how to represent data, while the drifting model uses real and generated examples to guide what the generator produces.
+- [embedding-space](../concepts/embedding-space.md) (related) Embedding space: The method works in the feature space of an encoder, where similar samples are meant to lie close together. The authors report that they could not make it work on ImageNet without such an encoder.
+- [softmax](../concepts/softmax.md) (related) Softmax: The paper uses softmax to work out how strongly each real or generated sample pulls or pushes a new sample. The weight depends on the distance between the two.
 
 ## Common confusions
 

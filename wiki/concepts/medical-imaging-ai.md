@@ -3,7 +3,7 @@ title: "Medical-imaging AI: from task classifiers to foundation models and visio
 type: concept
 tags: [medical-imaging, CV, CT, pathology, foundation-model, VLM, diagnostic-accuracy, health-bio]
 created: 2026-12-23
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [gulshan2016retinopathy, esteva2017skincancer, cao2023panda, hu2025grape, zhou2026eagle, luo2026pathologyensemble, zhang2026radar, vorontsov2026prism2, sellergren2026openmedvlm]
 audit_scope: facts-and-teaching
@@ -131,14 +131,23 @@ This section is *this page's reading* of the nine pages.
 ## What these pages do not answer
 
 - Whether any of these systems improves survival or other patient outcomes. The pages of PANDA, GRAPE, EAGLE and ELF all report that the authors ask for prospective studies.
-- How a single-cancer CT model, a reused tissue model and a vision-language model compare on the same patients. RADAR's authors cite PANDA and GRAPE as single-disease models but ran no direct comparison with them.
+- How a single-cancer CT model, a reused tissue model and a vision-language model compare on the same patients. RADAR's authors set their model beside published results of single-disease models and did not run those models themselves.
 - How a pathology model trained only on slides scanned at one institution performs on slides scanned elsewhere. The PRISM2 page lists this as an open question.
 - How well the vision-language models here read three-dimensional scans in general. RADAR covers abdominal CT with contrast agent, and three-dimensional volumes were not part of MedGemma's training.
 
-## Related pages
+## Connections
 
-- [vision-language-model-designs](../comparisons/vision-language-model-designs.md): how general vision-language models are built.
-- [clinical-ai-diagnostic-evaluation](../comparisons/clinical-ai-diagnostic-evaluation.md): how language models are tested on diagnosis, with other study designs.
-- [clinical-ai-deployment-and-safety](clinical-ai-deployment-and-safety.md): what several papers ask for between a good test result and safe use.
-- [ehr-foundation-model](ehr-foundation-model.md): the same idea of a reusable model, for health records instead of images.
-- [embedding-space](embedding-space.md): what a list of numbers for an image or a text can and cannot tell.
+- [src-diabetic-retinopathy-2016](../sources/src-diabetic-retinopathy-2016.md) (grounded-in) Deep learning for diabetic retinopathy: The paper describes a model that learned to detect diabetic eye disease from retinal photographs graded by eye doctors. It learned which image features were useful during training.
+- [src-eagle-2026](../sources/src-eagle-2026.md) (grounded-in) EAGLE: The paper is the source for a CT model for cancer of the gullet that was also tested prospectively in a hospital. It finds cancer far more reliably than the changes that come before cancer.
+- [src-grape-2025](../sources/src-grape-2025.md) (grounded-in) GRAPE: The paper is the source for finding stomach cancer on CT scans without contrast agent, and for two limits: early cancer is found much less often than advanced cancer, and the model does not replace an endoscopy.
+- [src-open-medical-vlm-2026](../sources/src-open-medical-vlm-2026.md) (grounded-in) MedGemma: The paper is the source for adapting a general model for images and text, Gemma 3, to medicine. The result, MedGemma, is offered as a starting point that others can train further for their own tasks.
+- [src-panda-2023](../sources/src-panda-2023.md) (grounded-in) PANDA: The paper is the source for finding tumours of one organ, the pancreas, on CT scans without contrast agent, which hospitals make routinely. The authors see it as a possible tool for screening many people.
+- [src-pathology-fm-ensemble-2026](../sources/src-pathology-fm-ensemble-2026.md) (grounded-in) Ensemble of pathology foundation models: The paper combines several pretrained pathology models into a single description of a tissue slide and tests it on tasks such as disease classification and treatment-response prediction.
+- [src-prism2-2026](../sources/src-prism2-2026.md) (grounded-in) PRISM2: The paper is the source for a tissue model trained on questions and answers made from pathology reports. It can answer a question about a specimen directly or supply a numerical summary that later models use.
+- [src-radar-2026](../sources/src-radar-2026.md) (grounded-in) RADAR: The model learns from abdominal CT scans and their reports. To assess a finding, it uses one prompt describing its presence and another describing its absence.
+- [src-skin-cancer-classification-2017](../sources/src-skin-cancer-classification-2017.md) (grounded-in) Skin cancer classification with deep networks: The paper is the source for a skin classifier that started from a network trained on pictures of objects and then learned from skin images and disease names. It was compared with skin doctors on cases confirmed by biopsy.
+- [clinical-ai-deployment-and-safety](clinical-ai-deployment-and-safety.md) (related) Clinical AI deployment and safety: Accurate scan reading alone leaves open whether patients benefit. Safe deployment depends on who checks results, what happens after a flag, and how harm is detected.
+- [clinical-ai-diagnostic-evaluation](../comparisons/clinical-ai-diagnostic-evaluation.md) (related) Clinical-AI diagnostic evaluation: In both fields AI is set beside physicians to see how well it diagnoses. An imaging model is judged on pictures with a confirmed diagnosis or an expert reading; language models are mostly judged on written cases or simulated conversations.
+- [ehr-foundation-model](ehr-foundation-model.md) (related) EHR foundation model: Both fields use the idea of training one model broadly and using it again for many clinical questions. One learns from pictures such as tissue slides, the other from the events and laboratory values in health records.
+- [embedding-space](embedding-space.md) (related) Embedding space: Several of these models turn an image or a text into a list of numbers. The space of such lists is the embedding space: a small later model can work with them, or an image can be compared with a text.
+- [vision-language-model-designs](../comparisons/vision-language-model-designs.md) (related) Vision-language model designs: Some newer models for medical images learn from pictures and words together. General models of this kind come in several designs: some only score how well a picture fits a text, others can write an answer.

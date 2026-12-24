@@ -3,7 +3,7 @@ title: "TabPFN: A transformer that solves small tabular classification problems 
 type: source
 tags: [PFN, SCM, transformer, tabular-data, supervised-classification, bayesian-prediction, in-context-learning]
 created: 2026-11-25
-last_updated: 2026-12-13
+last_updated: 2026-12-24
 status: cross-verified
 sources: [hollmann2023tabpfn]
 citation_key: hollmann2023tabpfn
@@ -15,7 +15,7 @@ paradigm: supervised
 task: tabular-classification
 venue: ICLR 2023
 key_innovation: "TabPFN prior-fits a Transformer on a mixture of synthetic tabular tasks so it can approximate class posterior predictive probabilities for a new dataset from its labeled rows in context."
-lineage: []
+lineage: [neal1996bayesian, pearl2009causality, gal2016uncertainty, muller2022pfn]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-12
 audited_by: paper-audit-v0.25.0; claude-opus-5-5 (Claude Code orchestrator)
@@ -139,14 +139,23 @@ TabPFN adapts PFN prior-fitting to small tables. It specifies inductive bias thr
 
 ## Lineage
 
-- **The original PFN of Müller et al. (2022): a constituent, no key, by the owner's ruling.** §1 says: “Our method builds on Prior-Data Fitted Networks (PFNs; Müller et al., 2022; see Section 2)” (p. 1). The paper also writes: “We modify the original PFN architecture (Müller et al., 2022) in two ways” (§3, p. 3); “We also consider a BNN prior as introduced by Müller et al. (2022)” (§4.4, p. 6); “Algorithm 1 describes the training method proposed by Müller et al. (2022) for PFNs” (Appendix D, p. 28); and “The original PFN architecture (Müller et al., 2022) uses a single multi-head self-attention module”, which the authors replaced (Appendix E.2, p. 28). The cited work is Müller, Hollmann, Arango, Grabocka and Hutter, *Transformers Can Do Bayesian Inference* (ICLR 2022; src-pfn-2022, a page the vault has not written yet). The owner ruled on 2026-12-12 that the original PFN architecture and training method of Müller et al. (2022) are a constituent of TabPFN, on the ground, given by the recommendation the owner adopted, that TabPFN modifies that architecture. So the §1 sentence, read with the §3 sentence and Algorithm 1, emits no key for that work, and `lineage:` carries none. The ruling decides these sentences only (`_meta/decisions/0024` § Applied case, 2026-12-13). [OpenReview record, as the paper's reference gives it](https://openreview.net/forum?id=KSugKcbNf9)
-- **Led to** — the follow-up by Hollmann et al. (Nature, 2025) cites the conference paper as reference 23 and reports a later model for classification and regression. [Follow-up article](https://doi.org/10.1038/s41586-024-08328-6)
+**Grew out of**
+
+- Neal, 1996, Bayesian Learning for Neural Networks (`neal1996bayesian`; idea; no page here). For: the prior for tabular data. Kept: Bayesian neural networks, that is, networks whose weights are drawn at random. Changed: used as generators from which synthetic training tables are drawn. “We design a prior (see Section 4) based on Bayesian Neural Networks (BNNs; Neal 1996; Gal 2016) and Structural Causal Models (SCMs; Pearl 2009; Peters et al. 2017)” (PDF p. 1)
+- Pearl, 2009, Causality (`pearl2009causality`; idea; no page here). For: the prior for tabular data. Kept: structural causal models: a graph of causes and effects with a mechanism and noise at each node. Changed: used as generators from which synthetic training tables are drawn, without causal inference. “We design a prior (see Section 4) based on Bayesian Neural Networks (BNNs; Neal 1996; Gal 2016) and Structural Causal Models (SCMs; Pearl 2009; Peters et al. 2017)” (PDF p. 1)
+- Gal, 2016, Uncertainty in Deep Learning (`gal2016uncertainty`; idea; no page here). For: the prior for tabular data. Kept: Bayesian neural networks, that is, networks whose weights are drawn at random. Changed: used as generators from which synthetic training tables are drawn. “We design a prior (see Section 4) based on Bayesian Neural Networks (BNNs; Neal 1996; Gal 2016) and Structural Causal Models (SCMs; Pearl 2009; Peters et al. 2017)” (PDF p. 1)
+- Müller et al., 2022, Transformers can do Bayesian inference (Prior-Data Fitted Networks) (`muller2022pfn`; method; no page here). For: TabPFN, and the BNN half of the prior. Kept: the training of a Transformer on synthetic datasets drawn from a prior, its loss and architecture, and the BNN prior. Changed: a new prior from structural causal models is added, the attention masks are changed, tables of different width are allowed, more samples and classes. “Our method builds on Prior-Data Fitted Networks (PFNs; Müller et al., 2022; see Section 2), which learn the training and prediction algorithm itself.” (PDF p. 1)
+
+**Source not named**
+
+- Preference for simple structures: the paper credits "Occam’s razor" without a reference.
 
 ## Connections
 
-- [src-transformer-2017](src-transformer-2017.md) (uses) — multi-head attention supplies the operation that TabPFN organizes around labeled and query row tokens (§2 and Appendix E.2).
-- [in-context-learning](../concepts/in-context-learning.md) (illustrates) — the training rows condition predictions within a forward pass.
-- [src-gpt-3-2020](src-gpt-3-2020.md) (contrasts-with) — both condition a fixed model on examples. TabPFN treats rows as tabular examples and predicts class probabilities, while GPT-3 operates over text.
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: TabPFN uses the Transformer architecture through earlier Prior-Data Fitted Networks and adapts it for tables. Training rows can draw information from each other, and test rows draw information only from training rows.
+- [in-context-learning](../concepts/in-context-learning.md) (applies) In-context learning: TabPFN gets the training rows of a new table as input together with the test rows and predicts the test labels in one pass through the network. Its weights are not adjusted to the new table.
+- [src-gpt-3-2020](src-gpt-3-2020.md) (related) GPT-3: Both are given examples of a new task as input and answer without a change of their weights. GPT-3 does this with tasks written as text, TabPFN with the rows of a table, for which it returns class probabilities.
+- [src-paper2agent-2026](src-paper2agent-2026.md) (later-work) Paper2Agent: A later paper that takes something from this work into its own.
 
 ## Common confusions
 

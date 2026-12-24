@@ -3,7 +3,7 @@ title: "Evolutionary-scale prediction of atomic-level protein structure with a l
 type: source
 tags: [protein-structure, language-modeling, self-supervision, metagenomics]
 created: 2026-11-29
-last_updated: 2026-12-20
+last_updated: 2026-12-24
 status: cross-verified
 sources: [lin2023esmfold]
 citation_key: lin2023esmfold
@@ -15,7 +15,7 @@ paradigm: self-supervised
 task: protein-structure-prediction
 venue: Science
 key_innovation: "ESMFold turns the sequence representations of a pretrained protein language model into atomic coordinates without searching for related sequences at prediction time."
-lineage: [rives2021biological]
+lineage: [devlin2019bert, jumper2021alphafold, rives2021esm1b]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-17
 audited_by: paper-audit-v0.25.0
@@ -91,19 +91,26 @@ The reusable computation is learning evolutionary patterns across many sequences
 
 ## Lineage
 
-**Relations the paper describes.** ESM-2 revises the earlier ESM-1b architecture (Rives et al., ref. 14), including its positional encoding and dropout. Its encoder uses the BERT-style masked objective. ESMFold simplifies the AlphaFold2 Evoformer block to accept single-sequence features and retains the equivariant structure module (SM A.2.3–4 and A.3.1).
+**Grew out of**
 
-**Builds on: ESM-1b (Rives et al., ref. 14; `rives2021biological`), by the owner's ruling.** The article states: “Relative to our previous generation model ESM-1b, ESM-2 introduces improvements in architecture, training parameters, and increases computational resources and data” (article p. 1). The supplementary materials state: “In ESM-2, we have made multiple small modifications to ESM-1b with the goal of increasing the effective capacity.” (SM A.2.4). SM A.2.3 cites ref. 14 for ESM-1b. The owner ruled on 2026-12-20 that these sentences give a `lineage` key. The ground put to the owner was that the paper says it improves on, extends or evolves its own named predecessor. The ruling decides these sentences only (`_meta/decisions/0024` § Applied case, 2026-12-20).
-
-**BERT, the Transformer and AlphaFold2, with no key recorded.** For the language model, the supplementary materials state: “We use a BERT (25) style encoder only transformer architecture (23) with modifications.” (SM A.2.3). For the folding trunk, they state: “For the folding block we simplify the Evoformer block used in AlphaFold2.” and “Other operations in the Evoformer block are kept the same.” (SM A.3.1). For training: “For training ESMFold, we follow the training procedure outlined in Jumper et al. (12).” (SM A.1.2). The owner ruled on 2026-12-20 that these sentences give Devlin et al. (BERT, ref. 25), Vaswani et al. (the Transformer, ref. 23) and Jumper et al. (AlphaFold2, ref. 12) no `lineage` key. The ground put to the owner, for all the works ruled this way together, was that each is cited as a part, a comparator, data, a class of methods or an evaluation design. On this page's reading, each supplies parts: an encoder architecture, the folding block and the training procedure. The ruling decides only the sentences recorded for it (`_meta/decisions/0024` § Applied case, 2026-12-20).
-
-**Led to.** Within the paper, ESMFold enabled the ESM Metagenomic Atlas. The article establishes this application directly.
+- [BERT](src-bert-2018.md) (`devlin2019bert`; method). For: protein language models scaled up to 15 billion parameters (ESM-2). Kept: The network design in the style of BERT is kept, and so is its training task, in which hidden parts of a sequence have to be predicted. Changed: The model learns from protein sequences, so that it predicts hidden amino acids, and the paper modifies the network design. “We use a BERT (25) style encoder only transformer architecture (23) with modifications.” (supplement, PDF p. 4)
+- [AlphaFold 2](src-alphafold2-2021.md) (`jumper2021alphafold`; method). For: structure prediction from sequence with a language model (ESMFold). Kept: the two-part design, the structure module and the losses. Changed: the first part no longer reads an alignment of related sequences; it is simplified to work on the features of a language model. “For the folding block we simplify the Evoformer block used in AlphaFold2.” (supplement, PDF p. 5)
+- Rives et al., 2021, Biological structure and function emerge from scaling unsupervised learning to 250 million protein sequences (ESM-1b) (`rives2021esm1b`; method; no page here). For: protein language models scaled up to 15 billion parameters (ESM-2). Kept: the transformer language model for protein sequences of the generation before. Changed: rotary instead of learned position encoding, no dropout, newer data, and a family of sizes up to a far larger model. “In ESM-2, we have made multiple small modifications to ESM-1b with the goal of increasing the effective capacity.” (supplement, PDF p. 4)
 
 ## Connections
 
-- [AlphaFold2](src-alphafold2-2021.md) supplies the structural architecture adapted in ESMFold, predicted structures for training, and a comparator evaluated with its own MSA and template search.
-- [BERT](src-bert-2018.md) gives a familiar example of predicting hidden tokens from both directions. Here the tokens are amino acids.
-- [Self-attention](../concepts/self-attention.md) connects sequence positions and supplies the attention maps evaluated in the contact probe.
+- [src-alphafold2-2021](src-alphafold2-2021.md) (builds-on) AlphaFold 2: ESMFold adapts AlphaFold2’s folding block to use a language model’s reading of a single protein sequence instead of an alignment of related sequences. It keeps AlphaFold2’s structure module design.
+- [src-bert-2018](src-bert-2018.md) (builds-on) BERT: ESM-2 uses an encoder-only Transformer in the style of BERT, with modifications, and the same kind of training task: it learns to predict amino acids that were hidden at random in protein sequences.
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: The protein language models ESM-2 use the Transformer architecture, only its encoder part and with modifications. One of them is another way of telling the model where in the sequence each amino acid stands.
+- [self-attention](../concepts/self-attention.md) (related) Self-attention: Self-attention is a standard component of the language model ESM-2. The paper reads its attention patterns to see which parts of a protein the model expects to be in contact in the folded structure.
+- [src-autonomous-science-agentic-ai-2026](src-autonomous-science-agentic-ai-2026.md) (later-work) Autonomous science with agentic AI: A later review that describes this work.
+- [src-evo2-2026](src-evo2-2026.md) (later-work) Evo 2: A later paper that takes something from this work into its own.
+- [src-proto-2026](src-proto-2026.md) (later-work) Proto: A later paper that takes something from this work into its own.
+- [src-s1-omni-2026](src-s1-omni-2026.md) (later-work) S1-Omni: A later paper that takes something from this work into its own.
+- [src-scbasecount-2026](src-scbasecount-2026.md) (later-work) scBaseCount: A later paper that takes something from this work into its own.
+- [src-transcriptformer-2026](src-transcriptformer-2026.md) (later-work) TranscriptFormer: A later paper that takes something from this work into its own.
+- [src-uce-2026](src-uce-2026.md) (later-work) UCE: A later paper that takes something from this work into its own.
+- [src-virtues-2026](src-virtues-2026.md) (later-work) VirTues: A later paper that takes something from this work into its own.
 
 ## Common confusions
 

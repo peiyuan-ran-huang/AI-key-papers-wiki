@@ -3,7 +3,7 @@ title: 'Towards accurate differential diagnosis with large language models (AMIE
 type: source
 tags: [AMIE, health-bio, clinical-AI, LLM, differential-diagnosis, diagnostic-reasoning, reader-study, fine-tuning, PaLM-2, evaluation]
 created: 2026-07-03
-last_updated: 2026-12-22
+last_updated: 2026-12-24
 status: cross-verified
 sources: [mcduff2025amie]
 citation_key: mcduff2025amie
@@ -13,7 +13,7 @@ category: health-bio
 architecture_family: transformer
 paradigm: generative
 key_innovation: "AMIE (Articulate Medical Intelligence Explorer) — a PaLM 2-based LLM fine-tuned for diagnostic reasoning — evaluated on challenging NEJM clinicopathological-conference cases both standalone (top-10 accuracy 59.1% vs 33.6% for unassisted generalist physicians) and, in a randomized reader study, as an interactive assistant improving the physicians' own DDx quality (assisted top-10 51.7%). The paper frames only the ASSISTIVE evaluation as filling a gap in prior work; it says its standalone result mirrors earlier findings."
-lineage: []   # anil2023palm2 WITHDRAWN 2026-10-21 on owner re-ruling (`_meta/decisions/0024` § Applied case, 2026-10-21): AMIE is a fine-tune of PaLM 2 ("a model that uses a transformer architecture (PaLM 2), fine-tuned on medical domain data"), so PaLM 2 is an ingredient even though the paper says "AMIE builds on PaLM 2". Emitted 2026-08-04 in an owner-authorised batch (q0080). See `## Lineage`.
+lineage: [anil2023palm2]
 task: differential-diagnosis
 venue: "Nature, Vol 642, 12 June 2025, pp. 451–457 (published online 9 April 2025; received 19 January 2024, accepted 25 February 2025; open access, CC BY 4.0). DOI 10.1038/s41586-025-08869-4. First author Daniel McDuff (Google Research, Seattle); joint senior / corresponding author Vivek Natarajan (Google Research). A Google Research / Google DeepMind collaboration; four equal-contribution first authors (McDuff, Schaekermann, Tu, Palepu)."
 audit_scope: facts-and-teaching
@@ -94,16 +94,31 @@ Figures described in text (text-first health-bio convention — no figure-extrac
 2. **AMIE itself** — a PaLM 2 fine-tune optimized for diagnostic reasoning — plus a **validated automated LLM-based evaluation metric** (Med-PaLM 2 grader; κ = 0.631 vs humans) that makes large-scale, reproducible DDx scoring feasible where human grading is cost-prohibitive.
 
 ## Lineage
-- **Builds on** — none in `lineage:`, which is `[]` since 2026-10-21. **PaLM 2** (Anil et al., 2023; ref 7), the base LLM AMIE is fine-tuned from, is the one work the paper explicitly says it builds on. Its key, `anil2023palm2`, was emitted on 2026-08-04 in an owner-authorised batch (`wiki/log.md`, queue q0080) and **withdrawn on 2026-10-21 on owner re-ruling** (`_meta/decisions/0024` § Applied case, 2026-10-21). The paper's own description of the model makes PaLM 2 what AMIE is made of: AMIE is "a model that uses a transformer architecture (PaLM 2⁷), fine-tuned on medical domain data". A named model the paper fine-tunes is a constituent, which makes it an ingredient, and an ingredient emits no key even beside a "builds on" sentence (`_meta/decisions/0024` Q1, "presence wins"). The paper reports fine-tuning only; the owner ruled that no modification is needed for this reading. The sentences that had warranted the key: Methods, *Training an LLM for DDx*: "Our study introduces AMIE, a model that uses a transformer architecture (PaLM 2⁷), fine-tuned on medical domain data... **As with Med-PaLM 2¹⁰, AMIE builds on PaLM 2**, an iteration of Google's LLM with substantial performance improvements on multiple LLM benchmark tasks. For the purposes of this analysis the large (L) PaLM 2 model was used." *Code availability* restates it: "Our work builds on PaLM 2, for which technical details have been described extensively in the technical report⁷." (PaLM 2 has no vault page. That played no part in the withdrawal, which rests on PaLM 2's role, not on vault membership.) The **Transformer** architecture beneath PaLM 2 is this page's own inference, not a derivation the paper claims, so it stays out of `lineage:`. So do the following, each cited for use rather than as a derivation the paper claims for itself: the **Med-PaLM / MultiMedQA** medical-LLM line (Singhal et al., *Nature* 2023, "Large language models encode clinical knowledge"; ref 10 — AMIE trains on its MultiMedQA suite, and the paper reuses a model it names **Med-PaLM 2** as the automated grader, citing it to ref 10, whose title is "Large language models encode clinical knowledge" (Singhal et al., *Nature* 620:172–180, 2023). Reading that reference as *the Med-PaLM paper* is this vault's identification, not a statement this paper makes. The label/reference mismatch is the paper's own and is carried here rather than resolved; this page asserts no identity between the two models) — that same "as with Med-PaLM 2" wording makes AMIE and the Med-PaLM models **sibling** PaLM-2 fine-tunes, not one derived from the other; **Kanjee et al. 2023** (the GPT-4 standalone-DDx evaluation baseline this paper's evaluation design follows and broadens — an evaluation comparison, not an architectural ancestor; ref 1); and the **Bond et al. 2012** DDx quality score (an evaluation instrument).
-- **Led to / companion** — a **related Nature 2025 paper**, *Towards conversational diagnostic AI* (Tu et al.; ref 14), addresses multi-turn conversational diagnosis. The work situates NEJM CPCs as a reusable LLM diagnostic **benchmark**.
+
+**Grew out of**
+
+- Anil, 2023, PaLM 2 technical report (`anil2023palm2`; weights; no page here). For: AMIE (Articulate Medical Intelligence Explorer), a large language model optimised for diagnostic reasoning (new model). Kept: the trained PaLM 2 model (size L) with its transformer architecture. Changed: trained further on medical question answering, medical dialogue and summaries of health records, with long inputs. “Our study introduces AMIE, a model that uses a transformer architecture (PaLM 2 \[7\]), fine-tuned on medical domain data” (PDF p. 8)
+
+**Source not named**
+
+- The chat interface through which clinicians use the model: no source is given.
+- The two-stage reader study with a randomised kind of assistance: no source is given beyond the criteria taken from Kanjee 2023 and Bond 2012.
 
 ## Connections
-- [Transformer](src-transformer-2017.md) — `relates-to`; AMIE's base model PaLM 2 is a Transformer. **Retyped from `builds-on` 2026-08-27, when `lineage:` was `[anil2023palm2]`; that key was withdrawn on 2026-10-21 (see `## Lineage`).** The verb contradicted this page's own `## Lineage`, which then stated that PaLM 2 “is the one work the paper explicitly claims to build on, and it is this page's **sole** `lineage:` entry” — so a second `builds-on` asserted a derivation the page had already decided against. Being the architecture of the base model is a substrate relation, not a derivation this paper predicates of its own work; the identical retype was made on `src-amie-multimodal-2026` on 2026-08-19.
-- [Fine-tuning](../concepts/fine-tuning.md) — `builds-on`; AMIE **is** a supervised fine-tune of PaLM 2 on a medical task mixture (QA + dialogue + EHR summaries).
-- [Language model](../concepts/language-model.md) — `relates-to`; AMIE is an LLM applied to a clinical task.
-- [Prompting](../concepts/prompting.md) — `relates-to`; AMIE is used **zero-shot** at evaluation via a fixed diagnostic prompt (no weight updates at use time).
-- [Multimodal AMIE](src-amie-multimodal-2026.md) — `contrasts-with`; same name, different system — a frozen Gemini with a state framework, not a PaLM 2 fine-tune (see *Common confusions*).
-- [GPT-4V (dawn of LMMs)](src-gpt-4v-2023.md) — `relates-to`; GPT-4 is AMIE's standalone comparison baseline (via Kanjee et al.) — AMIE's baseline is the text-only GPT-4, whereas the linked page covers the vision variant GPT-4V.
+
+- [src-amie-multimodal-2026](src-amie-multimodal-2026.md) (same-family) Multimodal AMIE: Both systems carry the name AMIE. The one introduced here is a language model tuned for working out diagnoses; the later, multimodal one can also request and interpret skin images, ECGs and clinical documents during a diagnostic conversation.
+- [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: AMIE is the result of fine-tuning: the existing language model PaLM 2 was trained further on medical question answering, medical conversations and summaries of health records, to make it better at diagnostic reasoning.
+- [language-model](../concepts/language-model.md) (applies) Language model: AMIE is a large language model for medicine: it reads the text of a patient case and writes a list of possible diagnoses, on its own or in a chat with a physician.
+- [src-gpt-4v-2023](src-gpt-4v-2023.md) (related) GPT-4V: The study compares AMIE with GPT-4, giving AMIE only the text of the cases. The GPT-4V paper explores the version of that model that also takes images, medical ones included.
+- [src-transformer-2017](src-transformer-2017.md) (related) Transformer: AMIE was made by further training of the language model PaLM 2, which this paper describes as a transformer, the kind of network that the Transformer paper proposed. The paper names the design only in general terms.
+- [prompting](../concepts/prompting.md) (related) Prompting: In the evaluation AMIE receives each case with a fixed written instruction to list the most likely diagnoses. Physicians start from a suggested question and may then ask their own.
+- [clinical-ai-diagnostic-evaluation](../comparisons/clinical-ai-diagnostic-evaluation.md) (treated-in) Clinical-AI diagnostic evaluation: Sets this work beside others on the same question.
+- [src-agentclinic-2026](src-agentclinic-2026.md) (later-work) AgentClinic: A later paper that sets itself beside this work.
+- [src-autonomous-ai-vs-physicians-2026](src-autonomous-ai-vs-physicians-2026.md) (later-work) Autonomous AI and AI-aided physicians: A later review that describes this work.
+- [src-autonomous-medical-agents-2026](src-autonomous-medical-agents-2026.md) (later-work) Towards autonomous medical AI agents: A later paper that sets itself beside this work.
+- [src-llm-physician-reasoning-2026](src-llm-physician-reasoning-2026.md) (later-work) LLM on a physician's reasoning tasks: A later paper that takes something from this work into its own.
+- [src-personal-health-agent-2026](src-personal-health-agent-2026.md) (later-work) Personal health agent: A later paper that sets itself beside this work.
+- [src-sequential-diagnosis-2026](src-sequential-diagnosis-2026.md) (later-work) Sequential diagnosis with language models: A later paper that sets itself beside this work.
 
 ## Common confusions
 - **AMIE is not a new architecture.** It is **PaLM 2 fine-tuned** for medical diagnostic reasoning — an *application/optimization* of an existing LLM, plus a study of it. The paper's contribution is the **evaluation and the assistive finding**, not a novel model design.

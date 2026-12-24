@@ -3,7 +3,7 @@ title: "Text embeddings reveal (almost) as much as text"
 type: source
 tags: [embeddings, privacy, inversion, vec2text, NLP, security, clinical-notes, MIMIC, retrieval]
 created: 2026-09-25
-last_updated: 2026-09-25
+last_updated: 2026-12-24
 status: cross-verified
 sources: [morris2023inversion]
 audit_scope: facts-and-teaching
@@ -19,11 +19,11 @@ category: nlp
 architecture_family: transformer
 paradigm: supervised
 key_innovation: "Vec2Text, which frames embedding inversion as controlled generation: a T5-based encoder-decoder, given black-box query access to the embedding model, repeatedly re-embeds its current text hypothesis and conditions on the target embedding, the hypothesis embedding, their difference and the hypothesis text to generate a corrected hypothesis, recovering 92% of 32-token inputs exactly from GTR-base embeddings and 89% of the full names in 32-token GTR-embedded clinical notes into which fake names had been inserted."
-lineage: []
+lineage: [raffel2020t5, welleck2022selfcorrect]
 task: embedding-inversion
 venue: "EMNLP 2023 (Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing, doi:10.18653/v1/2023.emnlp-main.765). In-hand PDF is arXiv:2310.06816v1 (10 Oct 2023, cs.CL); this page is built from the v1 text, and the EMNLP camera-ready text was not checked against it."
 ---
-> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. It passed its last audit on 2026-09-25, under the wiki's earlier rule, which let a page pass with up to two major problems outstanding; minor problems and claims the checkers could not confirm may also remain. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. It passed its last audit on 2026-09-25, under the wiki's earlier rule, which let a page pass with up to two major problems outstanding; minor problems and claims the checkers could not confirm may also remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # Text Embeddings Reveal (Almost) As Much As Text (2023)
@@ -133,14 +133,25 @@ No figure image is reproduced on this page. Each entry restates the figure's **c
 Treating inversion as **iterative, query-based controlled generation**. The paper's baselines decode an embedding in one shot (a bag-of-words model, a GPT-2 decoder, and the paper's own base model); its rerank baselines do query the embedding model, but only to rerank the base model's candidates by cosine similarity, not inside a correction loop. Vec2Text puts the embedding model itself inside the loop: each correction is conditioned on the target embedding, the current hypothesis's embedding, their difference and the hypothesis text, and sequence-level beam search keeps the candidates whose embeddings are closest to the target. The paper's own ablation shows that this feedback is central to exact recovery (52.0% versus 4.2% exact after 50 greedy rounds, with and without feedback).
 
 ## Lineage
-- **Builds on**: the paper makes no first-person claim that its method builds on or extends a *named individual* work, so `lineage:` is empty. Its derivation-flavoured statement about its overall approach names a **class of methods**, not an individual work: the approach "takes inspiration from methods for Controlled Generation, the task of generating text that satisfies a known condition (Hu et al., 2018; John et al., 2018; Yang and Klein, 2021)". The paper predicates its inspiration on that class as a whole, exemplified by three references, and not on any one named work, so no key is emitted. Components it uses (the T5-base checkpoint, a standard encoder-decoder transformer) and the baselines it compares against (Song and Raghunathan, 2020; Li et al., 2023) are uses and comparisons, not derivation claims. Its embedding-projection MLP is described as "Similar to Mokady et al. (2021)", which states a resemblance rather than a derivation, so it emits no key either. The paper also says the method "relates to" recent work generating text through iterative editing (Lee et al., 2018; Ghazvininejad et al., 2019) and that "Especially relevant is Welleck et al. (2022), which proposes to train a text-to-text 'self-correction' module to improve language model generations with feedback"; relatedness is not a derivation claim, so neither emits a key.
+
+**Grew out of**
+
+- [T5](src-t5-2019.md) (`raffel2020t5`; weights). For: Vec2Text. Kept: the trained T5-base model as start of both the first-guess model and the correction model. Changed: trained further to write a text from its embedding, with small added networks that feed embeddings into the encoder. “We initialize our models from the T5-base checkpoint (Raffel et al., 2020). Including the projection head, each model has approximately 235M parameters.” (PDF p. 4)
+- Welleck, 2022, Generating sequences by learning to self-correct (`welleck2022selfcorrect`; idea; no page here). For: Vec2Text. Kept: a separately trained text-to-text module that improves a first text with the help of feedback. Changed: the feedback is the embedding of the current guess, set against the target embedding, and the correction is repeated over many rounds. “Especially relevant is Welleck et al. (2022), which proposes to train a text-to-text ‘self-correction’ module” (PDF p. 3)
+
+**Line of research**
+
+- Vec2Text: controlled generation, the task of generating text that satisfies a known condition; the framing of the problem takes its inspiration from it (Hu et al. 2018; John et al. 2018; Yang and Klein 2021).
 
 ## Connections
-- [MTEB](src-mteb-2022.md) — the paper chooses its two target embedders as model families "among the highest-performing embedders on the MTEB text embeddings benchmark".
-- [T5](src-t5-2019.md) — the inversion model is initialised from the T5-base checkpoint, and GTR-base is "a T5-based pre-trained transformer".
-- [Transformer](src-transformer-2017.md) — the corrector is "a standard encoder-decoder transformer".
-- [RAG](src-rag-2020.md) — the page's own connection (the paper does not name RAG): its introduction describes systems that store data "in a vector database of dense embeddings" and in which users "infuse knowledge into LLMs by inserting retrieved documents into the language model's prompt". That is retrieval augmentation in the broad sense of the term; the 2020 RAG paper is a specific, jointly trained retriever-and-generator, not a prompting method.
-- [Embedding space](../concepts/embedding-space.md) — the geometry the attack follows.
+
+- [src-t5-2019](src-t5-2019.md) (builds-on) T5: Vec2Text starts from T5-base and trains it further to recover text from embeddings. One of the embedding models studied is also based on T5.
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: The models that recover text from embeddings are trained with Adam, a method that adjusts the numbers inside a model step by step so that its errors become smaller.
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: The model that corrects guessed text uses the Transformer’s encoder and decoder design. A small additional network helps turn embeddings into inputs the encoder can read.
+- [src-gpt-2-2019](src-gpt-2-2019.md) (compares-with) GPT-2: The paper sets its method for recovering text from embeddings beside an earlier approach that rebuilds the text with GPT-2, and reports both in its main table of results.
+- [embedding-space](../concepts/embedding-space.md) (applies) Embedding space: The method searches for the text whose embedding lies close to a given point in embedding space. The difference between the embedding of the current guess and the target embedding tells the model how to correct the guess.
+- [src-mteb-2022](src-mteb-2022.md) (cites) MTEB: The paper points to the MTEB benchmark to show how strong its targets are: the two families of embedding models whose embeddings it turns back into text are among the best performers there.
+- [src-rag-2020](src-rag-2020.md) (related) RAG: RAG uses stored text embeddings to find passages for a language model. Vec2Text studies the privacy risk of storing such embeddings by testing whether a trained model can recover the text they represent.
 
 ## Common confusions
 - **Black-box query access, not the weights.** The threat model assumes the attacker can call the embedding model; it does not assume access to the model's weights or gradients. (In the experiments the inverters are also trained on texts embedded with the target embedder, §4.) The paper lists the need for one query per refinement step as a limitation.

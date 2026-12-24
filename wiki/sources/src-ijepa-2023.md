@@ -3,7 +3,7 @@ title: "Self-Supervised Learning from Images with a Joint-Embedding Predictive A
 type: source
 tags: [I-JEPA, JEPA, ViT, CV, SSL, masked-image-modeling, pretraining]
 created: 2026-11-28
-last_updated: 2026-12-20
+last_updated: 2026-12-24
 status: cross-verified
 sources: [assran2023ijepa]
 citation_key: assran2023ijepa
@@ -15,7 +15,7 @@ paradigm: self-supervised
 task: visual representation learning
 venue: "CVPR 2023"
 key_innovation: "Predict learned patch representations for multiple large target blocks from a single spatially distributed context, using a moving-average target encoder."
-lineage: [lecun2022path]
+lineage: [he2021mae, lecun2022path]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-17
 audited_by: paper-audit-v0.25.0
@@ -44,7 +44,7 @@ I-JEPA learns visual features by showing an encoder part of an image and asking 
 
 The paper distinguishes three families (§§1–2 and Fig. 2). Joint-embedding architectures learn similar embeddings for compatible inputs and dissimilar embeddings for incompatible ones, typically by aligning hand-crafted transformations of one image. Generative architectures reconstruct an input signal. A joint-embedding predictive architecture predicts the embedding of a compatible target, conditional on information such as its position. The paper names representation collapse as the main challenge of joint-embedding architectures and as a concern for the predictive kind too. Collapse means that the encoder gives a constant output whatever the input (§2).
 
-[MAE](src-mae-2021.md) illustrates masked pixel reconstruction. The paper identifies data2vec and Context Autoencoders as its closest comparators and discusses DINO, MSN, and iBOT as methods based on joint-embedding architectures that rely on hand-crafted view augmentations (§4). I-JEPA uses a single masked context and learned targets drawn from the same image.
+[MAE](src-mae-2021.md) shows its encoder only the visible patches and reconstructs the pixels of the masked ones. The paper calls its own pair of encoder and predictor “reminiscent of” MAE, with one key difference: I-JEPA predicts in representation space (§3). The paper identifies data2vec and Context Autoencoders as its closest comparators and discusses DINO, MSN, and iBOT as methods based on joint-embedding architectures that rely on hand-crafted view augmentations (§4). I-JEPA uses a single masked context and learned targets drawn from the same image.
 
 ## Method
 
@@ -148,16 +148,30 @@ I-JEPA adapts joint-embedding prediction to images with position-conditioned pre
 
 ## Lineage
 
-**The joint-embedding predictive architecture** is the work of ref. [47], Yann LeCun's *A Path Towards Autonomous Machine Intelligence*, version 0.9.2 (2022). The paper says “we introduce a joint-embedding predictive architecture [47] for images (I-JEPA)” (main §1) and “Our proposed I-JEPA provides an instantiation of this architecture in the context of images using masking” (main §2). I-JEPA builds on that work by the owner's ruling of 2026-12-20, and `lineage:` carries `lecun2022path`. The ground put to the owner was that the paper names one work as what inspired a design of its own, or calls its model an instantiation of that work's architecture. The ruling decides these sentences only (`_meta/decisions/0024` § Applied case, 2026-12-20).
+**Grew out of**
 
-The paper implements the encoders and predictor with ViTs (ref. [28]). Section 3 calls the encoder/predictor architecture “reminiscent of” MAE (ref. [35]) and names the difference: I-JEPA predicts in representation space. Section 4 names data2vec (ref. [7]) and Context Autoencoders as the closest work. That section prints ref. [24] for Context Autoencoders, while the reference list and Table 1 give them as ref. [21]. These are comparisons. Supplement §A.1 cites earlier practice in groups: the moving average “[3, 17, 22, 34, 36, 60]”, and the momentum and weight-decay schedules “following [3, 17]”, which are MSN and DINO.
+- [MAE](src-mae-2021.md) (`he2021mae`; idea). For: Image-based Joint-Embedding Predictive Architecture (I-JEPA), a non-generative approach for self-supervised learning from images. Kept: an encoder that sees only the visible patches of an image, and a light second network that fills in the hidden places. Changed: the hidden places are filled in as learned representations instead of pixels, so that the method is not generative. “Our encoder/predictor architec- ... ture is reminiscent of the generative masked autoencoders ... (MAE) \[35\] method. However, one key difference is that ... the I-JEPA method is non-generative and the predictions are ... made in representation space.” (PDF p. 3)
+- LeCun, 2022, A path towards autonomous machine intelligence (`lecun2022path`; method; no page here). For: Image-based Joint-Embedding Predictive Architecture (I-JEPA). Kept: the joint-embedding predictive architecture: predicting the embedding of one signal from a compatible signal with a predictor conditioned on an additional variable, the loss being taken in embedding space. Changed: made concrete for images: the compatible signals are blocks of one image, chosen by masking, and the predictor is conditioned on the positions of the target blocks. “To that end, we introduce a joint-embedding predictive architecture \[47\] for images (I-JEPA).” (PDF p. 2)
+
+**Line of research**
+
+- Target encoder whose weights are a moving average of the context encoder's weights: reported as essential for joint-embedding training of Vision Transformers (DINO, Chen 2021 'An empirical study of training self-supervised vision transformers', iBOT); the update rule is credited in the appendix to six works (MSN, DINO, MoCo v2, BYOL, MoCo and one more).
+
+**Source not named**
+
+- Multi-block masking strategy: presented as proposed here; the paper names no source.
 
 ## Connections
 
-- **Instantiates** [ViT](src-vit-2020.md) for both encoders and the narrower predictor.
-- **Compares with** [MAE](src-mae-2021.md) for training efficiency, frozen-feature transfer, and full-ImageNet fine-tuning, and [DINO](src-dino-2021.md) for the transfer probes.
-- **Related mechanism** [BYOL](src-byol-2020.md) appears among the moving-average references and the 1%-label baselines. I-JEPA conditions on target positions within an image.
-- **Example of** [self-supervised learning](../concepts/self-supervised-learning.md) with supervision obtained from target-block embeddings.
+- [src-mae-2021](src-mae-2021.md) (builds-on) MAE: Like MAE, I-JEPA shows its encoder only the visible patches of an image and lets a second network fill in the hidden places. The key difference: MAE fills in pixels, whereas I-JEPA predicts learned representations of them.
+- [src-byol-2020](src-byol-2020.md) (uses) BYOL: I-JEPA credits BYOL, among other works, for giving its two encoders an unequal design, which keeps them from producing the same output for every image. BYOL is also a baseline in the test with few labelled images.
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: I-JEPA builds its three networks from transformer layers. It credits their self-attention step, which relates the parts of an input to each other, to the Transformer paper.
+- [src-vit-2020](src-vit-2020.md) (uses) ViT: All three networks of I-JEPA are Vision Transformers: the two encoders that turn image blocks into representations have the standard design, and the predictor is a narrower, lighter version of it.
+- [src-dino-2021](src-dino-2021.md) (compares-with) DINO: I-JEPA is tested against DINO, which learns from several altered views of each image. I-JEPA learns from a single view without those alterations.
+- [src-simclr-2020](src-simclr-2020.md) (compares-with) SimCLR: SimCLR v2 is a baseline that learns from extra, altered views of each image. I-JEPA learns without generating those extra views.
+- [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: I-JEPA is a method of self-supervised learning for images: the training signal comes from the image itself, because the model has to predict representations of several blocks of an image from one other block of the same image.
+- [src-biomedical-world-models-2026](src-biomedical-world-models-2026.md) (later-work) World models for biomedicine: A later review that describes this work.
+- [src-platonic-representation-jepa-2026](src-platonic-representation-jepa-2026.md) (later-work) Platonic Representation Hypothesis with JEPAs: A later paper that takes something from this work into its own.
 
 ## Common confusions
 

@@ -3,7 +3,7 @@ title: "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows"
 type: source
 tags: [CV, Swin, transformer, shifted-windows, image-classification, object-detection, semantic-segmentation]
 created: 2026-11-28
-last_updated: 2026-12-20
+last_updated: 2026-12-24
 status: cross-verified
 sources: [liu2021swin]
 citation_key: liu2021swin
@@ -15,7 +15,7 @@ paradigm: supervised
 task: image-classification; object-detection; semantic-segmentation
 venue: ICCV 2021
 key_innovation: "Alternate regular and shifted local self-attention windows within a hierarchy of patch resolutions."
-lineage: []
+lineage: [vaswani2017attention, ramachandran2019selfattention]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-17
 audited_by: paper-audit-v0.25.0
@@ -159,18 +159,42 @@ Patch merging gives the backbone several spatial resolutions. Alternating two pa
 
 ## Lineage
 
-- **The Transformer, with no key recorded** — Main §3.1 says “Swin Transformer is built by replacing the standard multi-head self attention (MSA) module in a Transformer block by a module based on shifted windows (described in Section 3.2), with other layers kept the same”. Main §4.1 says “the Swin Transformer is manually adapted from a standard Transformer and has potential for further improvement”. Neither sentence cites a Transformer paper. Main §3.2 cites reference [58], [the Transformer](src-transformer-2017.md) paper, for “The standard Transformer architecture”. The §3.1 sentence describes what a Swin block is made of, which points to a component and not to the source of the shifted-window idea. The owner ruled on 2026-12-20 that these sentences give the Transformer paper no `lineage` key. The ground put to the owner, for all the works ruled this way together, was that each is cited as a part, a comparator, data, a class of methods or an evaluation design. On this page's reading, the Transformer block is a part, with one of its modules replaced. The ruling decides only the sentences recorded for it (`_meta/decisions/0024` § Applied case, 2026-12-20 (second)).
-- **Collective relative-position precedent** — The authors write “we follow [45, 1, 29, 30] by including a relative position bias” (main §3.2). The references are [T5](src-t5-2019.md), UniLMv2, Relation Networks for Object Detection and Local Relation Networks for Image Recognition. The linked T5 page calls the same kind of term a relative position embedding. The sentence credits the four works together, so it gives no single one a key.
-- **Extension in the same paper** — Supplement §A3.3 applies the Swin hierarchy and shifts to MLP-Mixer in an experiment called Swin-Mixer.
+**Grew out of**
+
+- [Transformer](src-transformer-2017.md) (`vaswani2017attention`; method). For: Swin Transformer, a hierarchical vision Transformer (model family Swin-T, -S, -B, -L). Kept: the Transformer block with multi-head self-attention and its other layers. Changed: attention is computed inside shifted windows instead of globally, and patches are merged from stage to stage into a hierarchy. “Swin Transformer is built by replacing the standard multi-head self attention (MSA) module in a Transformer block by a module based on shifted windows (described in Section 3.2), with other layers kept the same.” (PDF p. 4)
+- Ramachandran, 2019, Stand-alone self-attention in vision models (`ramachandran2019selfattention`; idea; no page here). For: shifted window approach to self-attention. Kept: self-attention computed only within a local window of the image. Changed: fixed windows that are shifted between consecutive layers, instead of a window sliding with every pixel. “In contrast, earlier sliding window based ... self-attention approaches \[30, 46\] suffer from low latency on general hardware due to different key sets for different” (PDF p. 2)
+
+**Undecided**
+
+- Hu, 2019, Local relation networks for image recognition. For: The paper says that this work and two others compute self-attention within a local window of each pixel, and proposes to shift the windows between layers instead of sliding them. Against: The paper describes these works as earlier approaches with slow memory access and does not say that its own local windows were taken from them.
+- Dosovitskiy, 2020, Vision Transformer (ViT). For: The paper calls the Vision Transformer and its follow-ups the work most related to its own, and splits the image into patches "like ViT". Against: The paper does not say that its architecture is based on the Vision Transformer, and sets its layered design apart from ViT's single resolution and quadratic computing cost.
+
+**Line of research**
+
+- Self-attention computed within a local window of each pixel, in place of convolutions in ResNet: Hu 2019; Ramachandran 2019; Zhao 2020 (cited together; the paper replaces their sliding windows by shifted ones).
+
+**Source not named**
+
+- The hierarchical feature maps made by merging patches: the paper compares them with those of convolutional networks but names no work from which the design was taken.
 
 ## Connections
 
-- [src-transformer-2017](src-transformer-2017.md) (uses) — Swin keeps the attention-then-MLP order of the Transformer block. Its Eq. 3 applies LayerNorm before each module, whereas the linked page describes normalization after each residual addition.
-- [src-vit-2020](src-vit-2020.md) (compares-with) — ViT also tokenizes image patches. Swin changes the feature resolutions and the attention neighborhood (main §§2–3, Fig. 1).
-- [src-fpn-2016](src-fpn-2016.md) (compatible-with) — The paper names FPN and [U-Net](src-u-net-2015.md) as dense-prediction techniques that can use Swin's multi-scale maps (main §1).
-- [src-resnet-2015](src-resnet-2015.md) (compares-with) — The authors compare hierarchy resolutions with standard CNN backbones and report ResNet baselines for detection and segmentation (main §3.1, Tables 2–3).
-- [src-mask-rcnn-2020](src-mask-rcnn-2020.md) (related-to) — COCO experiments include the Cascade Mask R-CNN detection and instance segmentation framework, for which the paper cites both Mask R-CNN and Cascade R-CNN (main §4.2, references [26, 6]). The linked page covers Mask R-CNN only.
-- [self-attention](../concepts/self-attention.md) (specializes) — The attention mechanism uses local token sets whose boundaries alternate across blocks (main §3.2).
+- [src-transformer-2017](src-transformer-2017.md) (builds-on) Transformer: Swin Transformer adapts the standard Transformer to images. It keeps the Transformer block but replaces its global self-attention, in which every token attends to all others, with attention inside small windows that shift from layer to layer.
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: Swin Transformer uses AdamW to adjust its weights during training and cites the Adam paper for that method.
+- [src-detr-2020](src-detr-2020.md) (uses) DETR: Swin Transformer trains on images resized to different sizes and credits DETR as one source for this setting.
+- [src-mask-rcnn-2020](src-mask-rcnn-2020.md) (uses) Mask R-CNN: Swin Transformer is tested as the backbone of Cascade Mask R-CNN, a detection framework for which the paper cites Mask R-CNN together with Cascade R-CNN. Mask R-CNN predicts a mask for each object besides detecting it.
+- [src-t5-2019](src-t5-2019.md) (uses) T5: Swin Transformer adds to its attention a learned term for the relative position of two image patches. For this relative position bias it says that it follows T5 and three other works.
+- [src-vit-2020](src-vit-2020.md) (uses) ViT: Like the Vision Transformer (ViT), Swin Transformer cuts an image into patches and treats each as a token. Unlike ViT, it merges patches in deeper layers and limits attention to local windows, and it uses ViT as a baseline.
+- [src-deit-2020](src-deit-2020.md) (compares-with) DeiT: Swin Transformer is compared with DeiT, a Vision Transformer trained without extra data, as a backbone for classification, detection and segmentation. It also takes over most of DeiT's training recipe for ImageNet.
+- [src-resnet-2015](src-resnet-2015.md) (compares-with) ResNet: Swin Transformer gives feature maps of the same resolutions as ResNet, so that it can replace such networks in existing methods, and is compared with ResNet as the backbone for object detection and segmentation.
+- [src-yolo-2016](src-yolo-2016.md) (compares-with) YOLO: The Swin Transformer paper lists YOLOv4, a later version of YOLO, in its table of earlier systems for finding objects in pictures, against which it measures its own best models.
+- [self-attention](../concepts/self-attention.md) (applies) Self-attention: Swin Transformer computes self-attention only among the image patches inside a local window. The windows are shifted from one layer to the next, so that information can pass between neighbouring windows.
+- [src-fpn-2016](src-fpn-2016.md) (cites) FPN: Swin Transformer names Feature Pyramid Networks, which build feature maps at several scales, as an advanced technique for tasks such as object detection and segmentation that its own hierarchical feature maps make convenient to use.
+- [src-u-net-2015](src-u-net-2015.md) (cites) U-Net: Swin Transformer names U-Net, a network that marks every pixel of an image with a class, as a technique that can conveniently use its feature maps of several resolutions.
+- [image-network-designs](../comparisons/image-network-designs.md) (treated-in) Image network designs: Sets this work beside others on the same question.
+- [src-dinov2-2023](src-dinov2-2023.md) (later-work) DINOv2: A later paper that sets itself beside this work.
+- [src-eagle-2026](src-eagle-2026.md) (later-work) EAGLE: A later paper that takes something from this work into its own.
+- [src-s1-omni-2026](src-s1-omni-2026.md) (later-work) S1-Omni: A later paper that sets itself beside this work.
 
 ## Common confusions
 
@@ -192,7 +216,6 @@ Patch merging gives the backbone several spatial resolutions. Alternating two pa
 ## Quotes
 
 - “providing connections among them” — main Fig. 2 caption, PDF page 2, on connections between the preceding layer's windows.
-- See the short relative-position passage in § Lineage for the collective derivation wording (main §3.2, PDF page 5).
 
 ## Open Questions
 

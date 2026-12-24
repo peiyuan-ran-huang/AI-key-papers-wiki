@@ -3,7 +3,7 @@ title: "Vision-language pretraining (VLP)"
 type: concept
 tags: [vision-language-pretraining, VLP, VLM, multimodal, pretraining, contrastive, generative]
 created: 2026-06-23
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [radford2021clip, li2022blip, alayrac2022flamingo, liu2023llava]
 audit_scope: facts-and-teaching
@@ -35,7 +35,7 @@ Only [BLIP](../sources/src-blip-2022.md) uses the term "vision-language pre-trai
 The four papers trace an evolving answer to *how to connect vision and language*:
 
 1. **The insight.** Natural language is a richer, more scalable supervisory signal for vision than a fixed label set (the premise [CLIP](../sources/src-clip-2021.md) acts on).
-2. **First wave — scale the web (CLIP, 2021).** Contrastively pretrain on **400M** noisy web (image, text) pairs; the result transfers zero-shot to most tasks and is competitive with supervised baselines. But CLIP only **scores** image–text compatibility — it cannot generate language.
+2. **Scale the web (CLIP, 2021).** Earlier work had already learned from images paired with text, on far smaller collections. CLIP, a simplified version of ConVIRT, contrastively pretrains on **400M** noisy web (image, text) pairs; the result transfers zero-shot to most tasks and is competitive with supervised baselines. But CLIP only **scores** image–text compatibility — it cannot generate language.
 3. **The generation question.** How to move from *matching/scoring* to *producing* language about images? Two answers arrived almost simultaneously in 2022.
 4. **Unify one model (BLIP, 2022).** Train one **mixture of encoder-decoder (MED)** that both understands and generates, with three joint objectives — and **clean the data**: BLIP argues noisy web text is suboptimal and introduces **CapFilt** (a captioner generates synthetic captions, a filter removes noisy ones).
 5. **Bridge pretrained giants (Flamingo, 2022; LLaVA, 2023).** Reuse a frozen pretrained vision encoder and a pretrained large language model, learning only a small connector (Flamingo keeps the LM frozen; LLaVA fine-tunes it in a second stage) — Flamingo via gated [cross-attention](cross-attention.md) trained on **interleaved** web data, adapting by [few-shot prompting](in-context-learning.md); LLaVA via a single linear projection, adapting by [instruction tuning](instruction-tuning.md) on GPT-4-**synthesised** data.
@@ -67,20 +67,24 @@ This is why adding a decoder (BLIP) or a pretrained-LM bridge (Flamingo, LLaVA) 
 - **VLP vs unimodal pretraining.** VLP uses *text* as the supervisory signal (open-ended) rather than a *fixed label set* — the limitation [CLIP](../sources/src-clip-2021.md) explicitly sets out to escape.
 - **VLP (the paradigm) vs a VLM/LMM (a model).** VLP is the pre-training recipe; "VLM" (Flamingo) and "LMM" (LLaVA) are specific trained models. Only BLIP labels the paradigm "VLP."
 - **Contrastive vs generative VLP.** Contrastive objectives ([CLIP](../sources/src-clip-2021.md)) align embeddings (great for retrieval/classification, no generation); generative objectives produce text. [BLIP](../sources/src-blip-2022.md) does both at once.
-- **CLIP "cannot generate" is by design, not a defect** — its natural-language-supervised design underpins its strong zero-shot transfer and robustness under distribution shift.
+- **CLIP "cannot generate" follows from its training goal** — the authors first tried to predict captions and changed to matching because it was more efficient. The paper names the missing generation as a limitation. It also reports strong zero-shot transfer and more robustness under distribution shift, and links the robustness only tentatively to the small amount of training data specific to one distribution.
 - **"Frozen" ≠ "untrained"** — Flamingo/LLaVA's frozen vision (and, for Flamingo, language) components are *pretrained*, then held fixed while the bridge (and, for LLaVA, the LLM in Stage 2) is trained.
 
 ## Connections
-- [src-clip-2021](../sources/src-clip-2021.md) (builds-on) — the dual-encoder contrastive first wave; the earliest of the four.
-- [src-blip-2022](../sources/src-blip-2022.md) (builds-on) — the unified mixture (MED) + the CapFilt data-cleaning thesis; the page that explicitly defines "VLP".
-- [src-flamingo-2022](../sources/src-flamingo-2022.md) (builds-on) — the frozen-LLM gated-cross-attention bridge with few-shot in-context adaptation.
-- [src-llava-2023](../sources/src-llava-2023.md) (builds-on) — the frozen-encoder linear-projection bridge with instruction-tuning adaptation.
-- [contrastive-learning](contrastive-learning.md) (see-also) · [cross-attention](cross-attention.md) (see-also) · [in-context-learning](in-context-learning.md) (see-also) · [instruction-tuning](instruction-tuning.md) (see-also) — the four mechanism concept pages this paradigm draws on.
-- [vision-language-model-designs](../comparisons/vision-language-model-designs.md) (see-also) — the design-comparison page (taxonomy); this page is the paradigm narrative.
+
+- [src-blip-2022](../sources/src-blip-2022.md) (grounded-in) BLIP: The paper defines vision-language pretraining as training on many image-text pairs to improve later tasks. It adds a model that both understands and writes text, and a method that writes new captions for web images and removes poor ones.
+- [src-clip-2021](../sources/src-clip-2021.md) (grounded-in) CLIP: CLIP is the source for learning by matching: an image encoder and a text encoder learn from a very large set of image-text pairs which belong together. New tasks can then be described in words, without training for each data set.
+- [src-flamingo-2022](../sources/src-flamingo-2022.md) (grounded-in) Flamingo: Flamingo adds layers that let a frozen language model draw on information from images. The resulting model can handle a new vision task from a few examples without further tuning for that task.
+- [src-llava-2023](../sources/src-llava-2023.md) (grounded-in) LLaVA: The paper shows a simple bridge: a linear layer passes image features on to a language model. This layer and the language model are then trained further on instructions about images that were generated with GPT-4.
+- [contrastive-learning](contrastive-learning.md) (related) Contrastive learning: Contrastive learning is one of the training goals used here: images and texts that belong together are pulled close, others are pushed apart. This lets a model match the two, but does not teach it to write text.
+- [cross-attention](cross-attention.md) (related) Cross-attention: Cross-attention is one way to join the two sides: while the model works on the text, it can look up those parts of the image that matter. BLIP and Flamingo bring images into the text this way.
+- [in-context-learning](in-context-learning.md) (related) In-context learning: In-context learning is one way to put such a pretrained model to work: Flamingo takes on a new task after seeing a few examples of images and texts in its input, and none of its weights change.
+- [instruction-tuning](instruction-tuning.md) (related) Instruction tuning: Instruction tuning can follow the pretraining: a model that links images and text is trained further on examples of instructions and answers, as LLaVA is, so that it responds to requests about an image.
+- [vision-language-model-designs](../comparisons/vision-language-model-designs.md) (related) Vision-language model designs: Set side by side, CLIP, BLIP, Flamingo and LLaVA show the main ways of building a model by this kind of pretraining, and what each design can do: only match images with texts, or also write.
 
 ## Open questions (declared gaps — not grounded in the four `sources:`)
-- **Pre-CLIP / pre-2021 VLP is not grounded.** VD-ViLBERT, LXMERT, UNITER, OSCAR, and **ALBEF** (BLIP's closest direct ancestor) are mentioned in passing or in result tables, but **none has a vault page** and the MLM-based region-feature VLP paradigm they represent is not described.
-- **BLIP-2's Q-Former** — named by [LLaVA](../sources/src-llava-2023.md) as a more sophisticated bridge and by BLIP as a successor — is **not in the vault**; it is the "fifth-axis" the [design comparison](../comparisons/vision-language-model-designs.md) flags as a future addition.
+- **Pre-CLIP / pre-2021 VLP is not grounded.** VD-ViLBERT, LXMERT, UNITER and OSCAR are mentioned in passing or in result tables. **ALBEF** is one of the two works that BLIP grew out of (the other is BERT), and the BLIP page says what was taken from it. **None of the five has a vault page**, and the MLM-based region-feature VLP paradigm they represent is not described.
+- **BLIP-2's Q-Former** — named by [LLaVA](../sources/src-llava-2023.md) as a more sophisticated bridge and by the BLIP page as the successor of BLIP — is **not in the vault**; it is a further design that the [design comparison](../comparisons/vision-language-model-designs.md) flags as a future addition.
 - **ALIGN and SimVLM** appear only as comparison baselines (no vault pages); **CoCa** is a further post-2021 VLP model not covered by these four sources (no vault page).
 - **The deep pre-2021 history** of "language to supervise vision" (Mori 1999; Joulin 2016; Visual N-Grams; VirTex; ICMLM; ConVIRT) is only sketched by CLIP's background.
 - **Video-language pretraining**, **VLP scaling laws**, and **health/biomedical VLP** are not grounded here (the `health-bio` batch is the planned bridge).

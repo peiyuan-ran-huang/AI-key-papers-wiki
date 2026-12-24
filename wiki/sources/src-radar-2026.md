@@ -3,7 +3,7 @@ title: "An expert-level generalist AI for abdominal CT diagnosis"
 type: source
 tags: [RADAR, CT, abdominal-imaging, vision-language, contrastive, segmentation, health-bio]
 created: 2026-09-28
-last_updated: 2026-10-13
+last_updated: 2026-12-24
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-10-13
@@ -20,7 +20,7 @@ architecture_family: hybrid
 paradigm: contrastive
 task: abdominal-ct-diagnosis
 key_innovation: "RADAR learns to locate abdominal anatomy within its own network and aligns each anatomy's CT features with the matching report text using adaptive contrastive learning, enabling prompt-based assessment of many findings without task-specific retraining."
-lineage: []
+lineage: [shui2025fvlm]
 ---
 > **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
@@ -94,19 +94,33 @@ RADAR matches an anatomical image region with its corresponding report fragment 
 
 ## Lineage
 
-`lineage: []` means the main article (Introduction, Results, Discussion and Materials and methods) and the supplementary methods make no individual per-work derivation claim for RADAR under this vault's lineage rule. The authors call their earlier fVLM “a proof of concept for this approach” and add that “both diagnostic accuracy and disease coverage remain to be substantially improved, motivating the development of more-advanced generalist AI for radiology” (main PDF p. 2), and they compare RADAR with it; TotalSegmentator, the U-Net encoder and the nnU-Net framework that configured it (not the authors' nnU-Net+ baseline), BERT, and CLIP-style contrastive learning are components or background rather than individually claimed derivation targets (main PDF pp. 2, 4, 9–10; supplementary PDF pp. 4–7). The paper claims the fine-grained anatomy-level framework, end-to-end anatomical perception and adaptive contrastive modeling as RADAR's innovations, while also stating that fVLM had already aligned images and reports at the anatomical level (main PDF pp. 7, 13); it presents fVLM as a proof of concept and a compared method, not as a work RADAR builds on.
+**Grew out of**
+
+- Shui, 2025, fVLM: Large-scale and fine-grained vision-language pre-training for enhanced CT image understanding (`shui2025fvlm`; method; no page here). For: RADAR, a vision-language generalist model for contrast-enhanced abdominal CT. Kept: alignment of image and report text organ by organ through contrastive learning, with the report split per anatomy by the Qwen language model. Changed: the model learns to locate the organs itself instead of taking external masks, a convolutional instead of a Vision Transformer image encoder, an adaptive contrastive strategy, many more examinations and findings. “We previously developed fVLM (14), a fine-grained vision-language framework capable of recognizing 54 disease categories in abdominal CT, providing a proof of concept for this approach.” (PDF p. 2)
+
+**Line of research**
+
+- vision-language learning in medicine as an alternative to manual labels: six works cited together (references 21 to 26: Xiang 2025, Christensen 2024, Lu 2024, Huang 2023, Zhang 2024, Tiu 2022).
+
+**Source not named**
+
+- the adaptive contrastive strategy (extra positive pairs across patients, soft labels from a momentum-updated text encoder): no source given.
 
 ## Connections
 
-- [Vision–language pretraining](../concepts/vision-language-pretraining.md) and [contrastive learning](../concepts/contrastive-learning.md): the paired-data representation objective.
-- [Cross-attention](../concepts/cross-attention.md): learned queries pool organ-specific visual features.
-- [CLIP](src-clip-2021.md): a broader image–text contrastive reference. RADAR's adaptive targets, and the anatomy-level medical alignment it shares with the authors' earlier fVLM (main PDF p. 13), are not part of CLIP.
-- [BERT](src-bert-2018.md): RADAR's text branch uses a BERT-base encoder, which the paper calls a Chinese BERT (main PDF pp. 10, 13); it is a component, not a derivation claim (see Lineage).
-- [U-Net](src-u-net-2015.md): RADAR's vision branch uses a 3D U-Net encoder and segmentation decoder, both configured by the nnU-Net framework (main PDF p. 10); a component, not a derivation claim (see Lineage).
-- [ViT](src-vit-2020.md): one of the two supervised baselines in the internal and external comparisons, and fVLM's visual backbone, which the paper contrasts with RADAR's CNN-based encoder (main PDF pp. 5, 13).
-- [Oncoformer](src-oncoformer-2026.md): another health-AI model; it combines imaging with routine clinical measurements, whereas RADAR pairs CT with report text, and the two differ in target and validation design.
-- [PANDA](src-panda-2023.md) and [GRAPE](src-grape-2025.md): noncontrast-CT models for pancreatic and gastric cancer, which the paper cites (refs 16–17) among its examples of specialist AI performing “in single-disease diagnostic settings” (refs 15–20); the paper runs no head-to-head comparison with them (main PDF pp. 2, 14).
-- [Vision–language model designs](../comparisons/vision-language-model-designs.md): RADAR sits on the dual-encoder contrastive side of that comparison, not with models that generate text (see Common confusions).
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: RADAR is trained with Adam, an optimisation method that works with gradients; the supervised models it is compared with are trained with the same method.
+- [src-bert-2018](src-bert-2018.md) (uses) BERT: RADAR turns the part of a radiology report that describes one organ into numbers with a BERT text encoder, already pretrained on Chinese; it is the text half of the model.
+- [src-mae-2021](src-mae-2021.md) (uses) MAE: One of the models with which the study compares RADAR is a Vision Transformer trained on labelled scans. It starts from weights learned by MAE, a method that trains by reconstructing hidden patches of images.
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: RADAR reads the radiology reports with a text encoder made of Transformer layers, which turns the text on each part of the body into a list of numbers.
+- [src-u-net-2015](src-u-net-2015.md) (uses) U-Net: RADAR reads the CT volume with a three-dimensional U-Net encoder and adds a segmentation decoder that finds the organs; both are configured automatically by the nnU-Net framework.
+- [src-vit-2020](src-vit-2020.md) (uses) ViT: RADAR was also tried with a Vision Transformer in place of its convolutional image encoder, which did worse and was not kept. A separate Vision Transformer trained on labels serves as a baseline.
+- [src-open-medical-vlm-2026](src-open-medical-vlm-2026.md) (compares-with) MedGemma: RADAR is tested against MedGemma 1.5, a later version of MedGemma, an open model for medical images and text, on scans from a hospital in the United States. Neither model had been trained on this collection.
+- [contrastive-learning](../concepts/contrastive-learning.md) (applies) Contrastive learning: RADAR pulls the image and the report text of the same patient together and pushes those of different patients apart, organ by organ; an adaptive version takes into account that different patients can have similar findings.
+- [vision-language-pretraining](../concepts/vision-language-pretraining.md) (applies) Vision-language pretraining: RADAR learns to diagnose abdominal CT scans from pairs of scan and radiology report, so that no one has to label the images by hand; afterwards it answers short text prompts that describe a finding.
+- [src-clip-2021](src-clip-2021.md) (cites) CLIP: The RADAR paper cites CLIP as an example of learning from paired images and captions. It explains why methods that succeed on everyday images are difficult to transfer to abdominal CT.
+- [src-oncoformer-2026](src-oncoformer-2026.md) (related) Oncoformer: Both are AI models that detect cancer from patient data. RADAR reads contrast-enhanced abdominal CT scans and covers many other findings as well; Oncoformer reads routine laboratory tests and chest X-rays.
+- [cross-attention](../concepts/cross-attention.md) (related) Cross-attention: In RADAR, cross-attention is a step inside the image branch: for each organ, a learned query gathers the image features of that organ into one compact representation.
+- [vision-language-model-designs](../comparisons/vision-language-model-designs.md) (related) Vision-language model designs: RADAR is one design of a model that joins images and text: it encodes scan and text separately and diagnoses by checking which of two short descriptions, finding present or absent, lies closer to the scan.
 
 ## Common confusions
 

@@ -3,7 +3,7 @@ title: "Mixture of experts: a model that uses only part of itself for each input
 type: concept
 tags: [MoE, LLM, NLP, LSTM, conditional-computation, sparsity, gating, scaling]
 created: 2026-12-23
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [shazeer2017moe, kimiteam2026k3, chen2026attnres, guo2025deepseekr1, brown2020gpt3, hinton2015distilling, liao2025ehrr1]
 audit_scope: facts-and-teaching
@@ -146,7 +146,7 @@ K3's layer is a changed form of an earlier design called *LatentMoE*, which is n
 | How the gate scores | softmax over the highest scores, with noise | sigmoid scores (each expert is scored by itself) |
 | How the load is kept even | two penalties during training | a shift of each score, set from the distribution of scores |
 
-*(The K3 report does not cite the 2017 paper. The comparison comes from the source page on K3, not from the report. The explanation of "sigmoid" in brackets is general background.)*
+*(The K3 report does not cite the 2017 paper, so the comparison is this page's reading. The sigmoid scores of K3 are taken from the report itself, §2.3.3. The explanation of "sigmoid" in brackets is general background.)*
 
 K3 has another means to make many experts affordable, and it comes from LatentMoE. The experts to choose from work with a shorter list of numbers for each token than the main path of the model: 3,584 instead of 7,168.
 
@@ -169,11 +169,18 @@ Yes, by the account of the 2017 paper, but its examples are patterns of words, n
 - **How much does the design contribute to today's models?** The 2017 study varied the number of experts while the calculations stayed nearly the same. The cited pages on newer models report no such test. The Attention Residuals report changes another part and leaves the choice of experts as it was. The DeepSeek-R1 paper is about training with rewards. The Kimi K3 report gives a gain for its whole recipe and does not say what share of it comes from the experts.
 - **How many experts are best?** The 2017 study found a limit for its own models and texts. No cited page gives a general rule.
 - **Does the design help with health data?** No cited page tests this. DeepSeek-R1 was one of the models compared with [EHR-R1](../sources/src-ehr-r1-2025.md), a language model for health records, but such a comparison does not show what the experts contribute. The authors of EHR-R1 say that their specialised model "may attenuate general-purpose capabilities". They name "mixture-of-experts routing" as one of several possible remedies for future work.
-- **How did the design develop after 2017?** This page rests on few papers and does not trace it. Works that the Kimi K3 report names, such as Switch Transformers and DeepSeekMoE, are not covered.
+- **How did the design develop after 2017?** This page rests on few papers and does not trace it. Works that the Kimi K3 report names, such as DeepSeekMoE, are not covered.
 
 ## Connections
 
-- [src-moe-2017](../sources/src-moe-2017.md) (draws-on): the layer, the tests with many experts, the two penalties. [src-kimi-k3-2026](../sources/src-kimi-k3-2026.md) (draws-on): a recent large model of this kind.
-- [src-attnres-2026](../sources/src-attnres-2026.md) (draws-on), [src-deepseek-r1-2025](../sources/src-deepseek-r1-2025.md) (draws-on) and [src-gpt-3-2020](../sources/src-gpt-3-2020.md) (draws-on): parameter counts. [src-knowledge-distillation-2015](../sources/src-knowledge-distillation-2015.md) (contrasts-with): specialists trained apart. [src-ehr-r1-2025](../sources/src-ehr-r1-2025.md) (see-also): a model for health records.
-- [scaling-laws](scaling-laws.md) (see-also): how a computing budget is split between model size and text. [softmax](softmax.md) (builds-on): the function that turns scores into weights.
-- [language-model](language-model.md) (see-also), [normalization](normalization.md) (see-also) and [dropout](dropout.md) (see-also): terms used on this page.
+- [src-attnres-2026](../sources/src-attnres-2026.md) (grounded-in) Attention Residuals: The report gives an example of a model that uses a few selected experts and a shared expert. It activates only a small share of all its adjustable settings for each input.
+- [src-deepseek-r1-2025](../sources/src-deepseek-r1-2025.md) (grounded-in) DeepSeek-R1: The paper is the source for another example of the two sizes: the model on which DeepSeek-R1 rests is a mixture of experts and activates only a small part of its parameters for each piece of text.
+- [src-ehr-r1-2025](../sources/src-ehr-r1-2025.md) (grounded-in) EHR-R1: The paper is the source for an outlook on health data: its authors warn that a model specialised in health records may lose general abilities, and name routing between experts as one possible remedy for future work.
+- [src-gpt-3-2020](../sources/src-gpt-3-2020.md) (grounded-in) GPT-3: The paper is the source for the counterpart: a language model made larger in the plain way, so that computing grows along with the parameters. It notes that mixtures of experts use only a small fraction of their parameters at a time.
+- [src-kimi-k3-2026](../sources/src-kimi-k3-2026.md) (grounded-in) Kimi K3: Kimi K3 activates only a few of its experts for each piece of text. It gives each expert its own adjustment to the selection score and uses no extra routing penalty.
+- [src-knowledge-distillation-2015](../sources/src-knowledge-distillation-2015.md) (grounded-in) Knowledge distillation (the 2015 paper): The paper is the source for another way to get specialists: a general model is trained first, separate models are then trained independently on groups of classes, and the general model decides which of them to ask.
+- [src-moe-2017](../sources/src-moe-2017.md) (grounded-in) Mixture-of-experts layer: A trained gate picks a few subnetworks for each input. Because the gate tends to favour the same ones, an extra training penalty encourages it to spread the work more evenly.
+- [language-model](language-model.md) (related) Language model: Some large language models use mixtures of experts to activate only part of the network for each piece of text. Text prediction is one way to evaluate these models.
+- [normalization](normalization.md) (related) Normalisation: Normalisation brings the numbers inside a network back to a common scale. A very large mixture of experts can need such a step, because the numbers in the part with the chosen experts may otherwise grow out of control.
+- [scaling-laws](scaling-laws.md) (related) Scaling laws: Scaling laws ask how a computing budget is best split between a larger model and more text. A mixture of experts loosens the tie between size and computing, because only a few of its parts work on each input.
+- [softmax](softmax.md) (related) Softmax: Softmax turns a row of scores into positive weights that add up to one. In the classic design the gate uses it to weigh the answers of the few experts it has chosen.

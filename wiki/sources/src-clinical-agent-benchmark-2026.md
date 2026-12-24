@@ -3,7 +3,7 @@ title: "Benchmarking large language model-based agent systems for clinical decis
 type: source
 tags: [LLM, agent, benchmark, health-bio, evaluation, hallucination, tool-use, multimodal]
 created: 2026-11-04
-last_updated: 2026-11-04
+last_updated: 2026-12-24
 status: cross-verified
 sources: [liu2026agentbenchmark]
 audit_scope: facts-and-teaching
@@ -18,7 +18,7 @@ category: health-bio  # an evaluation of LLM agent systems on clinical decision 
 architecture_family: other  # an evaluation study; the systems tested are third-party LLMs and agent frameworks, and no model architecture is proposed
 paradigm: other  # an evaluation; no model is trained
 key_innovation: "A head-to-head benchmark of two generalist LLM agent systems (open-source OpenManus on a Llama-4 backbone, with prompt-engineered, tool-encouraged and medical-vision variants, and the closed-source Manus) against zero-shot LLMs on AgentClinic dialog diagnosis, the MedAgentsBench HARD set and the Humanity's Last Exam Biology/Medicine subset, measuring accuracy together with tokens, response time, workflow-graph complexity and manually reviewed hallucinations, and finding only modest accuracy gains at many times the token cost."
-lineage: []
+lineage: [liang2025openmanus]
 task: benchmarking-LLM-agent-systems-on-clinical-decision-tasks
 venue: "npj Digital Medicine 2026;9:259 (page footer); received 9 September 2025, accepted 6 February 2026 (p. 10). The PDF read for this page is the journal article (12 pages) with its Supplementary Information PDF (captions of Figs. S1–S8, Tables S1–S2)."
 ---
@@ -190,24 +190,31 @@ Attribution for all figures below: Source: Liu et al. (2026), *Benchmarking larg
 The contribution is an evaluation, not a new system. The paper benchmarks generalist agent frameworks, including its own prompt- and tool-customized variants of OpenManus on one fixed backbone, against plain zero-shot LLMs. It reports accuracy together with three costs that accuracy-only benchmarks leave out: compute (tokens and time), process complexity (workflow graphs) and safety (manually reviewed hallucinations). Its headline finding is that, on the text-only benchmarks, the agents' accuracy advantage over the best baseline was "modest—ranging from 0.5 to 8.9%" and not statistically significant, while costs rose many-fold (p. 8).
 
 ## Lineage
-`lineage: []`. The paper makes no derivation claim that the emission criterion counts, so no key is emitted.
 
-**Not emitted, and why.**
-- **OpenManus and Manus.** The abstract describes "the open-source OpenManus, built on Meta's Llama-4 and extended with medically customized agents" (p. 1). OpenManus is the system under evaluation, run from "the unmodified codebase" with the paper's customizations "introduced through prompt engineering and tool augmentation" (p. 10). It is an off-the-shelf framework that the test arms instantiate, an ingredient rather than the source of a new idea (`_meta/decisions/0021`), and Manus is evaluated through its public web interface (p. 9). Both are therefore in the excluded "merely uses" class.
-- **Llama-4, Qwen-3, MedGemma, Gemma-3 and GPT-4.1** are baseline models or the backbone the paper runs; **AgentClinic, MedAgentsBench, HLE and MedAgentBoard** are benchmarks it evaluates on. These are tools and datasets, and the criterion excludes them.
-- **MedAgentBench, MetaGPT and the other cited works** (refs 6–30) are framing references in the Introduction and Discussion, not works the paper says it builds on.
+**Grew out of**
 
-**Led to** — none recorded in the vault.
+- Liang, 2025, OpenManus (`liang2025openmanus`; method; no page here). For: medically customized versions of the OpenManus agent system. Kept: the OpenManus framework: agents in a three-layer hierarchy with tools for web browsing, code execution and text editing. Changed: prompts and worked examples that make it act as a physician assistant, stronger encouragement to use tools, and an added medical image tool. “the open-source OpenManus, built on Meta’s Llama-4 and extended with medically customized agents” (PDF p. 1)
+
+**Source not named**
+
+- the design of the comparison (accuracy, cost, workflow complexity, hallucinations): no earlier study is named as its model.
 
 ## Connections
-- [src-medagentbench-2025](src-medagentbench-2025.md) (related): cited in the Introduction (ref. 9) for the 69.7% best task success rate in a virtual EHR environment (p. 2). That benchmark scores agents acting on an EHR through FHIR requests; this paper scores diagnosis and question answering.
-- [src-metagpt-2023](src-metagpt-2023.md) (related): cited (ref. 15) for programming, one of the areas where agent systems "outperform or accomplish tasks beyond the reach of single LLM approaches" (p. 2).
-- [src-react-2022](src-react-2022.md) (related): the reason-and-act loop, whose name OpenManus's "ReActAgent" layer shares (p. 9). The paper does not say where the layer's name comes from and does not cite ReAct.
-- [src-biomni-2026](src-biomni-2026.md) (related): also evaluates an agent on the Biology/Medicine part of Humanity's Last Exam. That page describes its set as "a representative sample of Humanity's Last Exam questions spanning thirteen Biology/Medicine subdisciplines". This paper uses 222 text-only and 58 multimodal items (p. 9). The two subsets are not shown to be the same.
-- [src-hetmedagent-2026](src-hetmedagent-2026.md) (related): a medical multi-agent design that lists AgentClinic among its multi-agent baseline systems. Here AgentClinic is the benchmark environment the agents are evaluated in.
-- [zero-shot](../concepts/zero-shot.md) (uses): every baseline LLM was run zero-shot (p. 9).
-- [few-shot](../concepts/few-shot.md) (uses): the MedAssist variants add "few-shot exemplars to restrict hallucinations" (p. 10).
-- [prompting](../concepts/prompting.md) (uses): the medical variants are built by prompt engineering and tool augmentation (p. 10).
+
+- [src-agentclinic-2026](src-agentclinic-2026.md) (uses) AgentClinic: The study uses AgentClinic to test agents in simulated consultations. The system under test plays the doctor, and another language model plays the patient, supplies measurements and moderates.
+- [src-llama-2023](src-llama-2023.md) (uses) LLaMA: The study uses Llama 4, a later version of LLaMA, as the language model behind every version of the agent system OpenManus, and also runs it alone as a baseline, so that the effect of the agent design can be isolated.
+- [src-react-2022](src-react-2022.md) (uses) ReAct: OpenManus, the agent system that the study adapts and tests, is built in three layers, one of them called ReActAgent. ReAct is the method in which a language model alternates between reasoning and acting.
+- [src-gemma-2-2024](src-gemma-2-2024.md) (compares-with) Gemma 2: Gemma 3, a later model of the same family as Gemma 2, is one of the baseline models that the study runs on tasks with images, beside the agent systems.
+- [src-open-medical-vlm-2026](src-open-medical-vlm-2026.md) (compares-with) MedGemma: MedGemma, a model adapted to medicine, is one of the baselines of the study; it gave no usable answers in the simulated consultations and did poorly overall, which the authors think is due to its small size and narrow training.
+- [zero-shot](../concepts/zero-shot.md) (applies) Zero-shot learning: The language models that serve as the comparison group answer zero-shot, that is, without worked examples. Against them the study measures what agent systems add and what they cost.
+- [src-medagentbench-2025](src-medagentbench-2025.md) (cites) MedAgentBench: The study cites the results of MedAgentBench, in which language models worked in a virtual health record system, as one sign that the models alone still fall short of real clinical work; agent systems are meant to close this gap.
+- [src-metagpt-2023](src-metagpt-2023.md) (cites) MetaGPT: The study cites MetaGPT as an example of using AI agents for programming, then tests whether agent systems can improve on standalone language models in clinical tasks.
+- [src-sequential-diagnosis-2026](src-sequential-diagnosis-2026.md) (cites) Sequential diagnosis with language models: The study cites the work on sequential diagnosis, which simulates a panel of clinical experts with complementary roles, as earlier evidence that giving agents distinct roles can improve diagnosis. It sees its own findings as consistent with this.
+- [src-biomni-2026](src-biomni-2026.md) (related) Biomni: Both papers use biomedical questions from Humanity’s Last Exam. This study tests general-purpose agent systems, and the other tests Biomni, an agent designed for biomedical research.
+- [src-hetmedagent-2026](src-hetmedagent-2026.md) (related) HetMedAgent: Both papers are about AI agent systems in medicine: this study measures what general-purpose agent systems add on clinical tasks and what they cost, while HetMedAgent is a proposed system that combines general language models, specialist models and clinicians.
+- [few-shot](../concepts/few-shot.md) (related) Few-shot learning: The study adds a few worked examples to the instructions of a medical version of the agent system, in order to keep it from making up patient statements or test results.
+- [prompting](../concepts/prompting.md) (related) Prompting: The medical versions of the agent system are made by rewriting its instructions, for example so that it acts as a physician's assistant, and by adding tools; this brought modest gains in accuracy over language models alone.
+- [medical-agent-evaluation](../comparisons/medical-agent-evaluation.md) (treated-in) Medical agent evaluation: Sets this work beside others on the same question.
 
 ## Common confusions
 - **Agent system versus its backbone LLM.** OpenManus is a framework, not a model. Every OpenManus variant here ran on the same Llama-4 (p. 10), so the fair test of what the framework adds is OpenManus against Llama-4. The comparisons with GPT-4.1 or Qwen-3 also differ in the underlying model.

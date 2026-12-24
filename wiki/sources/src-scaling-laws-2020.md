@@ -3,7 +3,7 @@ title: "Scaling laws for neural language models"
 type: source
 tags: [NLP, LLM, scaling-laws, power-law, transformer, language-modeling, compute-optimal, overfitting, sample-efficiency]
 created: 2026-08-02
-last_updated: 2026-10-06
+last_updated: 2026-12-24
 status: cross-verified
 sources: [kaplan2020scaling]
 audit_scope: facts-and-teaching
@@ -19,7 +19,7 @@ architecture_family: transformer
 paradigm: self-supervised
 task: language-modeling
 key_innovation: "That the cross-entropy test loss of a Transformer language model falls as a smooth power law in each of three scale factors — non-embedding parameter count N, dataset size D, and optimally-allocated compute C_min — over as much as eight orders of magnitude, while depending only weakly on architectural shape; and that combining these laws with a critical-batch-size correction yields a quantitative prescription for how to spend a fixed compute budget, namely overwhelmingly on model size, stopping well short of convergence."
-lineage: [radford2019gpt2, radford2018gpt]
+lineage: [mccandlish2018largebatch]
 ---
 > **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. It passed its last audit on 2026-08-03, under the wiki's earlier rule, which let a page pass with up to two major problems outstanding; minor problems and claims the checkers could not confirm may also remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
@@ -42,7 +42,7 @@ Two cautions the page carries throughout. First, the paper is **empirical**: App
 
 **Analogy (this is an analogy, not an identity).** A dose–response curve. In pharmacoepidemiology you can often fit a simple functional form relating dose to effect, and then interpolate — or cautiously extrapolate — to doses you never administered, without a mechanistic account of the receptor biology. These scaling laws work the same way: they relate "dose" (parameters, tokens, FLOP) to "response" (loss) with a two-constant form, and the authors are explicit that the mechanism is missing (Appendix C, quoted above). The analogy also carries the right warning: extrapolating a dose–response curve far beyond the observed range is exactly where it fails, and §6.3 identifies where these curves must fail. Where the analogy breaks down: a dose–response curve usually saturates at a biological ceiling that is known in advance, whereas here the authors say they "see no sign that our models are approaching" the minimum loss `L_min`, and can only bound it as `L_min > 0` "since the entropy of natural language is non-zero".
 
-**Why it mattered.** If loss is predictable from scale, then scaling becomes a *plan* rather than a gamble — you can decide how big a model to build, and how much data to collect, before spending the money. The paper's own conclusion is blunt: "Big models may be more important than big data." The vault's [GPT-3](src-gpt-3-2020.md) page is a natural descendant in this collection, though this paper predates it and makes no claim about that influence.
+**Why it mattered.** If loss is predictable from scale, then scaling becomes a *plan* rather than a gamble — you can decide how big a model to build, and how much data to collect, before spending the money. The paper's own conclusion is blunt: "Big models may be more important than big data." [GPT-3](src-gpt-3-2020.md) later relied on these laws; that is later context, not a claim of this paper.
 
 ## Background
 
@@ -104,7 +104,7 @@ L(C_\text{min}) = (C_c^\text{min}/C_\text{min})^{\alpha_C^\text{min}};\quad \alp
 
 Table 5 additionally lists a sixth pair absent from §1.2 — `α_C = 0.057`, `C_c = 1.6 × 10^7` PF-days — the "naive" fixed-batch-size compute trend of Eq 3.3, which the paper explicitly does *not* recommend for extrapolation (footnote 3: "it is the trend with `C_min` that should be used to make predictions").
 
-**Range of validity, stated by the authors**: "These relations hold across eight orders of magnitude in `C_min`, six orders of magnitude in `N`, and over two orders of magnitude in `D`." The constants are not fundamental — they "depend on the vocabulary size and tokenization and hence do not have a fundamental meaning" — and the numerical values are tied to WebText2.
+**Range of validity, stated by the authors**: "These relations hold across eight orders of magnitude in `C_min`, six orders of magnitude in `N`, and over two orders of magnitude in `D`." The constants are not fundamental — they "depend on the vocabulary size and tokenization and hence do not have a fundamental meaning" — and the numerical values are tied to WebText2. The paper conjectures that the relations "will apply to other generative modeling tasks with a maximum likelihood loss", but is explicit about the limit of that reach: "At this point we do not know which of our results depend on the structure of natural language data, and which are universal" (§8).
 
 **What the exponents mean concretely.** The paper supplies its own worked example: "doubling the number of parameters yields a loss that is smaller by a factor `2^(−α_N) = 0.95`." A 5% loss reduction per doubling is the whole of the celebrated effect.
 
@@ -118,7 +118,7 @@ Table 5 additionally lists a sixth pair absent from §1.2 — `α_C = 0.057`, `C
 L(N, D) = \left[\left(\frac{N_c}{N}\right)^{\frac{\alpha_N}{\alpha_D}} + \frac{D_c}{D}\right]^{\alpha_D} \qquad (1.5)
 ```
 
-fit with **Table 2**: `α_N = 0.076`, `α_D = 0.103`, `N_c = 6.4 × 10^13`, `D_c = 1.8 × 10^13`. Overfitting depends on the combination `N^(α_N/α_D)/D ∼ N^0.74/D`, giving the summary rule "every time we increase the model size 8x, we only need to increase the data by roughly 5x to avoid a penalty". Taking the seed-to-seed loss variation as "roughly 0.02", the paper's requirement "to avoid overfitting when training to within that threshold of convergence" is
+fit with **Table 2**: `α_N = 0.076`, `α_D = 0.103`, `N_c = 6.4 × 10^13`, `D_c = 1.8 × 10^13`. Overfitting depends on the combination `N^(α_N/α_D)/D ∼ N^0.74/D`, giving the summary rule "every time we increase the model size 8x, we only need to increase the data by roughly 5x to avoid a penalty". On this point the paper differs from an earlier study (Hestness et al., 2017), and says so: that study "found super-linear scaling of dataset size with model size, whereas we find a sub-linear scaling" (§7). In plain words: there the data had to grow faster than the model, here they may grow more slowly. Taking the seed-to-seed loss variation as "roughly 0.02", the paper's requirement "to avoid overfitting when training to within that threshold of convergence" is
 
 ```math
 D \gtrsim (5 \times 10^3)\, N^{0.74} \qquad (4.4)
@@ -181,22 +181,32 @@ The second is the **prescription**. By combining `L(N, S_min)` with the critical
 
 ## Lineage
 
-**Builds on.** **`vaswani2017attention` REMOVED from `lineage:` 2026-08-21.** The [Transformer](src-transformer-2017.md) [VSP+17] is the architecture whose scaling is **measured**, which is not a derivation of this paper's own work on it: §1 says the study is “focusing on the Transformer architecture” and §2 that “We primarily train decoder-only [LSP+18, RNSS18] Transformer [VSP+17] models, though we also train LSTM models and Universal Transformers [DGV+18] for comparison” — the LSTM is trained on the same footing, which is what shows the Transformer here to be the experimental substrate rather than an ancestor. `## Connections` already said as much while typing the link `builds-on` (“this paper measures how its loss scales rather than modifying it”); the verb is retyped `relates-to` with this removal. Page existence is not involved either way: a target's absence governs only whether a key *resolves*, never whether it is *written* (constitution §2, `_meta/decisions/0019`). Continuing: the decoder-only variant is credited to [LSP+18, RNSS18], the latter being [GPT-1](src-gpt-1-2018.md). The dataset and one reference model come from [GPT-2](src-gpt-2-2019.md) [RWC+19]: WebText2 is "an extended version of the WebText dataset described in [RWC+19]", and the shape-independence result is benchmarked against "the (48, 1600) model used in [RWC+19]". The entire §5–§6 batch-size apparatus rests on [MKAT18].
+**Grew out of**
 
-**Led to.** The paper itself points forward — it conjectures the relations "will apply to other generative modeling tasks with a maximum likelihood loss", and names concrete targets: "it will be interesting to test these relations on other domains, such as images, audio, and video models, and perhaps also for random network distillation". It is equally explicit about the limit of that reach: "At this point we do not know which of our results depend on the structure of natural language data, and which are universal". The vault's [GPT-3](src-gpt-3-2020.md) page is a natural descendant in this collection, but *this* source says nothing about GPT-3 (which postdates it), so no claim about that influence is made here on the strength of this paper; the relation is recorded in `## Connections` as a forward link, not asserted as lineage from within this source.
+- McCandlish, 2018, An empirical model of large-batch training (`mccandlish2018largebatch`; method; no page here). For: optimal allocation of a fixed compute budget. Kept: the critical batch size and the relation between training steps and examples processed. Changed: the critical batch size is written as a power law in the loss and is used to define the least number of steps and the least compute that enter the scaling laws. “First we will explain how to use the results of \[MKAT18\] to define a universal training step Smin, which accounts for the fact that most of our models have not been trained at an optimal batch size.” (PDF p. 12)
 
-**A contemporaneous disagreement worth recording.** §7 notes that [HNA+17] "found super-linear scaling of dataset size with model size, whereas we find a sub-linear scaling" — a direct, explicitly-flagged conflict with prior work, on the very question of how fast data must grow.
+**Source not named**
+
+- scaling laws: for the power-law form of L(N), L(D) and L(N, D) the paper names no source; it calls earlier findings of power laws related work.
+
+**Led to**
+
+- [Chinchilla](src-chinchilla-2022.md) (idea)
 
 ## Connections
 
-- [src-transformer-2017](src-transformer-2017.md) (relates-to) — the architecture under study; this paper measures how its loss scales rather than modifying it.
-- [src-gpt-2-2019](src-gpt-2-2019.md) (builds-on) — supplies WebText (extended here to WebText2) and the `(48, 1600)` reference model.
-- [src-gpt-1-2018](src-gpt-1-2018.md) (builds-on) — cited jointly with [LSP+18] for the decoder-only Transformer language model.
-- [language-model](../concepts/language-model.md) (relates-to) — the object being scaled; the loss studied here is exactly the autoregressive likelihood objective that page describes; Kaplan §2 identifies it as "the autoregressive log-likelihood", i.e. the cross-entropy loss.
-- [src-gpt-3-2020](src-gpt-3-2020.md) (relates-to) — the vault's next-largest language model page. The verb is deliberately *relates-to* rather than *led-to*: GPT-3 postdates this paper, so this source cannot and does not establish the influence. The reverse direction was checked during this page's audit — the GPT-3 page does cite this work as the framework behind its scale decision — but that is GPT-3's claim about this paper, not this paper's about GPT-3, so the verb stands.
-- [src-efficientnet-2019](src-efficientnet-2019.md) (contrasts-with) — §7 engages it directly: EfficientNet "advocates scaling depth and width exponentially (with different coefficients)", whereas this paper finds "that the precise architectural hyperparameters are unimportant compared to the overall scale of the language model."
-- [self-supervised-learning](../concepts/self-supervised-learning.md) (relates-to) — the vault's term for the label-free training objective used here; the paper's own phrase is "unsupervised learning via generative modeling".
-- [src-bert-2018](src-bert-2018.md) (relates-to) — a *weak* link: [DCLT18] appears in this paper only in the introduction's list of recent state-of-the-art models, not as a method this work builds on. No stronger claim is made.
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: The study generally trains its models with Adam and switches to Adafactor for the largest models because of memory constraints.
+- [src-gpt-1-2018](src-gpt-1-2018.md) (uses) GPT-1: Most models in this study are Transformers that consist of a decoder only, a form for which the paper cites GPT-1 together with one other work.
+- [src-gpt-2-2019](src-gpt-2-2019.md) (uses) GPT-2: The study trains its models on an expanded version of the WebText dataset described in the GPT-2 paper and uses that paper’s way of breaking text into tokens.
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: The paper uses the Transformer architecture to study how well language models predict text as model size, training data and the amount of computation used for training vary.
+- [src-efficientnet-2019](src-efficientnet-2019.md) (compares-with) EfficientNet: EfficientNet recommends a fixed rule for enlarging depth and width of image models together; this paper finds that for language models the exact shape matters little compared with the overall size.
+- [src-lstm-1997](src-lstm-1997.md) (compares-with) LSTM: LSTM networks are trained beside the Transformers for comparison: they do equally well near the beginning of a text, but fall behind further on.
+- [language-model](../concepts/language-model.md) (applies) Language model: Language models are the subject of this paper: it asks how their error in predicting the next piece of text falls when model, data and computing effort grow.
+- [self-supervised-learning](../concepts/self-supervised-learning.md) (related) Self-supervised learning: The models learn from plain text without labels made by people: the text itself supplies the task, which is to predict how it goes on. The paper calls this unsupervised learning.
+- [src-chinchilla-2022](src-chinchilla-2022.md) (led-to) Chinchilla: A later paper whose core contribution grew out of this one.
+- [src-attnres-2026](src-attnres-2026.md) (later-work) Attention Residuals: A later paper that takes something from this work into its own.
+- [src-autonomous-science-agentic-ai-2026](src-autonomous-science-agentic-ai-2026.md) (later-work) Autonomous science with agentic AI: A later review that describes this work.
+- [src-gpt-3-2020](src-gpt-3-2020.md) (later-work) GPT-3: A later paper that takes something from this work into its own.
 
 ## Common confusions
 
@@ -246,5 +256,3 @@ The second is the **prescription**. By combining `L(N, S_min)` with the critical
 - **Hyperparameters beyond learning rate may be unexamined confounders** — "we may have neglected to tune some hyperparameter (e.g. intialization scale or momentum) that have an important effect on scaling" (verbatim, including the misspelling "intialization").
 - **Higher learning rates for short, non-converged runs were never tested** — Appendix C's final caveat: "The optimal choice of learning rate is sensitive to the target loss. When training close to convergence, it may be necessary to use a smaller learning rate to avoid divergences. But when conducting a short training run (eg due to compute limitations), it may be possible to use a larger learning rate. We did not experiment with higher learning rates for training runs that did not proceed to convergence." (verbatim, including the source's "eg".) The direction the authors flag is a *larger* rate, and it bears on the paper's own prescription to stop "significantly short of convergence" — the regime in which higher learning rates went untested.
 - **`L*` as an entropy estimate is offered as a conjecture, not a result.** Whether the §6.3 intersection has "a deeper meaning" is explicitly speculative, and the values in Eq 6.8 vary "by an order or magnitude in either direction" with the fitted exponents.
-- **Vault-internal**: [MKAT18] (McCandlish et al., the gradient-noise-scale / critical-batch-size work) is load-bearing for §5–§6 but is not a vault page. Ingesting it would let `## Lineage` resolve a currently-unresolvable dependency. Not actioned here — outside this iteration's write scope.
-- **Vault-internal** *(resolved during audit)*: the [GPT-3](src-gpt-3-2020.md) page does assert a relationship to this work in the opposite direction, citing it as the predictive framework behind its scale decision. That page was read during the audit — the parallel-ingest lane guard restricts *commits*, not reads — and it corroborates rather than conflicts with this page, so no `## Knowledge Conflict` block is owed. Adding the reciprocal link to that page is deferred to the post-merge step, since a lane must not commit an edit to another paper's page.

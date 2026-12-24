@@ -3,7 +3,7 @@ title: "Guidelines for clinical trial protocols for interventions involving arti
 type: source
 tags: [health-bio, AI, reporting, protocols, clinical-trials, human-ai-interaction, safety]
 created: 2026-11-06
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [cruzrivera2020spiritai]
 audit_scope: facts-and-teaching
@@ -18,7 +18,7 @@ category: health-bio
 architecture_family: other
 paradigm: other
 key_innovation: "A consensus reporting extension adding 15 AI-specific protocol items to SPIRIT 2013, covering the intervention, input data, clinical integration, human interaction, errors and access."
-lineage: []
+lineage: [chan2013spirit]
 task: clinical-ai-trial-protocol-reporting
 venue: "Nature Medicine 26, 1351-1363 (2020), Consensus Statement"
 ---
@@ -38,7 +38,7 @@ SPIRIT-AI adds **15 reporting items—12 extensions and 3 elaborations—to the 
 ## 🎓 For the newcomer
 
 - **Intuition.** A trial tests an AI intervention in a care pathway, not just an algorithm on a file. Before recruiting participants, describe what goes into the system, who prepares the data, what the system returns, who acts on it and what happens when the input or output fails. SPIRIT-AI makes those parts visible in the protocol (pp. 1351, 1358–1360).
-- **Prerequisites.** Clinical trial protocol, input-data eligibility and human–AI interaction are intentional forward references. Here, a protocol states the planned study, input eligibility concerns whether the data can be used by the AI, and human–AI interaction includes both preparing inputs and acting on outputs. Participant eligibility and usable-data eligibility are separate questions.
+- **Prerequisites.** Clinical trial protocol, input-data eligibility and human–AI interaction help here. A protocol states the planned study, input eligibility concerns whether the data can be used by the AI, and human–AI interaction includes both preparing inputs and acting on outputs. Participant eligibility and usable-data eligibility are separate questions.
 - **Analogy — explicitly an analogy.** For an epidemiologist, think of specifying an intervention's delivery and analysis before a trial: eligibility, measurement procedures, missing-data handling and actions following a measurement must be clear. With AI, the software version, data preparation and user's response also help define what is actually being evaluated. This analogy explains the reporting problem; it does not make a software model equivalent to a treatment effect or make input failure equivalent to a missing clinical outcome.
 - **Why it mattered.** The guideline addressed an early reporting gap as AI interventions moved from early, in-silico validation toward prospective clinical trials. Its protocol focus complements the trial-report focus of [CONSORT-AI](src-consort-ai-2020.md), developed in parallel. The contribution is transparent specification of the planned evaluation, with effectiveness and safety still requiring evidence (pp. 1351–1352, 1360).
 
@@ -52,7 +52,7 @@ The motivating literature was dominated by early, in-silico validation, with con
 
 ### Guideline development
 
-SPIRIT-AI and CONSORT-AI were developed together through literature review, expert consultation, two Delphi rounds, a consensus meeting and checklist piloting (pp. 1352–1353).
+SPIRIT-AI and CONSORT-AI were developed together through literature review, expert consultation, two Delphi rounds, a consensus meeting and checklist piloting (pp. 1352–1353). Both guidelines were developed in accordance with the methodological framework of the EQUATOR Network (Enhancing the Quality and Transparency of Health Research) (p. 1352).
 
 1. **Candidate generation.** The Operations Team examined registered AI trials, available publications and an earlier diagnostic-accuracy review. Consultation with the Steering Group and international experts is reported with **n = 19**. The resulting joint list contained **29** candidates: **26** relevant to both guidelines and **3** relevant only to CONSORT-AI. Items were mapped to the existing checklists with explanatory text.
 2. **Delphi consultation.** **169** international experts were invited in September 2019, with one round of snowball recruitment and additional people who contacted the group after its announcement. Stakeholders included healthcare professionals, methodologists, statisticians, computer scientists, industry representatives, journal editors, policy makers, health informaticists, experts in law and ethics, regulators, patients and funders. Items received separate SPIRIT-AI and CONSORT-AI ratings on a **9-point** scale: **1–3** not important, **4–6** important but not critical, **7–9** important and critical. Participants could opt out of an item and submit comments or new proposals.
@@ -63,7 +63,7 @@ The study received University of Birmingham ethical approval **ERN_19-1100**. De
 
 ### The complete set of 15 AI-specific items
 
-The table below is a **paraphrase** of the final checklist, with explanations drawn from the accompanying text. The item identifiers and extension/elaboration classification are retained. Use it alongside the full original SPIRIT 2013 checklist and other relevant SPIRIT extensions: unchanged core items remain applicable (Table 1, pp. 1354–1357; explanations pp. 1353, 1358–1360).
+The table below is a **paraphrase** of the final checklist, with explanations drawn from the accompanying text. The item identifiers and extension/elaboration classification are retained. Use it alongside the full original SPIRIT 2013 checklist and other relevant SPIRIT extensions: unchanged core items remain applicable (Table 1, pp. 1354–1357; explanations pp. 1353, 1358–1360). The paper strongly recommends reading the checklist in conjunction with the SPIRIT 2013 Explanation & Elaboration, the document that clarifies the items (p. 1357, Table 1 footnote a).
 
 | SPIRIT-AI item | Type | What the protocol should make clear |
 |---|---|---|
@@ -157,29 +157,20 @@ Its second contribution is the protocol/report pairing: SPIRIT-AI covers what is
 
 ## Lineage
 
-**Builds on.** No `lineage:` key; the ground is an owner ruling, read against the paper's own sentences quoted here. The paper presents SPIRIT-AI as an extension of the SPIRIT 2013 statement. It first notes that “The SPIRIT statement published in 2013 provides minimum guidance applicable for all clinical trial interventions but recognizes that certain interventions may require extension or elaboration of these items” (p. 1351, citing references 1–2), and then describes SPIRIT-AI as an initiative “to extend or elaborate on the existing SPIRIT 2013 statement where necessary, to develop consensus-based AI-specific protocol guidance” (p. 1352). “The SPIRIT-AI extension recommends that, in conjunction with existing SPIRIT 2013 items, 15 items (12 extensions and 3 elaborations) should be addressed for trial protocols of AI interventions”, and these items “should be routinely reported in addition to the core SPIRIT 2013 checklist items” (p. 1353). The Discussion restates that it “comprises of 15 items: 3 elaborations to the existing SPIRIT 2013 guidance in the context of AI trials, and 12 new extensions” (p. 1360; “comprises of” as printed). Table 1 asks readers to use the predecessor's companion document alongside it: “It is strongly recommended that this checklist be read in conjunction with the SPIRIT 2013 Explanation & Elaboration for important clarification on the items” (p. 1357, Table 1 footnote a). The paper runs no ablation. The predecessor guideline is described here and not entered as `lineage:` keys because on 2026-11-10 the owner ruled that this page, as a successor reporting guideline, withholds its predecessor guideline keys (`chan2013spirit` and `chan2013spiritexplanation`) and describes them only in this prose; `_meta/decisions/0024` § Applied case, 2026-11-10 records that ruling as an owner decision on the framing presented, not as a verdict established from these quotations.
+**Grew out of**
 
-The predecessor statement and its companion explanation and elaboration are the paper's references 1–2:
-
-- An-Wen Chan et al. (2013), *SPIRIT 2013 statement: defining standard protocol items for clinical trials*, *Annals of Internal Medicine* **158, 200–207**. [PubMed](https://pubmed.ncbi.nlm.nih.gov/23295957/), [DOI](https://doi.org/10.7326/0003-4819-158-3-201302050-00583). This identifies the original statement, not a later republication.
-- An-Wen Chan et al. (2013), *SPIRIT 2013 explanation and elaboration: guidance for protocols of clinical trials*, *BMJ* **346, e7586**. [PubMed](https://pubmed.ncbi.nlm.nih.gov/23303884/), [DOI](https://doi.org/10.1136/bmj.e7586). It supplies the companion clarification that Table 1 recommends reading with the checklist.
-
-The relationship described is the succession of a reporting guideline, not an architectural ancestry claim about the AI models used in trials. The original papers' identities were checked against PubMed; their complete contents were not independently ingested here.
-
-**Companion rather than ancestor.** CONSORT-AI was developed simultaneously. The paper does not establish a temporal claim that this SPIRIT-AI publication led to CONSORT-AI, or vice versa. The EQUATOR development framework was used to conduct the guideline project; use alone is not emitted as a separate lineage key.
-
-**Led to.** No later descendant is established by this 2020 source. The authors anticipate the need to update SPIRIT-AI “as the technology, and newer applications for it, develop”, including re-evaluation as ‘AI as therapy’ studies emerge (p. 1360); no later publication is added as retrospectively inferred lineage.
+- Chan, 2013, SPIRIT 2013 statement: defining standard protocol items for clinical trials (with its explanation and elaboration paper) (`chan2013spirit`; method; no page here). For: The SPIRIT-AI extension, a reporting guideline for protocols of clinical trials of interventions with an AI component. Kept: all core items of the SPIRIT 2013 checklist, their order and their numbers. Changed: new items for trials of AI are added, and some existing items are explained further for AI. “SPIRIT-AI (as part of the SPIRIT-AI and CONSORT-AI initiative) is an international initiative supported by SPIRIT and the EQUATOR (Enhancing the Quality and Transparency of Health Research) Network to extend or elaborate on the existing SPIRIT 2013 statement where necessary” (PDF p. 2)
 
 ## Connections
 
-- [src-consort-ai-2020](src-consort-ai-2020.md) (companion-trial-report-guideline) — the paper's explicitly named parallel companion. This link is navigation; claims on this page are grounded in the SPIRIT-AI source and supplement, not in the linked page.
-- clinical-trial-protocol (specifies-reporting-for) — planned rationale, procedures, analysis and ethical considerations; intentional forward reference.
-- input-data-eligibility (distinguishes-from-participant-eligibility) — input suitability before randomization versus subsequent input handling and analysis exclusions; intentional forward reference.
-- human-ai-interaction (requires-description-of) — input preparation, user expertise and the output-to-action pathway; intentional forward reference.
-- [src-tripod-ai-2024](src-tripod-ai-2024.md) (contrasts-with) — wiki navigation link, not a claim that this 2020 paper cited the 2024 statement. The paper itself refers investigators reporting the development and validation of AI models' diagnostic and predictive properties to TRIPOD-ML and STARD-AI (p. 1360); no succession from TRIPOD-ML to TRIPOD+AI is asserted here.
-- [src-decide-ai-2022](src-decide-ai-2022.md) (contrasts-with) — wiki navigation link; this paper does not name DECIDE-AI.
-
-The three concept targets are intentionally uncreated. Crosslinks organize learning; scientific claims on this page are grounded in the SPIRIT-AI source and supplement rather than those targets.
+- [src-consort-ai-2020](src-consort-ai-2020.md) (same-family) CONSORT-AI: CONSORT-AI is the companion guideline, made at the same time by the same group and in the same survey and meeting. SPIRIT-AI says what the plan of an AI trial must contain, CONSORT-AI what the report of the finished trial must contain.
+- input-data-eligibility (introduces) Input data eligibility: SPIRIT-AI adds a new item to the checklist for trial protocols: inclusion and exclusion criteria should also be stated for the input data, for example a minimum image resolution or a required data format that decides on eligibility before randomisation.
+- clinical-trial-protocol (applies) Clinical trial protocol: The clinical trial protocol, the document that lays down before a trial starts why and how it will be done, is what this guideline is about: it lists what the protocol should additionally report when an AI system is tested.
+- human-ai-interaction (applies) Human-AI interaction: The guideline asks trial planners to say whether people handle the AI system’s input, what expertise users need, and how the system’s output contributes to decisions.
+- [ai-reporting-guidelines](../comparisons/ai-reporting-guidelines.md) (treated-in) Reporting guidelines for medical-AI studies: Sets this work beside others on the same question.
+- [src-decide-ai-2022](src-decide-ai-2022.md) (later-work) DECIDE-AI: A later paper that sets itself beside this work.
+- [src-jama-summit-ai-2025](src-jama-summit-ai-2025.md) (later-work) JAMA Summit report on artificial intelligence: A later paper that mentions this work.
+- [src-tripod-ai-2024](src-tripod-ai-2024.md) (later-work) TRIPOD+AI: A later paper that takes something from this work into its own.
 
 ## Common confusions
 

@@ -3,7 +3,7 @@ title: "LLMs are making formal software verification feasible at a much larger s
 type: source
 tags: [agent, LLM, formal-verification, software-correctness, proof-reuse]
 created: 2026-11-24
-last_updated: 2026-12-21
+last_updated: 2026-12-24
 status: cross-verified
 sources: [lucas2026formalverification]
 citation_key: lucas2026formalverification
@@ -95,24 +95,23 @@ Derive a checkable specification from a maintained test and the binary it exerci
 
 ## Lineage
 
-This page records no individual predecessor. The closest statement concerns the Python-interpreter case study: “For this experiment, we chose a fragment of Python whose semantics is based on λπ, a core language into which its authors translate much of Python. We defined a formal semantics based on the paper’s semantics and Claude used it to prove the implementation of its interpreter while developing the code.” (appendix p. 3, lines 80–83). The article describes the task as proving that the interpreter adheres to the CPython semantics outlined in an academic paper (L39:C64216). Neither text says what the authors' own semantics takes from that paper or changes in it, so they do not settle whether the paper is the origin of that semantics or supplies a part of it.
+**No parent**: The paper names only parts that it uses or joins.
 
-The appendix prints the name λπ, while the article says only “an academic paper” (appendix p. 3, line 80, L39:C64216). Neither text gives the paper's authors or title. The paper that introduces a core language of that name for Python is Politz et al. (2013), linked at the end of this section.
+**Source not named**
 
-The main OSS-Fuzz work uses Theorem's machine semantics and the Rocq checker as tools, and the article discusses Mathlib as an example of cumulative proof reuse (L39:C53687, L39:C72883). [Politz et al. (2013), *Python: The Full Monty*, author copy](https://cs.brown.edu/research/plt/dl/lambda-py/lambda-py.pdf)
+- Turning existing test suites into a statement to prove ("this test suite always passes"): presented as the authors' own approach, no source named.
 
 ## Connections
 
-- [Related method — ReAct](src-react-2022.md). Model generation can be interleaved with tool outputs. In this project, the external result is acceptance of a proof against a formal statement. The article and appendix do not cite ReAct.
-- [Related work — formal proof search in mathematics](src-formal-proof-search-math-2026.md). There, a language model revises proofs in Lean and a formal checker validates them. Here, the statements concern compiled programs and the main checker is Rocq. The article and appendix do not cite that work.
-- [Background concept — language model](../concepts/language-model.md). Generating a candidate proof and checking its validity are distinct tasks.
+- [language-model](../concepts/language-model.md) (applies) Language model: The project rests on a large language model: Claude writes the formal proofs. Whether a proof really meets its specification is decided not by the model but by an external proof checker.
+- [src-formal-proof-search-math-2026](src-formal-proof-search-math-2026.md) (related) AlphaProof Nexus: Both works use language models to write formal proofs that software can check. The mathematics work tackles open problems, and the software study uses Rocq to check proofs about compiled programs.
 
 ## Common confusions
 
 - **Verified entry point versus whole library**. A proof covers the chosen compiled driver and reachable behaviour under the given conditions. Other API calls, caller misuse and different deployments require their own coverage. The authors did not verify all the entry points of each library, and they add that even doing so would not cover the whole library (L39:C75805, L39:C76279). For the sanitizer proofs, the appendix says that the proofs cover around 20–50% of the program's code, as exercised by the fuzz driver (appendix p. 4, lines 140–143).
 - **No crash versus complete memory safety**. A crash includes faults, aborts and unmodeled behaviour in the appendix's definition. ASan catches certain memory errors, and the paper notes incomplete coverage of memory-safety bugs (L39:C76279, appendix pp. 1–2, lines 16–62).
 - **Proof versus specification validation**. Rocq checks the derivation of the stated theorem. Evidence that the model describes a real deployment or that the theorem captures intended behaviour is a different requirement (L39:C56345, L39:C74898). The page on [formal proof search in mathematics](src-formal-proof-search-math-2026.md) draws the same distinction for mathematical statements.
-- **Interpreter proof versus CPython agreement**. The interpreter theorem concerns its stated semantics and the case where a result is returned. The CPython comparison is a test, not a proof. The article reports it as a comparison of the interpreter's behaviour with CPython, and the appendix as a test of the formal semantics against CPython (L39:C64216, appendix p. 3, lines 80–93).
+- **Interpreter proof versus CPython agreement**. The interpreter theorem concerns its stated semantics and the case where a result is returned. For this experiment the authors chose a fragment of Python whose semantics is based on λπ, “a core language into which its authors translate much of Python”, and defined their own formal semantics based on that paper's semantics (appendix p. 3, lines 80–83). The CPython comparison is a test, not a proof. The article reports it as a comparison of the interpreter's behaviour with CPython, and the appendix as a test of the formal semantics against CPython (L39:C64216, appendix p. 3, lines 80–93).
 - **Proof about a binary versus proof about source code**. The main effort proves properties of compiled binaries, with Rocq as the checker. The interpreter case study works at the source-code level: Verus proves that annotated Rust code satisfies its formal contracts, using the Z3 solver (L39:C54380, appendix pp. 2–3, lines 69–79 and 117–120).
 
 ## Glossary terms

@@ -3,7 +3,7 @@ title: "Clinical AI deployment and safety"
 type: concept
 tags: [AI, healthcare, clinical-evaluation, deployment, safety, surveillance, governance, human-AI-collaboration, health-bio]
 created: 2026-12-23
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [topol2019highperformancemedicine, vasey2022decideai, angus2025jamasummit, sheng2026safety, emanuel2026autonomous, liu2026medicalsuperintelligence]
 audit_scope: facts-and-teaching
@@ -189,11 +189,12 @@ This section rests on one paper, the JAMA Summit report, whose discussion of reg
 
 ## Connections
 
-- [src-high-performance-medicine-2019](../sources/src-high-performance-medicine-2019.md) (draws-on) — the gap between accuracy and clinical efficacy, and the path from test data to implementation.
-- [src-decide-ai-2022](../sources/src-decide-ai-2022.md) (draws-on) — the early live stage and what to report there.
-- [src-jama-summit-ai-2025](../sources/src-jama-summit-ai-2025.md) (draws-on) — the whole intervention, and causal evaluation of its effect on health.
-- [src-medical-ai-safety-risks-2026](../sources/src-medical-ai-safety-risks-2026.md) (draws-on) — the levels S1 to S4 and follow-up after deployment.
-- [src-autonomous-ai-vs-physicians-2026](../sources/src-autonomous-ai-vs-physicians-2026.md) (draws-on) — the case for comparing AI alone with physicians who use AI.
-- [src-medical-superintelligence-2026](../sources/src-medical-superintelligence-2026.md) (draws-on) — capability, readiness and evidence of benefit.
-- [ai-reporting-guidelines](../comparisons/ai-reporting-guidelines.md), [clinical-ai-diagnostic-evaluation](../comparisons/clinical-ai-diagnostic-evaluation.md) and [medical-agent-evaluation](../comparisons/medical-agent-evaluation.md) — related comparison pages.
-- [language-model](language-model.md) — background for systems that use such a model, for example DeepDR-LLM.
+- [src-autonomous-ai-vs-physicians-2026](../sources/src-autonomous-ai-vs-physicians-2026.md) (grounded-in) Autonomous AI and AI-aided physicians: The paper is the source for the opinion that, in thinking tasks such as diagnosis, AI alone will probably give better care than physicians, with or without AI. Where AI alone is consistently better, the paper's authors expect human correction to make the results worse.
+- [src-decide-ai-2022](../sources/src-decide-ai-2022.md) (grounded-in) DECIDE-AI: The paper is the source for the early live stage, in which a system is used on a small scale and its advice already affects real patients. It lists what a report on such a study should contain.
+- [src-high-performance-medicine-2019](../sources/src-high-performance-medicine-2019.md) (grounded-in) High-performance medicine: The paper explains that accuracy alone does not show whether an AI system helps patients. It calls for validation in real medical practice before the system is used in patient care.
+- [src-jama-summit-ai-2025](../sources/src-jama-summit-ai-2025.md) (grounded-in) JAMA Summit report on artificial intelligence: The paper is the source for two points: an evaluation must cover the software together with its user interface and the training of its users, and monitoring for safety does not show whether a tool improves health.
+- [src-medical-ai-safety-risks-2026](../sources/src-medical-ai-safety-risks-2026.md) (grounded-in) Safety risks in medical AI: The paper is the source for sorting uses of medical AI by safety risk, from narrow tasks that can be tested to risky actions without a human decision, and for watching for harm long after the start.
+- [src-medical-superintelligence-2026](../sources/src-medical-superintelligence-2026.md) (grounded-in) Medical superintelligence: The paper is the source for keeping three things apart: what an AI system is able to do, whether it is ready for safe use, and whether there is evidence that its use improves care.
+- [ai-reporting-guidelines](../comparisons/ai-reporting-guidelines.md) (related) Reporting guidelines for medical-AI studies: Reporting guidelines tell authors what to disclose about a clinical AI study, including errors or harms where relevant. That information helps readers assess the evidence for safe use.
+- [clinical-ai-diagnostic-evaluation](../comparisons/clinical-ai-diagnostic-evaluation.md) (related) Clinical-AI diagnostic evaluation: Comparing a language model with physicians on test cases shows what it can do. Whether it is safe and helps patients once it is part of daily care is a further question, which such tests leave open.
+- [medical-agent-evaluation](../comparisons/medical-agent-evaluation.md) (related) Medical agent evaluation: Simulated consultations and virtual records let researchers test a medical agent’s decisions without affecting patient care. Monitoring during live use can reveal problems the simulations missed.

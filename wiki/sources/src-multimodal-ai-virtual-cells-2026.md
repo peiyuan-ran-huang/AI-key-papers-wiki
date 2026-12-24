@@ -3,7 +3,7 @@ title: "Multimodal artificial intelligence for predictive and programmable virtu
 type: source
 tags: [AI, multimodal, virtual-cell, foundation-model, single-cell, perturbation]
 created: 2026-11-08
-last_updated: 2026-12-21
+last_updated: 2026-12-24
 status: cross-verified
 sources: [ramadurai2026virtualcells]
 citation_key: ramadurai2026virtualcells
@@ -93,15 +93,20 @@ The review's more consequential synthesis is **conditional performance**. It rep
 The contribution is a synthesis: **connect reusable cell representations to intervention prediction and experimental feedback, while asking what evidence makes that connection trustworthy**. It distinguishes a foundation model from the functional goal of a virtual cell and makes simple baselines, leakage-resistant evaluation and laboratory translation central to the proposed development path (pp.908,912-913,915-918).
 
 ## Lineage
-`lineage: []` records no identified **per-work derivation claim by this review**. Bunne et al.'s virtual-cell roadmap (ref.9) is the closest case: the Key references sidebar calls it “The foundational community roadmap that defined the AI virtual cell concept that frames the multimodal data, model capabilities, and evaluation priorities that organize this review.” (p.918). That sentence says that the roadmap's concept frames the priorities around which the review is organized. It is a framing reference and does not say that the review is built on the roadmap, so no key is recorded for it (`_meta/decisions/0024` § Applied case, 2026-12-21). scGPT, Geneformer, CellFM, Nicheformer, AlphaFold and other methods are surveyed examples rather than individually claimed sources from which this review derives its own framework. The statements that single-cell foundation models adapt transformer architectures describe those third-party models; they do not establish this review's own methodological derivation from the Transformer (pp.907,911-914,918-919). No later descendant is established by this source.
+
+**No parent**: This paper is a review or commentary, and none of its sources is a parent.
 
 ## Connections
-- [src-ai-virtual-cell-2024](src-ai-virtual-cell-2024.md) (relates-to) — the roadmap cited as ref.9. Both discuss representations and experimental validation; this review emphasizes the distinction between current capabilities and programmable-biology goals. Its operational perturbation-response definition does not replace the earlier Perspective's broader multi-scale scope.
-- [src-alphafold2-2021](src-alphafold2-2021.md) (discusses) — the structural-prediction example cited as ref.29. A molecular structural layer is one input to the review's virtual-cell agenda, rather than a complete intervention-response model by itself (pp.910,913).
-- [src-alphafold3-2024](src-alphafold3-2024.md) (discusses) — cited as ref.30 for extending structure prediction to interactions among proteins, nucleic acids and small molecules (p.913).
-- [src-scgpt-2024](src-scgpt-2024.md) (discusses) — a surveyed single-cell foundation model (ref.50): the review describes its pretraining and reported perturbation uses, and cites evaluations in which simpler baselines outperform it (pp.911-913).
-- [embedding-space](../concepts/embedding-space.md) (relates-to) — the shared latent representation in Fig.3 is a reusable numerical encoding; its usefulness depends on what it was trained and evaluated to support.
-- [fine-tuning](../concepts/fine-tuning.md) (relates-to) and [zero-shot](../concepts/zero-shot.md) (contrasts-with) — the review separates downstream adaptation from performance without task-specific training data (pp.912-913). A shared representation does not erase that distinction.
+
+- [src-ai-virtual-cell-2024](src-ai-virtual-cell-2024.md) (reviews) AI virtual cell: The review describes the earlier roadmap for the AI virtual cell, which set out principles for building AI virtual cells: large neural networks that combine several kinds of biological data and simulate how cells behave. It credits the roadmap with defining the concept and framing the review's priorities.
+- [src-alphafold2-2021](src-alphafold2-2021.md) (reviews) AlphaFold 2: The review presents AlphaFold as showing that a learned model can infer protein structures directly from amino acid sequences. It sees such structural predictions as a further layer of information for virtual cell models.
+- [src-alphafold3-2024](src-alphafold3-2024.md) (reviews) AlphaFold 3: The review describes AlphaFold 3 as extending structure prediction to interactions among proteins, nucleic acids and small molecules. Such predictions, it says, let researchers infer how molecular interactions influence later processes in the cell.
+- [src-geneformer-2023](src-geneformer-2023.md) (reviews) Geneformer: The review explains how Geneformer ranks the genes of each cell by their expression level instead of using raw counts, which helps it carry knowledge from one dataset to another. It adds that its advantage over simpler methods is uneven.
+- [src-scbasecount-2026](src-scbasecount-2026.md) (reviews) scBaseCount: The review presents scBaseCount as one of the data collections in a large open atlas of cells: it spans many species, is checked for quality automatically, and is free to use for training computer models of cells.
+- [src-scgpt-2024](src-scgpt-2024.md) (reviews) scGPT: The review explains how scGPT learns by predicting hidden gene activity in data from human cells and can be trained further for specific tasks. It reports that simpler methods could better predict how cells respond to interventions.
+- [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: The review discusses fine-tuning of virtual cell models, for example on data from experiments that intervene on cells, so that they predict how gene expression responds. It counts the fact that many models still need such task-specific training among their present shortcomings.
+- [embedding-space](../concepts/embedding-space.md) (related) Embedding space: The review pictures a shared internal representation of the cell's state, into which several kinds of cell data are encoded. Different tasks, such as naming the cell type or predicting a response to an intervention, can start from it.
+- [zero-shot](../concepts/zero-shot.md) (related) Zero-shot learning: The review discusses zero-shot use, that is, applying a pretrained model to a new task without training data for that task. It reports a study in which single-cell models used this way often failed to outperform established tools.
 
 ## Common confusions
 - **Foundation model versus virtual cell.** The former describes broad pretraining/adaptation; the latter describes a response-prediction function in this review. A fine-tuned foundation model is one route, alongside other statistical or mechanistic models (p.912).

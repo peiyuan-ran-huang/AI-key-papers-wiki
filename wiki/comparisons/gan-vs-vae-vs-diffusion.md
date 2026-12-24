@@ -3,7 +3,7 @@ title: "GAN, VAE and diffusion: three families of generative image models"
 type: comparison
 tags: [GAN, VAE, diffusion, generative, image-generation, likelihood, score-matching, CV]
 created: 2026-12-23
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [goodfellow2014gan, kingma2013vae, ho2020ddpm, song2019ncsn, karras2019stylegan, rombach2022ldm, peebles2023dit]
 audit_scope: facts-and-teaching
@@ -73,7 +73,7 @@ LDM stands for latent diffusion model. The design was later released, trained on
 
 ## How they sample, and what it costs
 
-- **GAN:** one pass through the generator. The discriminator is not needed to make images. The LDM paper says that GANs "allow for efficient sampling of high resolution images".
+- **GAN:** one pass through the generator. The discriminator is not needed to make images.
 - **VAE:** one draw from the prior, then the decoder.
 - **NCSN:** ten noise levels with 100 updates each in its image experiments.
 - **DDPM:** 1,000 steps in all experiments, one after the other.
@@ -117,7 +117,7 @@ StyleGAN2 + ADA, ProjectedGAN and StyleGAN-XL are GANs of other papers. *Uncondi
 - Which family has the lower FID depends on the data set and the image size, even inside one paper. DDPM has a lower FID than the unconditional GANs in its CIFAR-10 table and a higher one than StyleGAN on LSUN. DiT has a lower FID than StyleGAN-XL at one image size and a higher one at the other.
 - The order can also depend on the measure, as DDPM's CIFAR-10 row shows.
 - The same name does not always carry the same number. StyleGAN has an FID of 4.40 on FFHQ at 1024×1024 in its own paper and 4.16 on FFHQ in the LDM paper's table for 256×256 images.
-- One score does not cover everything. The LDM paper credits its likelihood-based training for better *precision* and *recall* than GANs in its unconditional comparisons, although on LSUN bedrooms its recall only ties StyleGAN's. Precision asks whether the generated images look real, and recall asks whether the variety of the real images is covered (*general background*).
+- One score does not cover everything. The LDM paper credits its likelihood-based training for better *precision* and *recall* than GANs in its unconditional comparisons. Precision asks whether the generated images look real, and recall asks whether the variety of the real images is covered (*general background*).
 
 ## Weaknesses and limits named on the cited pages
 
@@ -153,7 +153,15 @@ StyleGAN2 + ADA, ProjectedGAN and StyleGAN-XL are GANs of other papers. *Uncondi
 
 ## Connections
 
-- [two-stage-text-to-image-generation](two-stage-text-to-image-generation.md): LDM against DALL-E, which makes images from captions with discrete image tokens.
-- [src-u-net-2015](../sources/src-u-net-2015.md): the network design used in DDPM and LDM for denoising.
-- [src-transformer-2017](../sources/src-transformer-2017.md): the network design behind DiT.
-- [embedding-space](../concepts/embedding-space.md): what a list of numbers that stands for an object can and cannot show.
+- [src-ddpm-2020](../sources/src-ddpm-2020.md) (grounded-in) DDPM: The paper describes training a model to reverse noise added in stages. It reports high-quality images, although competing models assigned higher probabilities to the test images.
+- [src-dit-2023](../sources/src-dit-2023.md) (grounded-in) DiT: The paper is the source for the point that the network inside a diffusion model can be exchanged: a transformer takes the place of the usual U-Net, and the U-Net's built-in assumptions turn out not to be crucial.
+- [src-gan-2014](../sources/src-gan-2014.md) (grounded-in) GAN: The paper is the source for the first family: one network makes images, a second judges whether an image is real or made, and the first is trained to make the second err.
+- [src-ncsn-2019](../sources/src-ncsn-2019.md) (grounded-in) NCSN: The paper is the source for a close neighbour of diffusion: a network learns in which direction data become more probable, at several levels of noise. Random starting points are then moved that way while the noise is lowered.
+- [src-stable-diffusion-2022](../sources/src-stable-diffusion-2022.md) (grounded-in) Latent diffusion (Stable Diffusion): The paper is the source for diffusion on compressed images, which lowers the cost of computation. It also states a limit: because the steps run one after another, making an image is still slower than with a GAN.
+- [src-stylegan-2019](../sources/src-stylegan-2019.md) (grounded-in) StyleGAN: StyleGAN redesigns the image generator and keeps the judging network and training objective. An internal code sets the style at each layer that applies image filters.
+- [src-vae-2013](../sources/src-vae-2013.md) (grounded-in) VAE: The encoder estimates which codes could represent an item, and the decoder estimates which items could come from a code. Training encourages the encoder's distribution of possible codes to stay close to one chosen beforehand.
+- [diffusion-process](../concepts/diffusion-process.md) (treats) Diffusion process: Diffusion is one of the three families: a network learns to remove noise step by step and so turns pure noise into a new image. The comparison sets it beside GANs and VAEs, which learn in other ways.
+- [src-transformer-2017](../sources/src-transformer-2017.md) (related) Transformer: The paper describes the Transformer and tests it on translation. DiT uses this kind of network to remove noise in a diffusion model.
+- [src-u-net-2015](../sources/src-u-net-2015.md) (related) U-Net: U-Net compresses and then expands image information to locate structures. Diffusion models have used this kind of network to remove noise.
+- [embedding-space](../concepts/embedding-space.md) (related) Embedding space: VAEs can map images to points in a space of numerical codes. Both VAEs and GANs can also generate images from points in such a space.
+- [two-stage-text-to-image-generation](two-stage-text-to-image-generation.md) (related) Two-stage text-to-image generation: Both comparisons are about making new images. One sets three ways of learning to generate side by side; the other sets two systems side by side, DALL-E and latent diffusion, that draw an image from a written caption.

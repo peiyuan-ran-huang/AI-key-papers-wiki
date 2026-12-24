@@ -3,7 +3,7 @@ title: "Learning the natural history of human disease with generative transforme
 type: source
 tags: [delphi-2m, GPT, transformer, EHR, health-bio, multimorbidity, competing-risks, time-to-event, generative, synthetic-data, UKB, SHAP]
 created: 2026-11-03
-last_updated: 2026-11-04
+last_updated: 2026-12-24
 status: cross-verified
 sources: [shmatko2025delphi]
 citation_key: shmatko2025delphi
@@ -13,7 +13,7 @@ category: health-bio
 architecture_family: transformer
 paradigm: generative
 key_innovation: "A GPT-2 model modified for health trajectories (continuous-age encoding in place of positional encoding, an extra exponential waiting-time output head, and attention masks that also hide events recorded at the same time) so that its logits are log-rates of competing exponential waiting times; trained on 402,799 UK Biobank participants, the 2.2-million-parameter Delphi-2M predicts the rates of more than 1,000 ICD-10 diseases plus death from a person's past diagnoses, sex and lifestyle tokens, and samples synthetic future health trajectories."
-lineage: []
+lineage: [radford2019gpt2]
 task: multi-disease-incidence-prediction-and-trajectory-generation
 venue: "Nature, Vol. 647, 6 November 2025, pp. 248–256 (issue 8088; received 18 May 2024, accepted 13 August 2025, published online 17 September 2025). doi 10.1038/s41586-025-09529-3. Open access (CC BY 4.0). Code: github.com/gerstung-lab/delphi; the model checkpoint is available through UK Biobank's controlled-access procedures (upload ID 7318). An Author Correction was published (doi 10.1038/s41586-025-09879-y, Nature 647, E8); it removes a stray minus sign in the Methods loss equation, which this page already gives in corrected form."
 audit_scope: facts-and-teaching
@@ -142,23 +142,31 @@ Attribution for all figures below: Source: Shmatko et al. (2025), *Learning the 
 Delphi treats a GPT's next-token logits as **log-rates of competing exponential waiting times**. With that reading, the softmax over the logits is the probability that a given disease occurs first, so the standard cross-entropy loss is the negative log of that probability, and one extra loss term fits the time until the next event. Together with continuous-age encoding, same-time attention masking and "no event" padding, this turns a language model into a multi-disease, continuous-time incidence model that can also be sampled to simulate future health trajectories. By the paper's own account, "good, albeit slightly inferior" classification "may already be achieved" by a plain GPT with padding tokens; what distinguishes Delphi is "its ability to calculate the absolute rates of tokens, which provide consistent estimates of inter-event times" (p. 249).
 
 ## Lineage
-- **Builds on: no key emitted (`lineage: []`).** GPT-2 (`radford2019gpt2`, [GPT-2](src-gpt-2-2019.md)) is the architecture Delphi is made of: "Delphi's architecture is based on GPT-2 (ref. 6), as implemented in" nanoGPT (Methods), and the paper lists three changes to it, "The first change therefore replaces GPT's positional encoding", "the second extension is the addition of another output head" and "Third, GPT's causal attention masks ... are amended" (p. 249), then trains the model itself and ablates its changes against "a standard GPT model" (Fig. 1f). Its derivation sentences ("we modify the GPT⁶ (generative pretrained transformer) architecture", abstract, where the superscript 6 is the reference to ref. 6; "we extended the GPT-2 architecture⁶", p. 249; "Delphi-2M extends the GPT large language model", p. 255) all concern that whole architecture, and no separate sentence names GPT-2 as the source of an idea. Under `_meta/decisions/0024`'s 2026-09-24 applied case, a named architecture the paper modifies and then trains itself is a constituent, which emits no key. The same decision record's separate 2026-11-01 applied case, at its Boundary (ii), sends this shape to the owner, who ruled on 2026-11-04 that the key is withheld (`_meta/decisions/0024` § Applied case, 2026-11-04).
-- **Not lineage, by the emission criterion:** the sine and cosine basis functions cited to the Transformer paper (ref. 16) are an ingredient of the age encoding, used rather than claimed as a derivation; nanoGPT is the implementation used (a tool); Chinchilla's scaling laws (ref. 30) are a reference the screen "confirms"; SHAP, UMAP, the penalised Cox model (ref. 15) and the comparator scores are tools or comparators. The prior health transformers (BERT-based models, Foresight, MOTOR and others) are framing references; the paper makes no per-work derivation claim on them.
-- **Later vault pages that benchmark against it:** [ALADYNOULLI](src-aladynoulli-2026.md), [HealthFlux](src-healthflux-2026.md) and [OncoFormer](src-oncoformer-2026.md) each compare with Delphi or Delphi-2M (ALADYNOULLI and HealthFlux say so on their own pages; the OncoFormer page names Delphi among its benchmarks, and the OncoFormer paper retrained Delphi as a baseline). That is a comparison relationship, recorded here for navigation, not a derivation claim by those papers.
+
+**Grew out of**
+
+- [GPT-2](src-gpt-2-2019.md) (`radford2019gpt2`; method). For: Delphi-2M. Kept: the GPT-2 decoder: transformer blocks with causal self-attention, trained to predict the next token. Changed: positional encoding replaced by an encoding of continuous age; a second output head for the time to the next token (exponential waiting time); attention mask that also hides tokens recorded at the same time. “Here we modify the GPT \[6\] (generative pretrained transformer) architecture to model the progression and competing nature of human diseases.” (PDF p. 1)
+
+**Source not named**
+
+- The competing risks part of the model ('competing nature of human diseases' in the abstract; in the methods 'the theory of competing exponentials'): no work is cited for it.
 
 ## Connections
-- [src-gpt-2-2019](src-gpt-2-2019.md) (uses) GPT-2, the base architecture the paper modifies and then trains itself (see `## Lineage` for why no `lineage:` key is emitted).
-- [src-transformer-2017](src-transformer-2017.md) (uses) the Transformer's sine and cosine basis functions, applied to age rather than position.
-- [Chinchilla](src-chinchilla-2022.md): the paper's architecture screen (Fig. 1e, roughly 10⁴ to 10⁷ parameters) "confirms the reported empirical scaling laws" of ref. 30 (Hoffmann et al.) for data size and parameter count, with an optimum around 2 million parameters for UK Biobank; in the main text, Methods and Supplementary Information read for this page, the paper does not test compute-optimality.
-- [LLaMA](src-llama-2023.md) (related, not a direct contrast): Llama 3.1 (8B), a later LLaMA-family model, is a prompted comparator in Fig. 2f, with lower AUCs than Delphi for all three end points shown. The linked page covers the original LLaMA paper, which the Delphi paper cites as ref. 19 among large language models; the comparator's own paper (ref. 50, printed "The LLama 3 herd of models") has no vault page.
-- [src-ehrformer-lifeclock-2025](src-ehrformer-lifeclock-2025.md) (contrasts-with) EHRFormer (LifeClock), a time-series encoder–decoder transformer over routine longitudinal clinical measurements, centred on biological age, with fine-tuned per-disease diagnosis and future-risk prediction as a further task, rather than a generative model of the joint multi-disease trajectory.
-- [src-oncoformer-2026](src-oncoformer-2026.md) (contrasts-with) OncoFormer, a later model whose paper retrains Delphi as a benchmark.
-- [src-aladynoulli-2026](src-aladynoulli-2026.md) (contrasts-with) ALADYNOULLI, a Bayesian latent-variable model of longitudinal EHR, which compares against Delphi on Delphi-2M's published metrics.
-- [src-healthflux-2026](src-healthflux-2026.md) (contrasts-with) HealthFlux, a later world model whose experiments include Delphi-2M as a compared pipeline.
-- [self-attention](../concepts/self-attention.md) (uses) causal self-attention, with same-time masking added.
-- [softmax](../concepts/softmax.md) (uses) the softmax, here identified with a competing-risks probability.
-- [embedding-space](../concepts/embedding-space.md) (uses) learned embeddings, interpreted through weight tying and UMAP.
-- [language-model](../concepts/language-model.md) (extends) next-token language modelling to continuous time.
+
+- [src-gpt-2-2019](src-gpt-2-2019.md) (builds-on) GPT-2: Delphi-2M adapts GPT-2’s next-item prediction to sequences of diagnoses. It encodes a person’s age in place of a word’s position in text and also predicts the time to the next event.
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: Delphi was trained with Adam, an optimisation method that works with gradients, in its standard settings.
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: The Transformer marks the position of each word piece in a text with sine and cosine functions. Delphi takes over these functions and uses them to encode a person's age instead.
+- [src-llama-2023](src-llama-2023.md) (compares-with) LLaMA: The authors compared Delphi with Llama 3.1, a later version of LLaMA, for predicting cardiovascular disease, dementia and death. They gave Llama 3.1 basic information about the person and a list of past diagnoses.
+- [src-ehrformer-lifeclock-2025](src-ehrformer-lifeclock-2025.md) (contrasts-with) LifeClock: Delphi predicts future disease rates from health histories. LifeClock uses EHRFormer to estimate biological age from health records and lab tests, and its authors say EHRFormer can be adapted to predict disease risk.
+- [language-model](../concepts/language-model.md) (applies) Language model: The authors carry the idea of a language model over to health histories: as a language model continues a text piece by piece, Delphi continues a sequence of diagnoses. Unlike a standard GPT language model, it also predicts the time until the next event.
+- [self-attention](../concepts/self-attention.md) (applies) Self-attention: Self-attention lets Delphi draw on all earlier entries of a health history when it predicts the next one. The authors changed this step: entries recorded at the same time as the predicted one are hidden too, because they have no order among themselves.
+- [src-chinchilla-2022](src-chinchilla-2022.md) (cites) Chinchilla: The authors trained Delphi models of different sizes and cite the Chinchilla paper for the scaling laws that the results confirm: a model gets better with more data and, up to a limit set by the available data, with more parameters.
+- [embedding-space](../concepts/embedding-space.md) (related) Embedding space: Delphi maps each diagnosis into an embedding space. The authors examine this space to explain the model: codes of the same disease chapter lie close together, although the model has no direct knowledge of the chapters.
+- [softmax](../concepts/softmax.md) (related) Softmax: Delphi treats the possible next events as competing, each with its own rate. The paper shows that the probability that one of them comes first is exactly what the softmax gives.
+- [src-aladynoulli-2026](src-aladynoulli-2026.md) (later-work) ALADYNOULLI: A later paper that sets itself beside this work.
+- [src-biomedical-world-models-2026](src-biomedical-world-models-2026.md) (later-work) World models for biomedicine: A later review that describes this work.
+- [src-healthflux-2026](src-healthflux-2026.md) (later-work) HealthFlux: A later paper that sets itself beside this work.
+- [src-oncoformer-2026](src-oncoformer-2026.md) (later-work) Oncoformer: A later paper that sets itself beside this work.
 
 ## Common confusions
 - **Delphi-2M versus the Delphi method.** The model's name expands to "Delphi large predictive health inference" (p. 249). In the main text, Methods and Supplementary Information read for this page, the paper relates the name only to this expansion; the model is unrelated in method to the Delphi consensus technique for expert panels, which [the AI co-scientist page](src-ai-co-scientist-2026.md) uses as an analogy.

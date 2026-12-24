@@ -3,7 +3,7 @@ title: "Memory for Large Language Models"
 type: source
 tags: [NLP, LLM, memory, survey, attention, recurrence, retrieval, test-time-training, MoE]
 created: 2026-10-04
-last_updated: 2026-10-19
+last_updated: 2026-12-24
 status: cross-verified
 sources: [zhoubian2026memory]
 citation_key: zhoubian2026memory
@@ -122,21 +122,25 @@ The contribution is a **mechanism-centered vocabulary**: storage form, update ti
 
 ## Lineage
 
-**Builds on.** `lineage: []`: the paper presents its taxonomy as its own proposal ("We propose a unified memory taxonomy", §I) and positions it as "a complementary, mechanism-centered account" alongside agent- and cognition-centered surveys (§II-D, Table III). It contains no sentence in which it builds on, extends or derives its own taxonomy from a named earlier work. The §I statement that later advances "extended this paradigm" describes the field, not the survey's own derivation. Attention, Mamba, test-time training, datastores and MoE are subjects and examples of the review, not builds-on relations.
+**No parent**: This paper is a review or commentary, and none of its sources is a parent.
 
-**Led to.** None recorded.
+**Source not named**
+
+- the three axes (representation, update dynamics, persistence): no source is given for them; the paper sets its taxonomy beside five earlier surveys and calls them complementary.
 
 ## Connections
 
-- [self-attention](../concepts/self-attention.md) (explains-as-memory) — token-derived attention/KV state illustrates implicit working memory (§III-A).
-- [src-mamba-2023](src-mamba-2023.md) (surveys-mechanism) — state-space recurrence illustrates compressed, computation-coupled memory; the survey also discusses later variants, which are not interchangeable with the original Mamba page.
-- [src-moe-2017](src-moe-2017.md) (related-mechanism) — sparse expert routing helps interpret conditional parameter access (§IV-C); this link is conceptual and does not identify the earlier vault paper as one of the survey's explicitly listed MoE references.
-- [src-rag-2020](src-rag-2020.md) (scope-contrast) — the survey distinguishes architecturally integrated storage from external RAG orchestration (§IV-B). This does not negate the RAG paper's own parametric/non-parametric terminology.
-- [src-memgpt-2023](src-memgpt-2023.md) (scope-contrast) — externally managed agent context is a different system layer from the survey's principal model-level subject; this is a vault comparison, not an asserted citation by this survey.
-- [src-engram-2025](src-engram-2025.md) (name-disambiguation) — the vault's ENGRAM conversational-agent memory layer is a different work from the survey's Engram [10], *Conditional memory via scalable lookup: A new axis of sparsity for large language models*, arXiv:2601.07372. This link must not stand in for reference [10].
-- [src-engram-r-2025](src-engram-r-2025.md) (name-disambiguation) — ENGRAM-R, the vault's inference-time memory-orchestration layer for reasoning models, also carries the ENGRAM name and is likewise not reference [10]; this is a vault comparison.
-- [src-agent-native-memory-2026](src-agent-native-memory-2026.md) (scope-contrast) — that benchmarking study uses "short-term" and "long-term" in a session-based sense (within an ongoing session versus across sessions), whereas this survey's persistence axis is about effective horizon. Its Figure 2 labels also use "explicit" and "implicit" differently (discrete text tokens versus continuous vector tokens), whereas here "explicit" means memory with an independent and controllable interface for storage or retrieval (the survey's interface criterion). The terms are not interchangeable between the two pages; this is a vault comparison, not an asserted citation by this survey.
-- [src-kimi-k3-2026](src-kimi-k3-2026.md) (instance-of-mechanism) — Kimi K3's backbone combines Kimi Delta Attention and Gated MLA (a gated variant of multi-head latent attention). This survey places KDA / Kimi Linear [26] among implicit, online, long-term recurrent memories ("Channel-Wise Gated Delta Memory", Table I) and says MLA, as used in DeepSeek-V2 [58], changes "the granularity and efficiency—but not the implicit semantics—of KV memory" (§III-A). This is a vault comparison; the survey does not discuss Kimi K3 itself.
+- [src-lstm-1997](src-lstm-1997.md) (reviews) LSTM: The survey presents the LSTM as an early form of memory inside a network: it extends how far back a recurrent network can remember by letting gates control the flow of information.
+- [src-mamba-2023](src-mamba-2023.md) (reviews) Mamba: The survey describes Mamba as a memory that is part of the computation: what has been read is compressed into a state of limited size, updated selectively with each new piece of text, which saves space but can lose detail.
+- [src-transformer-2017](src-transformer-2017.md) (reviews) Transformer: The survey explains the attention of the Transformer as a short-term memory: earlier words are kept as keys and values and looked up when needed, within a window of fixed length.
+- [src-agent-native-memory-2026](src-agent-native-memory-2026.md) (contrasts-with) Agent-native memory system: The survey classifies memory inside language models by how long it retains information. The agent-memory study tests storage outside the model and calls memory long-term when it persists across sessions.
+- [src-engram-2025](src-engram-2025.md) (contrasts-with) ENGRAM: Two different works share a name. This ENGRAM stores typed records of a conversation in a database outside the model; the Engram discussed in the survey is a lookup memory inside the model.
+- [src-engram-r-2025](src-engram-r-2025.md) (contrasts-with) ENGRAM-R: ENGRAM-R retrieves stored facts to save a reasoning model from repeating work. It operates outside the model’s weights, while the similarly named Engram discussed in the survey retrieves information from storage built into the model.
+- [src-memgpt-2023](src-memgpt-2023.md) (contrasts-with) MemGPT: Both are about memory for language models. MemGPT leaves the model as it is and moves information between its limited reading window and outside storage; the survey is about memory built into the model and leaves such outside systems aside.
+- [src-rag-2020](src-rag-2020.md) (contrasts-with) RAG: RAG gives a text generator a searchable index of Wikipedia as a second memory. The survey deals with memory built into the model and sets it apart from systems that search outside collections of documents.
+- [src-kimi-k3-2026](src-kimi-k3-2026.md) (related) Kimi K3: Kimi K3 is a language model built on Kimi Delta Attention. The survey describes this mechanism as a compact memory that is revised with every new piece of text instead of storing all of it.
+- [src-moe-2017](src-moe-2017.md) (related) Mixture-of-experts layer: Both deal with networks in which a learned router switches on only a few specialised parts for each input: the MoE paper proposes such a layer, while the survey reads these parts as a stored memory that is addressed selectively.
+- [self-attention](../concepts/self-attention.md) (related) Self-attention: The survey treats attention as the standard example of implicit memory, which arises while a model computes. The model can look up information from earlier text within a fixed window, and this memory is typically discarded when processing ends.
 
 ## Common confusions
 
@@ -146,7 +150,7 @@ The contribution is a **mechanism-centered vocabulary**: storage form, update ti
 - **Explicit versus non-parametric.** A designated writable parameter subset can count as explicit memory.
 - **MoE versus lookup.** Routing to a learned transformation and addressing a stored entry are distinct mechanisms.
 - **Two MEMORYLLM names.** The survey separates the online self-updatable latent pool [44] from the context-free, feed-forward lookup-oriented MemoryLLM [50] (§IV-B-e).
-- **Engram versus ENGRAM.** Reference [10]'s model-integrated hashed lookup is not the already-ingested conversational-agent paper or its ENGRAM-R follow-up, both linked above.
+- **Engram versus ENGRAM.** Reference [10]'s model-integrated hashed lookup is not the already-ingested conversational-agent paper or its ENGRAM-R follow-up, both linked above. Reference [10] is *Conditional memory via scalable lookup: A new axis of sparsity for large language models*, arXiv:2601.07372.
 - **More memory versus better memory.** Nominal context length, storage volume and parameter count do not by themselves establish usable recall, stable updates or favorable resource trade-offs.
 
 ## Glossary terms

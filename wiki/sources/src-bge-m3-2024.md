@@ -3,7 +3,7 @@ title: "M3-Embedding (BGE-M3): multi-linguality, multi-functionality, multi-gran
 type: source
 tags: [NLP, transformer, text-embedding, retrieval, dense-retrieval, sparse-retrieval, multi-vector, knowledge-distillation, multilingual, long-document, contrastive, fine-tuning]
 created: 2026-09-25
-last_updated: 2026-09-25
+last_updated: 2026-12-24
 status: cross-verified
 sources: [chen2024m3embedding]
 citation_key: chen2024m3embedding
@@ -16,14 +16,14 @@ paradigm: contrastive   # taxonomy bucket: every stage trains with an InfoNCE-fo
 task: [text-embedding, retrieval]
 venue: "Findings of the Association for Computational Linguistics: ACL 2024 (Bangkok, Thailand and virtual meeting), pp. 2318–2335, DOI 10.18653/v1/2024.findings-acl.137. arXiv 2402.03216 v1 5 Feb 2024; the ingested PDF is arXiv v5 (12 Dec 2025)."
 key_innovation: One text-embedding model (M3-Embedding, built on XLM-RoBERTa) that supports more than 100 working languages, inputs up to 8,192 tokens, and three retrieval functions at once — dense, lexical (sparse) and multi-vector — trained jointly by "self-knowledge distillation", in which the combined score of the three functions serves as the teacher for each of them.
-lineage: []
+lineage: [conneau2020xlmr]
 audit_scope: facts-and-teaching
 audited_on: 2026-09-25
 audited_by: paper-audit-v0.14.0
 cross_model_verified_by: codex(gpt-6-sol)
 cross_model_verified_on: 2026-09-25
 ---
-> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. It passed its last audit on 2026-09-25, under the wiki's earlier rule, which let a page pass with up to two major problems outstanding; minor problems and claims the checkers could not confirm may also remain. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. It passed its last audit on 2026-09-25, under the wiki's earlier rule, which let a page pass with up to two major problems outstanding; minor problems and claims the checkers could not confirm may also remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 # M3-Embedding (BGE-M3): multi-linguality, multi-functionality, multi-granularity text embeddings through self-knowledge distillation
 
@@ -281,26 +281,36 @@ The main tables use BM25 with the XLM-R tokenizer. With Lucene's analyzer, BM25 
 
 ## Lineage
 
-**Builds on — no per-work `lineage:` key.** The array is empty, and that is a statement about the paper's own words, not about the vault. The candidate sentences, and why each withholds:
+**Grew out of**
 
-- **XLM-RoBERTa (Conneau et al., 2020a) and RetroMAE (Xiao et al., 2022).** "the text encoder (an XLM-RoBERTa … model adapted by RetroMAE … method)". RetroMAE is ablated: Table 6 compares "Fine-tune" (60.5) with "RetroMAE + Fine-tune" (66.1) on MIRACL, so under `_meta/decisions/0021`'s ablation form it is a removable ingredient. XLM-RoBERTa is not ablated; it is a named architecture the paper modifies and retrains — App. B.1: "We adopt a further pre-trained XLM-RoBERTa as the foundational model. We extend the max position to 8192 and update the model via the RetroMAE (Xiao et al., 2022) method." — which `_meta/decisions/0024` Q1 treats as a constituent (its 2026-09-24 applied case). No key is emitted for either.
-- **ColBERT (Khattab and Zaharia, 2020).** "Following ColBert (Khattab and Zaharia, 2020), we use late-interaction to compute the fine-grained relevance score" — the late-interaction formula is part of the multi-vector function's own definition, so ColBERT is an ingredient and no key is emitted.
-- **Ensemble learning (Bühlmann, 2012).** "Based on the principle of ensemble learning (Bühlmann, 2012), such heterogenous predictors can be combined as a stronger predictor." The object is "the principle of ensemble learning", a general principle rather than one named work's method, so the sentence carries no per-work derivation claim (`_meta/decisions/0020`'s class-noun clause).
-- **Knowledge distillation (Hofstätter et al., 2021).** "In previous studies, the training quality of embedding model can benefit from knowledge distillation, which takes advantage of fine-grained soft labels from another ranking model (Hofstätter et al., 2021). In this place, we simply employ the integration score $`s_{inter}`$ as the teacher". The citation's object is "knowledge distillation", a class noun, so it names no work the paper derives from (`_meta/decisions/0020`'s class-noun clause); the only other citation of this work, in §2, is inside a bundle "(Hofstätter et al., 2021; Ren et al., 2021; Zhang et al., 2021a)", which emits nothing. No key is emitted.
-- **ANCE (Xiong et al., 2020).** "hard negative samples are introduced for each query following the ANCE method (Xiong et al., 2020)" — a method the paper uses to select negatives, not a work its own method is derived from, so no key is emitted.
-- Gradient checkpointing (Chen et al., 2016), MTP (Xiao et al., 2023) and GPT-3.5 are used as, respectively, a memory technique, a data source and a question generator.
+- Conneau 2020, Unsupervised cross-lingual representation learning at scale (XLM-RoBERTa) (`conneau2020xlmr`; weights; no page here). For: M3-Embedding, the text embedding model. Kept: the pre-trained multilingual text encoder (xlm-roberta-large) and its tokenizer. Changed: longer input (8192 tokens), further pre-training, contrastive pre-training on text pairs, fine-tuning for three retrieval functions. “We adopt a further pre-trained XLM-RoBERTa \[8\] as the foundational model. We extend the max position to 8192 and update the model via the RetroMAE (Xiao et al., 2022) method.” (PDF p. 14)
 
-**Led to.** No "led to" claim is made here: this page's source cannot ground what later work did with it.
+**Line of research**
+
+- Sparse or lexical retrieval from term weights: Gao et al. 2021a; Lin and Ma 2021; Dai and Callan 2020; Luan et al. 2021.
+- Dense retrieval with text embeddings: Karpukhin et al. 2020; Xiong et al. 2020; Neelakantan et al. 2022; Wang et al. 2022; Xiao et al. 2023, cited together.
+- Knowledge distillation for text embeddings: Hofstätter et al. 2021; Ren et al. 2021; Zhang et al. 2021a, cited together in the section on related work.
+
+**Source not named**
+
+- InfoNCE loss, the basic training objective of the model: no reference.
+- Grouping by sequence length and splitting into sub-batches: no source apart from gradient checkpointing.
+- Lexical weights from a linear layer on the output embeddings: no source at the place where the method is described.
 
 ## Connections
-- [src-c-pack-2023](src-c-pack-2023.md) (related-to) — BGE / C-Pack (Xiao et al., 2023). This paper's reference list gives C-Pack's authors as "Shitao Xiao, Zheng Liu, Peitian Zhang, and Niklas Muennighoff"; Xiao, Liu and Zhang are also authors of M3-Embedding. M3-Embedding's unsupervised data includes "the well-curated data from MTP (Xiao et al., 2023)", and §2 lists "BGE (Xiao et al., 2023)" among impactful embedding methods.
-- [src-e5-2022](src-e5-2022.md) (related-to) — §2 lists "E5 (Wang et al., 2022)" among impactful methods, and the multilingual E5 (mE5$`_{large}`$) is a baseline in Tables 1–4.
-- [src-sentence-bert-2019](src-sentence-bert-2019.md) (related-to) — §1 and §2 cite Reimers and Gurevych (2019) for embeddings from pre-trained encoders.
-- [src-t5-2019](src-t5-2019.md) — the paper cites Raffel et al. (2019), the T5 paper, as its reference for the mC4 corpus.
-- [contrastive-learning](../concepts/contrastive-learning.md) (uses) — the InfoNCE training of every stage.
-- [embedding-space](../concepts/embedding-space.md) (related-to) — what the dense and multi-vector functions produce.
-- [fine-tuning](../concepts/fine-tuning.md) (uses) — the second training stage.
-- [softmax](../concepts/softmax.md) (uses) — $`p(\cdot)`$ in the distillation loss.
+
+- [src-c-pack-2023](src-c-pack-2023.md) (uses) C-Pack: The part of M3-Embedding’s training data that carries no human labels includes text pairs from a dataset that C-Pack introduced. M3-Embedding also lists C-Pack’s BGE model among earlier embedding methods.
+- [src-faiss-2024](src-faiss-2024.md) (uses) Faiss: M3-Embedding uses the Faiss library in its experiments: the embeddings of the text collection are put into an index, and Faiss searches it for the best candidates for each query.
+- [src-gpt-3-2020](src-gpt-3-2020.md) (uses) GPT-3: Part of the training data of BGE-M3 is synthetic: GPT-3.5, a later version of GPT-3, writes questions about paragraphs taken from long documents.
+- [src-knowledge-distillation-2015](src-knowledge-distillation-2015.md) (uses) Knowledge distillation (the 2015 paper): M3-Embedding is trained with an adapted form of knowledge distillation: the combined score of its own three search methods acts as the teacher, and each single method learns from it.
+- [src-mae-2021](src-mae-2021.md) (uses) MAE: Before the main training, the text encoder of M3-Embedding is adapted with RetroMAE, a method that uses a masked autoencoder, as MAE does for pictures, for models that search texts. A test in the paper shows that this step helps.
+- [src-roberta-2019](src-roberta-2019.md) (uses) RoBERTa: M3-Embedding starts from XLM-RoBERTa, a later version of RoBERTa, as its text encoder and trains it further. It also takes over the way in which that model cuts text into pieces.
+- [src-t5-2019](src-t5-2019.md) (uses) T5: M3-Embedding draws part of its unsupervised training text from the multilingual corpus mC4 and cites the T5 paper for it. The T5 paper itself presents C4, a large collection of clean English text.
+- [src-e5-2022](src-e5-2022.md) (compares-with) E5: M3-Embedding compares its search performance with mE5large, a multilingual version of E5.
+- [contrastive-learning](../concepts/contrastive-learning.md) (applies) Contrastive learning: M3-Embedding trains its search methods to give matching texts higher scores than nonmatching ones. In the initial stage on unlabelled data, basic contrastive learning trains only the dense retrieval method.
+- [embedding-space](../concepts/embedding-space.md) (applies) Embedding space: M3-Embedding represents texts from different languages in a shared space, allowing it to search within and across languages. Its dense search method scores how closely the representations of the query and the text match.
+- [fine-tuning](../concepts/fine-tuning.md) (related) Fine-tuning: Fine-tuning is the second training stage of M3-Embedding: on labelled and synthetic data the pre-trained model learns its three retrieval functions, with its own combined score as the teacher.
+- [softmax](../concepts/softmax.md) (related) Softmax: M3-Embedding applies softmax to each search method’s scores during training and uses the methods’ combined score as the teaching signal.
 
 ## Common confusions
 

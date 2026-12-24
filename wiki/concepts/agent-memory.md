@@ -3,7 +3,7 @@ title: "Agent memory"
 type: concept
 tags: [LLM, agent, memory, long-term-memory, retrieval, context-window, forgetting, evaluation]
 created: 2026-12-23
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [park2023generative, packer2023memgpt, zhong2023memorybank, chhikara2025mem0, patel2025engram, patel2025engramr, zhou2026agentmemory, zhoubian2026memory]
 audit_scope: facts-and-teaching
@@ -164,7 +164,7 @@ Zhou et al. tested 12 memory systems on 11 data sets, together with two simpler 
 - **Memory and context engineering.** For Zhou et al., context engineering is the broader practice of choosing what stands in the window at each step. A memory system also manages the agent's information over time.
 - **Agent memory and memory inside the model.** Zhoubian et al. survey the second: for example, the stored values of attention and special parts of the network. They leave out memory that is managed by software outside the model, unless it is closely tied to the model. Such outside memory is the subject of this page.
 - **“Long-term”.** For Zhou et al., long-term memory persists across sessions. For Zhoubian et al., it means that information keeps its influence over a long stretch, and this need not outlast a session.
-- **Mem0 and Mem0g.** In their introduction, Zhou et al. name Mem0 as an example of a graph memory, although their table of systems lists Mem0 and Mem0g separately. In the Mem0 paper, the basic system stores facts as text, and the graph belongs to Mem0g.
+- **Mem0 and Mem0g.** In their introduction, Zhou et al. name Mem0g as an example of a graph memory, and their table of systems lists Mem0 and Mem0g separately. In the Mem0 paper, the basic system stores facts as text, and the graph belongs to Mem0g.
 - **ENGRAM and Engram.** The survey by Zhoubian et al. discusses a different work called Engram, a lookup table built into a model. It is not the conversation memory on this page.
 - **Not used and deleted.** A memory with a low score is still stored. A deleted fact is gone. For questions about the past, and for checking an error later, this difference matters. *(This page's reading.)*
 
@@ -179,13 +179,16 @@ Zhou et al. tested 12 memory systems on 11 data sets, together with two simpler 
 
 ## Connections
 
-- [src-generative-agents-2023](../sources/src-generative-agents-2023.md) (draws-on) — a diary with scores for recency, relevance and importance, and reflection.
-- [src-memgpt-2023](../sources/src-memgpt-2023.md) (draws-on) — main and external context, and a model that edits its own memory.
-- [src-memorybank-2023](../sources/src-memorybank-2023.md) (draws-on) — summaries, a user portrait and a forgetting curve.
-- [src-mem0-2025](../sources/src-mem0-2025.md) (draws-on) — short facts, four operations and a graph variant.
-- [src-engram-2025](../sources/src-engram-2025.md) (draws-on) — three stores and a simple search.
-- [src-engram-r-2025](../sources/src-engram-r-2025.md) (draws-on) — cards with labels that the answer must cite.
-- [src-agent-native-memory-2026](../sources/src-agent-native-memory-2026.md) (draws-on) — four modules and a comparison of 12 systems.
-- [src-llm-memory-survey-2026](../sources/src-llm-memory-survey-2026.md) (draws-on) — the border to memory inside the model.
-- [tool-use](tool-use.md), [text-embedding-and-retrieval](text-embedding-and-retrieval.md) and [ai-research-agent](ai-research-agent.md) — related topics.
-- [language-model](language-model.md), [prompting](prompting.md), [in-context-learning](in-context-learning.md) and [embedding-space](embedding-space.md) — background.
+- [src-agent-native-memory-2026](../sources/src-agent-native-memory-2026.md) (grounded-in) Agent-native memory system: The paper divides agent memory into how it is represented and stored, extracted, found and routed, and maintained. Its evaluation found that different designs worked best in different settings.
+- [src-engram-2025](../sources/src-engram-2025.md) (grounded-in) ENGRAM: The paper is the source for a memory with three separate stores: one for events, one for stable facts and preferences, one for instructions. A simple search takes the entries closest to the question from each store and merges them.
+- [src-engram-r-2025](../sources/src-engram-r-2025.md) (grounded-in) ENGRAM-R: The paper is the source for memory cards: every memory that is found is rewritten as a short claim with a label and a date or origin, and the answer has to name the labels that it relies on.
+- [src-generative-agents-2023](../sources/src-generative-agents-2023.md) (grounded-in) Generative agents: The paper describes simulated characters that keep a plain-language record of their experiences, retrieve entries by recency, importance and relevance, and form broader reflections.
+- [src-llm-memory-survey-2026](../sources/src-llm-memory-survey-2026.md) (grounded-in) Survey of memory for large language models: The survey is the source for the border of the topic: it treats memory built into the language model and leaves out memory for agents that is run by software around the model.
+- [src-mem0-2025](../sources/src-mem0-2025.md) (grounded-in) Mem0: Mem0 checks each candidate fact against what it remembers. The language model decides whether to add a memory, expand an existing one, remove one that the new information contradicts, or make no change.
+- [src-memgpt-2023](../sources/src-memgpt-2023.md) (grounded-in) MemGPT: MemGPT models its memory on a computer’s main memory and disk. It uses functions to move information between what the language model can read at once and a store outside that space.
+- [src-memorybank-2023](../sources/src-memorybank-2023.md) (grounded-in) MemoryBank: The paper is the source for a memory that fades: following a curve from psychology, memories weaken with time, and each recall makes them last longer. It also keeps summaries of past events and a portrait of the user.
+- [embedding-space](embedding-space.md) (related) Embedding space: An agent memory can search for entries whose numerical representations are close to that of the query. The search can still miss a relevant entry if its representation lies farther away.
+- [language-model](language-model.md) (related) Language model: A language model can take in only a limited amount of information at once. Agent memory can keep selected information outside that immediate input and bring it back when needed.
+- [prompting](prompting.md) (related) Prompting: An agent can put retrieved memories in the prompt, where the language model can use them to answer without being retrained.
+- [text-embedding-and-retrieval](text-embedding-and-retrieval.md) (related) Text embedding and retrieval: An agent memory can use text embeddings to find relevant entries by comparing a search query with stored notes in a shared space of numerical representations.
+- [tool-use](tool-use.md) (related) Tool use: A language model can manage its memory by calling tools: it writes a request to search, save or change an entry, and a program outside the model carries it out.

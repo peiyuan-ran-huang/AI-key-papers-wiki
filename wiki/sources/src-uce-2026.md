@@ -3,7 +3,7 @@ title: "UCE: a universal cell embedding foundation model for cell biology"
 type: source
 tags: [foundation-model, single-cell, transcriptomics, self-supervised, transformer, cross-species, zero-shot, embedding, health-bio]
 created: 2026-07-19
-last_updated: 2026-10-06
+last_updated: 2026-12-24
 status: cross-verified
 sources: [rosen2026uce]
 audit_scope: facts-and-teaching
@@ -18,7 +18,7 @@ category: health-bio
 architecture_family: transformer
 paradigm: self-supervised
 key_innovation: "A self-supervised transformer that embeds any cell from any species into one shared 'universal' space by tokenising each expressed gene via its ESM-2 protein embedding (making the model genome-agnostic and orthology-free), trained by masked 'was this gene expressed?' prediction — so entirely new datasets and even unseen species can be embedded zero-shot with no labelling, retraining or fine-tuning."
-lineage: []
+lineage: [quake2021bag]
 task: single-cell-analysis
 venue: "Nature"
 n_citations_approx: 0
@@ -75,16 +75,34 @@ All numbers verbatim from the source.
 Two coupled ideas make a *universal, zero-shot* cell model possible. **(1) Protein-embedding gene tokenisation.** Representing each gene by the ESM-2 embedding of its protein (rather than a gene ID) makes the model **genome-agnostic and orthology-free**: any protein-coding gene of any species is representable from sequence alone, so cells from species never seen in training map into the *same* space. **(2) Self-supervised masked "was-it-expressed?" training on a mega-corpus.** Training a 33-layer transformer to predict masked gene expression over 36M cells — with **no labels and no per-dataset tuning** — yields a representation whose organisation by cell type, tissue relationship, developmental lineage and cross-species correspondence is an **emergent** property, usable as-is on any new dataset. Together they turn per-dataset model-building into a single reusable embedding and enable the Integrated Mega-scale Atlas.
 
 ## Lineage
-- **Builds on — nothing; both keys withdrawn 2026-08-25** (§2), and this page's own prose already said why. `vaswani2017attention`: ref. 31 has one in-text site — "the representation **is processed by a large transformer model**³¹" — an architecture instantiated off the shelf, §2's excluded *merely uses* class "however central". `devlin2019bert`: ref. 34 likewise has one — "A special token representing the entire cell, the **CLS token**, is attached to the beginning of the cell representation³⁴" — a component **adopted**, which is the word this section already used. The facts are unchanged: UCE uses [the Transformer](src-transformer-2017.md) (ref. 31) as its self-attention backbone with a **CLS token** for whole-cell pooling taken from [BERT](src-bert-2018.md) (ref. 34). UCE's self-supervision is masked-prediction, but a **bespoke binary "was this gene expressed?" objective** — the source attributes the CLS token (not this objective) to BERT, and it is distinct from BERT's masked *language* modelling (which predicts token identity). Gene tokens come from the **ESM-2** protein language model (Lin et al. 2023, ref. 32 — the 15B-parameter version). The **"cell as a bag of RNA"** abstraction is from Quake (ref. 30). UCE is closely related to the same first author's earlier cross-species method **SATURN** (Rosen et al. 2024, ref. 33), which it benchmarks against: the source describes SATURN as a *supervised, fine-tuned* cross-species label-transfer method, whereas UCE is zero-shot and self-supervised (the paper cites and compares to SATURN but does not state a direct architectural derivation).
-- **Led to** — (forward-looking) a widely-benchmarked reference point for later single-cell foundation models; [TranscriptFormer](src-transcriptformer-2026.md) adopts the same ESM-2-protein-embedding, species-agnostic gene-tokenisation idea (framing itself as "similar to UCE") and benchmarks against UCE.
+
+**Grew out of**
+
+- Quake, 2021, The cell as a bag of RNA (`quake2021bag`; idea; no page here). For: UCE, the universal cell embedding foundation model. Kept: The idea of regarding a cell as a "bag of RNA". Changed: The bag is turned into input for a model: genes are drawn from the cell with a chance that depends on how active they are, and each drawn gene is represented by its protein product. “UCE overcomes these challenges by abstracting cells as ‘bags of RNA’.” (PDF p. 2)
+
+**Source not named**
+
+- The training objective (hide a share of the expressed genes and predict whether a gene is expressed) is described without any source.
+- The idea of one universal, zero-shot cell embedding space is presented without a source.
 
 ## Connections
-- [src-transcriptformer-2026](src-transcriptformer-2026.md) (contrasts-with) — TranscriptFormer, a methodological sibling (both tokenise genes via a frozen ESM-2 protein language model — UCE uses ESM-2 **15B**, TranscriptFormer uses ESM-2 **3B**). The two differ in objective: **UCE is a non-generative, masked-prediction embedding model** (predict whether a masked gene was expressed), whereas TranscriptFormer is a **generative autoregressive** model of the joint gene-and-count distribution. TranscriptFormer (a later paper that cites UCE) reports generally exceeding UCE on cross-species transfer while roughly tying it on in-human Tabula Sapiens 2.0 classification. *(This cross-reference is a vault-level relationship; UCE's paper predates and does not cite TranscriptFormer.)*
-- [BERT](src-bert-2018.md) — whose **CLS-token** pooling UCE adopts (ref. 34) to summarise a whole cell; UCE's masked "was-it-expressed?" objective is its own, distinct from BERT's masked language modelling.
-- [self-supervised-learning](../concepts/self-supervised-learning.md) (relates-to), [embedding-space](../concepts/embedding-space.md) (relates-to), [zero-shot](../concepts/zero-shot.md) (relates-to), [attention](../concepts/attention.md) (relates-to) — the underlying ML concepts (masked-prediction self-supervision; the universal embedding space; zero-shot mapping; the transformer's attention).
+
+- [src-bert-2018](src-bert-2018.md) (uses) BERT: UCE puts BERT’s special CLS token at the start of the cell representation. The token’s output from the final layer represents the whole cell.
+- [src-esmfold-2023](src-esmfold-2023.md) (uses) ESMFold: UCE represents protein-coding genes with ESM-2 embeddings of the proteins they encode. This lets it represent such genes from any species using the protein sequence alone.
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: UCE processes its representation of each cell with the Transformer architecture, combining self-attention and a feedforward network in each layer.
+- [src-geneformer-2023](src-geneformer-2023.md) (compares-with) Geneformer: UCE is tested against Geneformer, another self-supervised transformer for single cells. Geneformer represents a cell as a list of genes sorted by expression, UCE as a sample of genes weighted by expression.
+- [src-scgpt-2024](src-scgpt-2024.md) (compares-with) scGPT: UCE is tested against scGPT, another self-supervised transformer for single cells. scGPT represents a cell as a list of genes with expression values sorted into bins, UCE as a sample of genes weighted by expression.
+- [embedding-space](../concepts/embedding-space.md) (applies) Embedding space: What UCE offers is one shared embedding space for cells of different tissues and species. Cells of the same type gather together in it, although the model was never told the types.
+- [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: UCE is trained without any cell type labels: a part of the genes that a cell expresses is hidden, and the model learns to predict whether a given gene was expressed.
+- [zero-shot](../concepts/zero-shot.md) (applies) Zero-shot learning: New data can be placed into the space of UCE as they are, without labels and without further training. The paper calls this zero-shot and also tests it on species that were not in the training data.
+- [attention](../concepts/attention.md) (related) Attention: Self-attention is a standard part of the network inside UCE. Because its cost grows steeply with the length of the input, only a limited number of genes is sampled from each cell.
+- [src-biomni-2026](src-biomni-2026.md) (later-work) Biomni: A later paper that takes something from this work into its own.
+- [src-omicos-2026](src-omicos-2026.md) (later-work) OmicOS: A later paper that takes something from this work into its own.
+- [src-transcriptformer-2026](src-transcriptformer-2026.md) (later-work) TranscriptFormer: A later paper that sets itself beside this work.
+- [src-virtues-2026](src-virtues-2026.md) (later-work) VirTues: A later paper that takes something from this work into its own.
 
 ## Common confusions
-- **UCE vs TranscriptFormer.** Both embed genes with ESM-2 into a species-agnostic space, but **UCE is non-generative**: it is a masked-prediction encoder producing a cell embedding, trained on a binary "was this gene expressed?" objective. TranscriptFormer is generative-autoregressive (models the joint distribution of gene identities and expression counts and can be *prompted*). UCE's output is a representation; it is not a generative "virtual instrument".
+- **UCE vs TranscriptFormer.** Both embed genes with ESM-2 into a species-agnostic space, but **UCE is non-generative**: it is a masked-prediction encoder producing a cell embedding, trained on a binary "was this gene expressed?" objective. TranscriptFormer is generative-autoregressive (models the joint distribution of gene identities and expression counts and can be *prompted*). UCE's output is a representation; it is not a generative "virtual instrument". The later TranscriptFormer paper reports that two of its models "consistently outperform UCE" when cell types are carried over from one species to another, while on human cells (Tabula Sapiens 2.0) its human-only model ties with UCE.
 - **"Zero-shot" here means no re-training, not no downstream classifier.** UCE embeds new data with no model fine-tuning, but practical annotation still trains a lightweight classifier (e.g. logistic regression) *on top of* the frozen embeddings — that small readout is not "training UCE".
 - **ESM-2 embeds proteins, UCE embeds cells.** ESM-2 (a 15B protein language model) supplies a per-gene token (the protein's embedding); UCE consumes those tokens to produce a per-*cell* embedding. The 15B parameter count belongs to ESM-2, not to UCE (UCE itself is ~650M parameters).
 - **"Bag of RNA", but order is added back.** UCE abstracts a cell as an (orderless) bag/sample of expressed genes, then *re-introduces* structure by grouping tokens by chromosome and sorting by genomic location before the transformer — so it is not purely order-free.

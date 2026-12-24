@@ -3,7 +3,7 @@ title: "Toolformer: Language models can teach themselves to use tools"
 type: source
 tags: [NLP, agent, tool-use, self-supervised, LLM, API, zero-shot]
 created: 2026-07-01
-last_updated: 2026-08-26
+last_updated: 2026-12-24
 status: cross-verified
 sources: [schick2023toolformer]
 citation_key: schick2023toolformer
@@ -15,7 +15,7 @@ paradigm: self-supervised
 task: tool-use
 venue: "arXiv:2302.04761 (v1, 9 Feb 2023; cs.CL; no publication venue stamped in source)"
 key_innovation: "A self-supervised method in which a language model, given only a handful of human-written demonstrations per API, annotates a plain-text corpus with candidate tool calls, keeps only the calls whose results measurably reduce its own next-token loss, and finetunes on them — so the model itself learns when, which, and how to call external tools (QA, calculator, Wikipedia search, machine translation, calendar) without task-specific supervision."
-lineage: [brown2020gpt3]
+lineage: [wang2021gptj]
 audit_scope: facts-and-teaching
 audited_on: 2026-07-01
 audited_by: paper-audit-v0.7.1
@@ -204,21 +204,37 @@ The single most important contribution is a **self-supervised recipe for general
 
 ## Lineage
 
-**Builds on / uses:**
-- [GPT-3](src-gpt-3-2020.md) — *builds on*: the paper reuses the idea of using large LMs with **in-context learning** to generate datasets from scratch, and GPT-3 (175B, `davinci`) is the main large-model comparison baseline.
-- [GPT-2](src-gpt-2-2019.md) — *uses* (not architecturally built on). **`lineage:` key `radford2019gpt2` WITHDRAWN 2026-08-26**, a Gate-2 cross-model check having found the array contradicting this very bullet: the prose here and the `## Connections` verb both already said *uses*, an explicitly excluded class, while the array still emitted. First-hand re-derivation: **GPT-2 occurs exactly twice in the paper**, both in §4.4 *Scaling Laws* — “we apply our approach not just to GPT-J, but also to four smaller models from the **GPT-2 family** (Radford et al., 2019)” and the Figure-4 caption — so it is a **host artifact the method is demonstrated on**, the same excluded class as Inception on `src-batchnorm-2015`. The relation itself is unchanged and stays on the page; only the key goes. The scaling-law detail: the smaller models in the experiment (124M/355M/775M/1.6B) are from the GPT-2 family — Toolformer's own base model is GPT-J, itself a GPT-family descendant.
+**Grew out of**
 
-**Builds on:** GPT-J (Wang & Komatsuzaki, 2021) as the base model; the "generate datasets with pretrained LMs" line (Schick & Schütze, 2021b; Honovich et al., 2022; Self-Instruct, Wang et al., 2022); and the self-training / bootstrapping tradition (STaR, Zelikman et al., 2022; and TALM, Parisi et al., 2022 — *perhaps the most closely related* prior work, which uses a similar self-supervised objective but only in task-specific finetuning settings). Contrasted with human-supervision-heavy tool use (WebGPT, LaMDA) and task-specific prompting (PaL, Gao et al., 2022).
+- Wang, 2021, GPT-J-6B (`wang2021gptj`; weights; no page here). For: Toolformer, a model trained to decide which APIs to call. Kept: The trained language model GPT-J. Changed: It is trained further on text into which filtered API calls have been inserted. “learning to use tools, Toolformer, which is based on a pretrained GPT-J model (Wang and Komatsuzaki, 2021) with 6.7B parameters” (PDF p. 2)
 
-**Led to:** a large tool-augmented / function-calling agent line, including [Gorilla](src-gorilla-2023.md) (LLM connected to massive APIs) and [ToolGen](src-toolgen-2024.md) (tool retrieval and calling via generation).
+**Line of research**
+
+- Using large language models with in-context learning to generate entire datasets from scratch (first step of the approach): Schick & Schütze 2021, Honovich 2022 (Unnatural Instructions), Wang 2022 (Self-Instruct).
+
+**Source not named**
+
+- Self-supervised loss that keeps only the API calls that help to predict later tokens: no source; TALM's objective is only called similar.
+
+**Led to**
+
+- [MemGPT](src-memgpt-2023.md) (idea)
 
 ## Connections
 
-- [src-gpt-3-2020](src-gpt-3-2020.md) (builds-on) — in-context learning to bootstrap the API-call dataset; primary large baseline.
-- [src-gpt-2-2019](src-gpt-2-2019.md) (uses) — GPT-2-family models used as the smaller-scale subjects in the scaling experiment.
-- [src-react-2022](src-react-2022.md) (contrasts-with) — ReAct also augments LLMs with tool/actions, but via **few-shot prompted reasoning+acting traces** at inference (no weight update); Toolformer instead **finetunes** the model on self-filtered API calls so tool use becomes intrinsic.
-- [self-supervised-learning](../concepts/self-supervised-learning.md) — the loss-reduction filter is the self-supervision signal.
-- [in-context-learning](../concepts/in-context-learning.md) — used to sample candidate API calls.
+- [src-gpt-2-2019](src-gpt-2-2019.md) (uses) GPT-2: The approach of Toolformer is also applied to smaller models of the GPT-2 family, to see how the size of a language model affects its ability to gain from tools.
+- [src-gpt-3-2020](src-gpt-3-2020.md) (uses) GPT-3: Toolformer uses in-context learning, for which it cites GPT-3: a language model sees a few examples and then adds possible tool calls to a large collection of text. GPT-3 is also one of the larger models with which Toolformer is compared.
+- [src-react-2022](src-react-2022.md) (compares-with) ReAct: Toolformer groups ReAct with methods that use prompts with examples tailored to a task. Toolformer trains with a few demonstrations per tool and learns to use tools without a task-specific prompt.
+- [in-context-learning](../concepts/in-context-learning.md) (applies) In-context learning: Toolformer makes its training data by in-context learning: the language model is shown a few examples of tool calls written by people and then adds possible calls to a large collection of text.
+- [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: Toolformer learns to use tools in a self-supervised way: it keeps those tool calls that help the model to predict the text that follows, and so needs no large amounts of labels made by people.
+- [llm-agent-lineage](../lineages/llm-agent-lineage.md) (treated-in) Lineage of language-model agents: Shows the descent of this work among related ones.
+- [src-memgpt-2023](src-memgpt-2023.md) (led-to) MemGPT: A later paper whose core contribution grew out of this one.
+- [src-agent-skills-2026](src-agent-skills-2026.md) (later-work) Agent skills for large language models: A later review that describes this work.
+- [src-ai-research-automation-2026](src-ai-research-automation-2026.md) (later-work) The AI Scientist: A later paper that takes something from this work into its own.
+- [src-gorilla-2023](src-gorilla-2023.md) (later-work) Gorilla: A later paper that sets itself beside this work.
+- [src-hugginggpt-2023](src-hugginggpt-2023.md) (later-work) HuggingGPT: A later paper that sets itself beside this work.
+- [src-metagpt-2023](src-metagpt-2023.md) (later-work) MetaGPT: A later paper that mentions this work.
+- [src-toolgen-2024](src-toolgen-2024.md) (later-work) ToolGen: A later paper that sets itself beside this work.
 
 ## Common confusions
 

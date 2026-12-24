@@ -3,7 +3,7 @@ title: "XunZi, an AI biologist, reveals disease-modifying targets"
 type: source
 tags: [LLM, GCN, multi-omics, hypothesis-generation, target-discovery, instruction-tuning, health-bio]
 created: 2026-10-18
-last_updated: 2026-10-31
+last_updated: 2026-12-24
 status: cross-verified
 sources: [huang2026xunzi]
 citation_key: huang2026xunzi
@@ -13,7 +13,7 @@ category: health-bio
 architecture_family: hybrid
 paradigm: supervised
 key_innovation: "Combining a biomedical language model's mechanistic reasoning and self-rated confidence with an omics-informed graph model to prioritize disease-related genes for experimental follow-up."
-lineage: []
+lineage: [sperry1968hemisphere, trevarthen1981hemispheric, jiang2023mistral]
 task: disease-target-hypothesis-generation
 venue: "Nature Biomedical Engineering (2026); first author Xinhe Huang. Publisher lists online publication on 4 August 2026; the supplied PDF retains a publication-date placeholder."
 audit_scope: facts-and-teaching
@@ -163,17 +163,30 @@ The central contribution is coupling a domain-adapted language model's mechanist
 
 ## Lineage
 
-`lineage: []` records that no individual prior work is identified as the source of a claimed derivation under the vault's textual criterion. Mistral 7B is explicitly the adopted backbone, subsequently continually pretrained and instruction-tuned; GCNs and chain-of-thought-formatted training data are ingredients. The paper's “Building on” sentence concerns its own curated multi-omics data and constructed graph, and its extended graph predictor is its own component. These do not supply a per-work ancestor key.
+**Grew out of**
 
-The introduction says the system is “inspired by the hybrid architecture of human brain,” citing Sperry and Trevarthen together (refs. 24–25). This is preserved as a collective analogy, not emitted as two computational derivations. The paper itself establishes no later descendant, so no `led-to` edge is asserted.
+- Sperry, 1968, Hemisphere deconnection and unity in conscious awareness (`sperry1968hemisphere`; idea; no page here). For: XunZi, an AI biologist that integrates logical reasoning and multimodal data fusion. Kept: the idea that one half of the brain reasons step by step and the other grasps the whole, and that both work together. Changed: turned into a computer system: a language model for reasoning and a graph network for data, joined into one score. “we develop XunZi, an AI biologist inspired by the hybrid architecture of human brain, which can efficiently integrate logical reasoning from the left hemisphere with holistic thinking from the right hemisphere.” (PDF p. 2)
+- Trevarthen, 1981, Hemispheric modes of consciousness in the human brain (`trevarthen1981hemispheric`; idea; no page here). For: XunZi, an AI biologist that integrates logical reasoning and multimodal data fusion. Kept: the idea that one half of the brain reasons step by step and the other grasps the whole, and that both work together. Changed: turned into a computer system: a language model for reasoning and a graph network for data, joined into one score. “we develop XunZi, an AI biologist inspired by the hybrid architecture of human brain, which can efficiently integrate logical reasoning from the left hemisphere with holistic thinking from the right hemisphere.” (PDF p. 2)
+- Jiang, 2023, Mistral 7B (`jiang2023mistral`; weights; no page here). For: XunZi-R, the LLM-based reasoning module. Kept: the trained language model Mistral 7B, its architecture and its starting weights. Changed: trained further on biomedical abstracts and biological reference texts, then fine-tuned on a corpus of gene-disease explanations; its output is joined with that of a graph network. “we first selected a leading 7.3-B-parameter LLM, Mistral 7B \[27\], as the initial model. Then, continual pretraining was performed using 24,411,924 curated biomedical publications” (PDF p. 2)
+
+**Source not named**
+
+- XunZi-M: for the graph convolutional network, named in the introduction, the paper cites only a survey (ref. 35), not a work that introduced it.
+- Joining the two modules (the language model's confidence score added to the graph network's last layer): no source is given.
 
 ## Connections
 
-- [fine-tuning](../concepts/fine-tuning.md) (uses) — XunZi-R's second training stage, instruction fine-tuning on the mechanistic corpus, updates the backbone's weights. Its first stage, continual pretraining on biomedical text, is further language-model pretraining, not fine-tuning.
-- [instruction-tuning](../concepts/instruction-tuning.md) (uses) — generated and human-curated mechanistic responses form supervised training targets.
-- [embedding-space](../concepts/embedding-space.md) (uses) — learned vector representations are features in the graph/fusion model; a vector's existence does not guarantee causal interpretability.
-- [src-ai-co-scientist-2026](src-ai-co-scientist-2026.md) (see-also) — a related hypothesis-generation system discussed in XunZi's introduction. The connection is thematic, not a claimed derivation from that system.
-- [src-cot-2022](src-cot-2022.md) (contrasts-with) — there, chain of thought is a prompting method that updates no weights; XunZi mainly uses chain-of-thought-formatted explanations as supervised training targets.
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: The modules of XunZi are trained with AdamW, a later version of the optimisation method Adam.
+- [src-bert-2018](src-bert-2018.md) (uses) BERT: To judge the explanations that the models write, the study compares them with reference texts checked by experts. SciBERT, a version of BERT for scientific text, turns the texts into numbers for this comparison.
+- [src-cot-2022](src-cot-2022.md) (uses) Chain-of-thought prompting: XunZi trains its reasoning module on chain-of-thought examples that spell out intermediate reasoning steps. The earlier paper gives the model such examples in the prompt.
+- [src-gcn-2016](src-gcn-2016.md) (uses) GCN: XunZi’s data module uses the kind of graph convolutional network described in the earlier paper. It passes information along links between proteins and along links from proteins to terms describing their functions.
+- [src-deepseek-r1-2025](src-deepseek-r1-2025.md) (compares-with) DeepSeek-R1: DeepSeek-R1 is one of the general language models against which XunZi's reasoning module is tested. Each model had to say whether a gene plays a part in a disease and to explain how.
+- [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: XunZi's reasoning module is an existing language model that was trained further: first on biomedical publications, then fine-tuned on a hand-checked collection of explanations of how genes act in diseases.
+- [instruction-tuning](../concepts/instruction-tuning.md) (applies) Instruction tuning: XunZi’s reasoning module trains on questions about whether a gene plays a part in a disease. Each question is paired with a yes-or-no answer and a step-by-step explanation.
+- [src-ai-co-scientist-2026](src-ai-co-scientist-2026.md) (cites) Co-Scientist: XunZi’s authors cite Co-Scientist as an example of an AI system whose agents use published research to generate research proposals.
+- [src-clip-2021](src-clip-2021.md) (cites) CLIP: XunZi's authors name CLIP as an example of a general model that joins different kinds of data well but is hard to interpret, because its reasoning is not visible. XunZi adds a language module that explains how a gene may act in a disease.
+- [src-sora-2024](src-sora-2024.md) (cites) Sora: XunZi's authors name Sora as an example of a general model that joins different kinds of data well but is hard to interpret, because its reasoning is not visible. XunZi adds a language module that explains how a gene may act in a disease.
+- [embedding-space](../concepts/embedding-space.md) (related) Embedding space: XunZi represents each node in its graph as a list of numbers. An analysis of the learned gene representations found that known regulators of non-small-cell lung cancer clustered together.
 
 ## Common confusions
 

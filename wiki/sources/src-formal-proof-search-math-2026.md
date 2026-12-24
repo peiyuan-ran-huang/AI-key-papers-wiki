@@ -3,7 +3,7 @@ title: "Advancing mathematics research with AI-driven formal proof search"
 type: source
 tags: [LLM, agent, formal-proof-search, theorem-proving, lean, evolutionary-search]
 created: 2026-11-24
-last_updated: 2026-12-20
+last_updated: 2026-12-24
 status: cross-verified
 sources: [tsoukalas2026formalproof]
 citation_key: tsoukalas2026formalproof
@@ -15,7 +15,7 @@ architecture_family: other
 paradigm: other
 task: formal-theorem-proving
 key_innovation: "AlphaProof Nexus makes compiler feedback part of LLM proof search and optionally coordinates incomplete proof sketches through an evolutionary population."
-lineage: []
+lineage: [novikov2025alphaevolve]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-20
 audited_by: paper-audit-v0.25.0
@@ -62,7 +62,7 @@ The Science article and its Supplementary Materials are both marked corrected 18
 
 **How the comparison was measured.** The authors ran 100 independent single-subagent attempts per problem for each of (A) and (B) and grouped attempts to estimate performance with parallel search. For each of (C) and (D), each problem used 10 attempts with 10 subagents per attempt. Cost in successful groups for (A) and (B) sums work through the earliest success. Figure 3 gives one standard error interval for (A) and (B) and single point estimates for (C) and (D). The paper emphasizes large variance across runs. (pp. 237–238, Fig. 3, SM S9–S10)
 
-**Proofs and deployments.** The supplement's team-reviewed natural-language proofs include those for the Erdős results, two OEIS examples (A051293 and A228143), restricted bipartite reconstruction, type-2 codimension-3 pure O-sequences and Anchored Gradient Descent-Ascent. In the optimization example, the agent searched for the schedule and proved an $`\mathcal{O}(1/t)`$ last-iterate rate for the squared gradient norm in the stated smooth convex–concave setting. In graph reconstruction, the unrestricted bipartite statement remains open. For Green's #57, numerical search produced a candidate for the intended complex-valued problem and the agent formally verified the counterexample. The quantum-optics results include $`N=d\in\{4,6,10\}`$. (pp. 236–238, SM S11–S58, especially S28–S55)
+**Proofs and deployments.** The supplement's team-reviewed natural-language proofs include those for the Erdős results, two OEIS examples (A051293 and A228143), restricted bipartite reconstruction, type-2 codimension-3 pure O-sequences and Anchored Gradient Descent-Ascent. In the optimization example, the agent searched for the schedule and proved an $`\mathcal{O}(1/t)`$ last-iterate rate for the squared gradient norm in the stated smooth convex–concave setting. This rate tightens an existing slower bound from earlier work (p. 236). In graph reconstruction, the unrestricted bipartite statement remains open. For Green's #57, numerical search produced a candidate for the intended complex-valued problem and the agent formally verified the counterexample. The quantum-optics results include $`N=d\in\{4,6,10\}`$. (pp. 236–238, SM S11–S58, especially S28–S55)
 
 **Source discrepancies.** The main Table 1 wording for Erdős #741(ii) says the two component sumsets have bounded gaps for all partitions. SM S21–S22 asks whether they *cannot both* have bounded gaps under any partition and gives a construction for that statement. For #125, the prose on p. 236 repeats base 3 in the approximation. Table 1 and SM S17–S18 use bases 3 and 4. For #26, Table 1 attaches upper density to the shifted set, while the theorem and proof on SM S22–S24 bound the upper density of the set of multiples after a shift; the closing remark on S24 uses Table 1's wording. (pp. 236–237, Table 1, SM S17–S24)
 
@@ -87,14 +87,19 @@ The system keeps incomplete formal proofs useful during search. Lean gives feedb
 
 ## Lineage
 
-- **AlphaEvolve (ref. 7), with no `lineage:` key, by owner ruling.** The main text says “Separately, we developed an evolutionary agent (C), inspired by AlphaEvolve (7), in which prover subagents sample from and contribute to a shared population database of sketches”, that in the full-featured agent “subagents are coordinated using an evolutionary algorithm (7)”, and that agent (D) combines “the AlphaProof and evolution capabilities” (pp. 234–235). The supplement says “Our implementation of agent (D) reuses several components of AlphaEvolve. However, the fundamental difference between the two systems is that AlphaEvolve aims to find programs that optimize a quantitative reward function, while the goal of our agents is to find proofs that pass a boolean formal verification criterion” (SM S8). Its controller description chooses a nonzero number of inspiration sketches “following experimental evidence from AlphaEvolve (7)” and adds “As in AlphaEvolve, the controller encourages diversity” (SM S2). Two of the quoted sentences give AlphaEvolve a role in the design of a named agent, and the roles differ: “inspired by” is said of agent (C), and “reuses several components” is said of agent (D), without naming the components and with a stated “fundamental difference between the two systems”. The other sentences quoted here say what the system uses or follows: the algorithm that coordinates the subagents, the evidence behind a nonzero number of inspiration sketches, and the practice of encouraging diversity. The owner ruled on 2026-12-10 that the main-text sentence on agent (C) and the SM S8 sentence on agent (D) emit no AlphaEvolve key; the ruling covers that sentence pair only (`_meta/decisions/0024` § Applied case, 2026-12-10).
-- **Tools and components, with no `lineage:` key.** In the basic agent (A), each prover subagent is described as a “Ralph loop” (ref. 13) consisting of a sequence of episodes (p. 234; SM S2). The paper uses AlphaProof (ref. 3) “as a focused proof tool” (p. 234), the Lean compiler to check every sketch, SafeVerify for final validation (SM S3), Elo ratings from rater subagents, and “a sampling procedure based on the P-UCB formula (14, 15)” to select parent sketches (p. 235). These are tools and constituents of the system, not per-work derivation claims. Ref. 22 is a comparator for an agent-produced result: the Anchored GDA proof is described as “thereby tightening an existing slower bound (22)” and as departing “from continuous-time ordinary differential equations (ODE) analysis used in previous work” (p. 236), so it carries no key either. (pp. 234–236, SM S2–S5)
-- **Led to.** The authors report a subsequent extension of their convergence result by Cai and Zheng (ref. 24). (pp. 236, 239)
+**Grew out of**
+
+- Novikov, 2025, AlphaEvolve (`novikov2025alphaevolve`; method; no page here). For: full-featured agent. Kept: evolution guided by a language model over a shared population of earlier attempts, with several components of AlphaEvolve. Changed: the search looks for a proof that passes a yes-or-no formal check; the missing graded score is replaced by Elo ratings from rating agents. “Separately, we developed an evolutionary agent (C), inspired by AlphaEvolve (7), in which prover subagents sample from and contribute to a shared population database of sketches.” (PDF p. 1)
+
+**Source not named**
+
+- the framework AlphaProof Nexus as a whole: no source is given for its input format of a proof sketch with marked editable blocks.
 
 ## Connections
 
-- **Related search framework** [Language Agent Tree Search](src-lats-2023.md) illustrates agent search with external feedback; the paper does not cite it. In AlphaProof Nexus, the formal proof checker determines whether a completed sketch proves the target statement.
-- **Related reasoning approach** [Tree of Thoughts](src-tot-2023.md) provides context for searching over partial reasoning states; the paper does not cite it. Here the intermediate state is an editable Lean proof sketch (pp. 234–236).
+- [src-cot-2022](src-cot-2022.md) (uses) Chain-of-thought prompting: In AlphaProof Nexus, the language models that search for a proof reason through chain-of-thought, that is, in a series of intermediate steps written in ordinary language, while they improve a draft of the proof.
+- [src-lats-2023](src-lats-2023.md) (contrasts-with) LATS: Both let a language model make several attempts and use feedback from outside. Language Agent Tree Search explores a branching tree of options in tasks such as programming; AlphaProof Nexus improves unfinished mathematical proofs from a shared pool, which a proof-checking program tests.
+- [src-tot-2023](src-tot-2023.md) (contrasts-with) Tree of Thoughts: Both explore several unfinished attempts and let a language model judge which are worth pursuing. Tree of Thoughts branches over units of text that serve as intermediate reasoning steps; AlphaProof Nexus ranks partial formal proofs in which open parts are marked by a placeholder.
 
 ## Common confusions
 

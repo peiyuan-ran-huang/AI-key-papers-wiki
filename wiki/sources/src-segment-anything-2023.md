@@ -3,7 +3,7 @@ title: Segment Anything
 type: source
 tags: [CV, SAM, ViT, segmentation, prompting, zero-shot]
 created: 2026-11-27
-last_updated: 2026-12-20
+last_updated: 2026-12-24
 status: cross-verified
 sources: [kirillov2023segmentanything]
 citation_key: kirillov2023segmentanything
@@ -15,7 +15,7 @@ paradigm: supervised
 task: promptable-segmentation
 venue: ICCV 2023
 key_innovation: "Train a promptable segmenter to return plausible masks under ambiguity and use it in a data engine that scales mask annotation."
-lineage: []
+lineage: [xu2016interactive, vaswani2017attention, mahadevan2018interactive, brown2020gpt3, carion2020detr, forte2020interactive, cheng2021maskformer, he2021mae, sofiiuk2022ritm]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-16
 audited_by: paper-audit-v0.25.0
@@ -128,20 +128,41 @@ A validity objective gives the promptable segmenter room to return distinct plau
 
 ## Lineage
 
-- **The Transformer decoder, with no key recorded.** Supplement §B says “we take inspiration from Transformer segmentation models [13, 19] and modify a standard Transformer decoder [101]”. Main §3 says that the mask decoder “employs a modification of a Transformer decoder block [101]”. Reference [101] is Vaswani et al., [the Transformer](src-transformer-2017.md). Both sentences name that decoder as what SAM's mask decoder is made of, which points to a component and not to the source of its idea. The owner ruled on 2026-12-20 that they give the Transformer paper no `lineage` key. The ground put to the owner, for all the works ruled this way together, was that each is cited as a part, a comparator, data, a class of methods or an evaluation design. On this page's reading, the decoder is a part. The ruling decides only the sentences recorded for it (`_meta/decisions/0024` § Applied case, 2026-12-20 (second)).
-- **Prompting in NLP, with no key recorded.** Main §2 introduces the task with “We take inspiration from NLP, where the next token prediction task is used for foundation model pre-training and to solve diverse downstream tasks via prompt engineering [10]”. Reference [10] is Brown et al., *Language models are few-shot learners*, the [GPT-3](src-gpt-3-2020.md) paper. The sentence names a field and cites one work for it. By the same ruling it gives no key: on this page's reading, the work is cited for a class of methods, prompting in NLP.
-- **Collective antecedents.** Main §2 says of simulated training interactions “We adapt this method from interactive segmentation [107, 68], although unlike interactive segmentation whose aim is to eventually predict a valid mask after enough user input, our aim is to always predict a valid mask for any prompt even when the prompt is ambiguous”, citing Xu et al.'s *Deep Interactive Object Selection* and Mahadevan et al.'s *Iteratively Trained Interactive Segmentation*. Supplement §B says “we take inspiration from Transformer segmentation models [13, 19]” collectively, citing Carion et al.'s DETR and Cheng et al.'s MaskFormer. Main §3 says “We build on Transformer vision models [13, 32, 19, 60]” collectively, citing DETR, ViT, MaskFormer and ViTDet. Each of these sentences cites its works as a group, so none of them gets a key. The supplement names MAE initialization and the ViTDet encoder recipe as components used.
-- **Downstream composition.** Main §7 gives multiview compressive coding [104] as an example of a system that can use SAM to segment an object of interest for 3D reconstruction from a single RGB-D image.
+**Grew out of**
+
+- Xu, 2016, Deep interactive object selection (`xu2016interactive`; method; no page here). For: Segment Anything Model (SAM). Kept: training by simulated user input that is compared with the true mask. Changed: a valid mask is demanded after every prompt, also an ambiguous one, and boxes and masks serve as prompts beside points. “The promptable segmentation task suggests a natural pre-training algorithm that simulates a sequence of prompts (e.g., points, boxes, masks) for each training sample and compares the model’s mask predictions against the ground truth.” (PDF p. 4)
+- [Transformer](src-transformer-2017.md) (`vaswani2017attention`; method). For: Segment Anything Model (SAM), a new model (image encoder, prompt encoder, lightweight mask decoder). Kept: The decoder block of the Transformer, which is the starting point for the part of the model that draws the outline of an object (the mask decoder). Changed: The block is modified so that the information on the image and the user's prompts update each other in both directions, and a part that predicts the mask follows it. “This design, inspired by \[13, 19\], employs a modification of a Transformer decoder block \[101\] followed by a dynamic mask prediction head.” (PDF p. 5)
+- Mahadevan, 2018, Iteratively trained interactive segmentation (`mahadevan2018interactive`; method; no page here). For: Segment Anything Model (SAM). Kept: training by simulated user input that is compared with the true mask. Changed: a valid mask is demanded after every prompt, also an ambiguous one, and boxes and masks serve as prompts beside points. “The promptable segmentation task suggests a natural pre-training algorithm that simulates a sequence of prompts (e.g., points, boxes, masks) for each training sample and compares the model’s mask predictions against the ground truth.” (PDF p. 4)
+- [GPT-3](src-gpt-3-2020.md) (`brown2020gpt3`; idea). For: promptable segmentation task. Kept: the idea of one pre-training task whose model then solves many other tasks through prompts. Changed: the prompt says what to segment (to mark off in the image); it can be points, a box or a rough mask as well as text, and the answer is a mask, the marked-off pixels. “We take inspiration from NLP, where the next token prediction task is used for foundation model pre-training and to solve diverse downstream tasks via prompt engineering \[10\]. To build a foundation model for segmentation, we aim to define a task with analogous capabilities.” (PDF p. 4)
+- [DETR](src-detr-2020.md) (`carion2020detr`; idea). For: Segment Anything Model (SAM). Kept: a Transformer decoder in which learned output tokens attend to the image and yield masks, and the combination of losses. Changed: prompts enter as tokens, attention runs in both directions between prompts and image, and the decoder is made light enough for real-time use. “This design, inspired by \[13, 19\], employs a modification of a Transformer decoder block \[101\] followed by a dynamic mask prediction head.” (PDF p. 5)
+- Forte, 2020, Getting to 99% accuracy in interactive segmentation (`forte2020interactive`; method; no page here). For: Segment Anything Model (SAM), a new model (image encoder, prompt encoder, lightweight mask decoder). Kept: Training in which the clicks and other hints of a user who marks an object in an image are simulated. Changed: Many more rounds of simulated hints are used for each training step: 11 rounds per mask, where earlier methods used only one or a few. “Following recent approaches \[90, 36\], we simulate an interactive segmentation setup during training.” (supplement, PDF p. 2)
+- Cheng, 2021, Per-pixel classification is not all you need for semantic segmentation (MaskFormer) (`cheng2021maskformer`; idea; no page here). For: Segment Anything Model (SAM). Kept: a Transformer decoder in which learned output tokens attend to the image and yield masks. Changed: prompts enter as tokens, attention runs in both directions, and the extra supervision after each layer is left out. “This design, inspired by \[13, 19\], employs a modification of a Transformer decoder block \[101\] followed by a dynamic mask prediction head.” (PDF p. 5)
+- [MAE](src-mae-2021.md) (`he2021mae`; weights). For: Segment Anything Model (SAM). Kept: the trained weights of the image encoder, by far the largest part of the model. Changed: trained further, with supervision, on segmentation masks together with a new prompt encoder and mask decoder. “We initialize SAM from an MAE \[46\] pre-trained ViT-H.” (supplement, PDF p. 3)
+- Sofiiuk, 2022, Reviving iterative training with mask guidance for interactive segmentation (RITM) (`sofiiuk2022ritm`; method; no page here). For: Segment Anything Model (SAM), a new model (image encoder, prompt encoder, lightweight mask decoder). Kept: Training in which the clicks and other hints of a user who marks an object in an image are simulated. Changed: Many more rounds of simulated hints are used for each training step: 11 rounds per mask, where earlier methods used only one or a few. “Following \[90, 36\], we simulate an interactive setup by randomly sampling prompts in 11 rounds per mask, allowing SAM to integrate seamlessly into our data engine.” (PDF p. 5)
+
+**Line of research**
+
+- several output masks with only the lowest loss counted: Charpiat 2008, Guzman-Rivera 2012, Li 2018, cited together.
+- Transformer vision models as the basis of the model: Carion 2020, Dosovitskiy 2020, Cheng 2021, Li 2022 (cited together; Carion 2020 and Cheng 2021 are also named apart from the others, as the inspiration for the mask decoder, the part that marks the pixels of an object).
+
+**Source not named**
+
+- data engine (model-in-the-loop annotation): no source named; the first stage only "resembles" classic interactive segmentation.
+- SA-1B: no earlier dataset named as its source.
 
 ## Connections
 
-- [src-vit-2020](src-vit-2020.md) (uses) — ViT provides the image encoder architecture.
-- [src-mae-2021](src-mae-2021.md) (uses) — MAE supplies the encoder initialization.
-- [src-transformer-2017](src-transformer-2017.md) (uses) — The mask decoder modifies a Transformer decoder block.
-- [src-faster-rcnn-2015](src-faster-rcnn-2015.md) (uses) — Faster R-CNN is the box detector of the semi-automatic annotation stage.
-- [src-u-net-2015](src-u-net-2015.md) (see-also) — U-Net is a network for semantic segmentation, which gives each pixel a class label. SAM takes a selection prompt, can return alternative masks for one image and gives them no class label.
-- [src-clip-2021](src-clip-2021.md) (uses) — CLIP provides the image and text embeddings in the text-aware experiment.
-- [zero-shot](../concepts/zero-shot.md) (see-also) — The zero-shot transfer concept covers applying a trained model to held-out tasks or datasets.
+- [src-detr-2020](src-detr-2020.md) (builds-on) DETR: SAM takes inspiration from DETR’s decoder, where learned inputs draw information from the image. SAM puts a learned output token alongside the prompt and uses it to help produce a mask.
+- [src-gpt-3-2020](src-gpt-3-2020.md) (builds-on) GPT-3: The paper takes over from language models such as GPT-3 the idea that one model, trained on one general task, solves many others when given a suitable prompt. In SAM the prompt says what to segment, for example by a point or a box.
+- [src-mae-2021](src-mae-2021.md) (builds-on) MAE: SAM does not start from nothing: its image encoder begins with weights already trained by MAE, a method in which a network learns to fill in hidden parts of images. SAM then trains further with supervision on segmentation masks.
+- [src-transformer-2017](src-transformer-2017.md) (builds-on) Transformer: The part of Segment Anything that predicts masks uses a modified Transformer decoder block. In it, information from the user's prompt updates the model's representation of the image, and information from the image updates its representation of the prompt.
+- [src-clip-2021](src-clip-2021.md) (uses) CLIP: SAM uses CLIP’s text encoder for free-text prompts. Since CLIP gives matching images and text similar representations, SAM can train with CLIP’s image representations as prompts and use its text representations when producing masks.
+- [src-faster-rcnn-2015](src-faster-rcnn-2015.md) (uses) Faster R-CNN: The dataset builders trained a Faster R-CNN detector on all masks from the first stage to identify confident masks. They showed those masks to annotators and asked them to mark additional objects.
+- [src-vit-2020](src-vit-2020.md) (uses) ViT: The part of SAM that reads the image is a Vision Transformer (ViT), a network that treats an image as a sequence of small patches. SAM changes it only slightly, so that it can handle images of high resolution.
+- [src-u-net-2015](src-u-net-2015.md) (contrasts-with) U-Net: Both mark regions in images. U-Net assigns every pixel a class label; SAM waits for a prompt, such as a point or a box, and returns a mask for what the prompt indicates.
+- [zero-shot](../concepts/zero-shot.md) (applies) Zero-shot learning: SAM is meant to handle new kinds of images and new tasks without further training on them (zero-shot transfer). The paper tests it on datasets and tasks that it did not see during training.
+- [src-gpt-4v-2023](src-gpt-4v-2023.md) (later-work) GPT-4V: A later paper that takes something from this work into its own.
+- [src-paper2agent-2026](src-paper2agent-2026.md) (later-work) Paper2Agent: A later paper that takes something from this work into its own.
 
 ## Common confusions
 

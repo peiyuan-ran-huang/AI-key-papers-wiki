@@ -3,7 +3,7 @@ title: "Faster R-CNN: towards real-time object detection with region proposal ne
 type: source
 tags: [CNN, CV, object-detection, anchors]
 created: 2026-06-07
-last_updated: 2026-12-10
+last_updated: 2026-12-24
 status: cross-verified
 sources: [ren2015fasterrcnn]
 audit_scope: facts-and-teaching
@@ -18,7 +18,7 @@ category: cv
 architecture_family: cnn
 paradigm: supervised
 key_innovation: "The Region Proposal Network (RPN): a fully convolutional network that shares the detector's convolutional features and predicts object proposals from multi-scale anchor boxes, making region proposals nearly cost-free (~10 ms/image)."
-lineage: []
+lineage: [girshick2015fastrcnn, long2015fcn]
 task: object-detection
 venue: "NIPS 2015 (conference version, the paper's own ref [10]); this page's source is arXiv:1506.01497v3, the extended tech report (Jan 2016)"
 ---
@@ -155,17 +155,42 @@ Ablations (same table): unshared RPN+ZF (300) → 58.7; an SS-trained detector t
 
 ## Lineage
 
-**Builds on** — nothing: `lineage: []`, recording that the paper makes no per-work derivation claim. Stated positively, the roles it *does* assign **Fast R-CNN** (Girshick, ICCV 2015; ref [2]) are these, in the paper's own words. A **component adopted**: "For the detection network, we adopt Fast R-CNN [2]" (§3.2). An **estimator followed**: the paper’s own new module takes its training objective from Fast R-CNN’s — "we minimize an objective function following the multi-task loss in Fast R-CNN [2]" (§3.1.2, under the heading "Loss Function" and the clause "For training RPNs"). And a **procedure followed**: "We follow the “image-centric” sampling strategy from [2] to train this network" (§3.1.3). Both are named here rather than left implicit. **One half of a composition**: "Our object detection system, called Faster R-CNN, is composed of two modules … the second module is the Fast R-CNN detector [2]" (§3) — put in the abstract as "We further merge RPN and Fast R-CNN into a single network by sharing their convolutional features", and in §3.2 as "a unified network composed of RPN and Fast R-CNN with shared convolutional layers". And a **baseline measured against**: "Our Fast R-CNN baseline". The paper further sets its own method apart from it, in the contrast quoted below. **Scope of that reading** (whole paper, first-party, from `raw/papers/src-faster-rcnn-2015.pdf` via a reading-order text extract, never the `raw/converted/` cache): both spellings the text layer carries, "Fast R-CNN" (64 occurrences) and the unhyphenated "Fast RCNN" (2); all 36 bare `[2]` citation sites in the body — a 37th `[2]` is the reference-list entry itself, and it is there that ref [2] is confirmed as “R. Girshick, ‘Fast R-CNN,’ in IEEE International Conference on Computer Vision (ICCV), 2015”; and, because such a claim can take an anaphoric object ("On top of these convolutional features, we construct an RPN…"), all 460 sentences of the body. Read the same way, no prior work is the object of such a claim anywhere in this paper — not VGG-16, the ZF net, SPPnet, Selective Search, OverFeat or MultiBox — so the empty array reflects how this paper writes about its predecessors generally, not a thin reading of one of them. Its earlier relatives are likewise prose-only. As the field's prior state: **R-CNN** (Girshick et al., CVPR 2014 — CNN classification of external proposals; ref [5]) is where region-based CNNs were "originally developed", and **SPPnet** (He et al., ECCV 2014 — shared convolutions + spatial pyramid pooling; ref [1]) is listed beside Fast R-CNN among the "advances" that "have reduced the running time of these detection networks". And as sources of *individual components adopted*: §3 takes "the parameterizations of the 4 coordinates following [5]", initializes the shared layers by ImageNet pre-training "as is standard practice [5]", and trains "on images of a single scale [1], [2]" — while also *contrasting* with both, "our method achieves bounding-box regression by a different manner from previous RoI-based (Region of Interest) methods [1], [2]". Backbones, used rather than extended: [src-vggnet-2014](src-vggnet-2014.md) (VGG-16) and the ZF net (Zeiler & Fergus, ECCV 2014; ref [32]).
+**Grew out of**
 
-**Led to** — [src-resnet-2015](src-resnet-2015.md) (led-to) (the ResNet paper's detection results use Faster R-CNN; this paper documents the ResNet-101 backbone swap and the 2015 competition wins); the anchor mechanism and two-stage cascade became the reference design that later detectors adopted or defined themselves against *(post-publication context)*, e.g. the one-stage [src-yolo-2016](src-yolo-2016.md) (contrasts-with); per the paper, RPN/Faster R-CNN were also "adopted and generalized to other methods, such as 3D object detection, part-based detection, instance segmentation, and image captioning."
+- Girshick 2015, Fast R-CNN (`girshick2015fastrcnn`; method; no page here). For: Faster R-CNN, the RPN and Fast R-CNN merged into one network. Kept: the whole Fast R-CNN detector, which classifies and refines the proposed regions, and its multi-task loss. Changed: the external region proposal step is replaced by the RPN, and both share their convolutional layers. “We further merge RPN and Fast R-CNN into a single network by sharing their convolutional features” (PDF p. 1)
+- Long 2015, Fully convolutional networks for semantic segmentation (FCN) (`long2015fcn`; method; no page here). For: Region Proposal Network (RPN). Kept: a fully convolutional network that takes an image of any size, gives an output at every position and is trained end to end. Changed: it predicts object boxes and objectness scores at each position, and shares its layers with a detector. “An RPN is a fully convolutional network that simultaneously predicts object bounds and objectness scores at each position.” (PDF p. 1)
+
+**Source not named**
+
+- The anchor boxes: called novel, no source named.
+- The alternating training scheme: no source named.
+
+**Led to**
+
+- [FPN](src-fpn-2016.md) (method)
+- [Mask R-CNN](src-mask-rcnn-2020.md) (method)
 
 ## Connections
 
-- [src-vggnet-2014](src-vggnet-2014.md) — VGG-16 is the main backbone (13 shareable conv layers).
-- [src-resnet-2015](src-resnet-2015.md) (led-to) — ResNet-101 + Faster R-CNN won COCO/ILSVRC 2015 (documented in both papers).
-- [src-yolo-2016](src-yolo-2016.md) (contrasts-with) — one-stage detection vs this paper's two-stage cascade (cf. Table 10's one-stage emulation, −4.8%).
-- [src-transformer-2017](src-transformer-2017.md) (contrasts-with) — the "attention" wording here is informal terminology, not the formal QKV self-attention mechanism (see Common confusions).
-- anchor-box (introduces) · object-detection · non-maximum-suppression · intersection-over-union — concept/glossary forward links.
+- [src-alexnet-2012](src-alexnet-2012.md) (uses) AlexNet: Faster R-CNN copies two training settings from the AlexNet paper, momentum and weight decay.
+- [src-resnet-2015](src-resnet-2015.md) (uses) ResNet: The authors also run Faster R-CNN with ResNet-101, a network from the ResNet paper, in place of VGG-16, and say that their method can benefit from such deeper features. The ResNet paper in turn uses Faster R-CNN to detect objects.
+- [src-vggnet-2014](src-vggnet-2014.md) (uses) VGGNet: Faster R-CNN uses VGG-16 to extract image features. Its region proposal network and detector share those features.
+- anchor-box (introduces) Anchor box: Faster R-CNN introduces anchor boxes: reference boxes of several sizes and shapes, centred at each position that the network looks at. The proposed regions are described relative to these boxes.
+- object-detection (applies) Object detection: Faster R-CNN is a system for object detection: it marks the objects in an image with boxes and gives each box a category with a score.
+- intersection-over-union (related) Intersection over union: Faster R-CNN uses intersection over union, a measure of the overlap of two boxes, to decide in training which anchor boxes count as an object and which do not.
+- non-maximum-suppression (related) Non-maximum suppression: Some of the regions that Faster R-CNN proposes overlap strongly. Non-maximum suppression reduces this redundancy, using the score of each region.
+- [src-fpn-2016](src-fpn-2016.md) (led-to) FPN: A later paper whose core contribution grew out of this one.
+- [src-mask-rcnn-2020](src-mask-rcnn-2020.md) (led-to) Mask R-CNN: A later paper whose core contribution grew out of this one.
+- [src-barlow-twins-2021](src-barlow-twins-2021.md) (later-work) Barlow Twins: A later paper that takes something from this work into its own.
+- [src-byol-2020](src-byol-2020.md) (later-work) BYOL: A later paper that takes something from this work into its own.
+- [src-deformable-detr-2021](src-deformable-detr-2021.md) (later-work) Deformable DETR: A later paper that sets itself beside this work.
+- [src-detr-2020](src-detr-2020.md) (later-work) DETR: A later paper that sets itself beside this work.
+- [src-mobilenet-2017](src-mobilenet-2017.md) (later-work) MobileNets: A later paper that takes something from this work into its own.
+- [src-moco-2019](src-moco-2019.md) (later-work) MoCo: A later paper that takes something from this work into its own.
+- [src-segment-anything-2023](src-segment-anything-2023.md) (later-work) Segment Anything: A later paper that takes something from this work into its own.
+- [src-simsiam-2021](src-simsiam-2021.md) (later-work) SimSiam: A later paper that takes something from this work into its own.
+- [src-swav-2020](src-swav-2020.md) (later-work) SwAV: A later paper that takes something from this work into its own.
+- [src-yolo-2016](src-yolo-2016.md) (later-work) YOLO: A later paper that sets itself beside this work.
 
 ## Common confusions
 
@@ -200,7 +225,7 @@ Ablations (same table): unshared RPN+ZF (300) → 58.7; an SS-trained detector t
 ## Open Questions
 
 - Approximate joint training ignores the derivative w.r.t. the proposal coordinates — how much does the non-approximate solution (RoI warping) actually buy, and where?
-- The one-stage emulation loses 4.8 mAP here — did later one-stage detectors close this gap, and by what mechanisms? (cf. [src-yolo-2016](src-yolo-2016.md), which is now a vault page and is already linked `contrasts-with` above.)
+- The one-stage emulation loses 4.8 mAP here — did later one-stage detectors close this gap, and by what mechanisms? (cf. [src-yolo-2016](src-yolo-2016.md).)
 - Anchor hyper-parameters are "not carefully chosen" — how far can learned or data-driven anchor shapes improve on the fixed 3×3 grid?
 - The paper notes the loss normalisation ($`N_{cls}`$, $`N_{reg}`$, λ) "is not required and could be simplified" — what do later implementations actually use?
 

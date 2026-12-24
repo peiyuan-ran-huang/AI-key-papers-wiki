@@ -3,7 +3,7 @@ title: "Diffusion process: making new data by learning to remove noise, step by 
 type: concept
 tags: [diffusion, generative, score-matching, latent-diffusion, guidance, flow-matching, image-generation]
 created: 2026-12-23
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [ho2020ddpm, song2019ncsn, rombach2022ldm, peebles2023dit, brooks2024sora, hu2026elf, deng2026drifting, abramson2024alphafold3]
 audit_scope: facts-and-teaching
@@ -27,7 +27,7 @@ A **diffusion model** learns to make new data, for example images, by learning t
 - **The way back is learned.** A network sees a noisy image. In the basic form it is trained to say what noise is in it.
 - **Making something new.** Start from pure noise and let the network guide many small steps back. The start is random, so each run can end at a different image.
 
-Later systems keep this idea and change the details. They run it on a compressed image, steer it with a class or a text, or apply it to video, text or atom positions. Two recent models mark the border of the idea: ELF moves from noise to text along a *flow*, and the Drifting model needs only one step.
+Later systems keep this idea and change the details. They run it on a compressed image, steer it with a class or a text, or apply it to video, text or atom positions. As this page draws it, two recent models mark the border of the idea: ELF moves from noise to text along a *flow*, and the Drifting model needs only one step.
 
 **Border with a neighbouring page.** [gan-vs-vae-vs-diffusion](../comparisons/gan-vs-vae-vs-diffusion.md) compares diffusion with two other families of image generators. This page explains how diffusion itself works.
 
@@ -184,16 +184,16 @@ The recipe needs data that can be written as numbers, so that noise can be added
 
 ## Connections
 
-- [src-ddpm-2020](../sources/src-ddpm-2020.md) (see-also): the recipe in full, with the derivation.
-- [src-ncsn-2019](../sources/src-ncsn-2019.md) (see-also): the score view.
-- [src-stable-diffusion-2022](../sources/src-stable-diffusion-2022.md) (see-also): diffusion on compressed images, and conditions.
-- [src-dit-2023](../sources/src-dit-2023.md) (see-also): a transformer as the network, and guidance.
-- [src-sora-2024](../sources/src-sora-2024.md) (see-also): video.
-- [src-elf-2026](../sources/src-elf-2026.md) (see-also): a flow for text.
-- [src-drifting-2026](../sources/src-drifting-2026.md) (see-also): a generator with one step.
-- [src-alphafold3-2024](../sources/src-alphafold3-2024.md) (see-also): atom positions.
-- [gan-vs-vae-vs-diffusion](../comparisons/gan-vs-vae-vs-diffusion.md) (see-also): diffusion next to two other families, with results and likelihoods.
-- [cross-attention](cross-attention.md) (see-also): how one sequence reads from another.
+- [src-alphafold3-2024](../sources/src-alphafold3-2024.md) (grounded-in) AlphaFold 3: The paper is the source for diffusion applied to molecules: the model is trained to turn noisy atom positions into the true ones. In use it starts from random noise and removes it repeatedly until a structure results.
+- [src-ddpm-2020](../sources/src-ddpm-2020.md) (grounded-in) DDPM: The paper describes a fixed process that gradually adds noise to data. A model learns to reverse the process step by step and can generate high-quality samples.
+- [src-dit-2023](../sources/src-dit-2023.md) (grounded-in) DiT: The paper is the source for exchanging the network inside a diffusion model: a transformer takes the place of the usual U-Net. It also explains guidance, which pushes the images more strongly towards the requested class.
+- [src-drifting-2026](../sources/src-drifting-2026.md) (grounded-in) Generative modeling via drifting: The paper compares repeated denoising during generation with a method that learns a changing mapping during training. Once trained, the generator produces a sample in a single step.
+- [src-elf-2026](../sources/src-elf-2026.md) (grounded-in) ELF: ELF uses diffusion to generate text in a space where pieces of text are represented by numbers. It follows a continuous path from noise and converts the result back to text only at the end.
+- [src-ncsn-2019](../sources/src-ncsn-2019.md) (grounded-in) NCSN: The paper is the source for the score view: a network learns in which direction data become more probable, at several levels of noise. A random starting point is then moved that way while the noise is lowered.
+- [src-sora-2024](../sources/src-sora-2024.md) (grounded-in) Sora: The report is the source for diffusion applied to video: the video is compressed and cut into small pieces, noise is mixed in, and the model is trained to predict the clean pieces.
+- [src-stable-diffusion-2022](../sources/src-stable-diffusion-2022.md) (grounded-in) Latent diffusion (Stable Diffusion): The paper runs diffusion on a compact representation of an image, which saves computation. Text can guide the result through cross-attention.
+- [cross-attention](cross-attention.md) (related) Cross-attention: Some latent diffusion models use cross-attention to bring information from a text prompt into the image representation as the model removes noise.
+- [gan-vs-vae-vs-diffusion](../comparisons/gan-vs-vae-vs-diffusion.md) (related) GAN, VAE and diffusion: The comparison sets diffusion beside adversarial networks and variational autoencoders to show how different kinds of models learn to generate images.
 
 ## Open questions (declared gaps)
 

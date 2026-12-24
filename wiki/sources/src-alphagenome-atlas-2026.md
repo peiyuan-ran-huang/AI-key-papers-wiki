@@ -3,7 +3,7 @@ title: "AlphaGenome Atlas: in silico mutagenesis of the entire human genome impr
 type: source
 tags: [genomics, noncoding-variants, variant-prioritization, splicing, rare-variant-association]
 created: 2026-11-23
-last_updated: 2026-12-11
+last_updated: 2026-12-24
 status: cross-verified
 sources: [cheng2026alphagenomeatlas]
 citation_key: cheng2026alphagenomeatlas
@@ -16,7 +16,7 @@ architecture_family: other
 paradigm: supervised
 task: genomic-variant-prioritization
 key_innovation: "Precomputed human variant-effect predictions support both a compact, interpretable variant ranking and a cell-type- and assay-specific regulatory motif map."
-lineage: []
+lineage: [kircher2014cadd, ha2016hypernetworks, schubach2024cadd, avsec2026alphagenome]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-10
 audited_by: paper-audit-v0.23.0; claude-code (claude-opus-5-5)
@@ -55,7 +55,7 @@ Non-coding variants can alter when, where or how a gene is expressed. Regional a
 
 **Motif mapping.** The authors use in silico mutagenesis contribution scores to discover candidate motifs with TF-MoDISco, cluster and annotate them with MotifCompendium, and locate motif instances with FiNeMo. Track-specific filtering compares the importance of instances inside and outside high-contribution regions. The resulting motif maps are specific to the assay modality and cell type. Selected HepG2 motifs have ChIP-nexus binding evidence (Fig. 1E, Figs. S4–S6 and pp. 31–37).
 
-**Rare-variant aggregates.** The association analyses group rare variants within annotated regions and use high Atlas scores to define additional aggregates. The circulating protein analysis uses a per-variant minor allele frequency below 0.1%. The authors compare burden, SKAT, ACAT-V and omnibus tests and apply stepwise conditioning to distinguish significant aggregate signals within a phenotype. Their additional conditioning on rare single-variant associations asks whether the aggregate signal remains after accounting for those individual signals (Fig. 4, Fig. S10 and pp. 8, 40–43).
+**Rare-variant aggregates.** The association analyses group rare variants within annotated regions and use high Atlas scores to define additional aggregates. The circulating protein analysis uses a per-variant minor allele frequency below 0.1%. The protein analysis follows the association pipeline of an earlier study by Hawkes et al. (reference 49), and the aggregates as defined in that study are the baseline with which the Atlas is compared (pp. 8, 10 and 42). The authors compare burden, SKAT, ACAT-V and omnibus tests and apply stepwise conditioning to distinguish significant aggregate signals within a phenotype. Their additional conditioning on rare single-variant associations asks whether the aggregate signal remains after accounting for those individual signals (Fig. 4, Fig. S10 and pp. 8, 40–43).
 
 ## Results
 
@@ -106,17 +106,24 @@ An allele-specific prediction store links three tasks that otherwise require sep
 
 ## Lineage
 
-- **Uses** shift augmentation for indel scoring, with no `lineage:` key. The paper scores indels "using a shift augmentation strategy (11)" (p. 3) and, for indels smaller than the coarse-resolution bin, states "we match the method of (11)" (p. 20), so the paper names reference 11's method as part of its indel scorer rather than as the origin of its own work. The Methods also identify a departure from reference 11 for coarse-resolution heads and describe how the Atlas handles the longer-indel bin boundary (p. 20 and Fig. S1). [Korsakova et al., bioRxiv](https://www.biorxiv.org/content/10.1101/2025.04.07.647656v1).
-- **Uses** a hypernetwork as one component of AVI, with no `lineage:` key. The Methods state that "The model architecture consisted of three components summed together to produce the output logit: (1) a linear model, (2) a linear hypernetwork (81), and (3) an indel embedding used as an indel-specific offset" (p. 24), so reference 81 is named as part of AVI rather than as the origin of the paper's own work. The architecture description specifies that the same primary feature vector participates in generating the weights and in the target linear prediction (p. 24 and Fig. S2). [Ha et al., arXiv](https://arxiv.org/abs/1609.09106).
-- **Uses** the earlier AlphaGenome model, with no `lineage:` key. The Methods scale in silico mutagenesis "using the AlphaGenome distilled model (9)" and state that "The variant scoring methodology and the default set of variant scorers are the same as those described in Avsec et al. (9)" (p. 18). [Avsec et al., Nature](https://doi.org/10.1038/s41586-025-10014-0).
-- **CADD (refs. 6 and 7), with no `lineage:` key, by owner ruling.** The Introduction states that "supervised frameworks like Combined Annotation-Dependent Depletion (CADD) (6, 7) aggregate disparate annotations into unified impact scores by using allele frequencies as a proxy for negative selection", and that precomputing the Atlas would allow "augmenting non-coding performance of a CADD-style variant prioritization model by leveraging AlphaGenome predictions as input features" (p. 2). The owner ruled on 2026-12-10 that the second sentence emits no `kircher2014cadd` key, on the ground that "CADD-style" names a class of supervised prioritization model and that the paper uses CADD itself only as a comparator (`_meta/decisions/0024` § Applied case, 2026-12-10). Elsewhere the paper uses CADD v1.7 as a comparator (Fig. 2A and pp. 26 and 40).
-- **Uses** the methods of reference 49 for the rare-variant analyses, with no `lineage:` key. The protein analysis applies "the rare-variant aggregate (per-variant minor-allele-frequency (MAF) < 0.1%) association pipeline described in (49)" (pp. 8 and 10), and the Methods state "We followed the same methodology as (49) to identify conditionally independent aggregate tests" (p. 42). [Hawkes et al., Nature Genetics](https://doi.org/10.1038/s41588-025-02095-4).
+**Grew out of**
+
+- Kircher, 2014, A general framework for estimating the relative pathogenicity of human genetic variants (`kircher2014cadd`; method; no page here). For: AlphaGenome Variant Impact (AVI) score, a trained model (new model). Kept: The approach of combining many different kinds of information about a genetic variant into one impact score is kept. Changed: The paper adds the predictions of the AlphaGenome model as input, in order to improve the scoring of variants outside the protein-coding parts of the genome. “frameworks like Combined Annotation-Dependent Depletion (CADD) (6, 7 ) aggregate disparate annotations into unified impact scores by using allele frequencies as a proxy for negative selection” (PDF p. 2)
+- Ha, 2016, HyperNetworks (`ha2016hypernetworks`; method; no page here). For: AlphaGenome Variant Impact (AVI) score, a trained model (new model). Kept: a network that generates the weights of a second one, here of a linear model that makes the prediction. Changed: the same features serve for generating the weights and as the input of the linear model; a plain linear model and an offset for insertions and deletions are added. “a linear model, (2) a linear hypernetwork (81), and (3) an indel embedding used as an indel-specific offset” (PDF p. 24)
+- Schubach, 2024, CADD v1.7 (`schubach2024cadd`; idea; no page here). For: AlphaGenome Variant Impact (AVI) score. Kept: a supervised model that joins many annotations into one impact score, with allele frequencies as a stand-in for negative selection. Changed: AlphaGenome predictions as input features; a small set of 18 features instead of more than 150. “augmenting non-coding performance of a CADD-style variant prioritization model by leveraging AlphaGenome predictions as input features.” (PDF p. 2)
+- Avsec, 2026, Advancing regulatory variant effect prediction with AlphaGenome (`avsec2026alphagenome`; method; no page here). For: AlphaGenome Atlas. Kept: the trained (distilled) model, its way of scoring variants and its default set of variant scorers. Changed: run in advance for every possible single nucleotide variant of the genome instead of on the fly; the predictions are turned into the AVI score and the motif maps. “Using AlphaGenome, we predicted the regulatory effects across thousands of molecular phenotypes for every possible human single nucleotide variant and many observed indels.” (PDF p. 1)
+
+**Source not named**
+
+- In silico saturation mutagenesis, named in title and introduction as the core of the Atlas: no source is given for the technique.
+- AlphaMissense, named in the introduction as an input of AVI: no reference, only a download address.
+- Scaling of the raw AVI scores to PHRED ranks: no source is given.
 
 ## Connections
 
-- uses the sequence-to-function model — the predictor's output differences supply the Atlas annotations.
-- uses feature attribution — expected gradients attribute the raw AVI prediction to its input features.
-- applies to rare-variant association — molecular predictions guide grouping before association testing.
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: The networks behind the AVI score, which rates how much a genetic variant matters, are trained with AdamW, a later version of the optimisation method Adam.
+- feature-attribution (applies) Feature attribution: For every AVI score, the Atlas uses the attribution method SHAP to work out how much each input feature adds to the score, which breaks a variant's predicted impact down into specific coding and non-coding molecular effects.
+- rare-variant-aggregate-test (related) Rare-variant aggregate test: One demonstration of the Atlas tests groups of rare non-coding variants together for association with the levels of circulating proteins. Before the test, each group is narrowed to the variants with high predicted scores.
 
 ## Common confusions
 

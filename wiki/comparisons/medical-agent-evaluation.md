@@ -3,7 +3,7 @@ title: "Medical agent evaluation: simulated consultations, virtual records and s
 type: comparison
 tags: [LLM, agent, health-bio, EHR, evaluation, benchmark, tool-use, reliability]
 created: 2026-12-23
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [schmidgall2026agentclinic, jiang2025medagentbench, liu2026agentbenchmark, ferber2026autonomousagents, zhang2026onpremiseagents, zakka2024almanaccopilot, nori2026sequentialdiagnosis]
 audit_scope: facts-and-teaching
@@ -176,10 +176,15 @@ The on-premise paper recalls that an LLM can give different outputs for the same
 
 ## Connections
 
-- [clinical-ai-diagnostic-evaluation](clinical-ai-diagnostic-evaluation.md): evaluation designs for diagnosis, including reader studies and simulated consultations with human patient-actors.
-- [MIRA](../sources/src-autonomous-medical-agents-2026.md) and [Almanac Copilot](../sources/src-almanac-copilot-2024.md): the MIRA paper says that it extends Almanac Copilot's work with a full emergency-department workflow.
-- [On-premise agents](../sources/src-onpremise-medical-agents-2026.md) and MIRA: the architecture is adapted from MIRA.
-- [Liu et al.](../sources/src-clinical-agent-benchmark-2026.md) and [AgentClinic](../sources/src-agentclinic-2026.md): the first study runs its OpenManus agents and plain LLMs in the second study's environment.
+- [src-agentclinic-2026](../sources/src-agentclinic-2026.md) (grounded-in) AgentClinic: The paper is the source for the simulated consultation: the tested model plays the doctor and talks with a simulated patient. How well a model answers fixed exam questions says only little about its success there.
+- [src-almanac-copilot-2024](../sources/src-almanac-copilot-2024.md) (grounded-in) Almanac Copilot: The paper is the source for a test that scores how an agent plans its work in a patient record: it earns points for choosing the right functions, filling them in correctly and joining them into a script that could run.
+- [src-autonomous-medical-agents-2026](../sources/src-autonomous-medical-agents-2026.md) (grounded-in) Towards autonomous medical AI agents: The paper evaluates an agent in a simulated health-record system, where it questions a simulated patient, orders tests, proposes possible diagnoses and plans treatment. Its performance is compared with that of physicians.
+- [src-clinical-agent-benchmark-2026](../sources/src-clinical-agent-benchmark-2026.md) (grounded-in) Benchmark of agent systems for clinical decisions: The paper is the source for the question whether software that lets a language model plan and use tools adds anything. In medical tests the gain in accuracy was modest, while the computing effort rose substantially.
+- [src-medagentbench-2025](../sources/src-medagentbench-2025.md) (grounded-in) MedAgentBench: The paper is the source for tasks in a virtual patient record: the agent has to look up information or order a test, for example. It gets one attempt at each task, and the result is checked against reference answers or by rules.
+- [src-onpremise-medical-agents-2026](../sources/src-onpremise-medical-agents-2026.md) (grounded-in) On-premise medical AI agents: The paper is the source for the question when a single answer can be trusted: the agent works on each case several times, and how far the diagnoses agree was the best of the tested signs that they are correct.
+- [src-sequential-diagnosis-2026](../sources/src-sequential-diagnosis-2026.md) (grounded-in) Sequential diagnosis with language models: The paper is the source for a stepwise diagnosis with a price: the system decides at each step what to ask, which test to order or when to stop. Accuracy and the estimated cost of the tests are judged together.
+- [tool-use](../concepts/tool-use.md) (treats) Tool use: The use of tools is one of the lines of the comparison: the systems differ in what they may call, from asking for a test result to placing an order, and some tests score the calls themselves.
+- [clinical-ai-diagnostic-evaluation](clinical-ai-diagnostic-evaluation.md) (related) Clinical-AI diagnostic evaluation: Both comparisons examine how to assess clinical AI. Agent benchmarks can score actions across a simulated case, while diagnostic evaluations also use reader studies and curated cases to measure diagnostic performance.
 
 ## What the cited pages do not answer
 

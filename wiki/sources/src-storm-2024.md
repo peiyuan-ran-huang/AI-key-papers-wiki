@@ -3,7 +3,7 @@ title: "STORM: assisting in writing Wikipedia-like articles from scratch with la
 type: source
 tags: [NLP, agent, LLM, retrieval-augmented-generation, question-asking, long-form-generation, outline, evaluation, dataset, prompting]
 created: 2026-09-25
-last_updated: 2026-10-06
+last_updated: 2026-12-24
 status: cross-verified
 sources: [shao2024storm]
 citation_key: shao2024storm
@@ -16,7 +16,7 @@ paradigm: other   # taxonomy bucket: no training of any kind; zero-shot promptin
 task: [long-form-article-generation, outline-generation]
 venue: "Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers), NAACL 2024 (Mexico City, Mexico), pp. 6252–6278, DOI 10.18653/v1/2024.naacl-long.347. arXiv 2402.14207 v1 22 Feb 2024; the ingested PDF is arXiv v2 (8 Apr 2024)."
 key_innovation: STORM, a writing system that automates the "pre-writing" stage of a Wikipedia-like article — it finds different perspectives on a topic from related Wikipedia articles, has an LLM "writer" with each perspective question a search-grounded LLM "expert" over several conversation turns, and turns the gathered conversations into an outline and a reference set — evaluated on FreshWiki, a new dataset of recent high-quality Wikipedia articles.
-lineage: []
+lineage: [rohman1965prewriting, ram1991questions]
 audit_scope: facts-and-teaching
 audited_on: 2026-09-25
 audited_by: paper-audit-v0.14.0
@@ -49,8 +49,6 @@ Where the analogy breaks:
 3. **The perspectives come from other encyclopedia articles.** STORM derives them from the tables of contents of related Wikipedia articles (§3.1), not from real stakeholders.
 
 **Why it mattered.** *In-source*: the paper argues that earlier work on generating Wikipedia articles "has generally bypassed the pre-writing stage", for instance, "Liu et al. (2018) presume reference documents are provided in advance, while Fan and Gardent (2022) assume an article outline is available" (§1), and presents STORM plus FreshWiki as a setup where the system must find its own references and write its own outline (Table 1).
-
-*Beyond the source, flagged as such*: nothing in this paper can establish what later work did with it, and no claim about later adoption is made here.
 
 ## Background
 
@@ -255,25 +253,32 @@ The editors' feedback, as the paper reports it:
 
 ## Lineage
 
-**Builds on — no per-work `lineage:` key.** The array is empty because no sentence in the paper states that STORM derives from or extends a named work. The derivation-flavoured sentences, and why none emits a key:
+**Grew out of**
 
-- "Building upon these hypotheses, STORM employs a novel multi-stage approach" (§1), and "Building upon the references $`\mathcal{R}`$ collected and the outline $`\mathcal{O}`$ developed during the pre-writing stage" (§3.4). The objects are the paper's own hypotheses and its own intermediate outputs, not another work.
-- "Inspired by this, we decompose the generation of $`\mathcal{S}`$ into two stages" (§2.2). "This" is a teaching practice ("human educators ... sometimes supervise students at the outline stage"); the two citations beside it (Eriksson and Mäkitalo, 2015; Dietz and Foley, 2019) support that description of the practice, and neither is named as the source of STORM's method.
-- "In parallel with stakeholder theory in business (Freeman et al., 2010)" (§3.1) is an analogy used to motivate perspectives, and "The theory of questions and question asking (Ram, 1991) highlights..." (§3.2) motivates the conversation design. Neither is stated as the work STORM derives from.
-- "We build STORM with zero-shot prompting using the DSPy framework (Khattab et al., 2023)" (§4.4). DSPy is the tool the prompts are written in.
-- Works used for measurement or components: Sentence-BERT (Reimers and Gurevych, 2019) for heading similarity and section retrieval; soft recall (Fränti and Mariescu-Istodor, 2023); FLAIR NER; ROUGE; Prometheus; citation recall and precision "based on the definition in Gao et al. (2023)" (footnote 16: "Following Gao et al. (2023), we check citation quality in the sentence level"); Mistral 7B-Instruct; the You.com search API.
-- Works STORM is compared with: the earlier Wikipedia-generation setups in Table 1, including WikiSum (Liu et al., 2018), and the Direct Gen, RAG and oRAG baselines.
+- Rohman, 1965, Pre-writing: the stage of discovery in the writing process (`rohman1965prewriting`; idea; no page here). For: STORM, a writing system that automates the pre-writing stage by perspectives and simulated conversations. Kept: The idea of pre-writing: a stage of discovery that comes before the writing itself. Changed: Language models carry out this stage automatically: they research the topic by asking questions and create an outline. “Rohman (1965) defines pre-writing as the stage of discovery in the writing process.” (PDF p. 4)
+- Ram, 1991, A theory of questions and question asking (`ram1991questions`; idea; no page here). For: STORM, a writing system that automates the pre-writing stage by perspectives and simulated conversations. Kept: The idea that answers give rise to new questions, so that asking goes on in rounds. Changed: The idea is turned into a simulated conversation between a writer and an expert, both played by language models. “The theory of questions and question asking (Ram, 1991) highlights that while answers to existing questions contribute to a more comprehensive understanding of a topic, they often simultaneously give rise to new questions.” (PDF p. 4)
 
-**Led to.** No "led to" claim is made here: this page's source cannot ground what later work did with it.
+**Source not named**
+
+- Perspective-guided question asking: no source, only the analogy with stakeholder theory.
+- FreshWiki: the way of choosing recent, much edited articles has no named source.
+
+**Led to**
+
+- [Co-STORM](src-co-storm-2024.md) (method)
 
 ## Connections
-- [src-rag-2020](src-rag-2020.md) (related-to) — §7 cites Lewis et al. (2020), which studies "RAG on knowledge-intensive NLP tasks", and notes that "how to use it for long-form article generation is less investigated". STORM's RAG and oRAG baselines are RAG only in the paper's general, prompt-time sense; they fine-tune nothing, unlike the architecture on the linked page (Common confusion 9).
-- [src-sentence-bert-2019](src-sentence-bert-2019.md) (uses) — Sentence-BERT embeddings measure heading similarity for heading soft recall (§2.2) and retrieve references for each section (§3.4).
-- [src-react-2022](src-react-2022.md) (related-to) — §7 cites Yao et al. (2023) among systems "designed to self-decide when to retrieve across the course of the generation".
-- [src-instructgpt-2022](src-instructgpt-2022.md) (related-to) — §1 cites Ouyang et al. (2022) for instruction-tuned models that "can be prompted directly to generate questions", which STORM's question asking is designed to improve on.
-- [prompting](../concepts/prompting.md) (uses) — each of STORM's text-generation steps is a prompted LLM call.
-- [zero-shot](../concepts/zero-shot.md) (uses) — the prompts are zero-shot.
-- [language-model](../concepts/language-model.md) (uses) — gpt-3.5-turbo, gpt-3.5-turbo-instruct and gpt-4 are the models prompted.
+
+- [src-gpt-3-2020](src-gpt-3-2020.md) (uses) GPT-3: STORM uses GPT-3.5 models, later versions of GPT-3, to prepare an article: one asks the questions in the simulated conversations, another does most of the other steps. The final articles that the paper reports were written with GPT-4.
+- [src-sentence-bert-2019](src-sentence-bert-2019.md) (uses) Sentence-BERT: STORM uses Sentence-BERT in two places: to find the collected sources that fit a section before it is written, and to measure how close the headings of an outline are to those of the human article.
+- [src-rag-2020](src-rag-2020.md) (compares-with) RAG: STORM is tested against baselines that use retrieval-augmented generation, the approach studied in the RAG paper. They search with the topic and, in one case, with section titles, whereas STORM finds its material by asking questions in simulated conversations.
+- [language-model](../concepts/language-model.md) (applies) Language model: STORM uses existing language models to ask and answer questions and prepare an outline. The paper reports results for writing the final article with GPT-4.
+- [prompting](../concepts/prompting.md) (applies) Prompting: STORM works through prompts, that is, written instructions to a language model. They make the model find different viewpoints on a topic, play a writer who asks and an expert who answers, and draft the outline.
+- [src-instructgpt-2022](src-instructgpt-2022.md) (cites) InstructGPT: The paper points to InstructGPT for models trained to follow instructions. Asked directly for questions, such models mostly give basic ones about surface facts; STORM is proposed to give language models a better way of research.
+- [zero-shot](../concepts/zero-shot.md) (related) Zero-shot learning: STORM uses zero-shot prompts that give the language model instructions without worked examples of the task.
+- [llm-agent-lineage](../lineages/llm-agent-lineage.md) (treated-in) Lineage of language-model agents: Shows the descent of this work among related ones.
+- [src-co-storm-2024](src-co-storm-2024.md) (led-to) Co-STORM: A later paper whose core contribution grew out of this one.
+- [src-autoresearch-2026](src-autoresearch-2026.md) (later-work) AutoResearch AI: A later review that describes this work.
 
 ## Common confusions
 

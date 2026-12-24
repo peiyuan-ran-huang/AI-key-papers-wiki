@@ -3,7 +3,7 @@ title: "ENGRAM: Effective, lightweight memory orchestration for conversational a
 type: source
 tags: [agent, memory, retrieval, RAG, LLM, episodic-memory, semantic-memory, procedural-memory, LOCOMO]
 created: 2026-07-07
-last_updated: 2026-10-06
+last_updated: 2026-12-24
 status: cross-verified
 sources: [patel2025engram]
 citation_key: patel2025engram
@@ -13,7 +13,7 @@ category: agent
 architecture_family: other
 paradigm: other
 key_innovation: "A deliberately minimal long-term memory layer for conversational agents that types each turn into episodic, semantic, or procedural records through a single router, then answers by retrieving per-type top-k dense (cosine) neighbours, merging them with simple set operations and truncating to a fixed budget (K=25) — matching or beating far more complex graph/scheduler memory systems on the LoCoMo benchmark, and surpassing a full-context baseline on LongMemEval, while using a small fraction of the tokens."
-lineage: []
+lineage: [tulving1972episodic, cohen1980amnesia]
 task: long-horizon-conversational-memory
 venue: "arXiv preprint (2511.12960; cs.MA). arXiv v1 17 Nov 2025; in-hand PDF = v2, 3 Feb 2026. No formal peer-reviewed venue is stamped on this PDF; an anonymized reproducibility repository is provided (anonymous.4open.science). Authors: Daivik Patel & Shrenik Patel (Rutgers University; equal contribution)."
 audit_scope: facts-and-teaching
@@ -127,24 +127,31 @@ Collective attribution: *Source: Patel & Patel (2025), "ENGRAM: Effective, Light
 **Simplicity as the result: typed memory + straightforward dense retrieval, nothing more.** ENGRAM's contribution is a demonstration that three canonical memory types (episodic/semantic/procedural), a single router emitting a three-bit mask, and per-type top-k cosine retrieval with set-based merge/dedup and a fixed K=25 truncation budget — with a **frozen gpt-4o-mini** and no training — suffice to reach **state-of-the-art overall accuracy on LoCoMo** and to **beat a full-context baseline on LongMemEval using ~1% of the tokens**. The claim is deliberately against the grain of the field's move toward knowledge graphs, OS-style schedulers, and multi-stage pipelines: typed separation "reduces competition at retrieval" and acts as an information bottleneck that surfaces high-signal evidence at extreme horizons.
 
 ## Lineage
-**Builds on — nothing: `lineage: []`, which asserts that the paper makes no *per-work* derivation claim** (§2 as narrowed by `_meta/decisions/0020`; the field records the paper's own claim, never what this vault holds). All three former keys were withdrawn on 2026-08-25 as group 9 of the lineage-emission remediation, each on its own reading of the source rather than on a shared rule.
 
-- **`vaswani2017attention` — cited once, with the wrong subject.** §1 reads "**Prior efforts extended** the Transformer architecture (Vaswani et al., 2017) to increase effective context, but they do not obviate the need for external memory (Dai et al., 2019; Beltagy et al., 2020)." The subject of the derivation verb is *prior efforts*, not ENGRAM — §2's excluded wrong-direction case, a third-party report that others extended a work. The page's own warrant, "the architecture behind every LLM ENGRAM wraps", was architectural, which `_meta/decisions/0019` rules out.
-- **`chhikara2025mem0` — a baseline compared against.** Mem0's only prose site is §4.3 (Baselines): "we therefore compare against a diverse set of memory systems, **including Mem0** (API-based memory; Chhikara et al., 2025), MemOS …, LangMem and Zep …, RAG …, and a full-context control" (emphasis added); the six other in-text occurrences are lower-case `mem0` table-column labels, and one further occurrence is the bibliography entry. §2's *measured against* class.
-- **`packer2023memgpt` — a related-work class label, inside a bundle.** MemGPT's only prose site is §2: "System-level approaches treat memory as a schedulable resource, adding lifecycle management and governance primitives (Packer et al., 2023; Li et al., 2025)" — a characterisation of a *class* of work, cited collectively, which `_meta/decisions/0020` holds emits no key for any member even where a derivation predicate is present. Here there is not even that: ENGRAM's stated relation to this line is opposition, "challenging the trend toward architectural complexity in this domain".
+**Grew out of**
 
-**And the paper makes no other per-work derivation claim, which is what makes the empty array true rather than merely emptied.** A sweep of ENGRAM's derivation predicates finds the paper introducing rather than deriving — "We introduce ENGRAM, a lightweight memory system that separates three memory types" — and its remaining attributions are definitional or framing: Baddeley & Hitch (1974) for the working-memory framing, Tulving (1972) and Cohen & Squire (1980) for the episodic/semantic/procedural taxonomy the typing mirrors, Guu et al. (2020) for the retrieval-into-prompt pattern, and the LoCoMo and LongMemEval benchmarks. None is a work ENGRAM says it builds on.
+- Tulving, 1972, Episodic and semantic memory (`tulving1972episodic`; idea; no page here). For: ENGRAM, a lightweight memory system with three memory types, a single router and a single retriever. Kept: the division of memory into kinds: episodic memory for events in time, semantic memory for stable facts. Changed: moved from human memory to a store for conversations: each kind becomes a database store with its own record form, filled by a router and searched separately. “semantic memory preserves stable facts or preferences, and procedural memory retains instructions or workflows (Tulving, 1972; Cohen & Squire, 1980).” (PDF p. 3)
+- Cohen, 1980, Preserved learning and retention of pattern-analyzing skill in amnesia (`cohen1980amnesia`; idea; no page here). For: ENGRAM, a lightweight memory system with three memory types, a single router and a single retriever. Kept: the division of memory into kinds, with procedural memory for how something is done. Changed: moved from human memory to a store for conversations: each kind becomes a database store with its own record form, filled by a router and searched separately. “semantic memory preserves stable facts or preferences, and procedural memory retains instructions or workflows (Tulving, 1972; Cohen & Squire, 1980).” (PDF p. 3)
 
-**Led to.** No vault descendant yet.
+**Source not named**
+
+- The single router that decides for each message which of the three stores it goes to: no source given.
+- The typed records with normalized JSON schemas and embeddings, kept in a local database: no source given.
+
+**Led to**
+
+- [ENGRAM-R](src-engram-r-2025.md) (method)
 
 ## Connections
-- [MemGPT](src-memgpt-2023.md) — `contrasts-with`: system-level / OS-style memory scheduler; ENGRAM's central argument is that such complexity is unnecessary for SOTA long-horizon accuracy.
-- [Mem0](src-mem0-2025.md) — `contrasts-with`: a compact-fact memory pipeline and a direct LoCoMo baseline; ENGRAM reports higher overall LLM-as-Judge under a shared backbone.
-- [MemoryBank](src-memorybank-2023.md) — `contrasts-with`: a sibling long-term-memory system (human-like forgetting); a fellow LoCoMo-era memory approach, not cited by ENGRAM.
-- [Generative Agents](src-generative-agents-2023.md) — `contrasts-with`: a memory-stream agent architecture (recency/relevance/importance retrieval); related memory-augmented-agent line, not cited by ENGRAM.
-- [Transformer](src-transformer-2017.md) — the architecture family of the frozen `gpt-4o-mini` ENGRAM orchestrates. The `builds-on` verb was **cut** on 2026-08-25 with the `lineage:` key (Convention 12 — a plain wikilink is always valid, so an unwarranted verb is cut rather than replaced): the paper's single Transformer citation has *prior efforts*, not ENGRAM, as its subject.
-- [Embedding space](../concepts/embedding-space.md) — `relates-to`: routing produces records paired with dense embeddings; retrieval is top-k cosine similarity over those embeddings.
-- [In-context learning](../concepts/in-context-learning.md) / [prompting](../concepts/prompting.md) — `relates-to`: the router, extractors, and answer template are all prompts over a frozen model; retrieved memories are supplied as context, not learned.
+
+- [src-mem0-2025](src-mem0-2025.md) (compares-with) Mem0: ENGRAM is compared with Mem0, which extracts, consolidates and retrieves important information from conversations. ENGRAM sorts memories into types and searches each type separately.
+- [src-rag-2020](src-rag-2020.md) (compares-with) RAG: Retrieval-augmented generation is one of ENGRAM's baselines. It too gives a language model text found by dense search; the paper describes it as working without persistent stores, whereas ENGRAM keeps typed memory records in a database.
+- [src-generative-agents-2023](src-generative-agents-2023.md) (contrasts-with) Generative agents: Both put retrieved memories into a language model’s prompt. Generative Agents ranks experiences by relevance, recency and importance, while ENGRAM searches three types of conversational memory by similarity.
+- [src-memorybank-2023](src-memorybank-2023.md) (contrasts-with) MemoryBank: Both give language models long-term conversational memory. MemoryBank stores dialogue records, event summaries and personality assessments, while ENGRAM sorts memories into past events, facts and procedures and searches each type separately.
+- [embedding-space](../concepts/embedding-space.md) (applies) Embedding space: Every memory is stored with an embedding, a list of numbers made for similarity search. A question is turned into the same kind of list, and the memories whose lists are most similar to it are retrieved from each store.
+- [prompting](../concepts/prompting.md) (related) Prompting: Several steps of ENGRAM are written instructions to a language model: one chooses the memory types for a message, others turn the message into a record of its type, and one asks for the answer from the retrieved memories.
+- [llm-agent-lineage](../lineages/llm-agent-lineage.md) (treated-in) Lineage of language-model agents: Shows the descent of this work among related ones.
+- [src-engram-r-2025](src-engram-r-2025.md) (led-to) ENGRAM-R: A later paper whose core contribution grew out of this one.
 
 ## Common confusions
 - **LoCoMo (benchmark) vs LongMemEval (benchmark).** Two different suites: LoCoMo is the "breadth" panel where ENGRAM is compared against many memory systems; LongMemEval is a longer-horizon "depth" stress test where ENGRAM is compared only against a full-context control.

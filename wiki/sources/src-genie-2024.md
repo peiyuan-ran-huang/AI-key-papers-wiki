@@ -3,7 +3,7 @@ title: "Genie: Generative Interactive Environments"
 type: source
 tags: [world-model, video-generation, latent-actions, transformer, RL]
 created: 2026-11-29
-last_updated: 2026-12-20
+last_updated: 2026-12-24
 status: cross-verified
 sources: [bruce2024genie]
 citation_key: bruce2024genie
@@ -16,7 +16,7 @@ paradigm: generative
 task: action-controllable-video-generation
 venue: "ICML 2024, PMLR 235"
 key_innovation: "Genie learns a small set of actions from video alone and lets a player choose one to steer each new frame."
-lineage: []
+lineage: [vandenoord2017vqvae, xu2020traffic, menapace2021playable, chang2022maskgit, gupta2023maskvit, villegas2023phenaki]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-17
 audited_by: paper-audit-v0.25.0
@@ -90,17 +90,25 @@ The action code has two jobs. In training, it helps explain the change between t
 
 ## Lineage
 
-**Playable Video Generation (Menapace et al., 2021), with no key recorded.** Section 4 states: “Genie generalizes beyond Playable Video Generation (PVG) (Menapace et al., 2021), where latent actions are used for controlling world models learnt directly from videos (Menapace et al., 2021; 2022).” It adds that PVG and related works “consider domain-specific static examples, rather than generating entirely new environments via prompting”, so that “scaling beyond this setting required non-trivial architectural changes”. The owner ruled on 2026-12-20 that the quoted Section 4 sentence gives Menapace et al. (2021) no `lineage` key. The ground put to the owner, for all the works ruled this way together, was that each is cited as a part, a comparator, data, a class of methods or an evaluation design. On this page's reading, that work is a comparator. The ruling decides only the sentences recorded for it (`_meta/decisions/0024` § Applied case, 2026-12-20 (second)).
+**Grew out of**
 
-**The Vision Transformer, the Transformer and the ST-transformer, with no key recorded.** Section 2 states: “Several components in the Genie architecture are based on the Vision Transformer (ViT) (Dosovitskiy et al., 2021; Vaswani et al., 2017).” The same passage adds that the paper adopts “a memory efficient ST-transformer architecture (inspired by Xu et al. (2020), see Figure 4) across all model components”. Section 1 describes the same design as “a core design choice being spatiotemporal (ST) transformers (Xu et al., 2020) which are used in all of our model components”. Elsewhere the paper calls this design “our ST-transformer architecture” (§2.1) and, in Section 4, says “we use MaskGIT (Chang et al., 2022) and an ST-Transformer (Xu et al., 2020) over tokenized images”. By the same ruling the first sentence gives no key for Dosovitskiy et al. (2021) or for Vaswani et al. (2017), and the Section 1 clause and the “inspired by” clause give none for Xu et al. (2020). On this page's reading, the three works supply parts, the architectures of Genie's components.
+- van den Oord, 2017, Neural discrete representation learning (VQ-VAE) (`vandenoord2017vqvae`; method; no page here). For: Novel (spatiotemporal) video tokenizer. Kept: Encoder, decoder and small codebook of discrete codes with the VQ-VAE objective. Changed: Spatiotemporal transformer in encoder and decoder; a second such model whose codes stand for the actions between frames. “Figure 6: Video tokenizer: a VQ-VAE with ST-transformer.” (PDF p. 4)
+- Xu, 2020, Spatial-temporal transformer networks for traffic flow forecasting (`xu2020traffic`; method; no page here). For: Genie (model). Kept: Transformer blocks with interleaved spatial and temporal attention. Changed: Used for video; causal temporal mask; one feed-forward layer per block after both attentions. “a core design choice being spatiotemporal (ST) transformers (Xu et al., 2020) which are used in all of our model” (PDF p. 2)
+- Menapace, 2021, Playable video generation (`menapace2021playable`; idea; no page here). For: Generative interactive environments, a new paradigm. Kept: Latent actions that control a world model learnt directly from videos. Changed: Generates entirely new environments from a prompt instead of working on domain-specific static examples; built-in assumptions (inductive biases) are dropped in exchange for a general method. “Playable Video Generation Genie generalizes beyond Playable Video Generation (PVG) (Menapace et al., 2021), where latent actions are used for controlling world models” (PDF p. 8)
+- Chang, 2022, MaskGIT: masked generative image transformer (`chang2022maskgit`; method; no page here). For: Genie (model). Kept: Prediction of randomly masked image tokens, filled in over several sampling steps. Changed: Predicts the next video frame with a causal spatiotemporal transformer and is conditioned on latent actions. “video tokens and latent actions are passed to the dynamics model, which autoregressively predicts the next frame using MaskGIT (Chang et al., 2022).” (PDF p. 2)
+- Gupta, 2023, MaskViT: masked visual pre-training for video prediction (`gupta2023maskvit`; idea; no page here). For: Novel (spatiotemporal) video tokenizer. Kept: The idea of first compressing a video into discrete tokens (a limited set of codes) and generating video from these is kept. Changed: The compression takes in changes over time as well, where the earlier work compresses each image in space only. “Genie builds upon ideas from state-of-the-art video generation models (Gupta et al., 2023; Villegas et al., 2023)” (PDF p. 2)
+- Villegas, 2023, Phenaki: variable length video generation (`villegas2023phenaki`; idea; no page here). For: Novel (spatiotemporal) video tokenizer. Kept: The idea of compressing a video into discrete tokens (a limited set of codes) in a way that takes time into account is kept. Changed: The paper uses another network design for this step, whose computing cost grows only in proportion to the number of video frames. “Genie builds upon ideas from state-of-the-art video generation models (Gupta et al., 2023; Villegas et al., 2023)” (PDF p. 2)
 
-Section 1 says Genie “builds upon ideas from state-of-the-art video generation models” and names Gupta et al. (MaskViT) and Villegas et al. (Phenaki) together. Section 4 compares their approaches. MaskGIT supplies the masked-token prediction mechanism and VQ-VAE the discrete representation objective (§§2–2.1, 4): “The dynamics model is a decoder-only MaskGIT (Chang et al., 2022) transformer”, and “we leverage a VQ-VAE-based objective van den Oord et al. (2017)”. None of these emits a `lineage` key. The ruling above covers the Section 1 sentence's clause on ST transformers (Xu et al., 2020). For the others, the video-generation sentence names a class of models through two citations at once, and MaskGIT and VQ-VAE are components the paper uses. **Led to:** the paper proposes broader agent training as future work (§5).
+**Line of research**
+
+- Video tokenizer: compressing videos into discrete tokens before generation (Gupta et al., 2023; Villegas et al., 2023; Yan et al., 2023); the first two are also named apart from this group, Gupta et al. for compression in space only, Villegas et al. for a tokenizer that takes time into account.
 
 ## Connections
 
-- [World Models](src-world-models-2018.md) supplies the family context in §4. Genie's question is how to supply the action input when the training videos contain no command logs.
-- [Vision Transformer](src-vit-2020.md) explains attention over image patches. Genie's tokenizer also attends along the time dimension.
-- [Self-supervised learning](../concepts/self-supervised-learning.md) helps explain why the next observed frame supplies a target even when nobody labels the player's move.
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: Genie adapts the Transformer by alternating attention within each frame with attention across frames, making video generation more efficient.
+- [src-vit-2020](src-vit-2020.md) (uses) ViT: Several components of Genie are based on the Vision Transformer, which treats an image as a sequence of patches. Genie adds attention over time to the attention within each frame, and tests a purely spatial version as a tokenizer.
+- [src-world-models-2018](src-world-models-2018.md) (compares-with) World Models: Genie counts itself among world models, the class for which it cites the paper World Models. It says that such models typically need recorded actions for training, whereas Genie learns from videos alone.
+- [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: Genie learns from unlabelled video: the next frame of the video itself is the target of the prediction, and the actions between frames are inferred without any action labels.
 
 ## Common confusions
 

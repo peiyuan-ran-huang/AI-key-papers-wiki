@@ -3,7 +3,7 @@ title: "Attention is all you need (the Transformer)"
 type: source
 tags: [attention, self-attention, transformer, NLP, machine-translation, seq2seq]
 created: 2026-06-06
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-11-01
@@ -36,14 +36,14 @@ The Transformer is a sequence-to-sequence (encoder–decoder) neural network tha
 
 - **Intuition.** Older translation models (RNNs/LSTMs) read a sentence one word at a time, carrying a running summary forward — which is inherently sequential (so slow to train), and makes long-range dependencies hard to learn because the path a signal must travel between two distant words is long. The Transformer instead lets **every word look directly at every other word in one step** and decide how much to "pay attention" to each. (In the **decoder** this is deliberately restricted: each position may attend only to positions at or before it, so the model cannot look ahead to words it has not yet generated — see `## Method`.) The single trick that makes this work is *self-attention*: for each position, the model forms a **query**, compares it against a **key** at every position to get a relevance weight, and returns a weighted average of the **values**. Stacking this (plus simple per-position feed-forward networks) is enough to translate, with no recurrence or convolution at all — hence the title.
 
-- **Prerequisites** (each links to a concept page, existing or to be written): [attention](../concepts/attention.md), [self-attention](../concepts/self-attention.md), [softmax](../concepts/softmax.md), [embedding-space](../concepts/embedding-space.md), [encoder-decoder](../concepts/encoder-decoder.md) (sequence-to-sequence), [residual-connection](../concepts/residual-connection.md), [layer normalization](../concepts/normalization.md), feed-forward-network. Note the unit: this paper's inputs are **sub-word tokens** (byte-pair for EN-DE, word-piece for EN-FR), not whole words, which is why the embedding prerequisite is [embedding-space](../concepts/embedding-space.md) rather than a per-word embedding page. Helpful background: what an RNN/LSTM is and why its sequential nature limits parallelism.
+- **Prerequisites**: [attention](../concepts/attention.md), [self-attention](../concepts/self-attention.md), [softmax](../concepts/softmax.md), [embedding-space](../concepts/embedding-space.md), [encoder-decoder](../concepts/encoder-decoder.md) (sequence-to-sequence), [residual-connection](../concepts/residual-connection.md), [layer normalization](../concepts/normalization.md), feed-forward-network. Note the unit: this paper's inputs are **sub-word tokens** (byte-pair for EN-DE, word-piece for EN-FR), not whole words, which is why the embedding prerequisite is [embedding-space](../concepts/embedding-space.md) rather than a per-word embedding page. Helpful background: what an RNN/LSTM is and why its sequential nature limits parallelism.
 
 - **Analogy** (grounded in the owner's field — these *illuminate*, they are **not** identities):
   - *Attention ≈ inverse-variance weighting of evidence.* Attention returns a **weighted average** of value vectors, where each weight is how well a query matches a key. **As an analogy**, this echoes inverse-variance weighting in a meta-analysis, where each study's estimate is weighted by its precision — except here the weights are *content-dependent* (query–key similarity) and *recomputed for every position*, rather than fixed by sampling variance. What the model *learns* are the projections (for the queries, keys and values, plus an output projection applied after the heads are combined); the attention weights depend only on the queries and keys, and are calculated afresh for every input, never stored as trained parameters.
   - *Multi-head attention ≈ several stratified analyses run in parallel.* The model splits into `h = 8` "heads" in the **base** model (16 in the **big** one), each attending through a different learned lens (subspace), then concatenates the results. **As an analogy**, this is like running several subgroup/stratified analyses at once — the paper's own Figure 4 shows two heads "apparently involved in anaphora resolution" (tracking which earlier word a pronoun points back to), and its Figure 5 shows heads exhibiting "behaviour that seems related to the structure of the sentence" — much as you might stratify by age and by sex to surface different structure in the same data. Unlike strata, heads do not divide the data: every head sees every position, and what differs between heads is the learned projection of the representation.
   - *Positional encoding ≈ adding an order/time covariate.* Self-attention is otherwise *order-blind* (it sees an unordered bag of tokens). Positional encodings inject sequence order, **analogous to** adding visit-order or calendar-time as a covariate so a model with no inherent notion of sequence can still use position.
 
-- **Why it mattered.** By replacing recurrence with attention, the Transformer broke the sequential training bottleneck — training could now be massively parallelized on GPUs/TPUs, which in turn made it practical to scale models and data by orders of magnitude. It is the architectural ancestor of the models that define modern AI: BERT, the GPT series, T5 (NLP); Vision Transformer / ViT (images); CLIP (vision–language). Modern image generation builds on it too: the Diffusion Transformer (DiT) and Stable Diffusion take a transformer block off the shelf. How each later paper relates to this one is stated on that paper's own page, not here. Within this wiki it is the most upstream *transformer-architecture* node of both the language-model and vision-transformer lineages — though not the most upstream page outright: this vault's own graph places [Bahdanau attention](src-bahdanau-attention-2014.md) upstream of it, and that model is squarely recurrent rather than a transformer. *(This paragraph is established post-2017 history and vault structure, not a claim made by the 2017 source itself — the paper names no single predecessor it builds on, which is why this page's `lineage:` is empty; see `## Lineage`.)*
+- **Why it mattered.** By replacing recurrence with attention, the Transformer broke the sequential training bottleneck — training could now be massively parallelized on GPUs/TPUs, which in turn made it practical to scale models and data by orders of magnitude. It is the architectural ancestor of the models that define modern AI: BERT, the GPT series, T5 (NLP); Vision Transformer / ViT (images); CLIP (vision–language). Modern image generation builds on it too: the Diffusion Transformer (DiT) and Stable Diffusion take a transformer block off the shelf. *(This paragraph is established post-2017 history, not a claim made by the 2017 source itself; the paper names no single predecessor it builds on.)*
 
 ## Background
 The dominant sequence-transduction models in 2017 were recurrent or convolutional encoder–decoder networks, and the best of them connected encoder and decoder through an attention mechanism (Bahdanau et al., 2014 [2], and others). Recurrent models, in the paper's own words, "typically factor computation along the symbol positions of the input and output sequences," generating a sequence of hidden states $`h_t`$ as a function of the previous state $`h_{t-1}`$ and the input for position $`t`$ (§1). This is **inherently sequential**, which "precludes parallelization within training examples" and becomes critical at longer sequence lengths.
@@ -218,32 +218,119 @@ Key reads (§6.2): single-head attention is "0.9 BLEU worse than the best settin
 Sequence transduction performed with **attention alone** — specifically multi-head self-attention plus position-wise feed-forward layers — with **no recurrence and no convolution**. Two consequences set it apart from its predecessors: (1) every pair of positions is connected with an $`O(1)`$ maximum path length and $`O(1)`$ sequential operations, so training parallelizes across positions instead of being serialized like an RNN; and (2) multi-head attention lets the model attend to several representation subspaces at once. The scaled dot-product ($`1/\sqrt{d_k}`$) and sinusoidal positional encodings are the supporting tricks that make the pure-attention design workable: the first is the authors' **conjectured** remedy for softmax gradients vanishing at large $`d_k`$ (§3.2.1 says "We suspect", and reports no stability measurement), the second supplies the token order that attention alone cannot see.
 
 ## Lineage
-**Builds on** — `lineage: []`, and that empty array is a positive statement rather than a gap: per the constitution's §2 emission criterion the field records **the paper's own per-work derivation claim**, and this paper makes none. The one sentence that could supply a key cites its object *collectively*, inside a bundle, so emitting a key for any member would assert a derivation the paper never individually made. Works the paper cites **individually** — the residual connection [11], additive attention [2], the weight-sharing scheme [30], learned positional embeddings [9] — are withheld on a different §2 ground: the *merely uses* and *foil* exclusions, not the bundle rule.
 
-The closest thing to a derivation claim is §3's pair of sentences — "Most competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35]", then "The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers …" — and what withholds the keys is §2's **collective/bundle rule**. The derivation predicate's object is the demonstrative "**this** overall architecture", anaphoric to the encoder–decoder structure named in the sentence before it; that structure is attributed to the *bundle* `[5, 2, 35]` and to no member individually, so emitting a key for any of the three would assert a per-work derivation the paper never made. *(Superseded warrant, recorded rather than silently swapped: an earlier revision of this paragraph rested the same conclusion on the derivation sentence carrying "no citation at all". Through the demonstrative it does reach a cited object — the withholding turns on that object's **collective** form, not on its absence. The conclusion, `lineage: []`, is unaffected.)* Reference `[2]` is Bahdanau, Cho & Bengio (2014), the attention mechanism for translation, and every role the paper assigns it is one of the following — none a per-work derivation claim on the Transformer's own design:
+**No parent**: The paper credits a line of research, not single works.
 
-| where | what the paper does with `[2]` |
-|---|---|
-| §1 | framing bundles — "language modeling and machine translation [35, 2, 5]"; "Attention mechanisms have become an integral part … [2, 19]" |
-| §3 | membership in the collective encoder–decoder bundle `[5, 2, 35]` quoted above |
-| §3.2.3 | exemplification — "This mimics the typical encoder-decoder attention mechanisms in sequence-to-sequence models **such as** [38, 2, 9]" |
-| §3.2.1 | a **foil the paper declines to adopt** — "The two most commonly used attention functions are additive attention [2], and dot-product (multiplicative) attention"; the Transformer takes the dot-product branch |
+**Line of research**
 
-The encoder–decoder sequence-to-sequence framework (Sutskever, Vinyals & Le, 2014 [35]) is withheld for **the same textual reason**: it sits inside that same bundle `[5, 2, 35]`, and nothing in the text singles it out either. *(An earlier revision of this section justified withholding it on the ground that it "still has no page here" — §2 names that shape a defect, not a convention: whether a target has a vault page governs only whether a key **resolves**, never whether it is **written**.)* The one architectural component this paper borrows from a work that *is* in this vault is the **residual connection** (He et al., ResNet [11], §3.1) — captured as a typed cross-link in `## Connections` rather than as a lineage entry, since "builds on a component" differs from "descends from the architecture."
+- Attention between encoder and decoder: said to mimic the typical mechanism of sequence-to-sequence models such as Wu 2016 (GNMT), Bahdanau 2014 and Gehring 2017 (ConvS2S).
+- The overall encoder-decoder structure, which the Transformer follows: Cho 2014, Bahdanau 2014 and Sutskever 2014.
+- Self-attention within one sequence: named as used successfully before by Cheng 2016, Parikh 2016, Paulus 2017 and Lin 2017; the paper does not say from which of them it takes it.
 
-**The resulting one-sided edge is deliberate, not a half-removed link.** [Bahdanau attention](src-bahdanau-attention-2014.md) carries a typed `[[src-transformer-2017|led-to]]` link to this page while this page's `lineage:` is empty. The two are **different claims**, so there is no contradiction between them: `lineage:` asserts the descendant paper's *own* per-work derivation claim (§2's textual criterion, applied above), whereas `led-to` is a typed `## Connections` link on the *ancestor* asserting historical and vault descent — and its stated warrant is that the Transformer **cites** Bahdanau as *a* predecessor that used attention alongside recurrence (§1 cites attention mechanisms as `[2, 19]`), a fact this withdrawal leaves entirely untouched. Recorded here because `wiki/log.md` notes first-party that no lint check can detect a half-removed edge (Check 3 only resolves paths, Check 9 only reads `lineage:` arrays, Check 19 only checks trust status), so nothing else would stop a later pass "repairing" the asymmetry and reinstating the key this correction withdrew.
+**Source not named**
 
-**Led to** — within this vault, the Transformer is the most upstream *transformer-architecture* node of both the language-model lineage ([src-bert-2018](src-bert-2018.md) (led-to), [src-gpt-1-2018](src-gpt-1-2018.md) (led-to), [src-gpt-2-2019](src-gpt-2-2019.md) (led-to), [src-gpt-3-2020](src-gpt-3-2020.md) (led-to), [src-t5-2019](src-t5-2019.md) (led-to)) and the vision-transformer lineage ([src-vit-2020](src-vit-2020.md) (led-to)), and underpins multimodal and generative-transformer work ([src-clip-2021](src-clip-2021.md) (led-to), [src-dall-e-2021](src-dall-e-2021.md) (led-to), [src-flamingo-2022](src-flamingo-2022.md) (led-to), [src-stable-diffusion-2022](src-stable-diffusion-2022.md) (led-to) and [src-dit-2023](src-dit-2023.md) (led-to); the last two were typed `relates-to` from 2026-08-19 and restored on 2026-11-01 on an owner ruling that `led-to` on this page is historical descent, as defined above, whatever the descendant's own `lineage:` carries). The vault places [Bahdanau attention](src-bahdanau-attention-2014.md) upstream of it — via that page's own `led-to` link, not via this page's `lineage:`, which is empty for the textual reason given under **Builds on** above — but that model is squarely recurrent, not a transformer.
+- Dot-product attention, called identical to the paper's own algorithm except for the scaling factor, is named without a reference.
+- Multi-head attention: no source is named; it is presented as the authors' own step.
 
-*(This paragraph traces the transformer-architecture families. Four vault pages OUTSIDE those families — [src-ehrformer-lifeclock-2025](src-ehrformer-lifeclock-2025.md), [src-evo2-2026](src-evo2-2026.md), [src-transcriptformer-2026](src-transcriptformer-2026.md), [src-uce-2026](src-uce-2026.md) — **used to carry `vaswani2017attention` in their own `lineage:` and no longer do**: all four were re-derived on 2026-08-25 and each withdrew it, as each page's own `## Lineage` records. [src-ai-co-scientist-2026](src-ai-co-scientist-2026.md) and [src-engram-2025](src-engram-2025.md) had `vaswani2017attention` withdrawn from their own `lineage:` the same day. Which pages carry the key today is not restated here, for the reason given in the `led-to` bullet under `## Connections`.)*
+**Led to**
+
+- [GAT](src-gat-2017.md) (idea)
+- [GPT-1](src-gpt-1-2018.md) (method)
+- [BERT](src-bert-2018.md) (method)
+- [GPT-2](src-gpt-2-2019.md) (method)
+- [T5](src-t5-2019.md) (method)
+- [DETR](src-detr-2020.md) (method)
+- [ViT](src-vit-2020.md) (method)
+- [Swin Transformer](src-swin-2021.md) (method)
+- [DALL-E](src-dall-e-2021.md) (method)
+- [Latent diffusion (Stable Diffusion)](src-stable-diffusion-2022.md) (method)
+- [Segment Anything](src-segment-anything-2023.md) (method)
+- [scGPT](src-scgpt-2024.md) (method)
+- [Mamba](src-mamba-2023.md) (method)
+- [Gemma 2](src-gemma-2-2024.md) (method)
+- [LifeClock](src-ehrformer-lifeclock-2025.md) (method)
+- [TranscriptFormer](src-transcriptformer-2026.md) (method)
+- [Oncoformer](src-oncoformer-2026.md) (method)
+- [Attention Residuals](src-attnres-2026.md) (idea)
 
 ## Connections
-- [attention](../concepts/attention.md) (builds-on) — the attention mechanism this paper builds its whole architecture on (attention itself predates this paper — see Common confusions).
-- [self-attention](../concepts/self-attention.md) (relies-on) — intra-sequence attention, which the paper says is "sometimes called **intra-attention**" (§2); the Transformer is, to the authors' knowledge, the first transduction model to rely on it entirely (without **sequence-aligned** RNNs or convolution — §2's modifier, which narrows the class being excluded, though the paper drops it in its own §7 restatement).
-- [src-resnet-2015](src-resnet-2015.md) (uses) — residual connections ($`\text{LayerNorm}(x + \text{Sublayer}(x))`$) are taken from ResNet [11]. **Retyped from `builds-on` 2026-08-27; `lineage: []` is unchanged and correct.** Ref [11] has **exactly one** running-text site, counted first-hand: "**We employ a residual connection [11]** around each of the two sub-layers, followed by layer normalization [1]." — an ingredient *employed*, §2's *merely uses* class. This is the mirror image of what `src-resnet-2015` received on the same day for "We adopt batch normalization (BN) [16]", and the symmetry is the point: the residual connection is **central** to this architecture, and §2 says in as many words that centrality is not the test — *merely* qualifies the paper's relationship to the work, not the work's importance to the machine.
-- [normalization](../concepts/normalization.md) (uses) (layer normalization), positional-encoding (uses), multi-head-attention (introduces) — supporting components. Positional encoding is typed `uses`, not `introduces`: §3.5 states there are "many choices of positional encodings, learned and fixed [9]" and the paper selects a sinusoidal variant, so the mechanism predates it (cf. the learned-embedding ablation, row (E) of Table 3).
-- [cross-attention](../concepts/cross-attention.md) (uses) — the decoder's middle sub-layer attends over the encoder's output, its queries coming from the decoder and its keys and values from the encoder (§3.2.3). Typed `uses`, **not** `introduces`: encoder–decoder attention predates this paper (it is what [Bahdanau 2014](src-bahdanau-attention-2014.md) added to a recurrent model); what is new here is performing it with multi-head scaled dot-product attention.
-- [src-bert-2018](src-bert-2018.md) (led-to), [src-gpt-1-2018](src-gpt-1-2018.md) (led-to), [src-gpt-2-2019](src-gpt-2-2019.md) (led-to), [src-gpt-3-2020](src-gpt-3-2020.md) (led-to), [src-t5-2019](src-t5-2019.md) (led-to), [src-vit-2020](src-vit-2020.md) (led-to), [src-clip-2021](src-clip-2021.md) (led-to), [src-dall-e-2021](src-dall-e-2021.md) (led-to), [src-flamingo-2022](src-flamingo-2022.md) (led-to), [src-stable-diffusion-2022](src-stable-diffusion-2022.md) (led-to), [src-dit-2023](src-dit-2023.md) (led-to) — later transformer-family papers in this vault, the same set the **Led to** paragraph under `## Lineage` names, linked as historical descent in the sense that section gives `led-to` on an ancestor page. This bullet does not list which of them carry `vaswani2017attention` in their own `lineage:`, or how many do, or why others do not: that is a fact about those pages, it changes whenever one of them is re-derived, and each page's own `lineage:` and `## Lineage` are the authority for it. *(Removed 2026-10-14 rather than recounted: the membership list, its count and the reasons it gave for other pages' exclusion had gone stale as those pages were re-derived — vault-state prose, `_meta/constitution/structural-and-vault-state-classes.md`.)*
+
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: The Transformer is trained with the Adam optimizer. The authors combine it with a learning rate that rises at the start of training and falls afterwards.
+- [src-bahdanau-attention-2014](src-bahdanau-attention-2014.md) (uses) Bahdanau attention: The Transformer's decoder looks up information in the encoder's output in the way typical of earlier sequence-to-sequence models, for which the paper names the work of Bahdanau and co-authors among others. It also compares the additive attention of that work with dot-product attention, which it calls faster in practice.
+- [src-resnet-2015](src-resnet-2015.md) (uses) ResNet: The Transformer puts a residual connection around every sub-layer: what goes into the sub-layer is added to what comes out. The paper takes this connection from ResNet as a part.
+- [src-seq2seq-2014](src-seq2seq-2014.md) (uses) Seq2Seq: The Transformer follows the encoder-decoder structure, for which the paper names the sequence-to-sequence work of Sutskever and co-authors among others: one part reads the input, the other writes the output step by step. It puts self-attention in place of the recurrent layers commonly used there.
+- [src-moe-2017](src-moe-2017.md) (compares-with) Mixture-of-experts layer: The mixture-of-experts translation model is one of the systems beside which the paper sets the Transformer in its table of translation quality and training cost. The paper also names its conditional computation as an earlier way to more efficient recurrent models.
+- multi-head-attention (introduces) Multi-head attention: Multi-head attention was proposed by the authors of this paper. Several attention functions run in parallel, each on its own projection of the input, and their results are joined, so that the model can attend to different kinds of information at once.
+- [attention](../concepts/attention.md) (applies) Attention: Attention, which computes an output as a weighted sum of values, is what the whole architecture rests on. Earlier models mostly used it together with a recurrent network; the Transformer relies on it alone to connect input and output.
+- [cross-attention](../concepts/cross-attention.md) (applies) Cross-attention: In the decoder, one step searches the encoder's output: the questions come from the decoder, the material to be searched from the encoder. This links output to input, in the way typical of earlier models that turn one sequence into another.
+- [self-attention](../concepts/self-attention.md) (applies) Self-attention: The Transformer uses self-attention to build input and output representations by relating positions within each sequence. This takes the place of recurrent and convolutional layers.
+- [src-lstm-1997](src-lstm-1997.md) (cites) LSTM: The Transformer paper cites long short-term memory as an established recurrent approach to modeling sequences.
+- [normalization](../concepts/normalization.md) (related) Normalisation: The Transformer uses layer normalization to rescale values after a residual connection.
+- positional-encoding (related) Positional encoding: The Transformer uses sine and cosine waves to encode where tokens occur in the sequence, giving the model information about their order.
+- [transformer-lineage](../lineages/transformer-lineage.md) (treated-in) Transformer lineage: Shows the descent of this work among related ones.
+- [src-attnres-2026](src-attnres-2026.md) (led-to) Attention Residuals: A later paper whose core contribution grew out of this one.
+- [src-bert-2018](src-bert-2018.md) (led-to) BERT: A later paper whose core contribution grew out of this one.
+- [src-dall-e-2021](src-dall-e-2021.md) (led-to) DALL-E: A later paper whose core contribution grew out of this one.
+- [src-detr-2020](src-detr-2020.md) (led-to) DETR: A later paper whose core contribution grew out of this one.
+- [src-ehrformer-lifeclock-2025](src-ehrformer-lifeclock-2025.md) (led-to) LifeClock: A later paper whose core contribution grew out of this one.
+- [src-gat-2017](src-gat-2017.md) (led-to) GAT: A later paper whose core contribution grew out of this one.
+- [src-gemma-2-2024](src-gemma-2-2024.md) (led-to) Gemma 2: A later paper whose core contribution grew out of this one.
+- [src-gpt-1-2018](src-gpt-1-2018.md) (led-to) GPT-1: A later paper whose core contribution grew out of this one.
+- [src-gpt-2-2019](src-gpt-2-2019.md) (led-to) GPT-2: A later paper whose core contribution grew out of this one.
+- [src-mamba-2023](src-mamba-2023.md) (led-to) Mamba: A later paper whose core contribution grew out of this one.
+- [src-oncoformer-2026](src-oncoformer-2026.md) (led-to) Oncoformer: A later paper whose core contribution grew out of this one.
+- [src-scgpt-2024](src-scgpt-2024.md) (led-to) scGPT: A later paper whose core contribution grew out of this one.
+- [src-segment-anything-2023](src-segment-anything-2023.md) (led-to) Segment Anything: A later paper whose core contribution grew out of this one.
+- [src-stable-diffusion-2022](src-stable-diffusion-2022.md) (led-to) Latent diffusion (Stable Diffusion): A later paper whose core contribution grew out of this one.
+- [src-swin-2021](src-swin-2021.md) (led-to) Swin Transformer: A later paper whose core contribution grew out of this one.
+- [src-t5-2019](src-t5-2019.md) (led-to) T5: A later paper whose core contribution grew out of this one.
+- [src-transcriptformer-2026](src-transcriptformer-2026.md) (led-to) TranscriptFormer: A later paper whose core contribution grew out of this one.
+- [src-vit-2020](src-vit-2020.md) (led-to) ViT: A later paper whose core contribution grew out of this one.
+- [src-ad-pd-ehr-subtyping-2026](src-ad-pd-ehr-subtyping-2026.md) (later-work) Subtyping Alzheimer's and Parkinson's disease from health records: A later paper that takes something from this work into its own.
+- [src-ai-multiomics-cancer-2026](src-ai-multiomics-cancer-2026.md) (later-work) AI for multi-omics in cancer research: A later review that describes this work.
+- [src-ai-research-automation-2026](src-ai-research-automation-2026.md) (later-work) The AI Scientist: A later paper that takes something from this work into its own.
+- [src-ai-virtual-cell-2024](src-ai-virtual-cell-2024.md) (later-work) AI virtual cell: A later review that describes this work.
+- [src-almanac-copilot-2024](src-almanac-copilot-2024.md) (later-work) Almanac Copilot: A later paper that takes something from this work into its own.
+- [src-alphafold2-2021](src-alphafold2-2021.md) (later-work) AlphaFold 2: A later paper that takes something from this work into its own.
+- [src-blip-2022](src-blip-2022.md) (later-work) BLIP: A later paper that takes something from this work into its own.
+- [src-chinchilla-2022](src-chinchilla-2022.md) (later-work) Chinchilla: A later paper that takes something from this work into its own.
+- [src-clip-2021](src-clip-2021.md) (later-work) CLIP: A later paper that takes something from this work into its own.
+- [src-ddpm-2020](src-ddpm-2020.md) (later-work) DDPM: A later paper that takes something from this work into its own.
+- [src-deformable-detr-2021](src-deformable-detr-2021.md) (later-work) Deformable DETR: A later paper that takes something from this work into its own.
+- [src-deit-2020](src-deit-2020.md) (later-work) DeiT: A later paper that takes something from this work into its own.
+- [src-delphi-2m-2025](src-delphi-2m-2025.md) (later-work) Delphi-2M: A later paper that takes something from this work into its own.
+- [src-dino-2021](src-dino-2021.md) (later-work) DINO: A later paper that takes something from this work into its own.
+- [src-dit-2023](src-dit-2023.md) (later-work) DiT: A later paper that takes something from this work into its own.
+- [src-e5-2022](src-e5-2022.md) (later-work) E5: A later paper that takes something from this work into its own.
+- [src-embedding-inversion-2023](src-embedding-inversion-2023.md) (later-work) Embedding inversion: A later paper that takes something from this work into its own.
+- [src-embeddinggemma-2-2026](src-embeddinggemma-2-2026.md) (later-work) EmbeddingGemma 2: A later paper that takes something from this work into its own.
+- [src-esmfold-2023](src-esmfold-2023.md) (later-work) ESMFold: A later paper that takes something from this work into its own.
+- [src-evo2-2026](src-evo2-2026.md) (later-work) Evo 2: A later paper that sets itself beside this work.
+- [src-fl-field-guide-2021](src-fl-field-guide-2021.md) (later-work) Field guide to federated optimization: A later paper that takes something from this work into its own.
+- [src-flamingo-2022](src-flamingo-2022.md) (later-work) Flamingo: A later paper that takes something from this work into its own.
+- [src-flashattention-2022](src-flashattention-2022.md) (later-work) FlashAttention: A later paper that takes something from this work into its own.
+- [src-geneformer-2023](src-geneformer-2023.md) (later-work) Geneformer: A later paper that takes something from this work into its own.
+- [src-genie-2024](src-genie-2024.md) (later-work) Genie: A later paper that takes something from this work into its own.
+- [src-gpt-3-2020](src-gpt-3-2020.md) (later-work) GPT-3: A later paper that takes something from this work into its own.
+- [src-hetmedagent-2026](src-hetmedagent-2026.md) (later-work) HetMedAgent: A later paper that takes something from this work into its own.
+- [src-ijepa-2023](src-ijepa-2023.md) (later-work) I-JEPA: A later paper that takes something from this work into its own.
+- [src-kimi-k3-2026](src-kimi-k3-2026.md) (later-work) Kimi K3: A later paper that takes something from this work into its own.
+- [src-llama-2023](src-llama-2023.md) (later-work) LLaMA: A later paper that takes something from this work into its own.
+- [src-llm-memory-survey-2026](src-llm-memory-survey-2026.md) (later-work) Survey of memory for large language models: A later review that describes this work.
+- [src-lora-2021](src-lora-2021.md) (later-work) LoRA: A later paper that takes something from this work into its own.
+- [src-mae-2021](src-mae-2021.md) (later-work) MAE: A later paper that takes something from this work into its own.
+- [src-mochiagent-2026](src-mochiagent-2026.md) (later-work) MoChiAgent: A later paper that takes something from this work into its own.
+- [src-mteb-2022](src-mteb-2022.md) (later-work) MTEB: A later paper that mentions this work.
+- [src-panda-2023](src-panda-2023.md) (later-work) PANDA: A later paper that takes something from this work into its own.
+- [src-prism2-2026](src-prism2-2026.md) (later-work) PRISM2: A later paper that takes something from this work into its own.
+- [src-radar-2026](src-radar-2026.md) (later-work) RADAR: A later paper that takes something from this work into its own.
+- [src-rag-2020](src-rag-2020.md) (later-work) RAG: A later paper that takes something from this work into its own.
+- [src-roberta-2019](src-roberta-2019.md) (later-work) RoBERTa: A later paper that takes something from this work into its own.
+- [src-scaling-laws-2020](src-scaling-laws-2020.md) (later-work) Scaling laws for neural language models: A later paper that takes something from this work into its own.
+- [src-sentence-bert-2019](src-sentence-bert-2019.md) (later-work) Sentence-BERT: A later paper that takes something from this work into its own.
+- [src-tabpfn-2023](src-tabpfn-2023.md) (later-work) TabPFN: A later paper that takes something from this work into its own.
+- [src-uce-2026](src-uce-2026.md) (later-work) UCE: A later paper that takes something from this work into its own.
+- [src-virtues-2026](src-virtues-2026.md) (later-work) VirTues: A later paper that takes something from this work into its own.
 
 ## Common confusions
 - **"Transformer" the architecture vs "transformers" the library.** This paper defines the architecture; the popular Hugging Face *transformers* library is a later, separately authored software package that implements many such models. *(Post-2017 context, not a claim of this paper.)*

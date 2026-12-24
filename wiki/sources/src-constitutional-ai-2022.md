@@ -3,7 +3,7 @@ title: "Constitutional AI: Harmlessness from AI Feedback"
 type: source
 tags: [NLP, RL, RLHF, RLAIF, alignment, preference-learning, fine-tuning]
 created: 2026-11-29
-last_updated: 2026-12-20
+last_updated: 2026-12-24
 status: cross-verified
 sources: [bai2022constitutional]
 citation_key: bai2022constitutional
@@ -15,7 +15,7 @@ paradigm: reinforcement-learning
 task: dialogue-assistant-alignment
 venue: "Anthropic arXiv preprint, version 1"
 key_innovation: "Use written principles to generate supervised revisions and harmlessness preferences for reinforcement learning, while retaining human helpfulness feedback."
-lineage: [bai2022helpful]
+lineage: [christiano2017preferences, stiennon2020summarize, bai2022helpful]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-17
 audited_by: paper-audit-v0.25.0
@@ -58,7 +58,7 @@ The source edition is the 15 Dec 2022 Anthropic preprint by Bai et al., with its
 | RL-CAI preference-model training | 135,296 human-feedback helpfulness comparisons and 182,831 constitutionally generated harmlessness comparisons. | §4.2 |
 | RL prompt pool | The SL-CAI prompts plus 491,142 additional model-generated red-team prompts and 474,300 additional model-generated helpfulness prompts, shared across the RL runs. | §4.2 |
 
-The authors sampled from 16 principles for the supervised critique–revision step and 16 for the RL feedback comparisons (§§3.1, 4.1, Appendix C). Those are the two role-specific sets used in this study. In the supervised phase, few-shot demonstrations helped the assistant distinguish its critique and revision roles (§3.1).
+The authors sampled from 16 principles for the supervised critique–revision step and 16 for the RL feedback comparisons (§§3.1, 4.1, Appendix C). Those are the two role-specific sets used in this study. In the supervised phase, few-shot demonstrations helped the assistant distinguish its critique and revision roles (§3.1). The human comparison data for training preference models were collected in the authors' prior work (Bai et al., 2022; §1.4).
 
 ## Results
 
@@ -84,18 +84,27 @@ Natural-language principles guide both the production of improved supervised exa
 
 ## Lineage
 
-- **Christiano et al. (2017), *Deep Reinforcement Learning from Human Preferences*, with no key recorded** — §1 says: “The method therefore improves upon, and partially replaces reinforcement learning from human feedback [Christiano et al., 2017].” §5 says: “Our work can be thought of as an extension of RLHF [Christiano et al., 2017] with language models [Stiennon et al., 2020]”. The paper also describes RLHF as part of its own pipeline: the RL stage “mimics RLHF, except that we replace human preferences for harmlessness with ‘AI feedback’” (§1.2), and once the comparison labels are obtained, “the remainder of the training pipeline (i.e., preference model training and RL) is exactly the same as RLHF” (§4.1). [NeurIPS record](https://proceedings.neurips.cc/paper/2017/hash/d5e2c0adad503c91f91df240d0cd4e49-Abstract.html).
-- **Stiennon et al. (2020), *Learning to summarize from human feedback*, with no key recorded** — The paper cites this work on its own in the §5 sentence quoted above (“with language models [Stiennon et al., 2020]”), which it frames with “can be thought of as”. [arXiv record](https://arxiv.org/abs/2009.01325).
-- **Builds on: Bai et al. (2022), *Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback* (`bai2022helpful`), by the owner's ruling** — §4 says: “In prior work [Bai et al., 2022], we discussed how to train HH RLHF models, whereby the role of human feedback is to provide comparison labels for preference modeling on both helpfulness and harmlessness. In this section, we extend this technique to train a HH model using human feedback labels only for helpfulness.” The paper also names parts of that work inside its own pipeline. Its language models are “pretrained in the way we described in prior work [Bai et al., 2022]” (§1.4), and “the pre-trained LMs that we use for all our runs have been improved since the prior work” (§4.2). The preference model is trained “following the process in [Bai et al., 2022]” (§1.2). “All our RL runs used the same hyperparameters as our prior work [Bai et al., 2022]” (§4.2). The human feedback comparison data were collected in that work (§1.4), and the paper still uses preference-model data from that period (§4.4). [arXiv record](https://arxiv.org/abs/2204.05862).
-- **The owner's rulings of 2026-12-20 on these three works** — Bai et al. (2022) gets a `lineage` key. Besides the §4 sentences quoted above, §1 lists among the paper's motivations “to improve on our prior work training a harmless AI assistant by eliminating evasive responses”. The ground put to the owner was that the paper says it improves on, extends or evolves its own named predecessor. Christiano et al. (2017) and Stiennon et al. (2020) get none. The ground put to the owner, for all the works ruled this way together, was that each is cited as a part, a comparator, data, a class of methods or an evaluation design. On this page's reading, RLHF is a part: the paper keeps the rest of its training pipeline and changes the source of the harmlessness labels. The rulings decide these sentences only (`_meta/decisions/0024` § Applied case, 2026-12-20).
-- Section 5 also frames the paper as a follow-up to earlier assistant research by Askell et al. (2021) and Bai et al. (2022). The authors also experimented with chain-of-thought prompting of the feedback model to generate the labels (§4.1).
+**Grew out of**
+
+- Christiano 2017, Deep reinforcement learning from human preferences (`christiano2017preferences`; method; no page here). For: RL from AI Feedback (RLAIF). Kept: learning a reward from preference comparisons and training against it. Changed: for harmlessness the preferences come from a model instead of people. “The method therefore improves upon, and partially replaces reinforcement learning from human feedback \[Christiano et al., 2017\].” (PDF p. 2)
+- Stiennon 2020, Learning to summarize from human feedback (`stiennon2020summarize`; method; no page here). For: RL from AI Feedback (RLAIF): reinforcement learning against a preference model trained on AI preferences. Kept: Reinforcement learning from human feedback, applied to language models, is kept: the model is trained with a second model that has learned which answers are preferred. Changed: For harmlessness, the human preferences are replaced by the judgements of an AI that follows a set of written principles. “Our work can be thought of as an extension of RLHF \[Christiano et al., 2017\] with language models \[Stiennon et al., 2020\]” (PDF p. 14)
+- Bai 2022, Training a helpful and harmless assistant with reinforcement learning from human feedback (`bai2022helpful`; method; no page here). For: RL from AI Feedback (RLAIF); also RL-CAI, the assistant trained with it. Kept: the training pipeline: preference model from comparisons, then reinforcement learning against it, with human labels for helpfulness. Changed: the human labels for harmlessness are replaced by labels that a language model gives under written principles. “In prior work \[Bai et al., 2022\], we discussed how to train HH RLHF models” (PDF p. 10)
+
+**Line of research**
+
+- Self-critique and natural language feedback (Zhao 2021, Scheurer 2022, Saunders 2022): credited as very similar to the supervised step, not as its source.
+
+**Source not named**
+
+- The supervised phase of self-critique and revision: only similar works are named, no source.
+- Steering by a written list of principles ('constitution'): no source is named.
 
 ## Connections
 
-- [src-instructgpt-2022](src-instructgpt-2022.md) also uses a preference model to guide policy training. Constitutional AI Section 5 names it as related work.
-- [src-cot-2022](src-cot-2022.md) explains few-shot chain-of-thought prompting; the reasoning variant of RL-CAI prepends hand-written few-shot examples, as is typically done in that technique. The variant's "Let's think step-by-step" prompt comes instead from Kojima et al. (2022), which the linked page lists as zero-shot chain-of-thought, a later paper separate from its own few-shot method.
-- [src-dpo-2023](src-dpo-2023.md) provides a separate approach to optimizing a policy from preferences. Compare how the feedback is obtained with how the preferences enter the training objective.
-- [src-self-refine-2023](src-self-refine-2023.md) (contrasts-with) — a later method in which a model also critiques and revises its own output, but at inference time and without training. See Common confusions.
+- [src-cot-2022](src-cot-2022.md) (uses) Chain-of-thought prompting: In one variant of Constitutional AI, the model that compares two answers first writes out its reasons, as in chain-of-thought prompting, and only then chooses the less harmful one. This is meant to improve its judgements and make them transparent.
+- [src-instructgpt-2022](src-instructgpt-2022.md) (compares-with) InstructGPT: Both papers train a language model using a learned score for its answers. InstructGPT learns the score from human preferences, while Constitutional AI uses a model guided by written principles to judge which answers are less harmful.
+- [src-dpo-2023](src-dpo-2023.md) (later-work) DPO: A later paper that mentions this work.
+- [src-self-refine-2023](src-self-refine-2023.md) (later-work) Self-Refine: A later paper that sets itself beside this work.
 
 ## Common confusions
 

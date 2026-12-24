@@ -3,7 +3,7 @@ title: 'Federated learning: challenges, methods, and future directions'
 type: source
 tags: [federated-learning, distributed-optimization, privacy, heterogeneity, NLP, health-bio]
 created: 2026-10-06
-last_updated: 2026-10-20
+last_updated: 2026-12-24
 status: cross-verified
 sources: [li2020federated]
 citation_key: li2020federated
@@ -145,17 +145,17 @@ The contribution is an organizing framework and research agenda, rather than a n
 
 ## Lineage
 
-**`lineage: []` rationale.** The review surveys and synthesizes prior methods; it does not predicate derivation of a new method of its own on an individually named work. FedAvg, FedProx, MOCHA, and privacy protocols are subjects of its discussion, not automatically per-work ancestors of this review. The sentence about current privacy-enhancing works building upon classical protocols has those **other works** as its subject, not this article. The recommendation that research communities build upon LEAF and TensorFlow Federated is forward-looking, not an asserted derivation of the review.
-
-**Method context.** [src-fedavg-2016](src-fedavg-2016.md) (surveys) is the FedAvg source (McMahan et al.), cited as reference [31] in this article. Its role here is algorithmic context, not an emitted builds-on key. No downstream led-to relationship is established from this source alone.
+**No parent**: This paper is a review or commentary, and none of its sources is a parent.
 
 ## Connections
 
-- [federated-learning](../concepts/federated-learning.md) (explains) — learning with local data and communicated updates, with explicit systems/statistical/privacy conditions.
-- distributed-optimization (contrasts-with) — data-center algorithms may rely on participation, delay, or data assumptions that fail in a federated network.
-- differential-privacy (discusses) — randomization provides a different protection from merely retaining raw data locally.
-- [src-fedavg-2016](src-fedavg-2016.md) (surveys) — local SGD and later aggregation (reference [31]); a surveyed method, not a new result attributed to this review.
-- [src-embedding-inversion-2023](src-embedding-inversion-2023.md) (related-privacy-question) — a later wiki source on reconstructing text from embeddings. This is an editorial reading connection, **not** a work cited by the 2020 review, an FL-update attack demonstrated here, or a lineage assertion.
+- [src-fedavg-2016](src-fedavg-2016.md) (reviews) FedAvg: The review discusses federated averaging, in which devices train their models locally and a server averages them. It notes that the method can work well in practice and can fail when data differ across devices.
+- distributed-optimization (applies) Distributed optimization: The review frames training one model on data held across devices as a distributed optimization problem. It explains how the scale and diversity of federated networks challenge standard methods.
+- [federated-learning](../concepts/federated-learning.md) (applies) Federated learning: The review surveys how to train a shared model across devices or institutions while keeping data local. It discusses communication costs, differences among devices and their data, and privacy.
+- [src-embedding-inversion-2023](src-embedding-inversion-2023.md) (related) Embedding inversion: The review warns that shared model updates can reveal sensitive information. The later study investigates whether text can be recovered when only a numerical representation of it is shared.
+- differential-privacy (related) Differential privacy: The review describes adding noise during training to limit what others can infer about whether a particular example was used. It notes that more noise can improve privacy and reduce accuracy.
+- [src-fl-digital-health-2020](src-fl-digital-health-2020.md) (later-work) Federated learning in digital health: A later paper that mentions this work.
+- [src-fl-open-problems-2019](src-fl-open-problems-2019.md) (later-work) Open problems in federated learning: A later paper that sets itself beside this work.
 
 ## Common confusions
 

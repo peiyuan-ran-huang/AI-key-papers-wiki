@@ -3,7 +3,7 @@ title: "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awaren
 type: source
 tags: [NLP, CV, self-attention, transformer, GPU-memory]
 created: 2026-11-27
-last_updated: 2026-12-16
+last_updated: 2026-12-24
 status: cross-verified
 sources: [dao2022flashattention]
 citation_key: dao2022flashattention
@@ -15,7 +15,7 @@ paradigm: other
 task: attention-computation
 venue: "Advances in Neural Information Processing Systems 35 (NeurIPS 2022)"
 key_innovation: "Tile and fuse exact softmax attention and recompute its intermediate blocks in the backward pass to reduce GPU memory traffic."
-lineage: []
+lineage: [aggarwal1988io, milakov2018softmax, rabe2021memory]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-16
 audited_by: paper-audit-v0.25.0
@@ -79,7 +79,7 @@ Table 5 reports document-classification micro $`F_1`$ for a pretrained [RoBERTa]
 
 **Kernel measurements.** Figure 2 (left) reports 66.6 and 75.2 GFLOPs, 35.3 and 4.4 GB of HBM reads and writes, and 35.1 and 11.7 ms for standard attention and dense FlashAttention respectively. The forward-plus-backward measurement uses sequence length 1024, head dimension 64, 16 heads, batch size 64, a key-padding mask and no dropout on an A100. Figure 3 and Appendix E.9 use a different attention-only setup. For example, Table 16 reports combined forward-plus-backward times of 8.29 versus 2.55 ms for PyTorch attention versus dense FlashAttention at length 1024 with dropout and masking. Linformer, an approximate method, takes 1.60 ms there. Table 26 reports 1184 versus 209 MB at that length in the combined pass without dropout or masking.
 
-**Scope of the speedups.** In Appendix E.4, training ViT-base on ImageNet took 29.1 hours with the timm implementation and 19.5 with FlashAttention, with 81.8% top-1 validation accuracy in both cases (Table 9). Table 11 finds FlashAttention about 2–3× faster than the automatic-fusion methods it tests. Table 12 compares it with Apex FMHA, which supports lengths up to 512. The combined times for FMHA and FlashAttention are 0.27 and 0.28 ms at length 128, 0.81 and 0.75 ms at 256, and 2.95 and 2.81 ms at 512. Appendix E.8 reports smaller speedups at head dimension 128 and on a T4, whose SRAM is smaller, and slightly higher ones on an RTX 3090. Appendices E.7 and E.9 give a roofline analysis and the full timing tables with and without masking and dropout.
+**Scope of the speedups.** In Appendix E.4, training ViT-base on ImageNet took 29.1 hours with the timm implementation and 19.5 with FlashAttention, with 81.8% top-1 validation accuracy in both cases (Table 9). Table 11 finds FlashAttention about 2–3× faster than the automatic-fusion methods it tests. Table 12 compares it with Apex FMHA, which supports lengths up to 512. The authors used the Apex FMHA code as the starting point of their own implementation (Appendix E.6). The combined times for FMHA and FlashAttention are 0.27 and 0.28 ms at length 128, 0.81 and 0.75 ms at 256, and 2.95 and 2.81 ms at 512. Appendix E.8 reports smaller speedups at head dimension 128 and on a T4, whose SRAM is smaller, and slightly higher ones on an RTX 3090. Appendices E.7 and E.9 give a roofline analysis and the full timing tables with and without masking and dropout.
 
 **Comparison with approximate attention.** Up to length 512, the authors report that dense FlashAttention is faster and more memory-efficient than any existing attention method. Beyond 1K, some approximate methods such as Linformer start to become faster (§1), and the runtimes begin to cross between 512 and 1024 (§4.3). In Table 3, Linformer trains at 2.5× the speed of standard attention with an average accuracy of 54.9. The authors report that block-sparse FlashAttention is faster than all the attention implementations they know of at every length tested (§4.3). Their appendix tables show exceptions at short lengths. With dropout but no masking, for example, block-sparse FlashAttention takes 0.91 ms at length 128 and PyTorch attention takes 0.66 ms (Table 22, combined pass).
 
@@ -105,22 +105,39 @@ The design combines tiled softmax and selective recomputation with the GPU memor
 
 ## Lineage
 
-Section 3.1 describes the authors' softmax decomposition as “we decompose the large softmax with scaling” and cites Kitaev et al. (Reformer, [53]), Milakov and Gimelshein (online softmax normalization, [62]), and Rabe and Staats (memory-efficient self-attention, [69]) together. Appendix B.1 credits the normalization technique to [62] and cites [53, 69] as prior uses. Appendix B.5 names three major differences from Rabe and Staats. Their method aims at total memory footprint, while FlashAttention aims at memory accesses. The other two are the incremental output update and the explicit backward-pass derivation. Appendix A says the authors draw “the most direct connection to the literature of analyzing I/O complexity” [1], a reference to Aggarwal and Vitter. It motivates the butterfly pattern by results [17, 21] that butterfly matrices [16, 67] and their products can express any structured matrix with almost optimal runtime and number of parameters. The experiments use the fixed mask from Pixelated Butterfly [18]. Appendix E.6 identifies Apex FMHA code as the implementation starting point.
+**Grew out of**
 
-No key is recorded in `lineage:`, because the paper does not say that its method builds on any one of these works. It calls tiling and recomputation “well-established techniques” that it applies, and cites [53, 62, 69] together for the softmax decomposition. Appendix B.1's separate credit to [62] names a technique that the algorithm uses. The butterfly mask is a component it uses, and the FMHA code is a software starting point.
+- Aggarwal, 1988, The input/output complexity of sorting and related problems (`aggarwal1988io`; idea; no page here). For: FlashAttention, an IO-aware exact attention algorithm that uses tiling. Kept: the principle of judging and designing an algorithm by how often it reads from and writes to slow memory. Changed: applied to the attention computation on graphics processors, between their large slow memory and small fast memory. “we argue that a missing principle is making attention algorithms IO-aware \[1\]—that is, carefully accounting for reads and writes to different levels of fast and slow memory” (PDF p. 1)
+- Milakov, 2018, Online normalizer calculation for softmax (`milakov2018softmax`; method; no page here). For: FlashAttention, an IO-aware exact attention algorithm that uses tiling. Kept: computing the softmax piece by piece while keeping a few running statistics, so that the inputs can be split into blocks. Changed: used to cut traffic between slow and fast memory, for the forward and the backward pass, not only to save memory. “Our approach is to compute the softmax normalization constant separately to decouple the columns. This technique \[62\] has been used in the literature \[53, 69\] to show that attention computation does not need quadratic extra memory” (PDF p. 18)
+- Rabe, 2021, Self-attention does not need O(n2) memory (`rabe2021memory`; method; no page here). For: FlashAttention, an IO-aware exact attention algorithm that uses tiling. Kept: computing exact attention block by block, without storing the attention matrix in the forward pass and with recomputing it in the backward pass. Changed: the aim is fewer accesses to slow memory instead of a smaller memory footprint; the output is updated after each block, and the backward pass is derived explicitly. “matrix using the well-established technique of tiling (or softmax scaling) \[53, 62\]. To reduce the memory footprint, both methods avoid storing the large attention matrix in the forward pass and recompute it in the backward pass.” (PDF p. 20)
 
 ## Connections
 
-- [self-attention](../concepts/self-attention.md) (implements) and [computes in tiles](../concepts/softmax.md) are the operations being reorganized. [attention](../concepts/attention.md) covers the wider family.
-- [implements its attention operation](src-transformer-2017.md) supplies the architecture context (§1, [86]).
-- [evaluates on](src-bert-2018.md), [evaluates on](src-gpt-2-2019.md) and [evaluates on](src-vit-2020.md) give model context for §4 and Appendix E. [evaluates on](src-roberta-2019.md) is the pretrained model of Table 5.
-- [src-mamba-2023](src-mamba-2023.md) (relates-to) describes a kernel that also keeps intermediate states in SRAM and recomputes them in the backward pass.
+- [src-bert-2018](src-bert-2018.md) (uses) BERT: BERT is a test case: the authors train the large BERT model with FlashAttention and compare the training time with that of the implementation that held the speed record.
+- [src-gpt-2-2019](src-gpt-2-2019.md) (uses) GPT-2: GPT-2 is a test case: the authors train it with FlashAttention, faster than with two widely used implementations, and also with a longer input text, which improves its predictions.
+- [src-roberta-2019](src-roberta-2019.md) (uses) RoBERTa: The paper uses a pretrained RoBERTa model to test whether the longer inputs enabled by FlashAttention improve long-document classification.
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: FlashAttention is made for the Transformer: it speeds up the attention step of this architecture without changing its result, and it is tested by training Transformer models with it.
+- [src-vit-2020](src-vit-2020.md) (uses) ViT: The Vision Transformer is a test case for images: the authors replace the standard attention code in it by FlashAttention, and it trains faster.
+- [attention](../concepts/attention.md) (applies) Attention: The paper is about how attention is computed on graphics processors. It gives a faster way to compute it exactly and a second one that skips chosen blocks and so computes it approximately.
+- [self-attention](../concepts/self-attention.md) (applies) Self-attention: Self-attention is what FlashAttention computes: the result stays exactly the same, but the order of the work is changed so that the graphics processor reads from and writes to its slow memory far less often.
+- [softmax](../concepts/softmax.md) (applies) Softmax: FlashAttention computes softmax one block of attention scores at a time, using running statistics to combine the partial results.
+- [src-aging-biology-benchmark-2026](src-aging-biology-benchmark-2026.md) (later-work) Open benchmark for AI in aging biology: A later paper that takes something from this work into its own.
+- [src-dinov2-2023](src-dinov2-2023.md) (later-work) DINOv2: A later paper that takes something from this work into its own.
+- [src-kimi-k3-2026](src-kimi-k3-2026.md) (later-work) Kimi K3: A later paper that takes something from this work into its own.
+- [src-llama-2023](src-llama-2023.md) (later-work) LLaMA: A later paper that takes something from this work into its own.
+- [src-mamba-2023](src-mamba-2023.md) (later-work) Mamba: A later paper that sets itself beside this work.
+- [src-medical-literature-mining-fm-2025](src-medical-literature-mining-fm-2025.md) (later-work) LEADS: A later paper that takes something from this work into its own.
+- [src-mochiagent-2026](src-mochiagent-2026.md) (later-work) MoChiAgent: A later paper that takes something from this work into its own.
+- [src-scgpt-2024](src-scgpt-2024.md) (later-work) scGPT: A later paper that takes something from this work into its own.
+- [src-toolgen-2024](src-toolgen-2024.md) (later-work) ToolGen: A later paper that takes something from this work into its own.
+- [src-vicuna-2023](src-vicuna-2023.md) (later-work) Vicuna: A later paper that takes something from this work into its own.
+- [src-virtues-2026](src-virtues-2026.md) (later-work) VirTues: A later paper that takes something from this work into its own.
 
 ## Common confusions
 
 - **Exactness and sparsity.** The dense algorithm computes the same mathematical output as dense softmax attention, including the specified mask where one is used. The block-sparse extension adds a fixed restriction to which query–key tiles contribute. Mathematical equivalence does not imply bitwise agreement between floating-point implementations.
 - **Exact and approximate attention.** Methods such as Linformer, Performer and Reformer reduce the computation by approximating attention, so their output differs from that of [softmax](../concepts/softmax.md) attention. Dense FlashAttention changes how the exact result is computed. It does not remove the quadratic computation, so some approximate methods overtake it on long sequences.
-- **Memory footprint and memory traffic.** Footprint is the amount of storage needed at a given time. Traffic counts transfers over the whole operation. With $`d`$ and $`M`$ fixed, the dense algorithm's HBM access term and its arithmetic still scale quadratically in $`N`$, while extra storage grows linearly.
+- **Memory footprint and memory traffic.** Footprint is the amount of storage needed at a given time. Traffic counts transfers over the whole operation. With $`d`$ and $`M`$ fixed, the dense algorithm's HBM access term and its arithmetic still scale quadratically in $`N`$, while extra storage grows linearly. Appendix B.5 names three major differences from the earlier memory-efficient attention of Rabe and Staats, which also works in blocks: their method aims at total memory footprint, while FlashAttention aims at memory accesses. The other two are the incremental output update and the explicit backward-pass derivation.
 - **Kernel speed and model training speed.** A kernel here is an operation run on the GPU, unlike the learned filter called a kernel in [convolution](../concepts/convolution.md). Measurements of attention alone exclude other model operations. Figure 2 and Appendix E.9 report kernel measurements, while Tables 1 and 2 time training runs.
 
 ## Glossary terms

@@ -3,7 +3,7 @@ title: Accurate structure prediction of biomolecular interactions with AlphaFold
 type: source
 tags: [diffusion, protein-structure, structural-biology, RNA, DNA, MSA]
 created: 2026-11-29
-last_updated: 2026-12-20
+last_updated: 2026-12-24
 status: cross-verified
 sources: [abramson2024alphafold3]
 citation_key: abramson2024alphafold3
@@ -15,7 +15,7 @@ architecture_family: diffusion
 paradigm: generative
 task: biomolecular-complex-structure-prediction
 key_innovation: "A single model learns relationships among the components of a molecular complex and uses them to denoise atomic coordinates into a joint structure."
-lineage: [jumper2021alphafold]
+lineage: [jumper2021alphafold, karras2022edm]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-18
 audited_by: paper-audit-v0.25.0
@@ -88,17 +88,27 @@ A joint structure can be learned at two levels of detail. The trunk reasons abou
 
 ## Lineage
 
-**Builds on: AlphaFold 2 (Jumper et al., 2021; `jumper2021alphafold`), by the owner's ruling.** Of AF3's higher performance, in all but one category, than strong methods that specialize in just the given task, the article states: "This is achieved by a substantial evolution of the AF2 architecture and training procedure (Fig. 1d)" (p. 493), and the SI states: "The model architecture is broadly based on AlphaFold 2; however, we made a number of changes to enable the model to predict a wider range of molecules than proteins and also to further increase the accuracy in protein structure predictions." (SI §3). The same descriptions name parts of AF3 as carried over from AF2: "The pair processing and the number of blocks (48) is largely unchanged from AF2." (p. 494) and "each amino acid residue corresponds to one token as in AlphaFold 2" (SI §3). They also name what AF3 replaces: the pairformer "replaces the evoformer of AF2", and the new diffusion module "replaces the structure module of AF2" (p. 494). The owner ruled on 2026-12-20 that these sentences give a `lineage` key for Jumper et al. (2021), the [AlphaFold 2](src-alphafold2-2021.md) paper. The ground put to the owner was that the paper says it improves on, extends or evolves its own named predecessor. The ruling decides these sentences only (`_meta/decisions/0024` § Applied case, 2026-12-20).
+**Grew out of**
 
-**Karras et al. (2022), with no key recorded.** SI §3.7.1 states: "Our diffusion training methodology largely follows [29]. With some notable differences, mostly to the loss." Reference [29] is Karras, Aittala, Aila and Laine (2022), "Elucidating the Design Space of Diffusion-Based Generative Models". The owner ruled on 2026-12-20 that this sentence gives that work no `lineage` key. The ground put to the owner, for all the works ruled this way together, was that each is cited as a part, a comparator, data, a class of methods or an evaluation design. On this page's reading, the work supplies a part, the diffusion training methodology. The ruling decides only the sentences recorded for it (`_meta/decisions/0024` § Applied case, 2026-12-20).
+- [AlphaFold 2](src-alphafold2-2021.md) (`jumper2021alphafold`; method). For: AlphaFold 3 (AF3), a model that predicts the joint structure of complexes of nearly all molecular types with a diffusion-based architecture. Kept: the overall plan: a large trunk that refines a picture of how all pairs of units relate, with the same triangle updates, followed by a part that outputs atom positions, and the confidence outputs. Changed: the evoformer is replaced by the simpler pairformer, the structure module by a diffusion module that works on raw atom coordinates, and the units (tokens) now cover all molecule types. “This is achieved by a substantial evolution of the AF2 architecture and training procedure (Fig. 1d) both to accommodate more general chemical structures and to improve the data efficiency of learning.” (PDF p. 1)
+- Karras, 2022, Elucidating the design space of diffusion-based generative models (`karras2022edm`; method; no page here). For: AlphaFold 3 (AF3), a model that predicts the joint structure of complexes of nearly all molecular types with a diffusion-based architecture. Kept: the way of training a diffusion model: a network learns to recover the true positions from positions with added noise. Changed: applied to the atom positions of molecular complexes and conditioned on the trunk; the loss is changed (alignment before the error is measured, heavier weights for nucleotides and ligands, extra terms for bonds and local distances). “Our diffusion training methodology largely follows \[29\]. With some notable differences, mostly to the loss.” (supplement, PDF p. 28)
 
-AlphaFold-Multimer v.2.3 supplies distillation structures and serves as a comparator. The paper establishes no downstream successor.
+**Source not named**
+
+- The network inside the diffusion module: said to be based on 'a modern transformer' with several modifications, without a reference for the transformer.
 
 ## Connections
 
-- [src-alphafold2-2021](src-alphafold2-2021.md) (builds-on): AlphaFold 2, whose architecture and training procedure the paper says AF3 substantially evolves (p. 493; see `## Lineage`). The linked page explains the pair representation and why backbone frames were a natural output for a protein-only model.
-- [Denoising diffusion probabilistic models](src-ddpm-2020.md) gives a companion example of learning by reversing corruption. Here the object being denoised is a set of atomic positions conditioned on specified molecules.
-- [Attention](../concepts/attention.md) explains how information at other tokens contributes to a token update. Pairformer uses pair features to bias that update.
+- [src-alphafold2-2021](src-alphafold2-2021.md) (builds-on) AlphaFold 2: AlphaFold 3 is a further development of AlphaFold 2: it keeps the large trunk that works out how all parts relate in pairs, but simplifies its main block, produces the atom positions by a diffusion process, and covers more kinds of molecules than proteins.
+- [src-dit-2023](src-dit-2023.md) (uses) DiT: In the network that removes the noise, AlphaFold 3 uses a variant of the adaptive layer normalisation that it credits to DiT: what the trunk has worked out about the molecules is fed in by adjusting how the layers scale and shift their values.
+- [src-ddpm-2020](src-ddpm-2020.md) (related) DDPM: Both are about diffusion models, which learn to remove noise step by step and so build a result out of pure noise. The DDPM paper does this for images, AlphaFold 3 for the positions of the atoms of a molecular complex.
+- [attention](../concepts/attention.md) (related) Attention: AlphaFold 3 uses information about how pairs of parts relate to steer the flow of information through attention.
+- [src-ai-drug-discovery-2026](src-ai-drug-discovery-2026.md) (later-work) Artificial intelligence in drug discovery: A later review that describes this work.
+- [src-autonomous-science-agentic-ai-2026](src-autonomous-science-agentic-ai-2026.md) (later-work) Autonomous science with agentic AI: A later review that describes this work.
+- [src-evo2-2026](src-evo2-2026.md) (later-work) Evo 2: A later paper that takes something from this work into its own.
+- [src-multimodal-ai-virtual-cells-2026](src-multimodal-ai-virtual-cells-2026.md) (later-work) Multimodal AI for virtual cells: A later review that describes this work.
+- [src-proto-2026](src-proto-2026.md) (later-work) Proto: A later paper that takes something from this work into its own.
+- [src-s1-omni-2026](src-s1-omni-2026.md) (later-work) S1-Omni: A later paper that sets itself beside this work.
 
 ## Common confusions
 

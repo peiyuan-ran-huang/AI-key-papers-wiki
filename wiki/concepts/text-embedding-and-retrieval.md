@@ -3,7 +3,7 @@ title: "Text embedding and retrieval: from text to vectors to grounded answers"
 type: concept
 tags: [NLP, text-embedding, retrieval, vector-search, ANN, RAG, contrastive, benchmark, privacy]
 created: 2026-12-23
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [reimers2019sbert, wang2022e5, chen2024m3embedding, muennighoff2023mteb, malkov2020hnsw, douze2026faiss, lewis2020rag, morris2023inversion]
 audit_scope: facts-and-teaching
@@ -196,7 +196,15 @@ Adding a little random noise to the vectors helped in one test: the search score
 
 ## Connections
 
-- Embedding: [src-sentence-bert-2019](../sources/src-sentence-bert-2019.md) (draws-on), [src-e5-2022](../sources/src-e5-2022.md) (draws-on), [src-bge-m3-2024](../sources/src-bge-m3-2024.md) (draws-on). Testing: [src-mteb-2022](../sources/src-mteb-2022.md) (draws-on).
-- Search: [src-hnsw-2016](../sources/src-hnsw-2016.md) (draws-on), [src-faiss-2024](../sources/src-faiss-2024.md) (draws-on). Grounded answers: [src-rag-2020](../sources/src-rag-2020.md) (draws-on). Privacy: [src-embedding-inversion-2023](../sources/src-embedding-inversion-2023.md) (draws-on).
-- [embedding-space](embedding-space.md) (builds-on) and [contrastive-learning](contrastive-learning.md) (builds-on): what an embedding space is, and the training principle.
-- [tool-use](tool-use.md) (see-also) and [agent-memory](agent-memory.md) (see-also): related topics.
+- [src-bge-m3-2024](../sources/src-bge-m3-2024.md) (grounded-in) BGE-M3: The paper is the source for three ways to compare a question with a text using one model: by one overall list of numbers for each, by the weights of the words they share, or piece by piece.
+- [src-e5-2022](../sources/src-e5-2022.md) (grounded-in) E5: The paper is the source for learning from pairs of texts found on the web, such as a question and an upvoted answer: the model learns to tell texts that belong together from texts that do not, without human labels.
+- [src-embedding-inversion-2023](../sources/src-embedding-inversion-2023.md) (grounded-in) Embedding inversion: The paper is the source for the warning that an embedding can give its text away: a method that guesses and corrects step by step rebuilt most short texts exactly and recovered names from clinical notes.
+- [src-faiss-2024](../sources/src-faiss-2024.md) (grounded-in) Faiss: The paper is the source for the two main tools of a fast search: storing the lists of numbers in a shortened form, and looking at only a part of the collection. Which method is best depends on the case.
+- [src-hnsw-2016](../sources/src-hnsw-2016.md) (grounded-in) HNSW: The paper is the source for a fast, approximate search through a network of points in layers: the search starts in the upper layer, moves to ever closer points, and then goes on in the layer below.
+- [src-mteb-2022](../sources/src-mteb-2022.md) (grounded-in) MTEB: The paper is the source for testing embeddings on many kinds of task. It found no method that was best everywhere: models made for judging how similar two sentences are did badly at search.
+- [src-rag-2020](../sources/src-rag-2020.md) (grounded-in) RAG: The paper is the source for grounding an answer: a search fetches passages, and a language model uses them when it writes. The collection can be exchanged to update what the system knows.
+- [src-sentence-bert-2019](../sources/src-sentence-bert-2019.md) (grounded-in) Sentence-BERT: The paper is the source for giving each sentence a list of numbers of its own, which can be compared very quickly. The older way reads two sentences together and has to start again for every pair.
+- [embedding-space](embedding-space.md) (includes) Embedding space: An embedding space is what this kind of search is built on: every text gets a place in it as a list of numbers, and the search looks at what lies near the place of the question.
+- [tool-use](tool-use.md) (contrasts-with) Tool use: Searching a collection counts as tool use only when the language model itself asks for the search. If a fixed program always searches first and hands over the passages, the model has called nothing.
+- [agent-memory](agent-memory.md) (related) Agent memory: An agent memory often has to search its stored entries by meaning. Text embedding and retrieval is one way to do this: it finds, among many entries, the few that fit the present question.
+- [contrastive-learning](contrastive-learning.md) (related) Contrastive learning: Contrastive learning is a common way to train a model that turns texts into numbers: it learns to give a question and its matching text a higher score than the same question and other texts.

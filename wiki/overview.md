@@ -1,4 +1,4 @@
-> **Public reader edition**, a snapshot of the wiki on 2026-12-23. AI models wrote these pages, and AI models carry out the checks the README describes; drafts have not passed them, and no human expert has reviewed any page. What each page status means: [About page status](../README.md#page-status).
+> **Public reader edition**, a snapshot of the wiki on 2026-12-24. AI models wrote these pages, and AI models carry out the checks the README describes; drafts have not passed them, and no human expert has reviewed any page. What each page status means: [About page status](../README.md#page-status).
 
 # AI Key Papers: overview
 
@@ -9,7 +9,7 @@
 The wiki explains papers of modern AI, from 2012 on and one from 1997, and their use in health research. It has two kinds of pages.
 
 - **235 source pages.** Each explains one paper or report. The section "For the newcomer" gives the idea in plain words. Start there.
-- **48 synthesis pages.** Each brings several source pages together: 39 concept pages (one idea), 7 comparison pages (several works side by side) and 2 lineage pages (which works say that they build on which).
+- **48 synthesis pages.** Each brings several source pages together: 39 concept pages (one idea), 7 comparison pages (several works side by side) and 2 lineage pages (the earlier works out of which the core of a paper grew).
 
 All pages have passed the wiki's own checks (status `cross-verified`). These checks are made by AI models, not by people, and minor problems may remain. For an important claim, go back to the paper.
 
@@ -26,7 +26,7 @@ All pages have passed the wiki's own checks (status `cross-verified`). These che
 
 ## A reading path through the 36 starting papers
 
-The wiki began with 36 papers. They fall into six steps. Inside a step the papers are listed by year. The order helps with reading; it does not say that one paper grew out of another. For the Transformer family, see [transformer-lineage](lineages/transformer-lineage.md), which draws an arrow only where a paper says so itself.
+The wiki began with 36 papers. They fall into six steps. Inside a step the papers are listed by year. The order helps with reading; it does not say that one paper grew out of another. For the Transformer family, see [transformer-lineage](lineages/transformer-lineage.md), which draws an arrow only where a paper itself shows that its core grew out of an earlier work.
 
 1. **Recognising images.** [AlexNet](sources/src-alexnet-2012.md), [VGGNet](sources/src-vggnet-2014.md), [GoogLeNet](sources/src-googlenet-2014.md), [ResNet](sources/src-resnet-2015.md), [Batch normalization](sources/src-batchnorm-2015.md), [MobileNet](sources/src-mobilenet-2017.md), [EfficientNet](sources/src-efficientnet-2019.md). Finding and outlining objects: [U-Net](sources/src-u-net-2015.md), [Faster R-CNN](sources/src-faster-rcnn-2015.md), [YOLO](sources/src-yolo-2016.md). *Short of time: AlexNet and ResNet.*
 2. **Language.** [Transformer](sources/src-transformer-2017.md), [GPT-1](sources/src-gpt-1-2018.md), [BERT](sources/src-bert-2018.md), [GPT-2](sources/src-gpt-2-2019.md), [RoBERTa](sources/src-roberta-2019.md), [T5](sources/src-t5-2019.md), [GPT-3](sources/src-gpt-3-2020.md). *Short of time: Transformer, BERT and GPT-3.*
@@ -74,7 +74,7 @@ Each page is listed once, with the question it answers.
 - [preference-optimisation](concepts/preference-optimisation.md): how is a model trained towards the answers that people prefer?
 - [llm-reasoning](concepts/llm-reasoning.md): how is a model made to work through a problem in steps?
 - [text-embedding-and-retrieval](concepts/text-embedding-and-retrieval.md): how are texts found by meaning and used to support an answer?
-- [transformer-lineage](lineages/transformer-lineage.md): which works of the Transformer family say, in their own words, that they build on which?
+- [transformer-lineage](lineages/transformer-lineage.md): out of which earlier works did the Transformer and eleven later works grow?
 
 **Agents**
 
@@ -82,7 +82,7 @@ Each page is listed once, with the question it answers.
 - [agent-memory](concepts/agent-memory.md): how do agents keep information that does not fit into their input?
 - [ai-research-agent](concepts/ai-research-agent.md): which steps of research do such systems carry out, and on what evidence?
 - [world-model](concepts/world-model.md): how can a model predict what happens next, in games and in medicine?
-- [llm-agent-lineage](lineages/llm-agent-lineage.md): which works on reasoning, tools, memory and agents say, in their own words, that they build on which?
+- [llm-agent-lineage](lineages/llm-agent-lineage.md): out of which earlier works did nineteen works on reasoning, tools, memory and agents grow?
 
 **Images, and images with text**
 
@@ -505,5 +505,5 @@ The wiki began with these papers, grouped by field. Within each field they are l
 
 ### Lineage pages
 
-- [Lineage of language-model agents: which works say that they build on which](lineages/llm-agent-lineage.md) (cross-verified)
-- [Transformer lineage: which works say that they build on which](lineages/transformer-lineage.md) (cross-verified)
+- [Lineage of language-model agents: what each of nineteen works grew out of](lineages/llm-agent-lineage.md) (cross-verified)
+- [Transformer lineage: what each of twelve works grew out of](lineages/transformer-lineage.md) (cross-verified)

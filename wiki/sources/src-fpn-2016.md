@@ -3,7 +3,7 @@ title: Feature Pyramid Networks for Object Detection
 type: source
 tags: [CNN, CV, feature-pyramid, multi-scale, object-detection, mask-proposal]
 created: 2026-11-27
-last_updated: 2026-12-20
+last_updated: 2026-12-24
 status: cross-verified
 sources: [lin2017fpn]
 citation_key: lin2017fpn
@@ -15,7 +15,7 @@ paradigm: supervised
 task: object-detection
 venue: "CVPR 2017"
 key_innovation: "A top-down pathway and lateral connections produce useful feature maps for predictions at several scales from a single input image scale."
-lineage: []
+lineage: [ren2015fasterrcnn, liu2016ssd, pinheiro2016sharpmask]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-16
 audited_by: paper-audit-v0.25.0
@@ -57,7 +57,7 @@ The bottom-up pathway uses the last ResNet block at each of four stages. Maps $`
 
 ### Generate mask proposals (§6 and Appendix A, pp. 8–9)
 
-FPN has $`d=128`$ channels for this task. A sliding $`5\times5`$ head with 512 outputs feeds sibling predictions for a $`14\times14`$ mask and an object score. The head uses $`1\times1`$ convolutions in place of fully connected output layers for dense training and inference. Mask scale is the larger of width and height. The canonical scales $`32,64,128,256,512`$ pixels map to $`P_2`$ through $`P_6`$. A second $`7\times7`$ head covers half-octaves. The nearest scale in log space is used for intermediate objects. For the $`5\times5`$ head, 25% padding makes the corresponding image regions $`40,80,160,320,640`$ pixels across.
+FPN has $`d=128`$ channels for this task. The mask extension follows the DeepMask/SharpMask framework and takes over DeepMask's definitions of positive and negative samples. Those earlier models were trained on image crops and used a densely sampled image pyramid for inference, while the FPN model is trained fully convolutionally on a feature pyramid. A sliding $`5\times5`$ head with 512 outputs feeds sibling predictions for a $`14\times14`$ mask and an object score. The head uses $`1\times1`$ convolutions in place of fully connected output layers for dense training and inference. Mask scale is the larger of width and height. The canonical scales $`32,64,128,256,512`$ pixels map to $`P_2`$ through $`P_6`$. A second $`7\times7`$ head covers half-octaves. The nearest scale in log space is used for intermediate objects. For the $`5\times5`$ head, 25% padding makes the corresponding image regions $`40,80,160,320,640`$ pixels across.
 
 At level $`P_k`$, a position predicts the mask of an object whose centre is within $`2^k`$ input pixels of that position. A negative location contributes to object-score training only. Training samples 2048 examples per mini-batch from 16 images, with 128 examples per image and a positive-to-negative ratio of 1:3. The mask loss receives 10 times the score loss weight. The model trains end to end by synchronized SGD on 8 GPUs, starting at 0.03 for a total of 80k mini-batches and dividing the learning rate by 10 after 60k. The image scale is 800 pixels in training and testing, without scale jitter. At inference it scores every position and scale and predicts masks at the 1000 highest-scoring locations without non-maximum suppression or post-processing.
 
@@ -125,17 +125,28 @@ FPN combines two decisions. The top-down path and lateral projections enrich eac
 
 ## Lineage
 
-- **DeepMask and SharpMask, with no key recorded.** Appendix A says “Our FPN mask generation model inherits many of the ideas and motivations from DeepMask/SharpMask [27, 28]” and that the implementation “remains similar in spirit to DeepMask” (p. 9). It also takes over some of DeepMask's rules. Treating each sliding window as a crop allows the authors “to inherit definitions of positives/negatives from DeepMask”, and “As in DeepMask, we define the scale of a mask as the max of its width and height”. It states a contrast too: those models were trained on image crops and used a densely sampled image pyramid for inference, while the FPN model is trained fully convolutionally on a feature pyramid. References [27] and [28] are Pinheiro et al., *Learning to segment object candidates* (NIPS 2015, DeepMask) and *Learning to refine object segments* (ECCV 2016, SharpMask). The first two statements read as an origin and the adopted rules as a component. All of these statements concern the mask-proposal extension, not the FPN architecture itself. The owner ruled on 2026-12-20 that these statements give neither work a `lineage` key. The ground put to the owner, for all the works ruled this way together, was that each is cited as a part, a comparator, data, a class of methods or an evaluation design, and that where the paper takes over the work's parts the reading as a part wins. On this page's reading, the extension takes over definitions from DeepMask. SharpMask is named only together with DeepMask, and the sentences quoted take no separate part from it. The ruling decides only the sentences recorded for it (`_meta/decisions/0024` § Applied case, 2026-12-20 (second)).
-- **RPN and Fast R-CNN, with no key recorded.** Section 4 says that the authors “make minimal modifications to the original systems of [29, 11] when adapting them to our feature pyramid”, and §4.1 says “We adapt RPN by replacing the single-scale feature map with our FPN” (p. 4). Reference [29] is [Faster R-CNN](src-faster-rcnn-2015.md), the paper's source for the RPN, and reference [11] is Girshick, *Fast R-CNN* (ICCV 2015). Here FPN is put into existing detectors, which are, on this page's reading, parts of the systems tested. By the same ruling these sentences give no key.
-- **Shared attributions, with no key recorded.** Section 6 describes the mask extension as “following the DeepMask/SharpMask framework”, and says that the second mask head is motivated by the two scales per octave in the image pyramid of [27, 28]. Section 4.2 says the authors “adapt the assignment strategy of region-based detectors” as used on image pyramids in SPPnet and Fast R-CNN (refs. [15, 11]). That sentence names a class of detectors and cites two works, so it gives no key for either.
-- **Related designs, with no key recorded.** Section 1 says “Similar architectures adopting top-down and skip connections are popular in recent research [28, 17, 8, 26]” (p. 2). Those designs aim at one high-level map of fine resolution on which predictions are made. FPN makes predictions independently on each level. The sentence places FPN among such designs and claims no derivation from any one of them.
-- **Later use.** [src-mask-rcnn-2020](src-mask-rcnn-2020.md) (used-by). Section 5.2.3 of v2 points to the Mask R-CNN work as a subsequent use of FPN. The linked journal article describes adding its instance mask branch to the FPN detector head.
+**Grew out of**
+
+- [Faster R-CNN](src-faster-rcnn-2015.md) (`ren2015fasterrcnn`; method). For: Object detector: FPN in a basic Faster R-CNN system. Kept: Two-stage detector: region proposal network with anchors, then region-based classification and box regression, sharing features. Changed: The single-scale feature map is replaced by the feature pyramid; one anchor scale per level; regions assigned to levels; lighter head. “Using FPN in a basic Faster R-CNN system, our method achieves state-of-the-art single-model results on the COCO detection benchmark” (PDF p. 1)
+- Liu, 2016, SSD: single shot multibox detector (`liu2016ssd`; idea; no page here). For: Feature Pyramid Network (FPN): a top-down architecture with lateral connections that builds semantically strong feature maps at all scales. Kept: The idea is kept of using the layers of a network, which see the image at different scales, as a ready-made pyramid of image sizes. Changed: The paper also uses the high-resolution layers that the earlier work leaves out, and joins them with the coarser layers through a top-down pathway and lateral connections. “The Single Shot Detector (SSD) \[22\] is one of the first attempts at using a ConvNet’s pyramidal feature hierarchy as if it were a featurized image pyramid (Fig. 1(c)).” (PDF p. 2)
+- Pinheiro, 2016, Learning to refine object segments (SharpMask) (`pinheiro2016sharpmask`; method; no page here). For: Feature Pyramid Network (FPN): a top-down architecture with lateral connections that builds semantically strong feature maps at all scales. Kept: The network structure is kept that passes information from coarse to fine image levels (top-down) with direct links between matching levels (skip connections). Changed: Predictions are made independently at every level, no longer only at the finest one. “Figure 2. Top: a top-down architecture with skip connections, where predictions are made on the finest level (e.g., \[28\]). Bottom: our model that has a similar structure but leverages it as a feature pyramid, with predictions made independently at all levels.” (PDF p. 2)
+
+**Line of research**
+
+- FPN: independent predictions at every level of a featurized image pyramid, which FPN echoes (Dalal and Triggs [5]; DPM, Felzenszwalb et al. [7]; OverFeat, Sermanet et al. [34]).
+- FPN: top-down architectures with skip connections, called similar (SharpMask [28]; Recombinator networks [17]; Ghiasi and Fowlkes [8]; Stacked hourglass networks [26]); SharpMask is also named on its own, as the example of the structure that FPN changes into a feature pyramid.
 
 ## Connections
 
-- [src-faster-rcnn-2015](src-faster-rcnn-2015.md) (uses) — the experimental detector supplies an RPN and a second-stage RoI head. Sections 4.1–4.2 specify how the authors apply them across pyramid levels.
-- [src-resnet-2015](src-resnet-2015.md) (uses) — supplies the bottom-up backbone stages used in the experiments.
-- [src-u-net-2015](src-u-net-2015.md) (contrasts-with) — also uses upsampling and spatial skips. U-Net joins its two paths by concatenating feature maps, whereas FPN adds them element by element. U-Net's segmentation output is from its fine decoder map, whereas FPN attaches predictions across levels (§2 and Fig. 2).
+- [src-faster-rcnn-2015](src-faster-rcnn-2015.md) (builds-on) Faster R-CNN: FPN is put into the two stages of the Faster R-CNN detector: proposing regions and classifying them. The single feature map on which both worked is replaced by a pyramid of maps, so that objects of different size are handled at different levels.
+- [src-resnet-2015](src-resnet-2015.md) (uses) ResNet: ResNet is the network in which FPN is built and tested: the outputs of its successive stages are the maps that FPN enriches and joins into a pyramid.
+- [src-u-net-2015](src-u-net-2015.md) (compares-with) U-Net: The paper names U-Net among methods that also link coarse and fine feature maps by skip connections. It sets FPN apart from them because FPN makes predictions independently at every level of the pyramid.
+- [src-deformable-detr-2021](src-deformable-detr-2021.md) (later-work) Deformable DETR: A later paper that sets itself beside this work.
+- [src-detr-2020](src-detr-2020.md) (later-work) DETR: A later paper that takes something from this work into its own.
+- [src-mae-2021](src-mae-2021.md) (later-work) MAE: A later paper that takes something from this work into its own.
+- [src-mask-rcnn-2020](src-mask-rcnn-2020.md) (later-work) Mask R-CNN: A later paper that takes something from this work into its own.
+- [src-moco-2019](src-moco-2019.md) (later-work) MoCo: A later paper that takes something from this work into its own.
+- [src-swin-2021](src-swin-2021.md) (later-work) Swin Transformer: A later paper that mentions this work.
 
 ## Common confusions
 

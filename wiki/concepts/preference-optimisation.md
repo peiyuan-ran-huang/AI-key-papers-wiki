@@ -3,7 +3,7 @@ title: "Preference optimisation: training a language model towards what people p
 type: concept
 tags: [RLHF, RLAIF, PPO, DPO, GRPO, RL, LLM, NLP, alignment, preference-learning, fine-tuning]
 created: 2026-12-23
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [schulman2017ppo, ouyang2022instructgpt, bai2022constitutional, rafailov2023dpo, guo2025deepseekr1]
 audit_scope: facts-and-teaching
@@ -23,7 +23,7 @@ cross_model_verified_on: 2026-12-23
 
 A language model learns first to continue text. That is not the same as giving the answer a person wants. Preference optimisation changes such a model with judgements of one simple kind: *of these two answers, this one is better*. This page follows two routes. *The grouping is this page's reading.*
 
-- **Through a reward model.** A second model learns from the comparisons to give every answer a score, the *reward*. The language model is then trained by trial and error to write answers that score well. InstructGPT does this with comparisons made by people. Constitutional AI keeps the structure but lets a model, guided by written principles, make the comparisons about harmlessness. The final DeepSeek-R1 uses learned rewards as one part of a longer training.
+- **Through a reward model.** A second model learns from the comparisons to give every answer a score, the *reward*. The language model is then trained by trial and error to write answers that score well. InstructGPT does this with comparisons made by people. Constitutional AI has the same structure but lets a model, guided by written principles, make the comparisons about harmlessness. The final DeepSeek-R1 uses learned rewards as one part of a longer training.
 - **Directly.** Direct Preference Optimization (DPO) trains the language model on the comparisons themselves. It needs no separate reward model and no trial-and-error stage.
 
 Whichever route is taken, the model learns the preferences of whoever made the comparisons. A preferred answer can still be wrong, biased or harmful. *(Both sentences are this page's reading.)*
@@ -148,15 +148,15 @@ The preference rewards were used only in the last 400 of the 1,700 updates of th
 
 ## Connections
 
-- [src-instructgpt-2022](../sources/src-instructgpt-2022.md) (see-also): the reward-model route with human comparisons.
-- [src-ppo-2017](../sources/src-ppo-2017.md) (see-also): the algorithm used in its third step.
-- [src-constitutional-ai-2022](../sources/src-constitutional-ai-2022.md) (see-also): comparisons made by a model that follows written principles.
-- [src-dpo-2023](../sources/src-dpo-2023.md) (see-also): training on comparisons without a separate reward model.
-- [src-deepseek-r1-2025](../sources/src-deepseek-r1-2025.md) (see-also): learned rewards combined with rewards from rules.
-- [instruction-tuning](instruction-tuning.md) (see-also): learning from example answers, the step before.
-- [fine-tuning](fine-tuning.md) (builds-on): the language-model methods here all train an already pretrained model further.
-- [language-model](language-model.md) (builds-on): the kind of model that is trained.
-- [llm-reasoning](llm-reasoning.md) (see-also): training with rewards for answers that can be checked.
+- [src-constitutional-ai-2022](../sources/src-constitutional-ai-2022.md) (grounded-in) Constitutional AI: A model uses written principles to compare answers. Those judgements train a preference model, whose scores then reward the language model during further training.
+- [src-deepseek-r1-2025](../sources/src-deepseek-r1-2025.md) (grounded-in) DeepSeek-R1: DeepSeek-R1 uses rule-based rewards for reasoning data and learned preference rewards for general data. The paper warns that extended training on learned rewards can encourage the model to exploit weaknesses in the scoring.
+- [src-dpo-2023](../sources/src-dpo-2023.md) (grounded-in) DPO: The paper shows how to train a language model directly to match human preferences without fitting a separate reward model or training by trial and error.
+- [src-instructgpt-2022](../sources/src-instructgpt-2022.md) (grounded-in) InstructGPT: The paper is the source for the route through a reward model: people say which of several answers they prefer, a second model learns to predict this, and the language model is then trained to score well with it.
+- [src-ppo-2017](../sources/src-ppo-2017.md) (grounded-in) PPO: PPO learns by trial and error. Its clipping rule limits the benefit a training update gets from changing the chances of actions too much.
+- [fine-tuning](fine-tuning.md) (kind-of) Fine-tuning: Preference optimisation is fine-tuning that uses feedback about which answers people prefer, such as judgements comparing possible answers.
+- [instruction-tuning](instruction-tuning.md) (contrasts-with) Instruction tuning: Instruction tuning can teach from examples of suitable answers. Preference optimisation uses feedback about which answers are preferred, often as a later training step.
+- [language-model](language-model.md) (related) Language model: Preference optimisation changes a trained language model so that it gives more of the kinds of answers people prefer.
+- [llm-reasoning](llm-reasoning.md) (related) Reasoning in large language models: Reasoning training can reward answers that pass a correctness check. Preference optimisation rewards desirable responses, and a model can train on both kinds of feedback.
 
 ## Open questions (declared gaps)
 

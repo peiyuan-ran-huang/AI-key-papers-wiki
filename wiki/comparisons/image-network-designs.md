@@ -3,7 +3,7 @@ title: "Image network designs: from AlexNet to Swin"
 type: comparison
 tags: [CNN, CV, ViT, transformer, image-classification, depth, efficiency]
 created: 2026-12-23
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [krizhevsky2012imagenet, simonyan2015vgg, szegedy2014googlenet, he2016resnet, howard2017mobilenet, tan2019efficientnet, dosovitskiy2021vit, touvron2021deit, liu2021swin]
 compares: [src-alexnet-2012, src-vggnet-2014, src-googlenet-2014, src-resnet-2015, src-mobilenet-2017, src-efficientnet-2019, src-vit-2020, src-deit-2020, src-swin-2021]
@@ -79,7 +79,7 @@ The papers report their accuracy under different conditions. This page therefore
 
 **ViT** cuts the image into patches, for example of 16×16 pixels. Each patch becomes a list of numbers, a *token*, and the row of tokens goes through a Transformer. The authors followed the original design "as closely as possible". Every patch can take information from every other patch in the first layer already. The network is told little about the layout of images and has to learn from data which patches are neighbours.
 
-**DeiT** keeps ViT's design almost unchanged, apart from one optional addition. Beside the patches and the token that collects the answer, there can be a second token, the *distillation token*. It learns from the decisions of a teacher, by default a convolutional network. The authors say: "Our only differences are the training strategies, and the distillation token".
+**DeiT** keeps ViT's design almost unchanged, apart from one optional addition. Beside the patches and the token that collects the answer, there can be a second token, the *distillation token*. It learns from the decisions of a teacher, by default a convolutional network. Apart from this token, what DeiT changes is above all the way of training.
 
 **Swin** starts with small patches of 4×4 pixels and merges neighbouring patches between its four stages, so that the grid becomes coarser. Attention stays inside windows of 7×7 patches. In every second block the windows are shifted, so that information can cross their borders. With a fixed window size and width, the cost of attention grows in proportion to the number of patches. In ViT's kind of attention, one part of the cost grows with its square.
 
@@ -169,7 +169,7 @@ This page is not a family tree. It gives only what some papers say themselves:
 - **VGG** says that its designs follow principles "inspired by Ciresan et al. (2011); Krizhevsky et al. (2012)". The second is the AlexNet paper. It also says that GoogLeNet "was developed independently of our work".
 - **ResNet** names VGG as the inspiration of its plain starting network, as quoted above.
 - **EfficientNet** tries its way of enlarging on MobileNets and on ResNet too. For its own starting network it names another work: "Inspired by (Tan et al., 2019), we develop our baseline network".
-- **DeiT** states that "our work builds upon the ViT model".
+- **DeiT** states: "We build upon the visual transformer architecture from Dosovitskiy et al. (2020)". That is the ViT paper.
 - **Swin** describes its block as a Transformer block in which the attention step is replaced "by a module based on shifted windows".
 
 ## Common confusions
@@ -192,7 +192,20 @@ This page is not a family tree. It gives only what some papers say themselves:
 
 ## Connections
 
-- [convolution](../concepts/convolution.md) (see-also): the operation, its cost and its variants. [residual-connection](../concepts/residual-connection.md) (see-also): ResNet's shortcut and its use elsewhere. [normalization](../concepts/normalization.md) (see-also): the rescaling step inside many of these networks.
-- [self-attention](../concepts/self-attention.md) (see-also) and [src-transformer-2017](../sources/src-transformer-2017.md) (see-also): the mechanism behind ViT, DeiT and Swin. [transformer-lineage](../lineages/transformer-lineage.md) (see-also): how models of the Transformer type relate to each other.
-- [data-augmentation](../concepts/data-augmentation.md) (see-also) and [transfer-learning](../concepts/transfer-learning.md) (see-also): varied training images, and training in two stages.
-- [src-knowledge-distillation-2015](../sources/src-knowledge-distillation-2015.md) (see-also): learning from a teacher network.
+- [src-alexnet-2012](../sources/src-alexnet-2012.md) (grounded-in) AlexNet: The paper is the source for the starting point: a very large convolutional network, several means to keep it from learning its training images by heart, and the finding that removing any convolutional layer made it worse.
+- [src-deit-2020](../sources/src-deit-2020.md) (grounded-in) DeiT: DeiT trains a ViT-style model without outside images. It uses a different training strategy and adds a token through which the model learns from a teacher.
+- [src-efficientnet-2019](../sources/src-efficientnet-2019.md) (grounded-in) EfficientNet: The paper is the source for enlarging a network evenly: depth, width and image size grow together in fixed proportions, whereas earlier work commonly enlarged only one of the three.
+- [src-googlenet-2014](../sources/src-googlenet-2014.md) (grounded-in) GoogLeNet: The paper is the source for spending computation with care: a bigger network has more parameters and needs far more computation, so its design condenses the data before the costly large filters are applied.
+- [src-mobilenet-2017](../sources/src-mobilenet-2017.md) (grounded-in) MobileNets: The paper is the source for a cheaper kind of convolution: one step filters every channel of the image data by itself, and a second step combines the channels. This drastically reduces computation and the size of the network.
+- [src-resnet-2015](../sources/src-resnet-2015.md) (grounded-in) ResNet: The paper is the source for the trouble with very deep networks: when layers were simply stacked, more of them raised even the training error. With shortcuts that add a block's input to its output, very deep networks were easy to train.
+- [src-swin-2021](../sources/src-swin-2021.md) (grounded-in) Swin Transformer: The paper is the source for attention inside small windows that shift from one step to the next, and for patches that are merged in deeper layers. Computation then grows only in proportion to the size of the image.
+- [src-vggnet-2014](../sources/src-vggnet-2014.md) (grounded-in) VGGNet: The paper is the source for what depth contributes: it keeps the other settings fixed, uses very small filters in all layers and adds layer after layer, which made the networks clearly more accurate.
+- [src-vit-2020](../sources/src-vit-2020.md) (grounded-in) ViT: The paper is the source for treating an image like a text: it is cut into patches, and a standard Transformer handles them like words. Such a network generalises poorly when it is trained on too little data.
+- [convolution](../concepts/convolution.md) (treats) Convolution: Convolution moves a small learned filter over the image. The older networks, from AlexNet to EfficientNet, are built from this step, and much of what separates them is how they arrange it and save on its cost.
+- [residual-connection](../concepts/residual-connection.md) (treats) Residual connection: A residual connection adds the input of a block of layers to the block's result. This shortcut is the answer ResNet gave when plain networks became harder to train with more layers.
+- [self-attention](../concepts/self-attention.md) (treats) Self-attention: Self-attention lets each piece of an image take information from other pieces. It is the central step of the later networks ViT, DeiT and Swin and sets them apart from networks built on small moving filters.
+- [src-knowledge-distillation-2015](../sources/src-knowledge-distillation-2015.md) (related) Knowledge distillation (the 2015 paper): The paper describes distillation: what a large, cumbersome model has learned is passed on to a small one by a special kind of training. DeiT adapts this idea: an extra token learns from the decisions of a teacher network.
+- [src-transformer-2017](../sources/src-transformer-2017.md) (related) Transformer: The paper introduces the attention-based Transformer and reports translation experiments. ViT, DeiT, and Swin adapt Transformer designs for images.
+- [data-augmentation](../concepts/data-augmentation.md) (related) Data augmentation: Data augmentation makes varied copies of the training images, such as cut-outs and mirror images. DeiT relies on it heavily to train a network of the ViT kind without a huge outside collection of images.
+- [transfer-learning](../concepts/transfer-learning.md) (related) Transfer learning: Transfer learning reuses what a model learned in earlier training. ViT and Swin illustrate this by training on large image collections before adapting to downstream tasks.
+- [transformer-lineage](../lineages/transformer-lineage.md) (related) Transformer lineage: ViT is one of the image designs that are compared side by side. The family tree shows where it comes from: it brought the design of the Transformer from language to images.

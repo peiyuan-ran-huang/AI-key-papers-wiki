@@ -3,7 +3,7 @@ title: "Advancing cancer detection and treatment using longitudinal routine clin
 type: source
 tags: [oncoformer, cancer, EHR, transformer, multimodal, self-supervised, risk-prediction, health-bio]
 created: 2026-09-27
-last_updated: 2026-12-10
+last_updated: 2026-12-24
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-09-27
@@ -18,7 +18,7 @@ category: health-bio
 architecture_family: transformer
 paradigm: multimodal
 key_innovation: "Oncoformer combines longitudinal routine clinical measurements and opportunistic chest X-rays in a shared patient representation for cancer detection, pre-diagnostic staging, treatment-response forecasting and recurrence-risk stratification."
-lineage: [park2024tumorarchitecture]
+lineage: [vaswani2017attention]
 task: pan-cancer-prediction-staging-treatment-response-and-prognosis
 venue: "Cell 189, 5995–6011.e8 (2026); DOI 10.1016/j.cell.2026.07.009."
 ---
@@ -52,7 +52,7 @@ The authors contrast repeated, relatively accessible routine measurements with c
 
 **Prediction time and outcomes.** The authors distinguish current diagnosis from future prediction. Their pre-diagnostic prediction removes all data in the **90 days** before the first confirmed diagnosis; the one-year task uses data from **365 to 91 days** before diagnosis. Cancer cases are defined with pathology and a first-ever ICD-10 C00–C97 code, and matched controls have no recorded malignant-neoplasm diagnosis over their observation period. Separate heads or analyses address future clinical stage, first post-treatment response and its biomarker/tumor-size trajectory, and recurrence-free survival (RFS). Treatment-response inputs end before therapy starts; RFS risk at baseline uses data before first-line therapy. The authors define RFS events as recurrence or death from any cause (STAR Methods, pp. e5–e7).
 
-**Evaluation.** Classification uses AUROC and DeLong-based 95% CIs; treatment and biomarker trajectories use $`R^2`$; RFS uses Kaplan–Meier curves, age/sex-adjusted Cox hazard ratios and Harrell's C-index. The prospective colorectal pilot selected asymptomatic high-risk volunteers and compared model predictions with colonoscopy and pathology. The molecular concordance analysis used independent tumor genomic profiles as validation targets, not as Oncoformer inputs (STAR Methods, pp. e1–e2, e6–e8).
+**Evaluation.** Classification uses AUROC and DeLong-based 95% CIs; treatment and biomarker trajectories use $`R^2`$; RFS uses Kaplan–Meier curves, age/sex-adjusted Cox hazard ratios and Harrell's C-index. The prospective colorectal pilot selected asymptomatic high-risk volunteers and compared model predictions with colonoscopy and pathology. The molecular concordance analysis used independent tumor genomic profiles as validation targets, not as Oncoformer inputs (STAR Methods, pp. e1–e2, e6–e8). The analysis was inspired by the hierarchical visible neural network approach of Park et al. (2024) and arranges genes in a four-level gene/pathway hierarchy (STAR Methods, p. e7).
 
 ## Results
 
@@ -97,19 +97,32 @@ The paper's main contribution is a **shared, longitudinal, multimodal representa
 
 ## Lineage
 
-- **Builds on (one analysis):** the paper states that its pathway-level molecular-validation analysis "was inspired by the hierarchical visible neural network approach developed by Park et al.,66" (Park et al., 2024, "A deep learning model of tumor cell architecture elucidates response and resistance to CDK4/6 inhibitors", *Nature Cancer*, DOI 10.1038/s43018-024-00740-1; STAR Methods, p. e7). It defines Oncoformer-Genomic Concordance as a Spearman correlation between the staging inference score and pathway-level somatic mutation burden across a four-level gene/pathway hierarchy. The Key Resources Table also lists "NeST-VNN (hierarchical visible neural network)" by Park et al. under Software and algorithms (STAR Methods, p. e1). The `park2024tumorarchitecture` lineage key records the paper's stated inspiration for this validation analysis.
-- **Adapted, not recorded as a key:** the paper states that "The study design and specific criteria for defining the high-risk cohort were adapted from the methodology established in our previous work.92" (Wang et al., 2025, [LifeClock/EHRFormer](src-ehrformer-lifeclock-2025.md); STAR Methods, p. e1). The prospective pilot's design therefore derives from that work. It is not recorded as a `lineage` key because what was taken is the cohort-eligibility criteria themselves, which the pilot applies in modified form, not an idea that Oncoformer's model develops.
-- **Collective claim, not recorded as keys:** "Our work builds upon and extends a rich body of previous work leveraging computational models for cancer prediction," exemplified by refs 30 (pan-cancer EHR risk stratification), 60, 71 and 72 (specific malignancies), and 47, 48 and 73 (multimodal models adding pathology or omics) (Discussion, p. 6005). The derivation is claimed for that body of work as a whole and for no named member individually, so no single work is recorded as an ancestor.
-- **Components and benchmarks:** DINOv2, ViT, BERT, Med-BERT and Delphi are named as components or benchmarks; those roles alone do not warrant `lineage` entries (STAR Methods, pp. e2–e3; Results, p. 6000).
-- **Led to:** no later paper is claimed here; this page does not infer descendants.
+**Grew out of**
+
+- [Transformer](src-transformer-2017.md) (`vaswani2017attention`; method). For: Oncoformer, a unified multimodal transformer model for cancer detection, staging, treatment-response prediction and prognosis. Kept: the transformer with an encoder and a decoder as the overall design. Changed: adapted to health records collected over time: the encoder reads the laboratory values of a visit together with the chest X-ray, if one was taken; the decoder follows the visits in their order, with the time between them encoded. “At the core of our framework is Oncoformer, a multimodal time-series transformer architecture designed to integrate longitu- dinal EHR and imaging data” (PDF p. 3)
+
+**Line of research**
+
+- Earlier computer models for cancer prediction, which the paper says as a whole it 'builds upon and extends': health records alone (Jung 2024; Ardila 2019, Wang 2024, Yala 2022) and records joined with pathology or omics data (Yuan 2025, Mataraso 2025, Liu 2026).
+
+**Source not named**
+
+- Adversarial de-biasing against missing-value patterns and hospital differences (gradient reversal layer), part of the training objective: only 'adversarial learning in other domains', no work named.
+- COMPASS cohort: no earlier cohort or protocol is named as its source.
 
 ## Connections
 
-- [LifeClock/EHRFormer](src-ehrformer-lifeclock-2025.md) (related-to: overlapping authors and routine longitudinal EHR modeling; distinct age-clock and oncology tasks).
-- [BERT](src-bert-2018.md) and [ViT](src-vit-2020.md) (used-by: within-visit tabular encoder style and image backbone family, respectively).
-- [Self-supervised learning](../concepts/self-supervised-learning.md) and [embedding space](../concepts/embedding-space.md) (method concepts).
-- Park et al. (2024), DOI 10.1038/s43018-024-00740-1 (builds-on: the hierarchical visible neural network approach that inspired the pathway-level molecular-validation analysis).
-- [ResNet](src-resnet-2015.md) (benchmark: ResNet-50 is an imaging comparator in Table S3; Fig. S3's calibration labeling needs separate resolution).
+- [src-transformer-2017](src-transformer-2017.md) (builds-on) Transformer: Oncoformer is built as a transformer with an encoder and a decoder: the encoder joins one visit's laboratory results with the chest X-ray, if one was taken, and the decoder follows the patient over the visits. Masking keeps later visits from influencing earlier predictions.
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: Oncoformer is trained with the Adam optimiser, both in the pretraining and in the later fine-tuning for the prediction tasks.
+- [src-bert-2018](src-bert-2018.md) (uses) BERT: For each single visit Oncoformer uses a transformer encoder of the kind of BERT. It reads the laboratory values together with image features and starts each sequence with a special classification token.
+- [src-dinov2-2023](src-dinov2-2023.md) (uses) DINOv2: The image encoder that Oncoformer uses for chest X-rays was pre-trained with DINOv2, a method of self-supervised learning. DINOv2 is also one of the image models with which Oncoformer is compared.
+- [src-ehrformer-lifeclock-2025](src-ehrformer-lifeclock-2025.md) (uses) LifeClock: Oncoformer's prospective study of colorectal cancer screening adapts its design and its criteria for people at high risk from the authors' previous paper on LifeClock, a model that predicts biological age from routine health records.
+- [src-vae-2013](src-vae-2013.md) (uses) VAE: Oncoformer extends its encoder with a variational autoencoder, which describes laboratory tests and images each by a probability distribution, so that the two kinds of data can be aligned and joined.
+- [src-vit-2020](src-vit-2020.md) (uses) ViT: Oncoformer turns chest X-rays into feature vectors with a pre-trained Vision Transformer; its encoder for the visit then reads them together with the laboratory results.
+- [src-delphi-2m-2025](src-delphi-2m-2025.md) (compares-with) Delphi-2M: Delphi, a generative transformer for the natural history of human disease, was retrained on Oncoformer's cohort as a comparison for diagnosing cancer from laboratory and health-record data.
+- [src-resnet-2015](src-resnet-2015.md) (compares-with) ResNet: ResNet-50 is one of the image models with which Oncoformer is compared in diagnosing cancer from chest X-rays; it was retrained on the same cohort.
+- [embedding-space](../concepts/embedding-space.md) (applies) Embedding space: Oncoformer maps laboratory results and chest X-rays into a shared space of vectors and combines them into patient representations. The study uses those representations to group patients.
+- [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: Oncoformer first learns from unlabelled health records by predicting hidden test results for the current visit and the next. It is then fine-tuned for specific clinical prediction tasks.
 
 ## Common confusions
 

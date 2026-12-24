@@ -3,7 +3,7 @@ title: "Video generation models as world simulators"
 type: source
 tags: [video-generation, diffusion, transformer, latent-diffusion, prompting, CV]
 created: 2026-11-29
-last_updated: 2026-12-21
+last_updated: 2026-12-24
 status: cross-verified
 sources: [brooks2024sora]
 citation_key: brooks2024sora
@@ -13,7 +13,7 @@ category: generative
 architecture_family: transformer
 paradigm: generative
 key_innovation: "Sora models images and videos of different shapes and lengths with one diffusion transformer by turning compressed visual data into sequences of spacetime patches."
-lineage: []
+lineage: [peebles2023dit, rombach2022ldm]
 task: text-to-video
 venue: "OpenAI technical report, February 15, 2024"
 audit_scope: facts-and-teaching
@@ -73,18 +73,29 @@ The patch grid does two jobs. It gives a transformer a common unit for learning 
 
 ## Lineage
 
-**Inspiration and components.** The authors write, “We take inspiration from large language models” (37403), citing Vaswani et al. (2017) and Brown et al. (2020) together (references 13 and 14). The inspiration is attributed collectively to the language-model approach. The same paragraph cites earlier work on visual patches together: Dosovitskiy et al. (2020), Arnab et al. (2021), He et al. (2022) and Dehghani et al. (2023) (references 15–18).
+**Grew out of**
 
-The report also cites single works for its model class and for parts of its method. It cites Rombach et al. (2022) for the latent space (42410, reference 19), Kingma and Welling (2013) for the compression network (43898, reference 20), and Peebles and Xie (2023) for the diffusion transformer (47135, reference 26). It applies the re-captioning technique introduced in DALL·E 3 to its training videos (61039, reference 30), describes its GPT prompt expansion as similar to DALL·E 3 (61786), and applies SDEdit to an editing task (72258, reference 32). These sentences describe components and techniques that Sora uses, with one exception. “Importantly, Sora is a diffusion transformer” (47135) says what class of model Sora as a whole belongs to. None of the sentences says that Sora builds on the cited work, so this page records no individual predecessor (`_meta/decisions/0024` § Applied case, 2026-12-21).
+- [DiT](src-dit-2023.md) (`peebles2023dit`; method). For: Sora, a text-conditional diffusion model with a transformer architecture for video and images. Kept: A diffusion model whose denoising network is a transformer that works on patches of a compressed (latent) representation. Changed: Moved from images to video: the patches cover space and time, and the model is trained on videos and images of variable durations, resolutions and aspect ratios. “Importantly, Sora is a diffusion transformer.” (place not located)
+- [Latent diffusion (Stable Diffusion)](src-stable-diffusion-2022.md) (`rombach2022ldm`; method). For: our method for turning visual data of all types into a unified representation (spacetime patches). Kept: The step of first compressing the images into a smaller internal representation (a latent space) and generating new ones there. Changed: Videos are compressed, in time as well as in space, and the compressed form is then cut into small pieces that cover space and time (spacetime patches). “At a high level, we turn videos into patches by first compressing videos into a lower-dimensional latent space, \[19\] and subsequently decomposing the representation into spacetime patches.” (place not located)
 
-**Outlook.** The authors believe that the capabilities Sora has today “demonstrate that continued scaling of video models is a promising path” towards capable simulators of the physical and digital world (87731; similarly 31257 and 84215).
+**Line of research**
+
+- Diffusion models: the report calls Sora one, trained to predict clean patches from noisy ones, and cites five works together for this kind of model (references 21 to 25).
+- Patches as a representation for visual data: four works are cited together as having shown that it works well (references 15 to 18).
+
+**Source not named**
+
+- Training on videos and images of variable durations, resolutions and aspect ratios: presented without a source.
 
 ## Connections
 
-- [DiT](src-dit-2023.md) is the work the report cites for the diffusion transformer (47135, reference 26). It generates images, while Sora's tokens can also span time. (45574)
-- [Latent diffusion](src-stable-diffusion-2022.md) is the work the report cites for compressing videos into a latent space (42410, reference 19). It gives background on running generation in a compressed representation and decoding the result to pixels. Sora compresses time as well as space. (43898)
-- [Prompting](../concepts/prompting.md) gives background on steering a language model through its input text. In this report, prompts can also include images and video (63620), and the text that reaches the video model is an expanded version of the user's request (61786).
-- [Genie](src-genie-2024.md) and [World Models](src-world-models-2018.md) cover models whose next step depends on a chosen action (see Common confusions).
+- [src-dit-2023](src-dit-2023.md) (builds-on) DiT: Sora is a diffusion transformer, the design that DiT studied for images: a transformer takes the place of the usual network in a diffusion model and works on patches of a compressed picture. Sora extends the patches over time to generate video.
+- [src-stable-diffusion-2022](src-stable-diffusion-2022.md) (builds-on) Latent diffusion (Stable Diffusion): Like Latent Diffusion Models, Sora generates in an internal representation of the data. Sora compresses videos into this representation, learns to generate there, and converts the result back into pixels.
+- [src-dall-e-2021](src-dall-e-2021.md) (uses) DALL-E: From DALL-E 3, a later version of DALL-E, Sora takes the step of rewriting training captions: a captioning model writes detailed descriptions of all training videos. Images made by DALL-E 2 and DALL-E 3 also serve as starting pictures for videos.
+- [src-genie-2024](src-genie-2024.md) (contrasts-with) Genie: Both generate video and are discussed as models of a world. Genie produces the next frame from an action that the user chooses at each step, so one can act inside its world; Sora generates a video from a prompt.
+- [src-world-models-2018](src-world-models-2018.md) (contrasts-with) World Models: Both speak of a learned model that imitates a world. World Models predicts the next frame from an agent's action and can train the agent inside that model; Sora generates video from prompts and is offered as a path towards simulators of the physical world.
+- [prompting](../concepts/prompting.md) (related) Prompting: Sora is steered by prompts. A short text prompt is first turned by GPT into a longer, detailed caption that goes to the video model; images and existing videos can serve as prompts too.
+- [src-xunzi-2026](src-xunzi-2026.md) (later-work) XunZi: A later paper that mentions this work.
 
 ## Common confusions
 

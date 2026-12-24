@@ -3,7 +3,7 @@ title: "Medical world models: representing medical states, modelling clinical dy
 type: source
 tags: [world-model, clinical-simulation, multimodal, intervention, planning]
 created: 2026-10-17
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [liu2026medical]
 citation_key: liu2026medical
@@ -110,17 +110,27 @@ The roadmap classifies systems by **what they can do within a clinical simulator
 
 ## Lineage
 
-**Builds on.** `lineage: []` records no individual method derivation asserted for this review. Section 2 says its definition of a medical world model "follows the broader world-model view" and cites a group: Sutton and Barto's reinforcement-learning text, Ha and Schmidhuber's *World Models*, and the latent-planning/latent-imagination papers by Hafner and colleagues (references 7–10). Section 1 likewise says the review "translates the general world-model formulation into a clinical simulator problem", and the abstract says that medical world models "adapt the world-model idea from artificial intelligence to healthcare". This is a shared conceptual framing rather than an individual assertion that the review extends each cited method.
+**No parent**: This paper is a review or commentary, and none of its sources is a parent.
 
-**Led to.** Later influence is not established by this source.
+**Line of research**
+
+- world model as a learned state and dynamics model for imagining futures: Sutton 1998, Ha 2018, Hafner 2019 (planning from pixels), Hafner 2019 (Dreamer), cited together.
+
+**Source not named**
+
+- the three coupled capabilities (state construction, dynamics, decision support): presented as the review's own order, no source named.
 
 ## Connections
 
-- [self-supervised-learning](../concepts/self-supervised-learning.md) (uses-concept) — one route to state construction, not a guarantee of intervention-sensitive dynamics (§3.1).
-- [embedding-space](../concepts/embedding-space.md) (uses-concept) — latent prediction and cross-modal alignment (§§3.2–3.3).
-- [world-model](../concepts/world-model.md) (organizes), counterfactual-inference (requires-for-interventions) — causal identification remains a separate requirement (§7.1).
-- [src-healthflux-2026](src-healthflux-2026.md) (related-reading) — a trained latent-dynamics model of human health; the review does not discuss it, and in this page's reading it is related to, not evaluated against, the review's functional definition. In [RAP](src-rap-2023.md) the term "world model" names a frozen language model prompted to predict the next reasoning state after an action. The transition has the same action-conditioned form, but the domain (reasoning tasks, not patients) and the implementation (prompted, with no dynamics model trained) differ; the review does not discuss it.
-- [src-biomedical-world-models-2026](src-biomedical-world-models-2026.md) (related-reading) — a Perspective on world models for biomedicine.
+- [src-dreamer-2019](src-dreamer-2019.md) (reviews) Dreamer: The review explains MedDreamer, a version of Dreamer for patient records: it learns how the state of patients develops, imagines possible courses, and trains a treatment strategy on real and imagined experience.
+- [src-biomedical-world-models-2026](src-biomedical-world-models-2026.md) (contrasts-with) World models for biomedicine: Both works discuss using world models to simulate what follows from different interventions. The review focuses on patients and clinical decisions, while World Models for Biomedicine spans molecules, cells, tissues and clinical care.
+- [world-model](../concepts/world-model.md) (applies) World model: The review adapts the idea of a world model to medicine. It sets out how a model could represent a patient’s condition and simulate how it might change after actions such as treatment or monitoring.
+- [src-llava-2023](src-llava-2023.md) (cites) LLaVA: The review names LLaVA-Med, a version of LLaVA for biomedicine, among four systems that together show how medical images, text and patient records can be brought into shared forms. It adds that these systems are not necessarily world models.
+- [src-healthflux-2026](src-healthflux-2026.md) (related) HealthFlux: Both are about world models of patients. The review sets out what such a model should be able to do; HealthFlux is a trained one that simulates how health develops, also under medication.
+- [src-rap-2023](src-rap-2023.md) (related) RAP: Both use the term world model for something that predicts the next state after an action. In the review it is the state of a patient, and an action may be a treatment; in RAP a prompted language model predicts the next state of its reasoning.
+- counterfactual-inference (related) Counterfactual inference: The review discusses estimating how a patient might fare under a different treatment. It calls for checking these estimates before using them in care decisions, since models trained on observed treatments may learn patterns in clinicians’ choices.
+- [embedding-space](../concepts/embedding-space.md) (related) Embedding space: The review discusses embeddings, compact numerical descriptions of data, as a form in which the state of a patient can be held. Some methods predict missing or future content in this form, others bring images, reports and records into one shared space.
+- [self-supervised-learning](../concepts/self-supervised-learning.md) (related) Self-supervised learning: The review describes self-supervised learning, in which a model learns from the data themselves without labels, as a first way to describe the state of a patient. It adds that such a description may still be too static to simulate the future.
 
 ## Common confusions
 

@@ -3,7 +3,7 @@ title: "Tree of thoughts: deliberate problem solving with large language models 
 type: source
 tags: [tree-of-thoughts, LLM, NLP, prompting, reasoning, search, planning, chain-of-thought, in-context-learning, deliberate-reasoning, problem-solving, BFS, DFS]
 created: 2026-06-26
-last_updated: 2026-12-10
+last_updated: 2026-12-24
 status: cross-verified
 sources: [yao2023tree]
 citation_key: yao2023tree
@@ -13,7 +13,7 @@ category: agent
 architecture_family: other
 paradigm: other
 key_innovation: "Generalizing chain-of-thought prompting into a deliberate tree search over 'thoughts' (coherent intermediate language steps): at each state the LM generates multiple candidate thoughts, the LM itself heuristically self-evaluates how promising each partial solution is, and classical search (BFS / DFS) explores the resulting tree with lookahead and backtracking — a training-free, inference-only framework that lifts GPT-4 on Game of 24 from 4% (chain-of-thought) to 74%."
-lineage: [wei2022chain, wang2023selfconsistency]
+lineage: [newell1959gps, newell1972problem, wei2022chain]
 task: deliberate-problem-solving
 venue: "NeurIPS 2023 (arXiv:2305.10601)"
 audit_scope: facts-and-teaching
@@ -136,30 +136,51 @@ Two linked ideas ToT is remembered for:
 2. **Using the LM itself as the search heuristic** — a *third* kind of heuristic beyond programmed (Deep Blue) and learned (AlphaGo): the LM "deliberately reason[s] about states" to self-evaluate the promise of partial solutions ("sure/likely/impossible", 1–10, or a comparative vote). This LM self-evaluation is what makes the search heuristic flexible and training-free, and is the conceptual heart of the 4% → 74% Game-of-24 jump.
 
 ## Lineage
-**Builds on** *(the [CoT](src-cot-2022.md), [self-consistency](src-self-consistency-2022.md), [GPT-3](src-gpt-3-2020.md), [Transformer](src-transformer-2017.md), and [AlphaGo](src-alphago-2016.md) links are current vault pages; the remaining names — Deep Blue, Newell/Shaw/Simon, Kahneman, etc. — are external references in the paper):*
-- **[Chain-of-thought prompting](src-cot-2022.md)** (Wei et al., 2022) [38] — the **direct parent**: ToT explicitly "generalizes over the popular Chain of Thought approach," and a CoT chain is a ToT branch with no exploration.
-- **[Self-consistency / CoT-SC](src-self-consistency-2022.md)** (Wang et al., 2022) [36] — a baseline and an acknowledged **special case** of ToT (sampling many *full* chains with no per-step branching or evaluation, then aggregating by majority vote); ToT's "vote across states" evaluator is "similar in spirit to a step-wise self-consistency strategy."
-- **GPT line / the base model** — GPT-4 [23] is the LM evaluated (GPT-1 [25], GPT-2 [26], [GPT-3](src-gpt-3-2020.md) [1] are cited as the model family); every model used is a [Transformer](src-transformer-2017.md) LM.
-- **Classical AI search & planning** — Newell, Shaw & Simon's problem-space-as-tree [21, 22]; search heuristics that are *programmed* (Deep Blue [3]) or *learned* (the paper cites **AlphaGo Zero**, Silver et al. 2017 [29] — closely related to this vault's [AlphaGo](src-alphago-2016.md) (2016)); BFS/DFS, and A\* [11] / MCTS [2] named as future search backends.
-- **Dual-process cognition** — System 1 / System 2 (Kahneman [15, 16]; Sloman [30]; Stanovich [31]).
 
-**Led to** *(external context, post-2023; both are now current vault pages)*:
-- The "**LLM reasoning as tree search**" line — e.g. [RAP](src-rap-2023.md) (Hao et al., 2023, a *concurrent* MCTS-over-thoughts work the paper compares to [9]) and later [Language Agent Tree Search (LATS)](src-lats-2023.md), which unifies ToT-style search with acting/planning. *(Not claimed in this paper.)*
-- **Self-refinement / iterative refinement** is folded in as a ToT special case and as a "third approach to thought generation," conceptually adjacent to [self-consistency](src-self-consistency-2022.md) and to the next paper in this batch, **Self-Refine** (Madaan et al., 2023 [20] — cited in this paper).
+**Grew out of**
+
+- Newell, 1959, Report on a general problem solving program (`newell1959gps`; idea; no page here). For: Tree of Thoughts (ToT), a framework for language model inference that searches over a tree of intermediate thoughts. Kept: Problem solving seen as search through a space of partial solutions, represented as a tree and guided by heuristics. Changed: The nodes hold thoughts written by a language model, and the same model proposes the branches and judges them. “drawing inspiration from the planning processes explored by Newell, Shaw, and Simon starting in the 1950s \[21, 22\].” (PDF p. 2)
+- Newell, 1972, Human problem solving (`newell1972problem`; idea; no page here). For: Tree of Thoughts (ToT), a framework for language model inference that searches over a tree of intermediate thoughts. Kept: People solve problems by searching a tree of partial solutions, guided by heuristics. Changed: A language model produces and judges the partial solutions, written as text. “drawing inspiration from the planning processes explored by Newell, Shaw, and Simon starting in the 1950s \[21, 22\].” (PDF p. 2)
+- [Chain-of-thought prompting](src-cot-2022.md) (`wei2022chain`; method). For: Tree of Thoughts (ToT), a framework for language model inference that searches over a tree of intermediate thoughts. Kept: Intermediate steps written in language (thoughts) between the question and the answer. Changed: One chain becomes a tree: the steps are cut up explicitly, several candidates are produced for each step, judged by the model, and searched with lookahead and backtracking. “which generalizes over the popular 'Chain of Thought' approach to prompting language models, and enables exploration over coherent units of text ('thoughts')” (PDF p. 1)
+
+**Undecided**
+
+- Wang, 2022, Self-consistency improves chain of thought reasoning in language models. For: The paper says that its approach is inspired by the existing methods that it sets out, self-consistency among them, and describes its voting step as similar in spirit to a "step-wise" self-consistency strategy. Against: The paper only likens the voting step to self-consistency, uses self-consistency as a method for comparison, and calls it a special case of its own framework.
+- Xie, 2023, Decomposition enhances reasoning via self-evaluation guided decoding. For: The paper calls this work very relevant and says that, similar to its own method, it searches a tree of steps that the language model itself evaluates; it names the difference that thoughts are represented as code there. Against: The paper only likens the two methods to each other, calls the other work recent, and does not say that it took anything from it.
+
+**Line of research**
+
+- Planning with language models: the approach 'extends existing planning formulations', said after seven works cited together (Huang 2022 zero-shot planners, Zhang 2023, Wang 2023 describe-explain-plan-select, Huang 2022 inner monologue, Wang 2023 plan-and-solve, Yao 2022 ReAct, Yang 2023).
+- Dual-process psychology: the wish for a slow, deliberate 'System 2' beside the fast one, for which four works are cited together (Sloman 1996, Stanovich 1999, Kahneman and Frederick 2002, Kahneman 2011).
+
+**Source not named**
+
+- Breadth-first and depth-first search, named in the introduction as part of the framework: no work cited.
+- The three new problems: described as the paper's own, with websites as raw material; no earlier benchmark named.
+
+**Led to**
+
+- [LATS](src-lats-2023.md) (idea)
 
 ## Connections
-- [src-cot-2022](src-cot-2022.md) (builds-on) — ToT generalizes chain-of-thought from a single chain to a searched tree of thoughts.
-- [src-self-consistency-2022](src-self-consistency-2022.md) (builds-on) — CoT-SC is a ToT baseline and a special case with no per-step branching (many full chains, majority-voted); ToT's vote-evaluator is "step-wise self-consistency."
-- [src-gpt-3-2020](src-gpt-3-2020.md) (relates-to) — the GPT model family (ToT runs on GPT-4 and GPT-3.5); GPT-3 is the closest vault page to the base models. **Retyped from `builds-on` 2026-08-27; no `lineage:` key is warranted.** GPT-3 is cited as `[1]` **exactly once** in the running text, counted first-hand, and that site is a **collective bundle attached to a class noun**: "scaled-up versions of language models (LMs) such as GPT **[25, 26, 1, 23]** and PaLM [5]". §2 emits nothing for a bundle and nothing for a class-noun object, so the site fails on both counts at once. (The remaining `[1]` matches in the body are the math notation `x[1]`, not citations — checked, because a bare numeric-bracket search over a paper full of subscripts is exactly where a miscount would come from.)
-- [src-transformer-2017](src-transformer-2017.md) (relates-to) — every LM used is a Transformer. **Retyped from `builds-on` 2026-08-27; no `lineage:` key is warranted.** Measured first-hand: this paper cites Vaswani et al. **zero** times — the name does not occur in the source at all (positive control: 'Tree of Thoughts' occurs 6 times in the same extract, and nine derivation stems fire elsewhere in it, so the zero is a real zero and not a dead search). The typed verb was asserting a derivation on a work this paper does not even cite.
-- [src-alphago-2016](src-alphago-2016.md) (contrasts-with) — ToT's LM-deliberated heuristic is offered as a *third* alternative to AlphaGo's **learned** value/policy and Deep Blue's **programmed** heuristic (the paper specifically cites AlphaGo Zero, 2017).
-- [in-context-learning](../concepts/in-context-learning.md) (extends) — a pure inference-time method: no weight updates, only how the model is prompted, evaluated, and searched.
-- [prompting](../concepts/prompting.md) (extends) — leaves the base model fixed; the contribution is a *procedure* (generate/evaluate/search), not a prompt template alone.
-- [few-shot](../concepts/few-shot.md) (extends) / [zero-shot](../concepts/zero-shot.md) (extends) — uses a one-shot propose prompt (Game of 24; the propose prompt "only has one example") and zero-shot vote prompts (Creative Writing).
-- [language-model](../concepts/language-model.md) (builds-on) — the substrate is a frozen pretrained LM that both *generates* and *evaluates* thoughts.
+
+- [src-cot-2022](src-cot-2022.md) (builds-on) Chain-of-thought prompting: ToT generalises chain-of-thought prompting. It keeps the idea of intermediate steps written in language, but explores a tree of such steps instead of a single chain; the model judges the steps itself and can look ahead or go back.
+- [src-gpt-3-2020](src-gpt-3-2020.md) (uses) GPT-3: The authors also ran Tree of Thoughts with GPT-3.5-turbo, a later version of GPT-3, on creative writing and on a number game, to see how the method works with other language models.
+- [src-alphago-2016](src-alphago-2016.md) (compares-with) AlphaGo: Tree of Thoughts proposes having a language model reason about possible steps as an alternative to the learned guidance AlphaGo uses in its search.
+- [src-rap-2023](src-rap-2023.md) (compares-with) RAP: ToT’s authors describe RAP as a similar approach that plans using the language model’s internal representation of the world. They say RAP tackles simpler tasks and its design makes it harder to swap search methods.
+- [src-self-consistency-2022](src-self-consistency-2022.md) (compares-with) Self-consistency: Tree of Thoughts names self-consistency among the methods that inspired it and compares itself with it. One of its ways to choose the next step, a vote among repeated samples of the model, resembles self-consistency applied at each step.
+- [src-self-refine-2023](src-self-refine-2023.md) (compares-with) Self-Refine: The ToT authors describe self-refinement, in which a model improves its own output, as a special case of ToT: a tree of limited depth and breadth. They cite Self-Refine, with two other works, for letting models give feedback on their own candidates.
+- [language-model](../concepts/language-model.md) (applies) Language model: ToT is a framework for using a language model that is already trained. Instead of only writing text from left to right, the same model proposes intermediate steps and also judges which of them are worth pursuing.
+- [prompting](../concepts/prompting.md) (applies) Prompting: ToT generalises one way of prompting, chain of thought, into a search: some prompts make the language model produce candidate next steps, others make it give each partial solution a value or vote for the best.
+- [src-reflexion-2023](src-reflexion-2023.md) (cites) Reflexion: Tree of Thoughts cites Reflexion as one of the works that introduced self-reflection, in which a language model gives feedback on its own candidate answers.
+- [few-shot](../concepts/few-shot.md) (related) Few-shot learning: The paper gives the model several examples in a standard input-output prompt and a single example in the prompt that asks it to propose next steps.
+- [in-context-learning](../concepts/in-context-learning.md) (related) In-context learning: ToT works with a pretrained model. Its prompt for proposing next steps gives the model an example to work from.
+- [zero-shot](../concepts/zero-shot.md) (related) Zero-shot learning: ToT asks the model to vote for the most promising choice with a prompt that contains no worked examples. The authors also try a simple zero-shot version of ToT on two further tasks, GSM8K and StrategyQA.
+- [llm-agent-lineage](../lineages/llm-agent-lineage.md) (treated-in) Lineage of language-model agents: Shows the descent of this work among related ones.
+- [src-lats-2023](src-lats-2023.md) (led-to) LATS: A later paper whose core contribution grew out of this one.
 
 ## Common confusions
-- **`architecture_family: other`, `paradigm: other`, `category: agent` — disclosed classification judgments.** ToT introduces **no architecture** of its own and does **no training** — it is an inference-time *search/decoding framework* over an existing frozen LM. This page therefore files it **`other` / `other`**, following its siblings [CoT](src-cot-2022.md) and [self-consistency](src-self-consistency-2022.md) (both `other`/`other` inference-time methods whose contribution is a *procedure*). The considered alternative was **`architecture_family: transformer`** (the evaluated models are transformers) — that context is preserved by `tags` and the Lineage/Connections notes. **`category: agent`** places it in the vault's reasoning/agent batch with its parents — a batch-organisational choice, **not** a claim that ToT is an autonomous agent (it is a reasoning framework; agentic/acting methods like ReAct are separate).
+- **`architecture_family: other`, `paradigm: other`, `category: agent` — disclosed classification judgments.** ToT introduces **no architecture** of its own and does **no training** — it is an inference-time *search/decoding framework* over an existing frozen LM. This page therefore files it **`other` / `other`**, following its siblings [CoT](src-cot-2022.md) and [self-consistency](src-self-consistency-2022.md) (both `other`/`other` inference-time methods whose contribution is a *procedure*). The considered alternative was **`architecture_family: transformer`** (the evaluated models, GPT-4 and GPT-3.5, are language models; the paper does not name their architecture). **`category: agent`** places it in the vault's reasoning/agent batch — a batch-organisational choice, **not** a claim that ToT is an autonomous agent (it is a reasoning framework; agentic/acting methods like ReAct are separate).
 - **ToT vs CoT vs CoT-SC.** [CoT](src-cot-2022.md) = one chain of thoughts, no branching. [CoT-SC](src-self-consistency-2022.md) = many independent chains, majority-vote the *final answer*, no within-chain exploration. **ToT** = a *tree* with branching, **per-step self-evaluation**, and **search with backtracking**. CoT and CoT-SC are limited-depth/breadth special cases of ToT.
 - **"Thought" is a semantic unit, not a token.** A ToT thought is a *coherent chunk of language* (a word, an equation line, a paragraph-plan) chosen 'small' enough to sample diverse candidates yet 'big' enough to evaluate — deliberately above the token level, unlike the autoregressive per-token decoding it replaces.
 - **The state evaluator is the LM, not a trained value network.** ToT's heuristic is the LM reasoning about its own partial solutions in language — explicitly a *third* option beyond programmed (Deep Blue) and learned (AlphaGo) heuristics. It is **approximate**, can be wrong (it sometimes prunes solvable crossword states), and needs no training.

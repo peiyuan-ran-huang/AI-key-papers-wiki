@@ -3,7 +3,7 @@ title: "A high-level programming language for generative biology with Proto"
 type: source
 tags: [generative, multimodal, agent, health-bio, protein-design, energy-based-model, MCMC, bioinformatics]
 created: 2026-07-07
-last_updated: 2026-12-10
+last_updated: 2026-12-24
 status: cross-verified
 sources: [merchant2026proto]
 citation_key: merchant2026proto
@@ -13,7 +13,7 @@ category: health-bio
 architecture_family: other
 paradigm: generative
 key_innovation: "A high-level, compositional programming language for generative biology that unifies diverse AI models under four primitives (sequences, constraints, generators, optimizers) formalized as a single energy-based model, enabling multi-objective, multi-modal biological design steerable by AI coding agents."
-lineage: []
+lineage: [kschischang2001factor, hie2022language]
 task: generative-biological-design
 venue: "bioRxiv preprint (not peer-reviewed)"
 audit_scope: facts-and-teaching
@@ -49,7 +49,7 @@ Generative models have improved controllability but each addresses only part of 
 - **Generative genomics** enables multi-component systems (e.g. complete bacteriophage genomes) but is "constrained to the genetic architectures and synteny observed in nature."
 - **Large language models** achieve strong generalist reasoning and tool use for biological questions, but are "mostly bounded by existing human knowledge, beyond which they remain prone to hallucination."
 
-The paper's key conceptual move: define **modularity and compositionality at a functional or semantic level** (not at the level of literal sequence parts) and use generative modeling to bridge that high-level abstraction to low-level biological sequences. This directly extends the authors' earlier work on a high-level language for generative **protein** design (Hie et al., 2022); Proto generalises it beyond proteins to arbitrary models, modalities, and objectives.
+The paper's key conceptual move: define **modularity and compositionality at a functional or semantic level** (not at the level of literal sequence parts) and use generative modeling to bridge that high-level abstraction to low-level biological sequences. This directly extends the authors' earlier work on a high-level language for generative **protein** design (Hie et al., 2022); Proto generalises it beyond proteins to arbitrary models, modalities, and objectives. Proto is also part of a growing line of work that relies on inference-time search and multi-objective composition instead of a single model trained for one task. Examples are BindCraft, Germinal and Protein Hunter, which combine existing models at the time of use; the paper says that Proto generalises this pattern beyond de novo protein design.
 
 ## Method
 
@@ -152,18 +152,24 @@ The paper also emphasises the **engineering** contribution: standardised open in
 
 ## Lineage
 
-**Builds on — nothing: `lineage: []`, which asserts that the paper makes no *per-work* derivation claim** (§2 as narrowed by `_meta/decisions/0020`). Both former keys were withdrawn on 2026-08-25 after a first-party read.
-- **`hie2022proteinlang` WITHDRAWN.** Hie et al. **(2022)** has exactly two sites (the paper's other Hie citations are Hie et al. **2024**, a different work). §1: "A key conceptual contribution of **this work** is to therefore define modularity and compositionality at a functional or a semantic level, and to leverage generative modeling to bridge the gap between this higher level of abstraction and low-level biological sequences (Figure 1B) (Hie et al., 2022)" — the sentence claims the contribution as **this paper's own** and appends the citation as a precedent; there is no derivation predicate with Hie 2022 as object. §2: "We first considered the design of de novo symmetric protein homo-oligomers **by Hie et al. (2022)**" — a reimplemented campaign, i.e. a **demo target**. **The superseded justification also contained a misattribution**: it read "Proto generalises the … idea beyond proteins", borrowing the paper's "**Proto generalizes this pattern** beyond de novo protein design" — but *this pattern* there refers to BindCraft (Pacesa et al., 2025), Germinal (Mille-Fragoso et al., 2025) and Protein Hunter (Cho et al., 2025), not to Hie 2022; and being a **line** of three works it emits no key for any member in any case (`_meta/decisions/0020`).
-- **`brixi2026evo2` WITHDRAWN**, on the page's own reading of it. Evo 2 is "used as a core **generator** in Proto" and one of the five reimplemented campaigns — the excluded *merely uses* class, which the typed verb [src-evo2-2026](src-evo2-2026.md) (uses-generator) already said. §2 excludes such a component "however central they are to the system that was built", and a campaign the paper reimplements is a demo target. *(The Evo 2 page now exists; the "registered but not yet ingested at time of writing" note this bullet carried until 2026-08-25 was stale — the worktree cross-reference blind spot.)*
-- Energy-based models (LeCun et al., 2006), product-of-experts (Hinton, 2002), and probabilistic programming languages (Pyro/van de Meent et al.) as the theoretical scaffold; Metropolis–Hastings / simulated annealing (Metropolis 1953; Hastings 1970; Kirkpatrick 1983) as the default optimizer.
+**Grew out of**
 
-**Led to / relates outward:** Proto is positioned as an "inference-time search and multi-objective composition" framework (like BindCraft, Germinal, Protein Hunter) generalised beyond de-novo protein design, and as a successor to genetic-circuit specification languages (Cello, SBOL, Eugene) that operate over predefined parts. It is the AI-method→health-application "inward bridge" this vault tracks, alongside Evo 2.
+- Kschischang, 2001, Factor graphs and the sum-product algorithm (`kschischang2001factor`; method; no page here). For: Proto, a high-level programming language for generative biology (four primitives, software infrastructure, user interfaces). Kept: The factor graph, a drawing in which one kind of node stands for variables, another for the factors that act on them, and lines show what depends on what. Changed: The drawing becomes the basis of a user interface for designing biological sequences: the variables are the designed sequences, and the factors are the generators that propose them or the constraints that score them. “The factorized structure of 𝜋 admits a natural graphical representation as a factor graph (Kschischang et al., 2001), a bipartite graphical model” (PDF p. 20)
+- Hie, 2022, A high-level programming language for generative protein design (`hie2022language`; idea; no page here). For: Proto, a high-level programming language for generative biology (four primitives, software infrastructure, user interfaces). Kept: programming with parts that are defined by their function instead of by a literal sequence, while a generative model finds the sequence. Changed: from proteins to DNA, RNA, proteins, ligands and their interactions, and not tied to one model. “A key conceptual contribution of this work is to therefore define modularity and compositionality at a functional or a semantic level, and to leverage generative modeling to bridge the gap between this higher level of abstraction and low-level biological sequences (Figure 1B) (Hie et al., 2022).” (PDF p. 3)
+
+**Line of research**
+
+- Tools that combine existing models at inference time instead of training one model for one task: BindCraft, Germinal and Protein Hunter are named together, and Proto is said to generalise this pattern.
 
 ## Connections
 
-- Composes generative sequence models that are (or relate to) vault pages: [src-evo2-2026](src-evo2-2026.md) (uses-generator) (Evo 2). Its agentic interface is built on tool-using, reasoning LLMs — cf. [tool-use](src-toolformer-2023.md), [reasoning](src-cot-2022.md), and [few-shot LLMs](src-gpt-3-2020.md) (Toolformer, CoT, and GPT-3 are all cited by the paper re: LLM capabilities and hallucination bounds), plus [reasoning-acting](src-react-2022.md) (a vault-side conceptual link — ReAct is not cited by the paper).
-- Conceptually related vault health-bio/agent systems that apply AI to biomedicine: [src-omicos-2026](src-omicos-2026.md) (contrasts-with) (OmicOS, an agentic omics infrastructure), [src-marrvel-mcp-2026](src-marrvel-mcp-2026.md) (contrasts-with) (MARRVEL-MCP, an agentic Mendelian-disease interface). Like MARRVEL-MCP and OmicOS, Proto exposes an **MCP** interface for AI agents.
-- Core method concepts: [self-supervised learning](../concepts/self-supervised-learning.md) (how Proto's generators are pretrained), [autoregressive language models](../concepts/language-model.md) (Evo 2 as generator), **continuous relaxation** (the gradient-based optimizer's discrete→continuous trick; not a learned semantic embedding space).
+- [src-alphafold2-2021](src-alphafold2-2021.md) (uses) AlphaFold 2: In one of the examples, the design of antibodies, Proto scores each candidate by AlphaFold 2’s confidence in the predicted structure and by the shape of the antibody together with its target, among other measures.
+- [src-alphafold3-2024](src-alphafold3-2024.md) (uses) AlphaFold 3: Proto uses AlphaFold 3 to help select repressors predicted to bind an intended DNA site. It also uses the model’s confidence scores to choose among candidate protein complexes.
+- [src-esmfold-2023](src-esmfold-2023.md) (uses) ESMFold: Proto uses ESMFold to predict the structure of candidate proteins. It scores those designs using ESMFold’s confidence in its predictions alongside measures of the predicted structures’ shape and symmetry.
+- [src-evo2-2026](src-evo2-2026.md) (uses) Evo 2: Proto uses Evo 2 to propose DNA sequences. It also revisits an Evo 2 design task that aims to match predicted regions of DNA accessibility to a target pattern, such as a Morse code message.
+- [src-marrvel-mcp-2026](src-marrvel-mcp-2026.md) (related) MARRVEL-MCP: Both connect language models to specialised biological tools through ordinary language. MARRVEL-MCP helps interpret genetic variants in inherited disease, while Proto helps write programs to design biological sequences.
+- [src-omicos-2026](src-omicos-2026.md) (related) OmicOS: OmicOS and Proto both use the Model Context Protocol to connect AI agents to biological software. OmicOS exposes an omics software ecosystem, while Proto helps agents turn written descriptions into biological design programs.
+- [language-model](../concepts/language-model.md) (related) Language model: Language models have two roles in Proto. Models trained on biological sequences can serve as generators, which propose new DNA or protein sequences; coding agents built on large language models turn instructions in everyday language into Proto programs.
 
 ## Common confusions
 
@@ -201,4 +207,3 @@ The paper also emphasises the **engineering** contribution: standardised open in
 - **Dual-use / biosecurity.** The paper's Discussion notes that Proto's greater usability and composability "can themselves change how these tools and models are used," and describes safeguards to reduce misuse risk (building on LLMs that carry their own biological safeguards, plus usage monitoring) — a stated consideration for a generative-biology system that could, in principle, design both beneficial and potentially harmful biological sequences.
 - **Generalisation vs curation.** How much of the agentic success depends on manual curation/steering (e.g. the 249 complexes were assembled by "a combination of manual and AI-based curation")?
 - **For the owner's research (epidemiology / health data science):** the EBM/product-of-experts composition and MCMC-mode-seeking machinery are directly analogous to Bayesian evidence synthesis and penalised optimisation — is there a transferable "compose predictive models as constraints + search for the best candidate" pattern for, e.g., multi-objective study/design or policy optimisation? (Speculative; the paper is about biomolecular sequence design.)
-- **Vault cross-links:** Evo 2 (p66) and this paper (p68) share senior author Brian L. Hie; the [src-evo2-2026](src-evo2-2026.md) page now exists, so those forward links resolve, and the `brixi2026evo2` lineage key was **withdrawn** on 2026-08-25 rather than reconciled — Evo 2 is a generator Proto uses, not a work Proto claims to build on (see *Lineage*). citation_key.

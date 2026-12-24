@@ -3,7 +3,7 @@ title: "Momentum contrast for unsupervised visual representation learning (MoCo)
 type: source
 tags: [CV, SSL, contrastive, pretraining, representation-learning, CNN]
 created: 2026-06-21
-last_updated: 2026-08-27
+last_updated: 2026-12-24
 status: cross-verified
 sources: [he2020moco]
 citation_key: he2020moco
@@ -13,7 +13,7 @@ category: vit-ssl
 architecture_family: cnn
 paradigm: contrastive
 key_innovation: "Builds a large AND consistent dynamic dictionary for contrastive learning by maintaining it as a queue (decoupling dictionary size from mini-batch size) whose keys are encoded by a slowly momentum-updated key encoder."
-lineage: []
+lineage: [hadsell2006contrastive]
 task: self-supervised-pretraining
 venue: "CVPR 2020"
 audit_scope: facts-and-teaching
@@ -143,21 +143,45 @@ The paper notes (Sec. 4.1) that **"MoCo v2"** [8] — a later extension with sma
 A **dynamic dictionary that is simultaneously large and consistent**, achieved by two decoupled mechanisms: (1) maintaining the dictionary as a **queue** of recent mini-batches (size independent of the GPU-bound batch size), and (2) encoding the dictionary's keys with a **momentum-updated** (slowly-moving-average) key encoder so keys added across many past steps remain mutually consistent. This let contrastive pre-training scale its negative set on ordinary hardware and made unsupervised features beat supervised ImageNet pre-training across an unusually broad set of downstream tasks (on VOC detection the paper notes "no previous method can catch up" with its supervised counterpart on AP50).
 
 ## Lineage
-**Builds on**:
-- [ResNet](src-resnet-2015.md) — **`he2016resnet` withdrawn 2026-08-25** (§2), on the warrant this bullet already contained. All four ref-[33] sites are use or comparison: "**We adopt a ResNet** [33] **as the encoder**", "Batch Normalization (BN) [37] **as in the standard ResNet** [33]", "Besides ResNet-50 (R50) [33]", and a fine-tuning contrast; no derivation predicate appears anywhere in the paper with a named work as object. The encoder is a standard ResNet (global average pooling → 128-D L2-normalized output), and **MoCo deliberately uses an off-the-shelf backbone with no pretext-specific architecture** — which is the exclusion stating itself.
-- the **instance-discrimination** pretext task and **memory-bank** line (Wu et al., InstDisc [61]; CPC [46]; CMC [56]; AMDIM [2]) — contrastive predecessors MoCo unifies as "dynamic dictionaries" and improves on.
-- uses [batch normalization](src-batchnorm-2015.md) and contributes **shuffling BN** to prevent BN information leakage.
 
-**Led to**:
-- **MoCo v2** (Chen et al. [8], 2020) — a direct successor adding stronger augmentation + an MLP head (→ 71.1% R50) — and the later **MoCo v3** (which moves to a ViT encoder); neither yet a vault page.
-- the broader momentum-target line (BYOL, etc.) and, as a contrastive-SSL pillar, part of the backdrop for masked-image-modeling ([MAE](src-mae-2021.md), which the paper itself foreshadows in its Discussion). The MoCo↔[SimCLR](src-simclr-2020.md) pair defines the two dominant contrastive frameworks of 2020.
+**Grew out of**
+
+- Hadsell, 2006, Dimensionality reduction by learning an invariant mapping (contrastive loss) (`hadsell2006contrastive`; method; no page here). For: Momentum Contrast (MoCo). Kept: contrastive learning: an encoder is trained so that a query is similar to its matching key and dissimilar to all others, by minimizing a contrastive loss. Changed: the keys to compare with come from a queue of earlier mini-batches and are encoded by a slowly moving average of the query encoder. “From a perspective on contrastive learning \[29\] as dictionary look-up, we build a dynamic dictionary with a queue and a moving-averaged encoder.” (PDF p. 1)
+
+**Line of research**
+
+- Recent visual learning with a contrastive loss, seen as building dynamic dictionaries (Wu 2018, CPC, Hjelm 2019, LocalAgg, CPC v2, CMC, AMDIM): the view of contrastive learning as dictionary look-up is formed over this group.
+
+**Source not named**
+
+- The dictionary as a queue: no source named.
+- The key encoder as a moving average of the query encoder: no source named; the paper only sets it apart from the momentum update of the memory bank in Wu 2018.
+
+**Led to**
+
+- [DINO](src-dino-2021.md) (method)
+- [Ensemble of pathology foundation models](src-pathology-fm-ensemble-2026.md) (method)
 
 ## Connections
-- [src-simclr-2020](src-simclr-2020.md) (contrasts-with) — the other dominant 2020 contrastive framework. SimCLR sources its negatives from a **large batch** (TPU-scale) plus a learned MLP projection head and strong augmentation; MoCo sources them from a **queue + momentum encoder**, running on ordinary 8-GPU machines. (SimCLR's Table 6 lists MoCo's 60.6 R50 as a baseline; MoCo v2 later adopted SimCLR's MLP head + augmentation.)
-- [src-mae-2021](src-mae-2021.md) (contrasts-with) — the two SSL paradigms: MoCo is **contrastive** (instance discrimination, needs many negatives + augmentation); MAE is **generative/reconstructive** masked-image modeling (no negatives, minimal augmentation). MAE benchmarks against the later MoCo v3.
-- [ResNet](src-resnet-2015.md) — encoder backbone (see Lineage; typed verb cut 2026-08-25 with the key).
-- [src-batchnorm-2015](src-batchnorm-2015.md) (uses) — relies on BN and introduces shuffling BN to stop intra-batch information leakage in the multi-GPU setting. **Retyped from `builds-on` 2026-08-27; `lineage: []` is unchanged and correct.** Ref [37] has **exactly one** running-text site, counted first-hand: the two encoders $`f_q`$ and $`f_k`$ "both have Batch Normalization (BN) **[37]** as in the standard ResNet [33]." — a component present in an off-the-shelf backbone and described, §2's *merely uses* class. Note that MoCo's own **Shuffling BN** contribution is a *departure* from that component, not a derivation from the paper that introduced it. Same disposition `src-resnet-2015` took on the same day, where `ioffe2015batchnorm` was withdrawn on "We adopt batch normalization (BN) [16] … following [16]".
-- [src-bert-2018](src-bert-2018.md) (contrasts-with) — MoCo's framing is explicitly motivated by NLP's success (GPT/BERT) with **tokenized, discrete** dictionaries; MoCo builds the analogous **continuous, dynamic** dictionary for vision. (Conceptual motivation, not a build-on.)
+
+- [src-batchnorm-2015](src-batchnorm-2015.md) (uses) Batch normalization: Both encoders of MoCo contain batch normalization. Because it seems to leak information between the images of a batch and let the model cheat, the authors shuffle the order of the images before one of the two encoders processes them.
+- [src-faster-rcnn-2015](src-faster-rcnn-2015.md) (uses) Faster R-CNN: To test whether features learned without labels carry over to other tasks, MoCo's pre-trained network is placed inside the object detector Faster R-CNN, which is then trained further to find objects in images.
+- [src-fpn-2016](src-fpn-2016.md) (uses) FPN: In the tests on the COCO images, the Feature Pyramid Network is one of the two backbones of the detector in which MoCo's pre-trained network is tried out.
+- [src-mask-rcnn-2020](src-mask-rcnn-2020.md) (uses) Mask R-CNN: Mask R-CNN is the model into which MoCo's pre-trained network is placed for the tests on finding objects and outlining them in the COCO images.
+- [src-resnet-2015](src-resnet-2015.md) (uses) ResNet: The networks that MoCo trains to turn images into representations are residual networks (ResNets), taken in their standard form; the method itself asks for no special design of the network.
+- [src-bert-2018](src-bert-2018.md) (cites) BERT: BERT is named as an example of how well learning without labels works for language, while computer vision still relied mostly on supervised pre-training. The paper opens with this gap, which MoCo sets out to narrow.
+- [src-dino-2021](src-dino-2021.md) (led-to) DINO: A later paper whose core contribution grew out of this one.
+- [src-pathology-fm-ensemble-2026](src-pathology-fm-ensemble-2026.md) (led-to) Ensemble of pathology foundation models: A later paper whose core contribution grew out of this one.
+- [src-barlow-twins-2021](src-barlow-twins-2021.md) (later-work) Barlow Twins: A later paper that sets itself beside this work.
+- [src-byol-2020](src-byol-2020.md) (later-work) BYOL: A later paper that sets itself beside this work.
+- [src-clip-2021](src-clip-2021.md) (later-work) CLIP: A later paper that sets itself beside this work.
+- [src-dinov2-2023](src-dinov2-2023.md) (later-work) DINOv2: A later paper that takes something from this work into its own.
+- [src-drifting-2026](src-drifting-2026.md) (later-work) Generative modeling via drifting: A later paper that takes something from this work into its own.
+- [src-e5-2022](src-e5-2022.md) (later-work) E5: A later paper that takes something from this work into its own.
+- [src-mae-2021](src-mae-2021.md) (later-work) MAE: A later paper that sets itself beside this work.
+- [src-simclr-2020](src-simclr-2020.md) (later-work) SimCLR: A later paper that sets itself beside this work.
+- [src-simsiam-2021](src-simsiam-2021.md) (later-work) SimSiam: A later paper that takes something from this work into its own.
+- [src-swav-2020](src-swav-2020.md) (later-work) SwAV: A later paper that sets itself beside this work.
 
 ## Common confusions
 - **MoCo vs SimCLR.** Both are contrastive instance-discrimination methods of 2020. MoCo decouples dictionary size from batch via a **queue + momentum encoder** (works on standard GPUs); SimCLR uses a **very large batch** for in-batch negatives plus a learned **MLP projection head** and stronger augmentation. Don't attribute the MLP-head/augmentation tricks to MoCo v1 — those came to the MoCo line only with **MoCo v2**.

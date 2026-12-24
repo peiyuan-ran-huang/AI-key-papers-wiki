@@ -3,7 +3,7 @@ title: "The anatomy of a personal health agent"
 type: source
 tags: [LLM, agent, multi-agent, personal-health, wearables, health-coaching, tool-use, evaluation]
 created: 2026-11-07
-last_updated: 2026-12-11
+last_updated: 2026-12-24
 status: cross-verified
 sources: [heydari2026personalhealthagent]
 audit_scope: facts-and-teaching
@@ -19,7 +19,7 @@ category: health-bio
 architecture_family: other
 paradigm: other
 key_innovation: "A user-centred personal-health agent architecture coordinates data analysis, health-domain reasoning and coaching through dynamic specialist assignment, self-query reflection and conversational memory, evaluated both separately and as an integrated system."
-lineage: []
+lineage: [fodor1983modularity, hettema2005motivational, yao2023react]
 task: personal-health-assistance
 venue: "Nature 659, 197–207 (2026); published online 21 October 2026"
 ---
@@ -35,7 +35,7 @@ Heydari and colleagues develop a Personal Health Agent (PHA) that coordinates th
 ## 🎓 For the newcomer
 
 - **Intuition.** “Why am I sleeping badly, and what could I change?” contains different jobs. One component must calculate patterns in the person's records; another must relate those patterns to health knowledge; another must understand the person's goals, constraints and preferences. PHA gives these jobs separate agents and makes them exchange information before presenting one answer. The orchestrator can check the records again instead of asking the user for information already available.
-- **Prerequisites.** [Language models](../concepts/language-model.md) generate the text; [prompting](../concepts/prompting.md) specifies the specialists' roles. [ReAct](src-react-2022.md) is useful background for alternating reasoning with tool calls, and [Self-Refine](src-self-refine-2023.md) for revisiting an initial output. These links explain ingredients and related ideas, rather than asserting individual lineage relationships.
+- **Prerequisites.** [Language models](../concepts/language-model.md) generate the text; [prompting](../concepts/prompting.md) specifies the specialists' roles. [ReAct](src-react-2022.md) is useful background for alternating reasoning with tool calls, and [Self-Refine](src-self-refine-2023.md) for revisiting an initial output.
 - **Analogy — explicitly an analogy, not an identity.** Imagine a research meeting in which an analyst checks wearable-data summaries, a domain researcher checks their interpretation and a behavioural researcher asks which changes a participant could realistically make. A chair combines the contributions and sends unanswered questions back to the appropriate person. This illustrates division of labour and coordination; it does not give the simulated specialists a clinician's competence, responsibility or validation.
 - **Why it mattered in this paper.** The contribution connects empirically identified user needs to an explicit modular design and tests each specialist as well as the integrated architecture. It offers a reusable research system and evaluation framework, rather than evidence that adding agents automatically improves health outcomes.
 
@@ -144,26 +144,30 @@ The central contribution is a modular personal-health architecture whose divisio
 
 ## Lineage
 
-`lineage: []` records that this page found no passage in which the paper names one individual work as what its architecture builds on. Where its derivation language names a cited source, the object is a bundle of works, a theory or an approach; other derivation sentences name the authors' own design inputs, such as user research and coaching-expert input. The passages below are quoted because they carry citations; they are not an exhaustive list of derivation sentences.
+**Grew out of**
 
-1. The introduction says, “Because many requests span these roles, we drew inspiration from multi-agent collaboration strategies, such as voting<sup>23,24</sup>, iteration<sup>25</sup>, debate<sup>26</sup> and hierarchical team formation<sup>27</sup>, and built the multi-agent personal health agent (PHA) with an orchestrator to assign work and synthesize the outputs of the agents” (main p. 198). Refs. 23–27 are Wang et al. (self-consistency), **ReConcile** (Chen et al.), **MedAgents** (Tang et al.), multiagent debate (Du et al.) and **MDAgents** (Kim et al.). They are cited as examples of collaboration strategies: each strategy is named as a class (voting, iteration, debate, hierarchical team formation) with its references as instances, so this is a collective claim.
-2. Methods describes self-query reflection as “Inspired by iterative self-refinement frameworks” with refs. 24, 64 and 65: ReConcile (Chen et al.), **Self-Refine** (Madaan et al.) and **BehaviorSFT** (Kim et al.). This is also a collective claim. Ref. 65 in the supplied article is BehaviorSFT, not Reflexion.
-3. Methods says the development approach is “grounded in both the cognitive theory of modular cognition<sup>51</sup>, which posits that the mind uses specialized subsystems for different tasks, and the empirical success of human health teams”, and continues, “Inspired by this, we deconstructed the problem space” (main PDF p. 12).
-4. In “PHA development: multi-agent collaboration”, Methods says, “Theoretically, we drew from the concept of modular cognition, which posits that the mind comprises specialized, independent subsystems for different cognitive functions<sup>51</sup>. We applied this by treating each agent as a distinct cognitive module” (main PDF p. 15).
+- Fodor, 1983, The Modularity of Mind (`fodor1983modularity`; idea; no page here). For: Personal health agent (PHA), an open-source multi-agent framework. Kept: the idea that a mind works through specialised, independent subsystems, each with its own function. Changed: the subsystems become software agents (data science, domain expert, health coach) built on a language model, with an orchestrator that assigns and combines their work. “Our agent development approach is therefore grounded in both the cognitive theory of modular cognition \[51\], which posits that the mind uses specialized subsystems for different tasks” (PDF p. 12)
+- Hettema, 2005, Motivational interviewing (`hettema2005motivational`; idea; no page here). For: Health coach agent (HC agent). Kept: the client-centred approach of motivational interviewing: exploring and resolving ambivalence, active listening, empowering the person. Changed: turned from a counselling approach for people into a coaching module of a conversational agent, joined with modules that time recommendation and conclusion. “To this end, we developed the personalized coaching module grounded in the principles inspired by motivational interviewing \[60\], a client-centred approach that enhances motivation by exploring and resolving ambivalence. This module operationalizes key coaching behaviours” (PDF p. 14)
+- [ReAct](src-react-2022.md) (`yao2023react`; method). For: Health domain expert agent (DE agent). Kept: The architecture in which the language model alternates between reasoning and acting, that is, using tools. Changed: It is shaped into a cycle of reasoning, investigating and examining that answers health questions from a user's query, wearable data and medical records. “The DE agent uses a multi-step planning, reasoning and acting architecture \[58\], as shown in Fig. 3a.” (PDF p. 14)
 
-Neither collective claim is expanded into individual lineage keys. Ref. 51 is Fodor, *The Modularity of Mind* (1983). Passages 3 and 4 name their object as a theory or concept (“modular cognition”), paired in passage 3 with an uncited second ground, rather than as a named artifact or method that the paper extends; no key is recorded for ref. 51. The owner ruled on 2026-12-11 that neither passage emits a key for ref. 51 (`_meta/decisions/0024` § Applied case, 2026-12-11 (second)). The introduction's earlier “Building on these multifaceted developments and the integrated nature of personal health journeys” names no per-work ancestor. The health-coach module is described as “grounded in the principles inspired by motivational interviewing<sup>60</sup>, a client-centred approach” (Methods, HC agent); that names an approach, not a work proposing an artifact the paper extends, so no key is recorded for ref. 60. The owner ruled on 2026-12-11 that this sentence emits no key for ref. 60 (`_meta/decisions/0024` § Applied case, 2026-12-11 (second)). Two single-work citations sit in evaluation protocols rather than in the architecture: the DS code-generation task formatted each plan as a function header and doc string “following previous work<sup>71</sup>” (Chen et al.), and the DE personalized-response evaluation states, “Inspired by a previous article<sup>76</sup>, our evaluations used precise Boolean rubric questions” (Mallinar et al.). Neither describes what PHA itself is built on, so neither is recorded as a lineage key. The owner ruled on 2026-12-11 that the ref. 76 sentence emits no key for ref. 76 (`_meta/decisions/0024` § Applied case, 2026-12-11 (second)).
+**Line of research**
 
-Gemini is the base-model ingredient; WEAR-ME is evaluation data; PHIA and the parallel system are comparators. None of those roles alone establishes a per-work derivation relationship under the vault's emission criterion. No subsequent descendant is asserted by this page.
+- For the PHA: strategies of collaboration among several agents as general inspiration: voting (Wang 2022; Chen 2024, ReConcile), iteration (Tang 2024, MedAgents), debate (Du 2023) and hierarchical team formation (Kim 2024, MDAgents).
+- For the self-query reflection step of the PHA: iterative self-refinement frameworks (Chen 2024, ReConcile; Madaan 2023, Self-Refine; Kim 2025, BehaviorSFT).
+
+**Source not named**
+
+- Data science agent: no source is said to be taken over for its design; a study of data analysts (Gu 2024) is only cited behind the two-stage pipeline.
+- PHA: the second foundation, the success of human health teams whose members have complementary skills, is given without a reference.
+- Evaluation framework as a whole: no source is given; only single instruments and question sets are credited.
 
 ## Connections
 
-- [src-react-2022](src-react-2022.md) (uses) — the paper cites ReAct (ref. 58) for the DE agent's “multi-step planning, reasoning and acting architecture” and for the ReAct framework of the single-agent PHIA baseline (Methods; SI §F.1.5). The link records use of the method, not an individual lineage assertion.
-- [src-self-refine-2023](src-self-refine-2023.md) (collective-inspiration) — one member of the self-refinement bundle explicitly cited for PHA's reflection step.
-- [src-amie-ddx-2025](src-amie-ddx-2025.md) (comparator-source) — the article cites McDuff et al. (ref. 4; *Nature*, 2025). It is the source of the DDx comparator, “a Gemini-based state-of-the-art DDx agent” that the authors re-implemented (Methods, DE agent “Task 2: diagnostic conversations”); SI §D.1.4 notes that this agent “included the prompts presented in McDuff et al., 2023 as well” (the SI dates the work 2023; the main reference list gives the 2025 *Nature* article). It is also cited as previous work that “often dealt with complex case studies”, whereas this paper used common self-reported symptoms. The linked page describes AMIE as a PaLM 2-based model fine-tuned for diagnostic reasoning; the 46.1% versus 41.4% comparison above is against the authors' Gemini-based re-implementation, on this paper's own consumer cases.
-- [src-self-consistency-2022](src-self-consistency-2022.md) (contrasts-with) — Wang et al.'s self-consistency paper is cited as ref. 23, a voting example in the introduction's collective inspiration bundle, and as ref. 61 in Methods' design principle that the system needs “a chain of agents for deeper reflection rather than simply a set of parallel agents for straight response, for example, voting”.
-- [prompting](../concepts/prompting.md) (uses) — specialist roles, routing and reflection are specified through prompts around existing LLMs.
-
-No contradiction was identified in the compared trusted ReAct and Self-Refine method descriptions. This limited comparison does not claim a new audit of the trusted corpus.
+- [src-react-2022](src-react-2022.md) (builds-on) ReAct: The domain expert of the personal health agent follows ReAct by interleaving reasoning with actions. For each question it reasons, investigates with tools such as web search, and examines what it finds.
+- [src-self-refine-2023](src-self-refine-2023.md) (uses) Self-Refine: Before an answer goes to the user, the main agent checks it in a reflection step inspired by self-refinement frameworks, Self-Refine among them. In Self-Refine, a language model gives feedback on its own output and uses it to improve that output repeatedly.
+- [src-amie-ddx-2025](src-amie-ddx-2025.md) (compares-with) AMIE: The baseline for the domain expert agent in the diagnosis task is a Gemini-based agent re-implemented from the AMIE study on differential diagnosis. The comparison uses common symptoms that people report themselves, whereas the earlier work studied challenging cases from published case reports.
+- [src-self-consistency-2022](src-self-consistency-2022.md) (cites) Self-consistency: The paper cites Self-Consistency, which samples several lines of reasoning and selects the most consistent answer, as an example of a fixed voting scheme. It argues that such schemes may not meet users' needs and instead assigns its agents dynamically.
+- [prompting](../concepts/prompting.md) (related) Prompting: The health agent gives an existing language model written instructions that define the orchestrator’s role and guide the reflection step.
 
 ## Common confusions
 

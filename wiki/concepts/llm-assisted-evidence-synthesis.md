@@ -3,7 +3,7 @@ title: "LLM-assisted evidence synthesis"
 type: concept
 tags: [LLM, NLP, evidence-synthesis, systematic-review, literature-mining, information-extraction, human-AI-collaboration, health-bio]
 created: 2026-12-23
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [wang2025literaturemining, chen2026llmassistedreview, kohane2026guideline, wang2026deepevidence, wang2026pubmind, gao2025mentalhealthkg]
 audit_scope: facts-and-teaching
@@ -189,10 +189,15 @@ The list collects failures that the cited pages report. The grouping is this pag
 
 ## Connections
 
-- [src-medical-literature-mining-fm-2025](../sources/src-medical-literature-mining-fm-2025.md) (draws-on) — a model trained for search, screening and extraction, with two pilot studies.
-- [src-llm-assisted-sr-llm-clinical-2026](../sources/src-llm-assisted-sr-llm-clinical-2026.md) (draws-on) — a systematic review that used GPT-5 as a reviewer and measured its errors in screening and in assigning tiers.
-- [src-deepevidence-2026](../sources/src-deepevidence-2026.md) (draws-on) — an agent for gathering evidence, tested on review updates.
-- [src-pubmind-2026](../sources/src-pubmind-2026.md) (draws-on) and [src-llm-kg-mental-health-2025](../sources/src-llm-kg-mental-health-2025.md) (draws-on) — literature turned into structured resources.
-- [src-guideline-machines-2026](../sources/src-guideline-machines-2026.md) (draws-on) — an editorial on the step from synopsis to guidance.
-- [language-model](language-model.md), [prompting](prompting.md), [instruction-tuning](instruction-tuning.md) and [fine-tuning](fine-tuning.md) — the techniques behind these systems.
-- [ai-research-agent](ai-research-agent.md) and knowledge-graph — related topics.
+- [src-deepevidence-2026](../sources/src-deepevidence-2026.md) (grounded-in) DeepEvidence: The paper is the source for an agent that gathers evidence in two ways, broadly across many sources and in depth along single leads, and records what it finds. It was also tested on finding new trials for existing reviews.
+- [src-guideline-machines-2026](../sources/src-guideline-machines-2026.md) (grounded-in) Guideline Machines: The editorial is the source for the step from overview to guidance: AI may prepare a current overview, but expert clinicians should read the sources and shape the summary, because fluent text is easily mistaken for medical authority.
+- [src-llm-assisted-sr-llm-clinical-2026](../sources/src-llm-assisted-sr-llm-clinical-2026.md) (grounded-in) LLM-assisted systematic review of LLMs in clinical medicine: The paper is the source for a review in which a language model selected the studies and sorted them into levels of evidence. Two independent groups of people judged a random sample, and the model's choices were checked against their decisions.
+- [src-llm-kg-mental-health-2025](../sources/src-llm-kg-mental-health-2025.md) (grounded-in) LLM-built knowledge graph for mental health: The paper is the source for building a knowledge graph, a store of linked statements, on mental disorders from the literature. It also keeps the conditions and the group of people for which a statement holds.
+- [src-medical-literature-mining-fm-2025](../sources/src-medical-literature-mining-fm-2025.md) (grounded-in) LEADS: The paper is the source for a language model trained further on examples from systematic reviews, so that it can search, screen and extract data. A user study compared experts working with and without its help.
+- [src-pubmind-2026](../sources/src-pubmind-2026.md) (grounded-in) PubMind: The paper is the source for turning articles into a searchable database on genetic variants and diseases: a filter first picks out the promising passages, then a language model extracts the statements from them.
+- [ai-research-agent](ai-research-agent.md) (related) AI research agents: Both use language models for steps of research. Evidence synthesis stays with existing studies, which it searches, screens and summarises, while a research agent may also propose new ideas and run analyses or experiments.
+- [fine-tuning](fine-tuning.md) (related) Fine-tuning: Training an existing model further can fit it to a single step of evidence work, for example to sort out passages that are unlikely to matter. The alternative is to instruct a general model each time.
+- [instruction-tuning](instruction-tuning.md) (related) Instruction tuning: Instruction tuning is one way to prepare a language model for review work: it is trained further on many examples of a task and its answer, such as a review question and a fitting search query.
+- knowledge-graph (related) Knowledge graph: A knowledge graph stores statements in which things, such as a drug and a disease, are joined by named relations. Language models can fill such a graph from the literature, and the graph can then be searched for evidence.
+- [language-model](language-model.md) (related) Language model: Language models do the drafting in this kind of work: they write search queries, judge whether a study fits and copy facts out of papers. People still have to check whether each draft can be trusted.
+- [prompting](prompting.md) (related) Prompting: Giving a general language model written instructions, for example the rules for including a study, is the simplest way to use it for a review. The model itself is not changed.

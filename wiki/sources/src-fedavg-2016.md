@@ -3,7 +3,7 @@ title: 'Communication-efficient learning of deep networks from decentralized dat
 type: source
 tags: [FL, SGD, NLP, distributed-learning, optimization, communication-efficiency]
 created: 2026-10-06
-last_updated: 2026-10-20
+last_updated: 2026-12-24
 status: cross-verified
 sources: [mcmahan2017communication]
 citation_key: mcmahan2017communication
@@ -14,7 +14,7 @@ category: nlp
 architecture_family: other
 paradigm: other
 key_innovation: 'FedAvg trades additional local SGD computation for fewer communication rounds by repeatedly averaging locally trained models on a central server.'
-lineage: []
+lineage: [mcdonald2010perceptron, povey2015averaging, chen2016syncsgd]
 audit_scope: facts-and-teaching
 audited_on: 2026-10-20
 audited_by: paper-audit-v0.20.0
@@ -198,21 +198,35 @@ FedAvg turns one local gradient step followed by averaging into multiple local S
 
 ## Lineage
 
-**Builds on.** The Related Work discussion names earlier locally trained model-averaging work: McDonald et al. [28] for perceptrons, Povey et al. [31] for speech-recognition DNNs, and Zhang et al. [42] for asynchronous soft averaging. It says, “We adapt this style of algorithm to the federated setting” (PMLR PDF p. 3). That is a claim about a style of algorithms discussed collectively, rather than a separate derivation from each named work. `lineage: []` records no individually warranted per-work ancestor; the collective adaptation remains explicit here.
+**Grew out of**
 
-The Figure 1 discussion follows Goodfellow et al. [17] in probing a loss surface. This is an evaluation approach, not evidence that FedAvg's optimization algorithm derives from that paper. Likewise, networks, datasets, baselines, and the hypothesized dropout-like regularization benefit are not automatically algorithmic ancestry (PMLR PDF pp. 3–4, 7).
+- McDonald, 2010, Distributed training strategies for the structured perceptron (`mcdonald2010perceptron`; method; no page here). For: the FederatedAveraging algorithm (FedAvg). Kept: training by repeatedly averaging models that were trained locally on parts of the data. Changed: adapted from the data center to the federated setting: many clients of which only a part takes part in each round, unbalanced and non-IID data, several local epochs of SGD, and an average weighted by the amount of local data. “Distributed training by iteratively averaging locally trained models has been studied by McDonald et al. \[28\] for the perceptron and Povey et al. \[31\] for speech recognition DNNs. Zhang et al. \[42\] studies an asynchronous approach with 'soft' averaging.” (PDF p. 3)
+- Povey, 2015, Parallel training of deep neural networks with natural gradient and parameter averaging (`povey2015averaging`; method; no page here). For: the FederatedAveraging algorithm (FedAvg). Kept: training by repeatedly averaging models that were trained locally on parts of the data. Changed: adapted from the data center to the federated setting: many clients of which only a part takes part in each round, unbalanced and non-IID data, several local epochs of SGD, and an average weighted by the amount of local data. “Distributed training by iteratively averaging locally trained models has been studied by McDonald et al. \[28\] for the perceptron and Povey et al. \[31\] for speech recognition DNNs. Zhang et al. \[42\] studies an asynchronous approach with 'soft' averaging.” (PDF p. 3)
+- Chen, 2016, Revisiting distributed synchronous SGD (`chen2016syncsgd`; method; no page here). For: the FederatedAveraging algorithm (FedAvg). Kept: rounds in which each worker computes on its own data from the same current model and a server combines the results. Changed: applied to a random fraction of clients in each round (FedSGD); then each client makes many local updates before the server averages the models (FedAvg). “so for our baseline we use large-batch synchronous SGD; experiments by Chen et al. \[8\] show this approach is state-of-the-art in the data center setting, where it outperforms asynchronous approaches. To apply this approach in the federated setting, we select a C-fraction of clients on each round” (PDF p. 4)
 
-**Led to.** No downstream builds-on relationship is inferred from this source alone. The two later review pages linked below discuss FedAvg; these are contextual links, not asserted derivation edges. The primary paper's closing footnote mentions subsequent secure-aggregation (Bonawitz et al. [6]) and communication-reduction (Konečný et al. [23]) work; this page records the mention, not those works' content (PMLR PDF p. 8, footnote 7).
+**Line of research**
+
+- one-shot averaging (Zhang 2012, Arjevani 2015, Zinkevich 2010): each client trains to the end and the models are averaged once; the paper names it as one endpoint of its family of algorithms.
+
+**Source not named**
+
+- Federated Learning as an approach and as a problem: described as the paper's own, set beside related work only.
 
 ## Connections
 
-- [federated-learning](../concepts/federated-learning.md) (introduces-setting) — the device-local-data/shared-model setting articulated by the paper.
-- stochastic-gradient-descent (uses) — the local update procedure.
-- distributed-optimization (contrasts-with) — especially assumptions about local data, equal dataset sizes, and communication constraints.
-- [convolution](../concepts/convolution.md) (evaluates-with) and [language-model](../concepts/language-model.md) (evaluates-with) — background for the image and text tasks, not evidence of architectural invention.
-- [src-fl-challenges-2019](src-fl-challenges-2019.md) (discussed-by) — the later federated-learning review discusses local updating and heterogeneous-data limitations.
-- [src-fl-digital-health-2020](src-fl-digital-health-2020.md) (discussed-by) — the later digital-health perspective discusses FedAvg and implementation limitations. Its healthcare setting is broader than this paper's evaluated tasks.
-- differential-privacy (future-direction) and secure-multiparty-computation (future-direction) — the stronger-guarantee directions the paper names as future work at its close, not implemented FedAvg guarantees (PMLR PDF pp. 2, 8). secure-aggregation appears only in footnote 7, as a protocol introduced by Bonawitz et al. [6] subsequent to this work (PMLR PDF p. 8).
+- [src-lstm-1997](src-lstm-1997.md) (uses) LSTM: The paper tests FedAvg on two LSTM language models. One predicts the next character in Shakespeare’s complete works, and the other predicts the next word in posts from a social network.
+- distributed-optimization (contrasts-with) Distributed optimization: In federated optimization, each device’s data may differ from the overall population, and communication is the main cost. In typical data-center optimization, computation dominates.
+- [federated-learning](../concepts/federated-learning.md) (introduces) Federated learning: The paper proposes federated learning and gives it its name: many devices keep their own training data, compute updates of a shared model locally, and send only these updates to a central server, which combines them.
+- stochastic-gradient-descent (applies) Stochastic gradient descent: Stochastic gradient descent, which improves a model in small steps on small portions of the data, is what each device runs on its own data. The algorithm combines this local training with averaging on the server.
+- [convolution](../concepts/convolution.md) (related) Convolution: The paper tests FedAvg on several kinds of models, including networks that use convolution layers, to see how well its training method works.
+- differential-privacy (related) Differential privacy: The paper names differential privacy as one way to give stronger privacy guarantees in future work. It is not part of the algorithm that the paper presents.
+- [language-model](../concepts/language-model.md) (related) Language model: Language models motivate the study because they can help with typing on a touch screen, where training data may be private. The paper tests FedAvg on models that predict the next character or word.
+- secure-aggregation (related) Secure aggregation: The FedAvg paper points to a secure aggregation protocol that Bonawitz and colleagues later introduced for federated learning.
+- secure-multiparty-computation (related) Secure multiparty computation: The paper names secure multi-party computation as one way to give stronger privacy guarantees in future work. It is not part of the algorithm that the paper presents.
+- [src-fl-challenges-2019](src-fl-challenges-2019.md) (later-work) Federated learning, challenges and methods: A later review that describes this work.
+- [src-fl-digital-health-2020](src-fl-digital-health-2020.md) (later-work) Federated learning in digital health: A later review that describes this work.
+- [src-fl-field-guide-2021](src-fl-field-guide-2021.md) (later-work) Field guide to federated optimization: A later review that describes this work.
+- [src-fl-open-problems-2019](src-fl-open-problems-2019.md) (later-work) Open problems in federated learning: A later review that describes this work.
 
 ## Common confusions
 

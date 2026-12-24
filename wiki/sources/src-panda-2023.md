@@ -3,7 +3,7 @@ title: "Large-scale pancreatic cancer detection via non-contrast CT and deep lea
 type: source
 tags: [PANDA, CT, CNN, transformer, segmentation, health-bio]
 created: 2026-09-28
-last_updated: 2026-10-16
+last_updated: 2026-12-24
 status: cross-verified
 sources: [cao2023panda]
 citation_key: cao2023panda
@@ -15,7 +15,7 @@ architecture_family: hybrid
 paradigm: supervised
 task: pancreatic-lesion-detection-and-diagnosis
 key_innovation: "PANDA combines pancreas localization, lesion detection and lesion-subtype classification to assess pancreatic disease from non-contrast CT, using pathology labels and contrast-CT-derived lesion masks for training."
-lineage: [wang2021maxdeeplab]
+lineage: []
 audit_scope: facts-and-teaching
 audited_on: 2026-10-16
 audited_by: paper-audit-v0.19.2
@@ -56,7 +56,7 @@ The training cohort comprised 3,208 patients at the Shanghai Institution of Panc
 
 ## Results
 
-- **Internal test.** In 291 patients (108 PDAC, 67 non-PDAC, 116 controls), lesion detection AUC was 0.996 (95% CI 0.991–1.00), sensitivity 94.9% (95% CI 91.4–97.8%) and specificity 100% (95% CI 100–100%). PDAC-identification AUC was 0.987 (95% CI 0.975–0.996). In the enlarged internal differential-diagnosis cohort of 786 lesion cases, eight-class accuracy was 79.6% (95% CI 76.8–82.6%) and balanced accuracy 60.7% (95% CI 55.7–65.4%) (main PDF p. 3).
+- **Internal test.** In 291 patients (108 PDAC, 67 non-PDAC, 116 controls), lesion detection AUC was 0.996 (95% CI 0.991–1.00), sensitivity 94.9% (95% CI 91.4–97.8%) and specificity 100% (95% CI 100–100%). PDAC-identification AUC was 0.987 (95% CI 0.975–0.996). In the enlarged internal differential-diagnosis cohort of 786 lesion cases, eight-class accuracy was 79.6% (95% CI 76.8–82.6%) and balanced accuracy 60.7% (95% CI 55.7–65.4%) (main PDF p. 3). The test set of the authors' earlier study (Xia et al., reference 47) was the source of the internal test cohort.
 - **External centers.** Nine external centers contributed 5,337 patients (2,737 PDAC, 932 non-PDAC, 1,668 controls). Lesion detection AUC was 0.984 (95% CI 0.980–0.987), sensitivity 93.3% (95% CI 92.5–94.1%) and specificity 98.8% (95% CI 98.3–99.4%). The external lesion-only eight-class differential-diagnosis cohort had 3,669 cases, accuracy 81.4% (95% CI 80.2–82.6%) and balanced accuracy 52.6% (95% CI 50.0–55.1%) (main PDF pp. 3–4).
 - **Chest CT.** In an independent 492-patient chest-CT cohort (63 PDAC, 51 non-PDAC, 378 controls), lesion-detection AUC was 0.979 (95% CI 0.962–0.993), sensitivity 86.0% (95% CI 79.4–91.9%) and specificity 98.9% (95% CI 97.8–100%). Some lesions were not fully within the chest scan; detection of indirect signs does not mean the lesion itself was imaged (main PDF pp. 4, 6).
 - **Reader comparison and assistance.** In the 33-reader non-contrast study on 291 cases, PANDA exceeded the mean reader sensitivity for PDAC identification by 34.1% (95% CI 29.3–38.9%, P = 0.0002) and specificity by 6.3% (95% CI 4.1–8.4%, P = 0.0002). When the readers returned after the washout with PANDA's segmentation and probabilities, their mean sensitivity increased by 20.5% (95% CI 17.8–23.4%, P = 0.0002) and specificity by 3.1% (95% CI 2.1–4.1%, P = 0.0002) for PDAC identification. The assisted comparison is sequential, not randomized by assistance order (main PDF p. 3; main Methods p. 14).
@@ -110,12 +110,22 @@ The contribution is a cascaded supervised system trained to learn subtle pancrea
 
 ## Lineage
 
-The authors state that Stage 3's dual-path memory-transformer design is “inspired by Max-Deeplab” (their reference 25: Wang et al., 2021, *Max-deeplab: end-to-end panoptic segmentation with mask transformers*). That is an individual design-origin claim for a component of PANDA, so `lineage` records `wang2021maxdeeplab` as a bibliographic forward reference. Stage 1's nnU-Net is used as a localization backbone, and the earlier Xia et al. test set is reused for the internal study; those are component and data uses, respectively, rather than additional per-work design-origin claims (main PDF pp. 10, 12–13).
+**No parent**: The paper names only parts that it uses or joins.
+
+**Source not named**
+
+- Data augmentation that cuts off the pancreas region to imitate chest CT: presented as the paper's own, no source.
+- Hard example mining and incremental learning behind PANDA Plus: named as known in machine learning, no work cited for them.
 
 ## Connections
 
-- [Convolution](../concepts/convolution.md) and [cross-attention](../concepts/cross-attention.md): image features and memory-feature interaction in the cascade.
-- [RADAR](src-radar-2026.md): a separate abdominal-CT paper for readers to compare by input, target, and validation design; this is a reading prompt, not a derivation claim.
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: In its last stage PANDA sorts lesions of the pancreas into types. A transformer branch added there learns the typical texture and position of each type, so that the types can be told apart more accurately.
+- [src-u-net-2015](src-u-net-2015.md) (uses) U-Net: All three stages of PANDA work with U-Net networks, taken in the form of nnU-Net: one outlines the pancreas, one forms the backbone for finding lesions, and one supplies image features for telling lesion types apart.
+- [src-vit-2020](src-vit-2020.md) (uses) ViT: PANDA credits the Vision Transformer paper as one source for the design of the transformer branch that helps distinguish types of pancreatic lesion.
+- [convolution](../concepts/convolution.md) (related) Convolution: PANDA detects lesions with convolutional neural networks and a classification component, which together pick up subtle changes of texture in the CT images.
+- [cross-attention](../concepts/cross-attention.md) (related) Cross-attention: PANDA uses cross-attention alongside self-attention to draw on image features from several levels of the network and help distinguish types of pancreatic lesion.
+- [src-eagle-2026](src-eagle-2026.md) (later-work) EAGLE: A later paper that mentions this work.
+- [src-grape-2025](src-grape-2025.md) (later-work) GRAPE: A later paper that mentions this work.
 
 ## Common confusions
 

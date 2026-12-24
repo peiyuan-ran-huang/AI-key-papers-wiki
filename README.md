@@ -1,6 +1,6 @@
 # AI Key Papers Wiki: Public Reader Edition
 
-This is the public reader edition of a wiki on papers of modern artificial intelligence (AI): e.g., convolutional networks, Transformers and language models, multimodal models, self-supervised and contrastive learning, generative models (GANs, VAEs, diffusion), reinforcement learning, AI agents, AI4Science, and AI for health and biomedicine. It is an export of a private working wiki, taken on 2026-12-23. The wiki's design draws on Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f); Google Cloud's [Open Knowledge Format (OKF)](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing) is the format it aims to stay exportable to.
+This is the public reader edition of a wiki on papers of modern artificial intelligence (AI): e.g., convolutional networks, Transformers and language models, multimodal models, self-supervised and contrastive learning, generative models (GANs, VAEs, diffusion), reinforcement learning, AI agents, AI4Science, and AI for health and biomedicine. It is an export of a private working wiki, taken on 2026-12-24. The wiki's design draws on Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f); Google Cloud's [Open Knowledge Format (OKF)](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing) is the format it aims to stay exportable to.
 
 ## What this is
 
@@ -28,19 +28,19 @@ The sources are mostly research papers, and a few technical reports, blog posts,
 
 - Start with [`wiki/overview.md`](wiki/overview.md): what the wiki holds, a reading path through the 36 classic papers, the synthesis pages by theme, and what is not covered yet; below that, every page by topic, health and biomedicine first. [`wiki/index.md`](wiki/index.md) lists the same pages as one table with category, year, type and status.
 - On a source page, read "TL;DR", "🎓 For the newcomer" and "Key innovation" first. The rest (method, results, lineage, figures, quotes) is reference material.
-- [`docs/source-literature-catalog-2026-12-23.xlsx`](docs/source-literature-catalog-2026-12-23.xlsx) is a spreadsheet of the sources: titles, authors, identifiers and links. It was taken at an earlier point on 2026-12-23; if its status column ever differs from a content page's own banner, the banner is right.
+- [`docs/source-literature-catalog-2026-12-24.xlsx`](docs/source-literature-catalog-2026-12-24.xlsx) is a spreadsheet of the sources: titles, authors, identifiers and links. It was taken at an earlier point on 2026-12-24; if its status column ever differs from a content page's own banner, the banner is right.
 
 <details>
 <summary>Page layout, links, and words you will meet on the pages</summary>
 
 - A content page starts with a block of page details (title, tags, dates and so on), which GitHub shows as a table, then a status banner. The overview and the index start with an edition note instead.
-- Links between pages are ordinary relative links. A link followed by a word in brackets, such as "src-bert-2018 (builds-on)", is a typed link: the word says how the two pages relate.
+- Links between pages are ordinary relative links. A link followed by a word in brackets, such as "src-bert-2018 (builds-on)", is a typed link: the word says how the two pages relate. The words come from a fixed list. "Builds-on" means that the paper's main contribution grew out of the other work, and "led-to" is the same relation seen from the earlier work. The other words name weaker relations: a paper "uses", "evaluates", "reviews", "compares-with" or "cites" another one ("later-work" is any of these seen from the earlier paper), and "applies" or "introduces" an idea. "Contrasts-with", "same-family" and "related" are mostly the wiki's own remarks rather than the paper's. The section "Connections" lists these links, each with a sentence on what the relation consists of.
 - **vault**: the wiki's working name for itself.
 - **the owner**: me, the person who runs the wiki. "The owner's field" is epidemiology and health data science, and an "owner ruling" is my decision on a wiki rule, or on how it applies to a page.
 - **Gate 1, Gate 2, Gate 3**: the three checks described under "How the pages were made". The **cross-model check** is the wiki's name for Gate 2.
 - **`codex(...)` and `claude(...)`**: in a page's `cross_model_verified_by` field, the model that ran its cross-model check: `codex(gpt-...)` is an OpenAI GPT model run through OpenAI's Codex tool, `claude(...)` an Anthropic Claude model.
 - **provenance-chain**: the same field on a concept, comparison or lineage page: its claims were checked against the wiki's own cross-verified source pages, whose checks it inherits.
-- **`lineage`**: the list of earlier papers that a paper builds on, by their citation keys.
+- **`lineage`**: the earlier works out of which a paper's main contribution grew, as the paper itself credits them, by their citation keys. Two AI models from different companies judged this for each paper from its own text, and a work is listed only if both agreed. The section "Lineage" says for each of them what was kept and what was changed, with a quotation, and names the works on which the two did not agree. An empty list is a finding too: the section gives the reason, or names the work if no citation for it could be established. It shows what a paper credits, not every influence that historians would name. A few pages (at most four, on protein design and perturbation proteomics) have not been judged in this way; their Lineage and Connections sections still follow older rules.
 - **figure-extract-deferred**: no images were extracted from the paper; its figures are described in text only.
 - **Two years for one paper**: the year in a file name (such as `src-bert-2018`) usually records when the work first appeared, often as a preprint, and can differ from the page's `year` field, the year of the version the page records.
 - **Tier-1 light review** (also "Tier-1 review"): the first review of a draft against eight questions, made when the page is written; "Tier-1 captions", in notes on figures, means something else: captions taken from the main caption field of the tool that extracted the figures.
@@ -108,7 +108,7 @@ No page in this edition is `canonical`: none has been reviewed by a human expert
 ## Known limitations
 
 - **Drafts.** A draft is a page that has not passed the checks, and its banner says so. Number of drafts in this edition: 0.
-- **Re-checks are pending.** At export, 278 of the 283 cross-verified pages had an open entry in the wiki's re-check queue. For 165 of them, the page was last updated after its last cross-model check; most of the other 113 were queued for minor problems that remained when they passed, and the rest because a problem was recorded later or a page they draw on was changed. Some of the recorded problems were rated major. A page keeps its status while its re-check is pending. Each such page's banner says so.
+- **Re-checks are pending.** At export, 283 of the 283 cross-verified pages had an open entry in the wiki's re-check queue. For 277 of them, the page was last updated after its last cross-model check; most of the other 6 were queued for minor problems that remained when they passed, and the rest because a problem was recorded later or a page they draw on was changed. Some of the recorded problems were rated major. A page keeps its status while its re-check is pending. Each such page's banner says so.
 - **AI checking is not human review.** See "How the pages were made" above.
 - **Shared source text.** The writing model and the models that check numbers and attributions mostly work from a machine-made text extract of each source (of the paper's PDF or, for a few sources, of a saved copy of a web page); page images are used to check figures and values the extract may have garbled, and identifiers are checked against outside records. Errors in that extract that no check flags, or mistakes the models share, can go undetected.
 
@@ -120,8 +120,8 @@ No page in this edition is `canonical`: none has been reviewed by a human expert
 - **Figures.** This edition reproduces 25 figures from 5 papers whose arXiv versions are published under Creative Commons licences (23 of the figures under CC BY 4.0 and 2 under CC BY-SA 4.0); each caption names its source and licence. The other 327 figure references are replaced by a note pointing to the figure in the original paper.
 - **Contact addresses.** Email addresses printed in the papers are replaced by "(contact address given in the paper)".
 - **Pages not yet written.** References to pages the wiki has not written yet appear as plain text.
-- **The catalog spreadsheet** was taken at an earlier point on 2026-12-23; see "How to read it".
-- **Snapshot.** This edition is an export of a private working wiki on 2026-12-23. The working wiki continues to change; later exports may update this edition.
+- **The catalog spreadsheet** was taken at an earlier point on 2026-12-24; see "How to read it".
+- **Snapshot.** This edition is an export of a private working wiki on 2026-12-24. The working wiki continues to change; later exports may update this edition.
 - **Internal references.** Some pages refer to the wiki's working rules and private working files (audit reports, logs, scripts, the source PDFs), which are not part of this edition. References to them are shown as unlinked text, and local file paths as "(local working file)".
 
 </details>

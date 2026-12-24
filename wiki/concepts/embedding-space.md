@@ -3,7 +3,7 @@ title: "Embedding space"
 type: concept
 tags: [embedding-space, CLIP, NLP, CV, SSL, multimodal, contrastive, attention]
 created: 2026-06-23
-last_updated: 2026-09-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [radford2021clip, chen2020simclr, vaswani2017attention]
 audit_scope: facts-and-teaching
@@ -52,18 +52,19 @@ All three architectures compute scores between vectors and apply **[softmax](sof
 - **Embedding ≠ the attention mechanism.** Token embeddings (a learned vector per token) and [attention](attention.md) (a mechanism that re-weights and mixes vectors) are distinct: the first attention layer uses token-plus-position representations, while deeper layers use contextual representations from preceding layers. Attention does not *create* the initial token embeddings.
 
 ## Connections
-- [src-clip-2021](../sources/src-clip-2021.md) — CLIP's own jointly trained image–text embedding space is the vault's central example: contrastive training makes matching image–caption pairs score above mismatched pairs.
-- [src-simclr-2020](../sources/src-simclr-2020.md) (builds-on) — a learned latent space where the contrastive (NT-Xent) loss lives, with the key lesson that the representation *before* the projection head is the one to keep.
-- [src-transformer-2017](../sources/src-transformer-2017.md) (builds-on) — learned token embeddings ($`d_{\text{model}}=512`$ in the base model) plus positional encodings feed the first attention layer; deeper layers project their current contextual inputs into Q/K/V.
-- [contrastive-learning](contrastive-learning.md) (builds-on) — defines task-specific positive and negative pairs in a projected space; SimCLR's positive pair is two augmented views of one image.
-- [attention](attention.md) (see-also) — projects each layer's current inputs (initially token-plus-position embeddings, later contextual representations); its scaled dot product measures query–key compatibility.
-- [softmax](softmax.md) (see-also) — turns model-specific similarity or compatibility scores into the weights/probabilities the model uses.
-- [vision-language-pretraining](vision-language-pretraining.md) (see-also) — the broader vision–language topic that includes CLIP's contrastive shared-space route.
+
+- [src-clip-2021](../sources/src-clip-2021.md) (grounded-in) CLIP: The paper is the source for one space shared by two kinds of data: images and texts are turned into vectors, that is lists of numbers, and training makes an image and its own text more alike than wrong pairings.
+- [src-simclr-2020](../sources/src-simclr-2020.md) (grounded-in) SimCLR: The paper shows that two spaces must be told apart: the training goal is applied to a projected version of the image features, but the features from before this projection are the better ones to keep for later tasks.
+- [src-transformer-2017](../sources/src-transformer-2017.md) (grounded-in) Transformer: The paper is the source for embeddings of text: each token, a small piece of text, becomes a learned vector, and information about its position in the text is added at the entrance of the network.
+- [attention](attention.md) (related) Attention: Attention can compare vector representations and mix information according to how well they match. The resulting vectors can represent each item in the context of the others.
+- [contrastive-learning](contrastive-learning.md) (related) Contrastive learning: Contrastive learning is one way to shape such a space: training pulls items that belong together close to each other and pushes others apart, so that closeness comes to mean likeness of the chosen kind.
+- [softmax](softmax.md) (related) Softmax: Comparing vectors in such a space gives plain scores. Softmax turns these scores into shares that add up to one, so that a model can use them as probabilities or as weights.
+- [vision-language-pretraining](vision-language-pretraining.md) (related) Vision-language pretraining: Some models that learn from images paired with texts, such as CLIP, place both in one shared embedding space, so that a picture can be compared directly with a sentence.
 
 ## Open questions (declared gaps — not grounded in the three `sources:`)
 - **No standalone formal definition.** None of the three pages defines "embedding space" abstractly (e.g. as a metric or inner-product space); each defines it only inside its own architecture. A general boxed definition is **not** grounded by these sources.
 - **Cosine similarity / vector-geometry as a topic.** The three pages *use* cosine similarity and dot products but do not give a self-contained treatment of the geometry; cosine similarity is not yet its own vault page.
-- **Word2vec / classic word-embedding lineage and "king − man + woman ≈ queen" arithmetic** — the historical origin of learned word embeddings and the analogy-arithmetic property are **not** covered by any of these three cited source pages (the Transformer page documents only its own learned token embeddings). This page does not teach that lineage or arithmetic; it remains a topic for a separately sourced explanation.
+- **Word2vec / the history of classic word embeddings and "king − man + woman ≈ queen" arithmetic** — the historical origin of learned word embeddings and the analogy-arithmetic property are **not** covered by any of these three cited source pages (the Transformer page documents only its own learned token embeddings). This page does not teach that history or arithmetic; it remains a topic for a separately sourced explanation.
 - **How the space is shaped beyond contrastive learning.** Embedding spaces also arise from generative and reconstructive objectives (e.g. autoencoders, masked-image modelling), but the *mechanism by which those shape a space* is not grounded by these three contrastive/attention-centred pages.
 - **Dimensionality and what a single dimension means.** The sources give configuration-specific dimensions (Transformer base model $`d_{\text{model}}=512`$; SimCLR default 128-dimensional projected latent space; CLIP per-model embedding dims) but none grounds an interpretation of *individual* axes — that is not claimed here.
 

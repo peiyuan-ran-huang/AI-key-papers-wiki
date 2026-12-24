@@ -3,7 +3,7 @@ title: "OmicOS: a comprehensive omics ecosystem infrastructure and agent system 
 type: source
 tags: [agent, LLM, omics, bioinformatics, tool-use, benchmark, single-cell, spatial-transcriptomics, reproducibility, health-bio]
 created: 2026-07-03
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [zeng2026omicos]
 citation_key: zeng2026omicos
@@ -15,7 +15,7 @@ paradigm: other
 venue: "bioRxiv (preprint, posted 2026-06-16)"
 task: agentic-omics-analysis
 key_innovation: "An execution layer in which omics methods are registered with a machine-readable statement of the object state they need and the state they leave behind, tied to a live AnnData/MuData runtime and to a reconstructed ecosystem of 694 methods. An LLM agent then works from a bounded menu of typed operations on community methods and does not have to improvise tools; the authors conclude that what an omics agent can really do belongs to the model, the harness and the ecosystem together, not to the language model alone."
-lineage: [yao2023react]
+lineage: [bredikhin2022muon, virshup2024anndata, zeng2024omicverse, yang2026skillopt]
 audit_scope: facts-and-teaching
 audited_on: 2026-07-03
 audited_by: paper-audit-v0.8.0
@@ -157,20 +157,37 @@ The single most important contribution is the **capability contract coupled to a
 
 ## Lineage
 
-- **Builds on the reasoning-and-acting agent paradigm** — OmicOS's runtime loop (`iterate_turn`: reason → dispatch tool calls → observe results → continue) is the reason→act→observe pattern canonicalized by [ReAct](src-react-2022.md) (the paper frames LLM agents as "coupling reasoning with action selection, tool use, environment interaction and iterative correction"). This is the lineage entry.
-- **Extends API-grounded tool use** — the capability registry that grounds agent tool calls in real, valid API contracts (to curb hallucinated or invalid calls) is conceptually kin to [Gorilla](src-gorilla-2023.md) and [Toolformer](src-toolformer-2023.md); OmicOS applies the idea to stateful omics operations with explicit prerequisites.
-- **Emits agent skills** — OmicOS-PortBuild produces filesystem-based, runtime-agnostic skill bundles deployable to Claude Code / Codex, i.e. the [agent-skills](src-agent-skills-2026.md) paradigm, extended with rubric-scoring and API-grounding gates.
-- **Multi-agent specialist delegation** — `call_agent` spawning bounded child turns echoes multi-agent LLM designs. The OmicOS paper itself references [AutoGen](src-autogen-2023.md) (multi-agent conversation); [CAMEL](src-camel-2023.md) is the vault's own conceptual sibling, not cited by the paper. Here the pattern is specialized to a vertical omics router.
-- **Not a trained model** — unlike fine-tuning-based tool-use work, OmicOS trains nothing (off-the-shelf GPT-5.5 / DeepSeek / GLM / Qwen backbones, "no weight update"); its contribution is the harness, hence `architecture_family: other`, `paradigm: other` (matching the vault's agent-infrastructure pages).
+**Grew out of**
+
+- Bredikhin, 2022, MUON: multimodal omics analysis framework (MuData) (`bredikhin2022muon`; method; no page here). For: OmicVerse V2, the community ecosystem of omics methods in Python, with its out-of-memory backends AnnDataOOM and MuDataOOM. Kept: the MuData object, which holds several kinds of measurement side by side, and its interface. Changed: the matrix of each kind of measurement is replaced by a disk-backed one, so that the data are streamed instead of loaded. “MuDataOOM (mudataoom) is a strict subclass of mudata.MuData \[10\] whose per-modality matrices are AnnDataOOM objects” (PDF p. 44)
+- Virshup, 2024, anndata: Access and store annotated data matrices (`virshup2024anndata`; method; no page here). For: OmicVerse V2, the community ecosystem of omics methods in Python, with its out-of-memory backends AnnDataOOM and MuDataOOM. Kept: the AnnData object: its programming model and interface for annotated data matrices. Changed: the memory model beneath it: the data stay on disk and only the working set is loaded, in an implementation in Rust. “AnnDataOOM (anndataoom v0.1.8) is a Rust-engineered, disk-backed store that is API-compatible with anndata.AnnData” (PDF p. 43)
+- Zeng, 2024, OmicVerse: a framework for bridging and deepening insights across bulk and single-cell sequencing (`zeng2024omicverse`; method; no page here). For: OmicVerse V2, the community ecosystem of omics methods in Python, with its out-of-memory backends AnnDataOOM and MuDataOOM. Kept: OmicVerse as the base: omics methods gathered in one Python package under one namespace and a shared data model. Changed: version 2 adds out-of-memory storage, reconstructed R methods and interfaces to foundation models; OmicOS turns its functions into contracts that an agent can check and run. “OmicOS is built on OmicVerse \[13\] (omicverse v2.2.1rc1), which exposes 694 analysis methods across 14 modules under one ov.\* namespace over a shared AnnData/MuData model” (PDF p. 44)
+- Yang, 2026, SkillOpt: Executive strategy for self-evolving agent skills (`yang2026skillopt`; method; no page here). For: OmicOS-PortBuild, which distils external Python packages into agent-and-skill bundles. Kept: the loop in which an agent proposes edits to a skill document and keeps only those that raise its score. Changed: used to port whole external packages: the package is split into capability domains and each skill must pass further gates before publication. “it iteratively distils a package into a portable agent-and-skill bundle through a reflection–edit–validate optimization loop” (PDF p. 4)
+
+**Line of research**
+
+- RebuildR ports single R packages from five collections (Bioconductor, CRAN, immunogenomics resources, dynverse, academic GitHub); no single package stands for the whole.
+- OmicOS says that it connects two sets of ideas, the provenance and scale of workflow engines and the methods of omics libraries (refs 39, 53, 54: FAIR 2016, Crusoe 2022, Sandve 2013).
+
+**Source not named**
+
+- The state-aware capability contracts and the registry: no source is said to have given the idea.
+- The equivalence gate of RebuildR (it accepts a rewritten program only if its results match the original) and its acceleration loop (making that program faster while its results stay correct): the sentence that describes them ends with references 42 to 44, but does not say that anything is taken from these works.
+- OmicBench: no earlier benchmark is named as its source; marker panels and reference lists are taken from databases as raw material.
 
 ## Connections
 
-- [src-react-2022](src-react-2022.md) (builds-on) — the reason–act–observe loop underlying OmicOS's runtime.
-- [src-gorilla-2023](src-gorilla-2023.md) (shares-approach) — grounding LLM tool/API calls in real signatures to reduce invalid calls.
-- [src-agent-skills-2026](src-agent-skills-2026.md) (extends) — PortBuild produces exactly the SKILL.md-style agent-skill packages this survey defines.
-- [src-autogen-2023](src-autogen-2023.md) (relates-to) · [src-camel-2023](src-camel-2023.md) (relates-to) — multi-agent specialist delegation.
-- [src-amie-ddx-2025](src-amie-ddx-2025.md) (contrasts-with) · [src-llm-physician-reasoning-2026](src-llm-physician-reasoning-2026.md) (contrasts-with) — sibling health-bio LLM-agent work, but aimed at *clinical reasoning/diagnosis*; OmicOS instead builds *analysis infrastructure* for omics data, a different point on the biomedical-AI map.
-- [tool-use](../concepts/tool-use.md) (introduces) · [in-context-learning](../concepts/in-context-learning.md) (builds-on) — the strategy composer and acceleration loop operate purely in-context (no weight update).
+- [src-geneformer-2023](src-geneformer-2023.md) (uses) Geneformer: OmicVerse, the software base of OmicOS, lets an agent run Geneformer, a model pre-trained on gene-activity data of single cells, and stores the embedding it gives, a numerical description of the cells, in the data object.
+- [src-scgpt-2024](src-scgpt-2024.md) (uses) scGPT: OmicVerse, the software base of OmicOS, lets an agent run scGPT, a model pre-trained on data of single cells, and stores the embedding it gives, a numerical description of the cells, in the data object.
+- [src-sentence-bert-2019](src-sentence-bert-2019.md) (uses) Sentence-BERT: In its documentation-access control, OmicOS cites Sentence-BERT for the method it uses to turn function help texts into numerical representations that can be searched by meaning.
+- [src-uce-2026](src-uce-2026.md) (uses) UCE: OmicVerse, the software base of OmicOS, lets an agent run UCE, a model that places cells of different tissues and species in one common numerical space, and stores the resulting embedding in the data object.
+- [src-biomni-2026](src-biomni-2026.md) (compares-with) Biomni: On a benchmark of biological data analysis, OmicOS sets its result beside the published score of Biomni Lab, a biomedical agent. Biomni builds its stock of tools by mining publications from many fields; OmicOS works with functions registered from one omics software ecosystem.
+- [src-rag-2020](src-rag-2020.md) (compares-with) RAG: OmicOS is tested against a variant in which the assistant only looks up passages of the software manual (retrieval-augmented generation), to show that its gain does not come from extra documentation.
+- [tool-use](../concepts/tool-use.md) (applies) Tool use: OmicOS describes each analysis function as a contract that says which data state it needs and which it produces. An agent selects from these functions, and the system checks the conditions before it runs them on the data.
+- [src-gorilla-2023](src-gorilla-2023.md) (cites) Gorilla: OmicOS cites Gorilla where it says that its agents choose from a bounded set of described operations instead of writing free code. Gorilla is a language model trained further to write correct calls to programming interfaces.
+- [src-agent-skills-2026](src-agent-skills-2026.md) (related) Agent skills for large language models: The survey describes agent skills that can be loaded as needed. OmicOS’s PortBuild turns external software packages into bundles containing agent definitions, skill documents and supporting files.
+- [in-context-learning](../concepts/in-context-learning.md) (related) In-context learning: One part of OmicOS, the loop that speeds up reconstructed software, is steered by a language model that works from its context alone: it proposes changes to the code while its own weights stay as they are.
+- [llm-agent-lineage](../lineages/llm-agent-lineage.md) (treated-in) Lineage of language-model agents: Shows the descent of this work among related ones.
 
 ## Common confusions
 

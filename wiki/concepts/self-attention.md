@@ -3,7 +3,7 @@ title: "Self-attention"
 type: concept
 tags: [self-attention, attention, transformer, ViT, NLP, CV]
 created: 2026-06-23
-last_updated: 2026-09-22
+last_updated: 2026-12-24
 status: cross-verified
 sources: [vaswani2017attention, dosovitskiy2021vit, devlin2019bert]
 audit_scope: facts-and-teaching
@@ -61,19 +61,20 @@ The [Transformer](../sources/src-transformer-2017.md) page also documents *why* 
 - **Self-attention is not text-only.** Its first use here is over word-tokens ([Transformer](../sources/src-transformer-2017.md), [BERT](../sources/src-bert-2018.md)), but [ViT](../sources/src-vit-2020.md) applies the *same* self-attention to image-patch tokens — the operation is modality-agnostic.
 
 ## Connections
-- [attention](attention.md) (builds-on) — self-attention is a specific form of the attention mechanism (the parent concept).
-- [cross-attention](cross-attention.md) (contrasts-with) — the sibling form; Q from one sequence vs K/V from another, against self-attention's single-sequence Q/K/V.
-- [src-transformer-2017](../sources/src-transformer-2017.md) (introduces) — defines self-attention, uses it for the whole model (encoder self-attention + masked decoder self-attention), and gives the scaled-dot-product formula + multi-head form.
-- [src-vit-2020](../sources/src-vit-2020.md) (builds-on) — applies the same multi-head self-attention over a sequence of image patches.
-- [src-bert-2018](../sources/src-bert-2018.md) (builds-on) — bidirectional self-attention (every token attends both directions), contrasting with left-to-right / masked self-attention.
-- [softmax](softmax.md) (uses) — converts the scaled query–key dot products into the attention weights.
+
+- [src-bert-2018](../sources/src-bert-2018.md) (grounded-in) BERT: The paper is the source for the difference between looking in both directions and looking only backwards: BERT's self-attention uses the context on both sides, whereas GPT's uses only the context on the left.
+- [src-transformer-2017](../sources/src-transformer-2017.md) (grounded-in) Transformer: The paper is the source for the definition and for two uses: in the encoder, each position may look at all positions of the sequence, while in the decoder it may look only at itself and earlier ones.
+- [src-vit-2020](../sources/src-vit-2020.md) (grounded-in) ViT: The paper shows self-attention on images: a picture is cut into patches, which are treated like words. The similarity between two elements of this sequence decides how much one contributes to the weighted sum for the other.
+- [attention](attention.md) (kind-of) Attention: Self-attention is one form of attention. The general mechanism averages information from many entries according to how well they match a query; in self-attention, the query and the entries come from the same sequence.
+- [softmax](softmax.md) (includes) Softmax: Standard self-attention uses softmax to turn similarity scores into positive weights that add up to one. The weights determine how much information each position contributes.
+- [cross-attention](cross-attention.md) (contrasts-with) Cross-attention: Both use the same calculation and differ in where the information comes from. In self-attention a sequence consults itself; in cross-attention one sequence consults another, as a translation consults the original sentence.
 
 ## Open questions (declared gaps — not grounded in the three `sources:`)
 - **The term "self-attention" itself.** None of the three pages documents who first coined "self-attention"; the [Transformer](../sources/src-transformer-2017.md) page notes attention predates the Transformer but does not trace the term's origin. Who coined it is **not answerable** from these sources.
 - **No standalone formal definition page.** Each source defines self-attention within its own architecture; a general boxed definition independent of a specific model is not grounded by a dedicated source here.
 - **Computational cost / quadratic-in-sequence-length trade-off.** The [Transformer](../sources/src-transformer-2017.md) page gives the $`O(n^2 \cdot d)`$ per-layer complexity, but of the later "efficient-attention" variants that address the quadratic cost, only **restricted** self-attention is grounded here — the [Transformer](../sources/src-transformer-2017.md) page carries it as a Table 1 complexity row ($`O(r \cdot n \cdot d)`$, with $`r`$ the neighborhood size) and as one of the paper's own §7 program items, where it is an unevaluated proposal rather than a result: the paper reports no experiment using it. The [ViT](../sources/src-vit-2020.md) page names other specialized-attention patterns only in passing as prior work (local neighborhood attention, Sparse Transformers, axial attention); neither those nor linear variants are **grounded as a topic** by these three sources.
 - **Self-attention in other vault architectures** (e.g. the decoder self-attention of the GPT series, or self-attention inside diffusion transformers) is exhibited elsewhere in the vault but is not grounded by *these three* pages.
-- **What attention heads actually learn.** The [Transformer](../sources/src-transformer-2017.md) page shows heads that *appear* to do anaphora/structure (with the source's own "seem to" hedging) and the [ViT](../sources/src-vit-2020.md) page reports "attention distance" growing with depth; a general, source-grounded account of head interpretability beyond these specific figures is not available from these three pages.
+- **What attention heads actually learn.** The [Transformer](../sources/src-transformer-2017.md) page shows heads that *appear* to do anaphora/structure (with the source's own hedging: "apparently involved in anaphora resolution") and the [ViT](../sources/src-vit-2020.md) page reports "attention distance" growing with depth; a general, source-grounded account of head interpretability beyond these specific figures is not available from these three pages.
 
 ## Wiki Log
 

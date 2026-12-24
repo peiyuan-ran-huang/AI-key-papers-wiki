@@ -3,7 +3,7 @@ title: "Large-scale esophageal cancer screening through noncontrast computed tom
 type: source
 tags: [EAGLE, CT, CNN, segmentation, health-bio]
 created: 2026-09-28
-last_updated: 2026-10-16
+last_updated: 2026-12-24
 status: cross-verified
 sources: [zhou2026eagle]
 citation_key: zhou2026eagle
@@ -91,13 +91,22 @@ EAGLE combines organ localization, joint lesion segmentation and patient classif
 
 ## Lineage
 
-The paper cites prior noncontrast-CT cancer work and instantiates nnU-Net/ResEnc as components; it also compares alternative backbones and nnDetection (main PDF pp. 2, 14–16; Extended Data Table 3). Those passages do not identify a named prior paper whose *idea* EAGLE individually claims to extend under this vault's per-work derivation rule. Thus `lineage: []` records the absence of such an asserted derivation, not the absence of related papers in the vault.
+**No parent**: The paper names only parts that it uses or joins.
+
+**Source not named**
+
+- The two-stage design (find the esophagus first, then look for lesions in the cut-out region) and the joint network for outlining and classification: no source is named.
 
 ## Connections
 
-- [PANDA](src-panda-2023.md) and [GRAPE](src-grape-2025.md): compare different anatomical targets, labeling workflows and cohort verification in noncontrast-CT cancer detection; these are topical comparisons, not asserted EAGLE design ancestors (main PDF pp. 2, 13–15).
-- [Convolution](../concepts/convolution.md): the selected ResEnc/UNet backbone and image-classification head (main PDF p. 14; Extended Data Table 3).
-- [Data augmentation](../concepts/data-augmentation.md): simulated low-dose scans used for model adaptation to LDCT (main PDF p. 15).
+- [src-mamba-2023](src-mamba-2023.md) (uses) Mamba: EAGLE's authors tried two networks based on Mamba as the core of their cancer detector, and then chose a simpler network that held up well on data from several centres.
+- [src-resnet-2015](src-resnet-2015.md) (uses) ResNet: EAGLE uses ResEnc, a ResNet encoder in the nnU-Net V2 framework for medical imaging. The authors selected it after comparing it with networks based on Transformers and Mamba.
+- [src-swin-2021](src-swin-2021.md) (uses) Swin Transformer: EAGLE's authors tried Swin-UNETR, a network based on the Swin Transformer, as one of several candidates for the core of their cancer detector, and then chose a simpler network.
+- [src-u-net-2015](src-u-net-2015.md) (uses) U-Net: EAGLE works with networks of the U-Net type, which outline structures in medical images. One finds the esophagus on the scan; a second outlines suspicious lesions and also judges whether the patient has a malignant lesion.
+- [src-grape-2025](src-grape-2025.md) (cites) GRAPE: EAGLE cites GRAPE among earlier studies showing that AI can find subtle lesions on medical images. Both are meant for screening with CT scans taken without contrast dye: GRAPE for stomach cancer, EAGLE for cancer of the esophagus and its precursors.
+- [src-panda-2023](src-panda-2023.md) (cites) PANDA: EAGLE cites PANDA among earlier studies showing that AI can find subtle lesions on medical images. Both look for cancer on CT scans taken without contrast dye: PANDA in the pancreas, EAGLE in the esophagus, including the stage before cancer.
+- [convolution](../concepts/convolution.md) (related) Convolution: EAGLE reads CT scans with a purely convolutional network. The authors also tried networks based on Transformers and on Mamba, and kept the convolutional one because it is simple and held up well on data from many hospitals.
+- [data-augmentation](../concepts/data-augmentation.md) (related) Data augmentation: To train EAGLE for noisier low-dose CT, the authors simulated low-dose scans from existing training scans and included those altered copies in the training data.
 
 ## Common confusions
 

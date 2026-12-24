@@ -3,7 +3,7 @@ title: "Proximal policy optimization algorithms (PPO)"
 type: source
 tags: [RL, PPO, TRPO, policy-gradient, actor-critic, on-policy, clipped-surrogate, advantage-estimation, continuous-control, Atari]
 created: 2026-06-25
-last_updated: 2026-10-30
+last_updated: 2026-12-24
 status: cross-verified
 sources: [schulman2017ppo]
 citation_key: schulman2017ppo
@@ -13,7 +13,7 @@ category: rl
 architecture_family: other
 paradigm: reinforcement-learning
 key_innovation: "A first-order policy-gradient method whose clipped-probability-ratio surrogate objective ($L^{CLIP}$) attains much of TRPO's reliable, stable policy improvement while being far simpler to implement and allowing multiple epochs of minibatch SGD on each batch of sampled data."
-lineage: [schulman2015trpo, kakade2002cpi]
+lineage: [kakade2002cpi, schulman2015trpo]
 task: continuous-control
 venue: "arXiv (1707.06347)"
 audit_scope: facts-and-teaching
@@ -305,23 +305,34 @@ Two figures carry conceptual (non-numeric) intuition worth noting from the text:
 The **clipped surrogate objective** $`L^{CLIP}`$. By clipping the policy's probability ratio $`r_t(\theta)`$ to $`[1-\epsilon, 1+\epsilon]`$ and taking the **minimum** of the clipped and unclipped terms, PPO builds a **pessimistic lower bound** on policy performance that removes the incentive for destructively large policy updates — recovering most of TRPO's reliable, near-monotonic improvement using only **first-order optimisation**, with no hard KL constraint, no conjugate-gradient / second-order machinery, and only a few lines of change to a vanilla policy-gradient implementation. Crucially, the well-behaved objective permits **multiple epochs of minibatch SGD on each batch of sampled data** (where vanilla policy gradients allow only one update), giving better sample efficiency. A secondary contribution is the **adaptive KL-penalty** variant (a tuned-$`\beta`$ alternative that performed worse but serves as an important baseline) and the actor-critic combined objective (Eq. 9) with a value-function error term and entropy bonus for the parameter-sharing setting.
 
 ## Lineage
-**Builds on** — the derivations the paper claims for itself are **TRPO** and **CPI**, and those two are mirrored in this page's `lineage:` frontmatter; the items listed after them are ingredients, estimators, and baselines the paper *uses* rather than works it claims to build on. (A `lineage:` entry records the paper's own claim and is written whether or not the ancestor yet has a vault page — neither `schulman2015trpo` nor `kakade2002cpi` has one, so both are forward references.)
-- **Trust Region Policy Optimization (TRPO)** (Schulman et al., 2015, [Sch+15b]) — the direct predecessor PPO derives from and simplifies. The paper predicates its own construction on TRPO twice. §2.2 starts from TRPO's own justification, "The theory justifying TRPO actually suggests using a penalty instead of a constraint" (Eq. 5), and then reports that a fixed coefficient optimised with SGD is not sufficient and that "additional modifications are required" — those modifications are PPO. §3 then modifies the objective it attributes to TRPO: "TRPO maximizes a 'surrogate' objective… hence, we now consider how to modify the objective, to penalize changes to the policy that move $`r_t(\theta)`$ away from 1", and Eq. 7's $`L^{CLIP}`$ is that modification. (The abstract's "have some of the benefits of trust region policy optimization (TRPO), but they are much simpler to implement" and §1's "attains the data efficiency and reliable performance of TRPO" are benefit-comparison and performance-target statements — accurate context, but not the §2 emission warrant.) **`lineage:` ancestor** (`schulman2015trpo`).
-- **Conservative Policy Iteration (CPI)** (Kakade & Langford, 2002, [KL02]) — the source of the $`L^{CPI}`$ surrogate (the probability-ratio objective) that PPO clips. §3: "The superscript CPI refers to conservative policy iteration [KL02], where this objective was proposed... hence, we now consider how to modify the objective, to penalize changes to the policy that move $`r_t(\theta)`$ away from 1" — Eq. 7's $`L^{CLIP}`$ is that modification. **`lineage:` ancestor** (`kakade2002cpi`).
-- **Vanilla / "REINFORCE" policy gradients** (Williams, 1992, [Wil92]) — the paper cites [Wil92] (with [Mni+16]) only for the optional **entropy-bonus** exploration term (Eq. 9). The base policy-gradient estimator (Eq. 1) is the classic REINFORCE / score-function estimator historically due to Williams (1992), but the PPO paper presents Eq. 1 without a citation — so attributing Eq. 1 to [Wil92] is this page's own historical note, not the paper's claim.
-- **A3C / A2C and the truncated advantage estimator** (Mnih et al., 2016, [Mni+16]) — the parallel-actors actor-critic implementation style, the finite-horizon advantage estimator (Eq. 10), and the policy-network architecture reused for the Atari experiments; A2C is also a key baseline.
-- **Generalized Advantage Estimation (GAE)** (Schulman et al., 2015, [Sch+15a]) — the variance-reduced advantage estimator (Eq. 11) PPO uses with its learned value function.
 
-**Led to** *(external context, post-2017)*:
-- PPO became the standard policy-gradient algorithm in deep RL and the optimiser of choice in **RL-from-human-feedback (RLHF)** for instruction-tuned large language models. *(Not claimed in this paper.)*
+**Grew out of**
+
+- Kakade, 2002, Approximately optimal approximate reinforcement learning (conservative policy iteration) (`kakade2002cpi`; method; no page here). For: Clipped surrogate objective. Kept: The surrogate objective L^CPI, which is the first term inside the minimum of the clipped objective. Changed: A second term with the clipped probability ratio is added and the smaller of the two is taken, which gives a lower bound on L^CPI. “The superscript CP I refers to conservative policy iteration \[KL02\], where this objective was proposed.” (PDF p. 3)
+- Schulman, 2015, Trust region policy optimization (TRPO) (`schulman2015trpo`; method; no page here). For: Proximal policy optimization (PPO), a family of policy gradient methods. Kept: The surrogate objective (probability ratio times advantage) and the aim of keeping each policy update small, so that improvement stays reliable. Changed: The hard constraint on the policy change is given up; the ratio is clipped inside the objective, so that ordinary gradient steps over several epochs suffice. “introducing an algorithm that attains the data efficiency and reliable performance of TRPO, while using only first-order optimization” (PDF p. 1)
+
+**Source not named**
+
+- PPO as a family of policy gradient methods: the paper explains the class in section 2.1 without a reference for its origin.
+
+**Led to**
+
+- [InstructGPT](src-instructgpt-2022.md) (method)
 
 ## Connections
-- [src-dqn-2013](src-dqn-2013.md) (contrasts-with) — DQN is **value-based and off-policy** (learns $`Q`$, derives the policy by $`\arg\max_a Q`$, trains from a replay buffer of old transitions); PPO is **policy-gradient and on-policy** (optimises a parameterised policy directly from freshly-collected on-policy batches). They are sibling RL pages, **not** an ancestor–descendant pair.
-- [src-alphago-2016](src-alphago-2016.md) (contrasts-with) — AlphaGo combines policy + value networks with Monte-Carlo tree-search planning for the discrete game of Go; PPO is a general, model-free, search-free policy-optimisation algorithm for continuous control and Atari. The three vault RL papers bracket the field: DQN (value-based) → AlphaGo (policy + value + search, self-play) → PPO (general policy-gradient control).
-- reinforcement-learning (builds-on) — PPO is an on-policy policy-gradient RL method; a natural anchor for a future RL concept page (policies, advantage, actor-critic).
-- value-function (builds-on) — PPO's critic is a learned state-value function $`V(s)`$ used for advantage estimation (GAE).
-- policy-gradient (introduces) — PPO is the vault's first dedicated policy-gradient method; the natural place to anchor a policy-gradient / actor-critic concept page (Eq. 1, the surrogate objective, the probability ratio).
-- kl-divergence (builds-on) — the KL divergence between old and new policies underlies both TRPO's constraint and PPO's adaptive-KL-penalty variant.
+
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: PPO usually optimises its objective with the Adam optimiser rather than with plain stochastic gradient descent, because this performs better.
+- policy-gradient (applies) Policy gradient: PPO is presented as a new family of policy gradient methods. Standard ones make one gradient update for each data sample; the clipped objective of PPO allows several rounds of updates on the same data.
+- reinforcement-learning (applies) Reinforcement learning: PPO is a reinforcement learning algorithm: it alternates between letting the current policy act in an environment and improving the policy on the data collected in this way.
+- [src-dqn-2013](src-dqn-2013.md) (cites) DQN: PPO cites deep Q-learning as a leading approach and notes that DQN works well on Atari but had yet to show good results on continuous control tasks.
+- [src-alphago-2016](src-alphago-2016.md) (related) AlphaGo: Both papers improve a policy network by policy gradient reinforcement learning. AlphaGo does so through games of self-play and joins the network with a tree search for Go; PPO is a general algorithm, tested on simulated robots and Atari games.
+- kl-divergence (related) KL divergence: In a second version of PPO, the KL divergence between the old and the new policy is penalised, and the strength of the penalty is adapted during training. The paper finds that this performs worse than its clipped objective.
+- value-function (related) Value function: A learned value function can help estimate how much better an action is than expected. When PPO shares a network between the policy and value function, the training objective also penalises errors in the value estimates.
+- [src-instructgpt-2022](src-instructgpt-2022.md) (led-to) InstructGPT: A later paper whose core contribution grew out of this one.
+- [src-deepseek-r1-2025](src-deepseek-r1-2025.md) (later-work) DeepSeek-R1: A later paper that sets itself beside this work.
+- [src-dpo-2023](src-dpo-2023.md) (later-work) DPO: A later paper that sets itself beside this work.
+- [src-dreamer-2019](src-dreamer-2019.md) (later-work) Dreamer: A later paper that sets itself beside this work.
+- [src-weight-space-programming-2026](src-weight-space-programming-2026.md) (later-work) Weight-space programming: A later paper that takes something from this work into its own.
 
 ## Common confusions
 - **PPO vs TRPO.** TRPO enforces a **hard KL constraint** on the policy update and solves a constrained problem with **conjugate gradient** (second-order, complex, incompatible with dropout/parameter-sharing). PPO replaces this with a **first-order clipped objective** (or an adaptive KL **penalty**), getting similar reliability far more simply. PPO is the practical successor to TRPO, not a different family.

@@ -3,7 +3,7 @@ title: How to build an AI-driven digital organism
 type: source
 tags: [AI, foundation-model, biology, multiscale, multimodal, simulation]
 created: 2026-10-04
-last_updated: 2026-10-19
+last_updated: 2026-12-24
 status: cross-verified
 sources: [song2026aido]
 citation_key: song2026aido
@@ -107,17 +107,21 @@ The central proposal is a modular engineering path toward a jointly optimized bi
 
 ## Lineage
 
-The article positions AIDO among biological foundation models and discusses virtual-cell efforts, generic self-supervised objectives and world-model architectures. The introductory vision includes “leveraging ‘world model’ architectures” (p. 3155, refs. 21–22): those references motivate an intended architectural direction, not an individually specified predecessor whose method this Perspective extends. BERT/GPT and contrastive-model references exemplify pretraining objectives; graph/message-passing references supply possible integration tools. The proposed modules and their cited component evaluations remain in prose rather than becoming invented derivation edges. `lineage: []` is this page's conservative reading of the complete Perspective, Boxes 1–2 and reference list.
+**No parent**: This paper is a review or commentary, and none of its sources is a parent.
 
-No later-work ancestry is inferred from software availability or from the shared AIDO name.
+**Line of research**
+
+- Graph neural networks and message passing as the way to join modules of different scales: Kipf and Welling 2017, Dai et al. 2016, Gilmer et al. 2017, cited together.
+- Two-dimensional position encodings for alignments and spatial data: MSAGPT 2024, Sun et al. 2024, Li et al. 2024, cited together.
 
 ## Connections
 
-- [src-ai-virtual-cell-2024](src-ai-virtual-cell-2024.md) (relates-to) — the paper explicitly discusses the cellular-scale virtual-cell vision (ref. 20).
-- [src-alphafold2-2021](src-alphafold2-2021.md) (relates-to) — AlphaFold is cited as an example of advances in structure prediction, not as a tested complete digital organism.
-- [src-native-biological-lm-2026](src-native-biological-lm-2026.md) (relates-to) — useful companion reading on biological representations; this is a thematic link, not a citation or ancestry claim by the AIDO paper.
-- [src-ai-ready-biological-data-2026](src-ai-ready-biological-data-2026.md) (relates-to) — companion reading for data provenance, harmonization and biological context; the link does not assert that AIDO cites that paper.
-- [self-supervised-learning](../concepts/self-supervised-learning.md) (uses) and [contrastive-learning](../concepts/contrastive-learning.md) (uses) — pretraining concepts the paper lists for biological modules.
+- [src-ai-virtual-cell-2024](src-ai-virtual-cell-2024.md) (compares-with) AI virtual cell: The AIDO perspective describes the earlier work as calling for a virtual cell and says it offered no workable way to build one. The perspective outlines how to build its own system.
+- [src-native-biological-lm-2026](src-native-biological-lm-2026.md) (contrasts-with) Native biological language models: This perspective proposes connecting models for individual kinds of biological data and scales. The other argues that it is futile to expect AI to reconstruct how living systems behave as a whole from isolated parts, and proposes grounding models in data on recurring biological processes.
+- [src-alphafold2-2021](src-alphafold2-2021.md) (cites) AlphaFold 2: AIDO names AlphaFold as one of the advances in predicting protein structures, in its survey of existing biological models; most of these, it says, are built for a single kind of data, which is the gap that AIDO is meant to close.
+- [src-ai-ready-biological-data-2026](src-ai-ready-biological-data-2026.md) (related) Four questions for AI-ready biological data: Both ask what biological data must be like before AI models can rely on them. AIDO calls for harmonising data of different kinds and scales; the other paper argues that readiness is not a property of a dataset but depends on data, models and changing scientific knowledge staying in line.
+- [contrastive-learning](../concepts/contrastive-learning.md) (related) Contrastive learning: The paper names contrastive learning as one of several ways to pre-train foundation models, the building blocks of its planned digital organism, on data without labels.
+- [self-supervised-learning](../concepts/self-supervised-learning.md) (related) Self-supervised learning: The building blocks of the planned digital organism are foundation models, which are first trained by self-supervised learning: they learn from vast amounts of data without labels.
 
 ## Common confusions
 

@@ -3,7 +3,7 @@ title: "PubMind: literature-based genetic variant extraction and functional anno
 type: source
 tags: [NLP, LLM, genomics, variant-interpretation, literature-mining, prompting, few-shot]
 created: 2026-11-09
-last_updated: 2026-12-10
+last_updated: 2026-12-24
 status: cross-verified
 sources: [wang2026pubmind]
 audit_scope: facts-and-teaching
@@ -18,7 +18,7 @@ category: health-bio
 architecture_family: transformer
 paradigm: other
 key_innovation: "A staged pipeline combines BERT text triage, prompted LLM extraction and normalization to assemble literature-grounded variant-disease-pathogenicity records with source context."
-lineage: [landrum2018clinvar]
+lineage: []
 task: biomedical-information-extraction
 venue: "Nature Communications 17, 9962 (2026)"
 source_sha256: "076230359ecb745ca9d08ba8fe375d2e1c8ac807be0aa15835a27422a8f42619"
@@ -148,19 +148,24 @@ The distinctive contribution is the integration of inexpensive semantic screenin
 
 ## Lineage
 
-**Builds on — a specifically scoped idea-source.** Main p. 9 explicitly attributes the tiered-confidence idea to ClinVar: “Inspired by ClinVar, we further implemented a tiered confidence system”. This supports **ClinVar — builds-on (bibliographic-only)**, citation key `landrum2018clinvar`, for that component alone. PubMind describes its own evidence rules; it does not say that its confidence score incorporates ClinVar's review-star score. The same resource also serves as a comparison database, a separate role. The cited work is Landrum et al. (2018), *ClinVar: improving access to variant interpretations and supporting evidence*, DOI [10.1093/nar/gkx1153](https://doi.org/10.1093/nar/gkx1153); its title, first author and venue year were checked against [PubMed](https://pubmed.ncbi.nlm.nih.gov/29165669/).
+**No parent**: The paper names only parts that it uses or joins.
 
-**Ingredients and comparisons.** BERT-family screening models, LLaMA inference, PubMedBERT embeddings, ontologies and annotation tools are described as components or resources used by the pipeline. They are not separately emitted as derivation edges merely because they are important. In particular, the background citations to the Transformer and GPT/BERT families do not establish that this paper modifies those architectures.
+**Source not named**
 
-**Led to.** The paper presents PubMind-DB as its application and proposes extensions to other biomedical extraction tasks. No later-paper descendant is established by the source.
+- PubMind: for its overall design (a filter stage, then prompted extraction by a language model, then normalisation) the paper names no earlier work as source.
+- PubMind-DB: no earlier database is named as the model for it; ClinVar and HGMD appear as resources with gaps.
 
 ## Connections
 
-- [uses — prompting](../concepts/prompting.md) and [uses — few-shot in-context learning](../concepts/few-shot.md): extraction behavior is directed through text instructions and examples.
-- [contrasts-with — fine-tuning](../concepts/fine-tuning.md): the BERT filter is fine-tuned; the chosen instruction LLM is used for extraction without task-specific fine-tuning.
-- [uses — embedding spaces](../concepts/embedding-space.md): PubMedBERT embeddings support disease/phenotype normalization.
-- [uses — BERT-family screening](src-bert-2018.md): a component connection, not a claim that PubMind derives a new BERT architecture.
-- builds-on — ClinVar confidence inspiration (bibliographic-only): the narrow idea-source edge described in Lineage, distinct from ClinVar's comparator role.
+- [src-bert-2018](src-bert-2018.md) (uses) BERT: PubMind filters its input with a fine-tuned model of the BERT family. The original BERT was fine-tuned and tested for this step beside other variants; the smaller DistilBERT was chosen.
+- src-clinvar-2018 (uses) ClinVar: PubMind takes inspiration from ClinVar for its graded confidence scores and uses a similar way to summarize how likely a variant is to cause disease. It also checks its labels against ClinVar’s.
+- [src-cot-2022](src-cot-2022.md) (uses) Chain-of-thought prompting: PubMind tested chain-of-thought prompts as one of several ways to instruct its language model. They were more accurate than prompts without examples, but a short prompt with a few examples was preferred.
+- [src-deepseek-r1-2025](src-deepseek-r1-2025.md) (uses) DeepSeek-R1: PubMind tested models of the DeepSeek-R1 series beside those of the LLaMA family for recognising genetic variants in text; a LLaMA model was the most precise and was chosen.
+- [src-llama-2023](src-llama-2023.md) (uses) LLaMA: PubMind uses a later model of the LLaMA family, LLaMA 3.3 in its 70B instruction-tuned form, as it is: prompts make it read the filtered texts and extract which variant is linked to which disease.
+- [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: PubMind trains a small existing language model further on labelled abstracts, so that it can tell which paragraphs contain information on genetic variants. This model filters the text for the framework.
+- [prompting](../concepts/prompting.md) (applies) Prompting: PubMind extracts its data on genetic variants with written instructions, called prompts. Each prompt is tailored to one class of variants and tells a ready-made language model, which was not trained further, which details to pick out of a text.
+- [embedding-space](../concepts/embedding-space.md) (related) Embedding space: PubMind matches the disease and phenotype names written by the language model to standard vocabularies by comparing their embeddings, number vectors produced by PubMedBERT, and accepts a match only when the two are very similar.
+- [few-shot](../concepts/few-shot.md) (related) Few-shot learning: In PubMind a short instruction with a few worked examples gave the best balance between accuracy of variant extraction and computing time. The language model itself was not trained further.
 
 ## Common confusions
 

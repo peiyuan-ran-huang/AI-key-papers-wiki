@@ -3,7 +3,7 @@ title: Highly accurate protein structure prediction with AlphaFold
 type: source
 tags: [attention, protein-structure, structural-biology, equivariance, MSA]
 created: 2026-08-03
-last_updated: 2026-10-29
+last_updated: 2026-12-24
 status: cross-verified
 sources: [jumper2021alphafold]
 citation_key: jumper2021alphafold
@@ -15,7 +15,7 @@ architecture_family: other
 paradigm: supervised
 task: protein-structure-prediction
 key_innovation: "Predict a protein's 3D atomic structure end-to-end from its sequence and evolutionary relatives, by building the geometry of protein structure into the network itself — a pair representation updated through triangles of residues, and a structure module that treats each residue as a free-floating rigid frame."
-lineage: []
+lineage: [devlin2019bert, xie2020noisystudent]
 audit_scope: facts-and-teaching
 audited_on: 2026-11-03
 audited_by: paper-audit-v0.21.5
@@ -190,19 +190,41 @@ The paper's own enumeration of its contributions: "a new architecture to jointly
 
 ## Lineage
 
-- [src-transformer-2017](src-transformer-2017.md) (relates-to) — attention is the workhorse throughout: axial self-attention over rows and columns of the MSA representation, triangular self-attention over pair edges, and IPA in the structure module. The engagement is at the mechanism level rather than merely atmospheric, but its direction is contrast, not derivation: the supplement introduces triangular self-attention by contrast with "standard attention", citing Vaswani et al., *Attention is all you need* (NeurIPS 2017), and the main text cites the same work for "the success of attention-based networks for language processing". AlphaFold2 as a whole is not an instance of the Vaswani et al. Transformer: the paper says its Evoformer blocks "contain a number of attention-based and non-attention-based components", though it lists "a novel equivariant transformer" among the "Key innovations in this section of the network" (the structure module; main text), and its contributions list includes "a new equivariant attention architecture". **`vaswani2017attention` REMOVED from `lineage:`, re-derived 2026-08-21 first-party from the paper and its supplement.** The paper cites Vaswani et al. exactly three times and not one of them predicates a derivation of AlphaFold2's own work on it: the main text's single citation (ref. 52) reads “the success of attention-based networks for language processing⁵² … has inspired the exploration of attention-based methods for interpreting protein sequences”, whose subject is the *field*, not this paper; and the supplement's two (ref. 95) are a **foil** — “Compared to the more traditional approach of encoding positions in the frequency space [95], this relative encoding scheme …” — and a reference point for what the method *differs from* — “not only determined by their query-key similarity (as in standard attention [95]), but also modulated by …”. The sentence that stood here (“its attention operations are extensions of the one introduced there”) was the auditor's architectural judgment, which §2 states is never the test. The relation is real and is kept, retyped `relates-to`. Page existence is not involved either way: a target's absence governs only whether a key *resolves*, never whether it is *written* (constitution §2, `_meta/decisions/0019`).
-- [src-bert-2018](src-bert-2018.md) (relates-to) — the masked-MSA objective is described as "a Bidirectional Encoder Representations from Transformers (BERT)-style objective" (main text, citing Devlin et al., NAACL-HLT 2019) and, in Methods, as "a BERT-like loss"; the Supplementary Information introduces it "Similarly to the common masked language modelling objectives [105]". **`devlin2019bert` REMOVED from `lineage:` 2026-09-26**: none of these sentences predicates a derivation of AlphaFold2's own work on BERT. The paper *uses* an objective of BERT's kind, calls its own loss "the BERT objective", and ablates it ("We remove the auxiliary BERT-style loss"; `Fig. 4a`, "No auxiliary masked MSA head"), so BERT is named as an ingredient of one loss, not as the source of the model's design. `lineage:` is therefore empty: of the works cited, none is one this paper claims to build on (see the prose below). The paper's contrast on training placement ("trained jointly with the normal PDB structure loss … and is not pre-trained, in contrast to recent independent work") is drawn against Rao et al. (MSA Transformer), not against BERT.
+**Grew out of**
 
-Cited works carried in prose rather than as keys, recorded so the graph's gaps are visible rather than silent (page existence is not why — see the criterion above): Senior et al. (2020), the group's CASP13 AlphaFold, from which this model is "a completely different model"; Xie et al. (2020) noisy-student self-training, which the paper says its self-distillation step is *similar to* rather than derived from (**corrected 2026-08-27**: this read "the template for the self-distillation step", which upgrades the source’s resemblance into a derivation and so contradicted the very rationale that keeps this key out of `lineage:`. Main text: "using an approach similar to noisy student self-distillation³⁵". *Template* is additionally a loaded technical term in this paper — 119 occurrences across the two corpora, referring to structural templates from the PDB, and **not one** of them attached to Xie or to self-distillation); Huang et al. (2019) CCNet criss-cross attention, which supplies the axial attention the Evoformer uses as a component rather than a work the paper claims to build on: the main text says "we add an extra logit bias to axial attention … to include the ‘missing edge’ of the triangle", and the supplement's ablation that removes the triangle bias leaves attention that "closely matches the standard axial (or criss-cross) attention [119]", so axial attention is a part the model is made of, and the ablation reverts to it, rather than the source of its design; and Rao et al. (2021) MSA Transformer, the contemporaneous pre-training work the paper contrasts its joint training against.
+- [BERT](src-bert-2018.md) (`devlin2019bert`; method). For: AlphaFold, the redesigned neural network-based model. Kept: the training objective of hiding elements of the input and letting the network predict them. Changed: applied to the multiple sequence alignment instead of text, with masked or mutated residues, and trained jointly with the structure loss instead of as pre-training. “we randomly mask out or mutate individual residues within the MSA and have a Bidirectional Encoder Representations from Transformers (BERT)-style \[37\] objective to predict the masked elements of the MSA sequences.” (PDF p. 5)
+- Xie, 2020, Self-training with noisy student (`xie2020noisystudent`; method; no page here). For: AlphaFold, the redesigned neural network-based model. Kept: a trained network labels unlabelled data, and the same architecture is trained again from scratch on a mix of true labels and these predictions, made harder by augmentation. Changed: moved from image classification to protein structures: predicted structures filtered to a high-confidence subset, with cropping and MSA subsampling as augmentation. “we are able to enhance accuracy (Fig. 4a) using an approach similar to noisy student self-distillation.” (PDF p. 5)
+
+**Line of research**
+
+- Evolutionary approach to structure prediction: constraints on the structure are read from related sequences and from pairs of residues that change together; works named for the evolutionary correlations: Altschuh 1987, Shindyalov 1994, Weigt 2009, Marks 2011, Jones 2012. AlphaFold calls its own method a combination of this and the physical approach.
+
+**Led to**
+
+- [ESMFold](src-esmfold-2023.md) (method)
+- [AlphaFold 3](src-alphafold3-2024.md) (method)
 
 ## Connections
 
-- [src-autoresearch-2026](src-autoresearch-2026.md) (contrasts-with) — that survey uses AlphaFold as its canonical example of *task-level* "AI for Science", the thing it distinguishes *workflow-level* research automation from. This page is that example's primary source, and the contrast is instructive: AlphaFold is an extremely strong solution to one well-defined subproblem, not a system that participates across a research workflow.
-- [src-biomni-2026](src-biomni-2026.md) (used-by) — Biomni's protein-thermostability case study invokes AlphaFold-2 structure prediction as one tool in a longer chain. A downstream consumer, illustrating how a single-task model becomes infrastructure.
-- [src-proto-2026](src-proto-2026.md) (used-by) — Proto exposes structure predictors as tools (the one it lists is AlphaFold 3, a later system than this page's; see `## Common confusions`), gives "AlphaFold pLDDT" as an example of an optimisable constraint, and uses **AlphaFold 2** confidence scores (citing this paper) in its reimplemented Germinal antibody-design campaign. That the confidence head, not just the structure, is what gets consumed downstream is what makes the prediction usable in that setting — though Proto's own framing is that "structure-prediction-based metrics only serve as plausibility filters rather than a guarantee of function", so downstream adoption shows the score is useful rather than confirming it is calibrated.
-- [self-attention](../concepts/self-attention.md) (uses) and [attention](../concepts/attention.md) (uses) — the operations the Evoformer and IPA specialise.
-- [self-supervised-learning](../concepts/self-supervised-learning.md) (relates-to) — the masked-MSA objective is a self-supervised loss, though used here as an auxiliary term inside a supervised pipeline rather than as a pre-training stage.
-- [src-alphago-2016](src-alphago-2016.md) (contrasts-with) — a sibling landmark from the same laboratory, and a useful contrast rather than a lineage: AlphaGo combines convolutional networks with tree search over a game's move space, whereas AlphaFold2's leverage comes from encoding physical geometry into the architecture. No technical dependence runs between them.
+- [src-bert-2018](src-bert-2018.md) (builds-on) BERT: AlphaFold takes over the training idea of BERT, hiding parts of the input and letting the network predict them, and moves it from text to protein sequences: residues in an alignment of related sequences are masked or altered, and the network restores them while it learns the structure.
+- [src-resnet-2015](src-resnet-2015.md) (uses) ResNet: AlphaFold's structure module contains a shallow ResNet, a network whose layers learn corrections to their input: it predicts the torsion angles, from which the positions of the atoms are then constructed.
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: AlphaFold adapts the Transformer’s rule for weighing information by matching what one item seeks with what another offers. When two amino acid pairs share an amino acid, AlphaFold also uses information from the pair linking the other two.
+- [attention](../concepts/attention.md) (applies) Attention: AlphaFold's network includes a new form of attention that takes distances between points in 3D space into account. Shifting or turning the whole structure does not change its result.
+- [self-attention](../concepts/self-attention.md) (applies) Self-attention: Self-attention is a component of AlphaFold's network that lets parts of its data exchange information. It runs along the rows and columns of the aligned protein sequences and updates what the network holds about pairs of amino acids.
+- [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: One of AlphaFold's training objectives works without experimental labels: residues in the alignment of related sequences are masked, and the network has to predict them. This runs together with the supervised training on known structures, not as a separate pre-training step.
+- [src-alphafold3-2024](src-alphafold3-2024.md) (led-to) AlphaFold 3: A later paper whose core contribution grew out of this one.
+- [src-esmfold-2023](src-esmfold-2023.md) (led-to) ESMFold: A later paper whose core contribution grew out of this one.
+- [src-ai-co-scientist-2026](src-ai-co-scientist-2026.md) (later-work) Co-Scientist: A later paper that takes something from this work into its own.
+- [src-ai-drug-discovery-2026](src-ai-drug-discovery-2026.md) (later-work) Artificial intelligence in drug discovery: A later review that describes this work.
+- [src-ai-ready-biological-data-2026](src-ai-ready-biological-data-2026.md) (later-work) Four questions for AI-ready biological data: A later review that describes this work.
+- [src-aido-2026](src-aido-2026.md) (later-work) AI-driven digital organism: A later paper that mentions this work.
+- [src-autonomous-science-agentic-ai-2026](src-autonomous-science-agentic-ai-2026.md) (later-work) Autonomous science with agentic AI: A later review that describes this work.
+- [src-autoresearch-2026](src-autoresearch-2026.md) (later-work) AutoResearch AI: A later paper that mentions this work.
+- [src-biomni-2026](src-biomni-2026.md) (later-work) Biomni: A later paper that takes something from this work into its own.
+- [src-multimodal-ai-virtual-cells-2026](src-multimodal-ai-virtual-cells-2026.md) (later-work) Multimodal AI for virtual cells: A later review that describes this work.
+- [src-native-biological-lm-2026](src-native-biological-lm-2026.md) (later-work) Native biological language models: A later review that describes this work.
+- [src-proto-2026](src-proto-2026.md) (later-work) Proto: A later paper that takes something from this work into its own.
+- [src-s1-omni-2026](src-s1-omni-2026.md) (later-work) S1-Omni: A later paper that mentions this work.
 
 ## Common confusions
 

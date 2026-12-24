@@ -3,7 +3,7 @@ title: Towards end-to-end automation of AI research
 type: source
 tags: [LLM, agents, research-automation, peer-review, tree-search]
 created: 2026-11-23
-last_updated: 2026-12-11
+last_updated: 2026-12-24
 status: cross-verified
 sources: [lu2026researchautomation]
 citation_key: lu2026researchautomation
@@ -15,7 +15,7 @@ architecture_family: other
 paradigm: other
 task: automated machine learning research
 key_innovation: "The AI Scientist links literature-informed ideation, executable experiments, manuscript writing and automated review, with a staged tree search in the template-free version."
-lineage: []
+lineage: [lu2024aiscientist, chan2025mlebench, jiang2025aide]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-10
 audited_by: paper-audit-v0.23.0; claude-code (claude-opus-5-5)
@@ -46,7 +46,7 @@ The Version of Record lists Chris Lu, Cong Lu, Robert Tjarko Lange and Yutaro Ya
 
 ## Method
 
-The system proposes candidate studies within a user-defined machine learning topic. It keeps an archive of ideas, including hypotheses, experimental plans and model-assessed scores in the template-based mode. Literature searches, including via Semantic Scholar, screen for overlap with existing work. The system uses saved results, plots and journal entries during write-up (p. 915 and Methods).
+The system proposes candidate studies within a user-defined machine learning topic. It keeps an archive of ideas, including hypotheses, experimental plans and model-assessed scores in the template-based mode. The growth of this archive was “inspired by open-endedness algorithms that maintain a diverse collection of artefacts” (Methods). Literature searches, including via Semantic Scholar, screen for overlap with existing work. The system uses saved results, plots and journal entries during write-up (p. 915 and Methods).
 
 - **Template-based mode.** A human supplies a starting codebase that reproduces a training run. Aider modifies that code, implements the experiments in sequence, attempts fixes after execution errors and helps fill a conference LaTeX template. The evaluated templates covered low-dimensional diffusion, character-level language modelling and grokking on synthetic arithmetic tasks (Methods and A.1, B.1).
 - **Template-free mode.** The agent generates initial experiment code and uses successive stages for preliminary investigation, hyperparameter tuning, research agenda execution and ablation. Search nodes contain the proposed plan, code, runtime feedback, metrics and figure feedback. New branches refine working nodes or try to repair failed ones. An LLM judge selects a promising node to carry into the next stage. Some node types support reruns with different random seeds, aggregation or targeted tests of individual components. A vision-language model critiques plots and checks whether generated captions describe them. The manuscript is generated in LaTeX from the accumulated experimental outputs (Methods and A.2).
@@ -92,14 +92,32 @@ The system links research outputs across stages. The experimental journal and se
 
 ## Lineage
 
-- **The template-based AI Scientist (Supplementary reference 46), with no `lineage:` key, by owner ruling.** Supplement A.2 says the template-free version operates without human-authored code templates, “building upon the foundational capabilities of the template-based version of The AI Scientist”; that sentence carries no citation. Supplement D.1 cites the earlier work, Lu et al. (2024), Supplementary reference 46, [arXiv:2408.06292](https://arxiv.org/abs/2408.06292), as “the original work on the template-based version of The AI Scientist”, without a derivation predicate. The main article presents the template-based version as one of the paper's own two modes; its Methods say the template-free version was developed “To overcome the limitations of a fixed starting codebase”, and that “the sequential workflow of the template-based version of The AI Scientist is replaced with a parallelized agentic tree”. The owner ruled on 2026-12-10 that the A.2 sentence, with D.1's citation of Lu et al. (2024), emits no `lu2024aiscientist` key, on the ground that the template-based version is one of the paper's own modes and the main article does not cite the preprint (`_meta/decisions/0024` § Applied case, 2026-12-10).
-- **Collective inspiration.** The Methods describe the archive as “inspired by open-endedness algorithms that maintain a diverse collection of artefacts”, citing Lehman et al. (ref. 20) and Stanley, Lehman and Soros (ref. 54) together. This lineage claim is recorded at the level of the cited body of work. Aider and Reflexion serve as implementation techniques and are discussed as such.
+**Grew out of**
+
+- Lu, 2024, The AI Scientist: towards fully automated open-ended scientific discovery (`lu2024aiscientist`; method; no page here). For: The AI Scientist. Kept: the pipeline from idea generation through experiments and write-up to automated review, with an experimental journal that informs later steps. Changed: human code templates are no longer needed; the linear experiment plan becomes a staged, parallel tree search; feedback from a vision-language model and direct LaTeX writing are added. “This enhanced version ... building upon the foundational capabilities of the template-based version of The AI Scientist” (supplement, PDF p. 15)
+- Chan, 2025, MLE-bench: evaluating machine learning agents on machine learning engineering (`chan2025mlebench`; idea; no page here). For: The AI Scientist: a pipeline that automates the entire scientific process end to end, in a template-based and a template-free mode. Kept: The template-free mode keeps the idea of agentic search, for which the paper cites this work together with one other. Changed: The paper uses the search for wider scientific exploration and organises its experiments as a branching tree of parallel attempts instead of a fixed sequence. “a template-free, open-ended mode that leverages agentic search for wider scientific exploration.” (PDF p. 1)
+- Jiang, 2025, AIDE: AI-driven exploration in the space of code (`jiang2025aide`; idea; no page here). For: The AI Scientist: a pipeline that automates the entire scientific process end to end, in a template-based and a template-free mode. Kept: The template-free mode keeps the idea of agentic search, in which the AI system itself explores many possible paths. Changed: The paper uses this search to run scientific experiments: a branching tree of parallel attempts replaces the step-by-step workflow of its template-based version. “a template-free, open-ended mode that leverages agentic search for wider scientific exploration.” (PDF p. 1)
+
+**Line of research**
+
+- Modern foundation models (autoregressive language models) as the engine of both versions: GPT-4 technical report, the Claude 3 model family, the Llama 3 herd of models, cited together.
+
+**Source not named**
+
+- The Automated Reviewer: no source is given for the idea of letting a language model review papers; only its guidelines, data and model are named.
+- The AI Scientist, writing of the manuscript: only the tools are named, no source for the procedure.
+- The AI Scientist, the four experimental stages with a progress manager: presented as the paper's own, without a source.
 
 ## Connections
 
-- [src-reflexion-2023](src-reflexion-2023.md) (uses) — the template-free writer uses a reflection step after LaTeX generation (A.2.6). The reviewer study separately tests variants with Reflexion in Table A4.
-- [src-autoresearch-2026](src-autoresearch-2026.md) (contextualizes) — the AutoResearch survey gives a broader map of AI-powered research automation.
-- [src-autonomous-science-agentic-ai-2026](src-autonomous-science-agentic-ai-2026.md) (complements) — the Perspective separates proposal, execution and validation when evaluating autonomy claims in biomedical systems.
+- [src-gpt-3-2020](src-gpt-3-2020.md) (uses) GPT-3: The AI Scientist uses few-shot prompting, for which it cites the GPT-3 paper, to make its language models perform better and more reliably. In few-shot prompting the model is shown a few demonstrations of a task as text.
+- [src-llama-2023](src-llama-2023.md) (uses) LLaMA: Llama 3.1, a later version of LLaMA, was one of the language models with which the template-based version of The AI Scientist was run and evaluated.
+- [src-reflexion-2023](src-reflexion-2023.md) (uses) Reflexion: The template-free AI Scientist uses the Reflexion technique when it writes a paper: after the text is generated, it reflects on it with feedback from automatic checks and vision-language models. The Automated Reviewer was also tested with Reflexion, in which the model re-evaluates its own earlier answer.
+- [src-toolformer-2023](src-toolformer-2023.md) (uses) Toolformer: The AI Scientist connects its language model to a literature search service and to the web as tools, citing Toolformer at this point, so that it can discard ideas that are too close to published work.
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: In its template-based mode The AI Scientist receives starting code for a simple training run, which it then extends. The paper's example of such a run trains a small Transformer on the works of Shakespeare.
+- [src-autonomous-science-agentic-ai-2026](src-autonomous-science-agentic-ai-2026.md) (related) Autonomous science with agentic AI: This paper presents an AI system that automates machine learning studies from start to finish. The other also examines AI in research, discussing agents that generate hypotheses and design experiments and arguing that scientific progress depends on responsible collaboration between humans and AI.
+- [src-aris-2026](src-aris-2026.md) (later-work) ARIS: A later paper that sets itself beside this work.
+- [src-autoresearch-2026](src-autoresearch-2026.md) (later-work) AutoResearch AI: A later review that describes this work.
 
 ## Common confusions
 

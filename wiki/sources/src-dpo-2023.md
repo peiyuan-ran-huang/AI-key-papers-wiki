@@ -3,7 +3,7 @@ title: "Direct Preference Optimization: Your Language Model is Secretly a Reward
 type: source
 tags: [DPO, NLP, RLHF, preference-learning, alignment, fine-tuning, language-model]
 created: 2026-11-28
-last_updated: 2026-12-17
+last_updated: 2026-12-24
 status: cross-verified
 sources: [rafailov2023dpo]
 citation_key: rafailov2023dpo
@@ -15,7 +15,7 @@ paradigm: supervised
 task: language-model-preference-tuning
 venue: "Advances in Neural Information Processing Systems 36 (NeurIPS 2023), Main Conference Track"
 key_innovation: "Reparameterizes reward through the optimal policy relative to a reference policy, yielding a pairwise preference loss that trains the policy directly."
-lineage: []
+lineage: [bradley1952paired, ziegler2019finetuning]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-17
 audited_by: paper-audit-v0.25.0
@@ -129,14 +129,23 @@ The reference policy makes it possible to describe an optimal policy as a reward
 
 ## Lineage
 
-- **Builds on** — Section 4 starts from the KL-regularized RLHF objective reviewed in §3 and introduces the optimal-policy expression with “Following prior work [29, 28, 17, 15]”. This collective attribution refers to Peters and Schaal (2007), Peng et al. (2019), Korbak et al. (2022), and Go et al. (2023). The paper takes classical Bradley–Terry and Plackett–Luce preference models as ingredients. It discusses Ziegler et al. and later RLHF implementations together as the preceding workflow.
-- **Led to** — This 2023 paper establishes the original DPO objective. Follow-up variants fall outside the evidence of the admitted proceedings edition.
+**Grew out of**
+
+- Bradley and Terry, 1952, Rank analysis of incomplete block designs (Bradley-Terry model) (`bradley1952paired`; method; no page here). For: Direct Preference Optimization (DPO). Kept: The Bradley-Terry model of pairwise preferences: the probability that one answer is preferred follows from the difference of two rewards. Changed: The reward is replaced by an expression of the language model itself (change of variables), so that fitting the preference model trains the policy directly. “DPO relies on a theoretical preference model (such as the Bradley-Terry model; \[5\]) that measures how well a given reward function aligns with empirical preference data” (PDF p. 2)
+- Ziegler, 2020, Fine-tuning language models from human preferences (`ziegler2019finetuning`; method; no page here). For: Direct Preference Optimization (DPO). Kept: The objective of reinforcement learning from human feedback: maximise a learned reward while a KL penalty keeps the model close to the reference model. Changed: The objective is no longer optimised by reinforcement learning with a separate reward model, but rewritten into a classification loss on the preference data. “We review the RLHF pipeline in Ziegler et al. (and later \[38, 1, 26\])” (PDF p. 3)
+
+**Line of research**
+
+- The closed-form optimal policy of the KL-constrained reward objective, from which DPO is derived: Peters and Schaal 2007, Peng 2019, Korbak 2022, Go 2023 ("Following prior work [29, 28, 17, 15]").
+- Raising a learned reward while a penalty keeps the model close to a reference model (the KL-constrained objective), trained with the method PPO: Ziegler 2020, Stiennon 2022, Bai 2022 (Helpful and Harmless), Ouyang 2022 ("prior works [48, 38, 1, 26]"); Ziegler 2020 is also named on its own, as the work whose procedure the paper reviews.
 
 ## Connections
 
-- [src-instructgpt-2022](src-instructgpt-2022.md) (contrasts-with) — Reference [26] is an example of the separate reward-model and PPO stages reviewed in §3.
-- [src-ppo-2017](src-ppo-2017.md) (compares-with) — Reference [37] supplies the optimizer used for the conventional RLHF baseline. The controlled sentiment and TL;DR comparisons in §6 test PPO under their respective protocols.
-- [fine-tuning](../concepts/fine-tuning.md) (uses) — DPO is a preference fine-tuning stage applied to an existing language model.
+- [src-gpt-2-2019](src-gpt-2-2019.md) (uses) GPT-2: To test whether DPO can steer the tone of film review text, the authors use a large GPT-2 model trained further on film reviews as their reference.
+- [src-instructgpt-2022](src-instructgpt-2022.md) (compares-with) InstructGPT: InstructGPT trains a reward model on human preferences and then improves the language model with reinforcement learning. DPO pursues the same training goal, but skips both steps and trains the language model directly on the preference data.
+- [src-ppo-2017](src-ppo-2017.md) (compares-with) PPO: The paper compares DPO with PPO, a common reinforcement learning method, and reports better performance for DPO in the comparison.
+- [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: DPO is a way of fine-tuning: it takes an already trained language model and trains it further on pairs of answers of which people preferred one, so that it more often gives the preferred kind of answer.
+- [src-constitutional-ai-2022](src-constitutional-ai-2022.md) (cites) Constitutional AI: The paper cites Constitutional AI as an example of creating extra preference data for goals such as harmlessness with little human supervision: a language model makes the judgements, guided by criteria that people wrote down as a text.
 
 ## Common confusions
 

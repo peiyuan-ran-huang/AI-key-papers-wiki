@@ -3,7 +3,7 @@ title: "LLM-assisted systematic review of large language models in clinical medi
 type: source
 tags: [health-bio, LLM, systematic-review, clinical-evaluation, evidence-tiering, screening]
 created: 2026-11-07
-last_updated: 2026-12-08
+last_updated: 2026-12-24
 status: cross-verified
 sources: [chen2026llmassistedreview]
 audit_scope: facts-and-teaching
@@ -39,7 +39,7 @@ Chen et al. use GPT-5 to screen, classify and extract information from clinical 
 ## 🎓 For the newcomer
 
 - **Intuition.** A model can answer an exam question correctly without showing that it improves care. This review first asks what kind of evaluation each study performed, then maps the literature within those categories. It also measures disagreement between automated and human review rather than treating every model label as correct.
-- **Prerequisites.** [In-context learning](../concepts/in-context-learning.md) is one of the capabilities the paper's introduction names, in which models “adapt to new tasks by leveraging examples or information provided within the prompt”; contrasting it with training a model is the linked concept page's framing, not the introduction's. Clinical evidence tiering is a forward reference, defined here by the authors' S/I/II/III scheme. A study's evaluation setting, the quality of its reporting and its risk of bias are separate questions.
+- **Prerequisites.** [In-context learning](../concepts/in-context-learning.md) is one of the capabilities the paper's introduction names, in which models “adapt to new tasks by leveraging examples or information provided within the prompt”; contrasting it with training a model is the linked concept page's framing, not the introduction's. Clinical evidence tiering is defined here by the authors' S/I/II/III scheme. A study's evaluation setting, the quality of its reporting and its risk of bias are separate questions.
 - **Analogy — explicitly an analogy.** Imagine an epidemiological literature map in which an automated reviewer applies an eligibility rule and labels study designs. A human-labelled subset helps estimate classification error; the raw machine counts and the adjusted population estimates answer different questions. This analogy describes the review workflow. It does not establish a causal effect of LLM use on patients or make every human consensus label infallible.
 - **Why it mattered.** The paper connects the scale of clinical LLM publishing with the realism of its evaluations. Its practical contribution is an evidence-tiered map and a transparent browsing resource, alongside a warning that the volume of papers exceeds the amount of prospective, patient-centred evidence (Introduction; Discussion).
 
@@ -53,7 +53,7 @@ The review aims to estimate the number and evidence tiers of clinical LLM studie
 
 ### Search and eligibility
 
-The search covered **1 January 2022 to 6 September 2025** in PubMed, Embase and Scopus. The paper supplies database-specific query strings and deduplicates by DOI and exact title. Eligibility requires original evaluations of LLMs on clinical tasks; use of an LLM solely for a nonclinical activity such as abstract screening is excluded. Methods list articles, conference papers, preprints and letters among the searched original-research forms, so the abstract's description of the corpus as peer-reviewed should not be taken as verification of every included record's publication status (Methods, Search strategy and study selection).
+The search covered **1 January 2022 to 6 September 2025** in PubMed, Embase and Scopus. The paper supplies database-specific query strings and deduplicates by DOI and exact title. Eligibility requires original evaluations of LLMs on clinical tasks; use of an LLM solely for a nonclinical activity such as abstract screening is excluded. Methods list articles, conference papers, preprints and letters among the searched original-research forms, so the abstract's description of the corpus as peer-reviewed should not be taken as verification of every included record's publication status (Methods, Search strategy and study selection). The review follows the PRISMA 2020 reporting guideline.
 
 GPT-5 with reasoning effort set to **high** performs inclusion/exclusion screening, evidence-tier assignment and structured extraction from titles and abstracts. The extracted fields include models, specialties, tasks, human evaluators, sample size, datasets and whether the reported model outperformed a human comparator. The authors manually curate category lists, then use GPT-5 with **minimal** reasoning effort to classify free-form extracted metadata into them (Methods, Automated screening, Automated tiering and Data extraction).
 
@@ -137,15 +137,16 @@ The contribution combines an explicit evaluation-realism taxonomy with an LLM-as
 
 ## Lineage
 
-**Builds on.** No per-work derivation claim meeting this vault's lineage criterion was identified in the complete main article and Methods; `lineage: []` records that textual finding. The paper follows PRISMA 2020, uses GPT-5 and uses statistical estimators, but using a reporting guideline, model or estimator does not by itself establish a builds-on edge.
+**No parent**: This paper is a review or commentary, and none of its sources is a parent.
 
-**Led to.** No downstream derivation is established from this source. The proposed research directions remain proposals in the Discussion.
+**Source not named**
+
+- the levels of evidence (Tier S, I, II, III): the paper says that it created the system and names no source.
 
 ## Connections
 
-- [in-context-learning](../concepts/in-context-learning.md) (related-to) — introductory background for giving an existing LLM instructions and examples in its context; this review's contribution is the review workflow and validation, rather than a new account of ICL.
-- [src-amie-ddx-2025](src-amie-ddx-2025.md) (contrasts-with) — a specific differential-diagnosis evaluation provides a useful reading counterpart to this literature-wide map. A favourable result for a particular system and task can coexist with a heterogeneous field-wide evidence distribution.
-- [src-medical-ai-safety-risks-2026](src-medical-ai-safety-risks-2026.md) (related-to) — evidence tiers here concern evaluation design and realism. The linked paper's deployment safety levels address governance and harm; matching letters do not make the schemes equivalent.
+- [src-medical-ai-safety-risks-2026](src-medical-ai-safety-risks-2026.md) (contrasts-with) Safety risks in medical AI: Two schemes with four levels that are easily confused: the review sorts published studies of language models by how real their data are and how they were designed, the other paper sorts uses of medical AI by the harm they may cause and the safeguards they need.
+- [in-context-learning](../concepts/in-context-learning.md) (related) In-context learning: The review names in-context learning, the ability of a model to adapt to a new task from examples in its prompt, as one of the reasons for the wide interest in language models in medicine.
 
 ## Common confusions
 

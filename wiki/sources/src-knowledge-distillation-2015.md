@@ -3,7 +3,7 @@ title: "Distilling the Knowledge in a Neural Network"
 type: source
 tags: [CV, ASR, knowledge-distillation, model-compression, soft-targets, ensembles]
 created: 2026-11-28
-last_updated: 2026-12-17
+last_updated: 2026-12-24
 status: cross-verified
 sources: [hinton2015distilling]
 citation_key: hinton2015distilling
@@ -15,7 +15,7 @@ paradigm: supervised
 task: image-classification; speech-recognition
 venue: NIPS 2014 Deep Learning Workshop; arXiv preprint, v1
 key_innovation: "Train a student on the teacher's class probabilities using the same elevated softmax temperature during transfer."
-lineage: [bucila2006compression]
+lineage: [bucilua2006compression]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-17
 audited_by: paper-audit-v0.25.0
@@ -109,14 +109,38 @@ Distillation, as the paper names its method, treats the teacher's distribution o
 
 ## Lineage
 
-- bucila2006compression (builds-on) — *Model Compression* (Bucilă, Caruana and Niculescu-Mizil, 2006), the work [1] the authors explicitly credit for the compression strategy they develop further (Abstract and Section 1). The Abstract says “we develop this approach further using a different compression technique”. The difference is the raised softmax temperature, where the earlier work matches logits directly (Section 1). [Author-hosted paper](https://www.cs.cornell.edu/~caruana/compression.kdd06.pdf)
+**Grew out of**
+
+- Bucila, 2006, Model compression (`bucilua2006compression`; method; no page here). For: distillation (raising the temperature of the softmax to get soft targets). Kept: Training a small model to reproduce the outputs of a large model or an ensemble on a transfer set. Changed: Instead of matching the logits with a squared difference, the softmax of both models is run at a raised temperature and the small model matches the soft probabilities. “Caruana and his collaborators \[1\] have shown that it is possible to compress the knowledge in an ensemble into a single model which is much easier to deploy and we develop this approach further using a different compression technique.” (PDF p. 1)
+
+**Source not named**
+
+- Ensemble of a generalist and specialists: no source; only a resemblance to mixtures of experts is stated.
+
+**Led to**
+
+- [DeiT](src-deit-2020.md) (method)
+- [DINO](src-dino-2021.md) (method)
+- [DINOv2](src-dinov2-2023.md) (method)
+- [Gemma 2](src-gemma-2-2024.md) (method)
+- [DeepSeek-R1](src-deepseek-r1-2025.md) (method)
 
 ## Connections
 
-- **Uses** [Softmax](../concepts/softmax.md) for the temperature-dependent output distribution (Eq. 1).
-- **Uses** [Dropout](../concepts/dropout.md) in the MNIST teacher (Section 3).
-- **Related architecture.** Section 5.1 cites [AlexNet](src-alexnet-2012.md) as reference [7] when describing the JFT generalist as a deep CNN.
-- **Compare with** [Sparsely gated mixture of experts](src-moe-2017.md) for learned routing. Section 7 compares the specialists with the earlier mixtures of experts of Jacobs et al. (1991) [6]. The difference is set out under Common confusions.
+- [src-moe-2017](src-moe-2017.md) (contrasts-with) Mixture-of-experts layer: The distillation paper trains its specialists independently on groups of categories set in advance. In the mixture-of-experts layer, a selector is trained alongside the experts and chooses which ones handle each input.
+- [softmax](../concepts/softmax.md) (applies) Softmax: Distillation works through the softmax, the output step that turns a network's scores into class probabilities. A higher temperature in it makes these probabilities softer, and the small model is trained to match them.
+- [src-alexnet-2012](src-alexnet-2012.md) (cites) AlexNet: The network on which the paper tries its specialist models is a deep convolutional network for which it cites AlexNet. The specialists start from this network after it has been trained.
+- [dropout](../concepts/dropout.md) (related) Dropout: The paper uses dropout when training the large network and describes it as a way of training many models that share weights.
+- [src-deepseek-r1-2025](src-deepseek-r1-2025.md) (led-to) DeepSeek-R1: A later paper whose core contribution grew out of this one.
+- [src-deit-2020](src-deit-2020.md) (led-to) DeiT: A later paper whose core contribution grew out of this one.
+- [src-dino-2021](src-dino-2021.md) (led-to) DINO: A later paper whose core contribution grew out of this one.
+- [src-dinov2-2023](src-dinov2-2023.md) (led-to) DINOv2: A later paper whose core contribution grew out of this one.
+- [src-gemma-2-2024](src-gemma-2-2024.md) (led-to) Gemma 2: A later paper whose core contribution grew out of this one.
+- [src-bge-m3-2024](src-bge-m3-2024.md) (later-work) BGE-M3: A later paper that takes something from this work into its own.
+- [src-blip-2022](src-blip-2022.md) (later-work) BLIP: A later paper that sets itself beside this work.
+- [src-computable-patient-journeys-2026](src-computable-patient-journeys-2026.md) (later-work) Computable patient journeys: A later paper that takes something from this work into its own.
+- [src-e5-2022](src-e5-2022.md) (later-work) E5: A later paper that takes something from this work into its own.
+- [src-mobilenet-2017](src-mobilenet-2017.md) (later-work) MobileNets: A later paper that takes something from this work into its own.
 
 ## Common confusions
 

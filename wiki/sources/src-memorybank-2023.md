@@ -3,7 +3,7 @@ title: "MemoryBank: Enhancing large language models with long-term memory"
 type: source
 tags: [memorybank, agent, LLM, memory, long-term-memory, retrieval, forgetting-curve, dialogue]
 created: 2026-07-01
-last_updated: 2026-10-06
+last_updated: 2026-12-24
 status: cross-verified
 sources: [zhong2023memorybank]
 citation_key: zhong2023memorybank
@@ -13,7 +13,7 @@ category: agent
 architecture_family: other
 paradigm: other
 key_innovation: "A human-like long-term memory mechanism for LLMs that combines timestamped conversation storage, hierarchical event/personality summarization, and dual-tower dense retrieval with a distinctive Ebbinghaus-Forgetting-Curve-inspired updating rule (R = e^{-t/S}) that lets the system selectively forget and reinforce memories over time — demonstrated via the bilingual SiliconFriend AI-companion chatbot across closed- and open-source LLM backbones."
-lineage: []
+lineage: [ebbinghaus1964memory, zeng2022glm130b, ji2023belle]
 task: long-term-conversational-memory
 venue: "arXiv preprint (2305.10250; in-hand v3, 21 May 2023, cs.CL). Later published at AAAI 2024. First author Wanjun Zhong (Sun Yat-Sen University); corresponding author Yanlin Wang; code + data at github.com/zhongwanjun/MemoryBank-SiliconFriend."
 audit_scope: facts-and-teaching
@@ -112,21 +112,28 @@ All quantitative content is in Table 2 (transcribed above); Figs. 2–4 and Tabl
 **A human-like memory that selectively forgets.** MemoryBank's distinctive contribution is coupling a standard **store → retrieve** memory pipeline with an **Ebbinghaus-Forgetting-Curve-inspired updating rule** ($`R = e^{-t/S}`$, with a discrete memory-strength counter that rises on recall and resets the decay clock), so the memory is *curated by a cognitive model of forgetting* rather than growing without bound. Combined with **hierarchical event summarization** and an **evolving user-personality portrait**, and shown to work across **closed- and open-source LLMs** and **two languages** via the SiliconFriend companion, it is an early, concrete template for long-term LLM memory.
 
 ## Lineage
-**Builds on** — **nothing the paper claims to derive from**, which is why `lineage:` is empty (an empty `lineage:` records the absence of a derivation claim, not the absence of vault pages). MemoryBank is an early, largely **foundational** memory-mechanism paper in this vault's agent line: it presents no ancestor architecture it extends, and instead **composes existing techniques** as components — dual-tower **Dense Passage Retrieval** (Karpukhin et al., 2020), **FAISS** indexing (Johnson et al., 2019), **LoRA** parameter-efficient tuning (Hu et al., 2021), and the **Ebbinghaus Forgetting Curve** (Ebbinghaus, 1964). The closed-source LLM it wraps as its backbone is **ChatGPT** (GPT-family) — recorded as a `relates-to`, not a lineage ancestor (mirroring how the Mem0 page treats its frozen LLM engine). The open-source backbones, **ChatGLM** (GLM-based) and **BELLE** (LLaMA-based), are not GPT-family; GPT-4 is named by the paper only as a landmark instruction-following LLM, not used as a backbone.
 
-**Contemporary / later siblings (not ancestors).**
-- [MemGPT](src-memgpt-2023.md) (Oct 2023) — a **later** memory-augmented-LLM system that addresses the same long-term-memory problem with a different mechanism (OS-style paging between a fixed context window and external storage). MemoryBank (May 2023) predates it, so it is neither an ancestor nor a descendant.
-- [Mem0](src-mem0-2025.md) (2025) — a **later** distilled-fact memory system that **evaluates MemoryBank as a baseline** (in Mem0's LOCOMO benchmark suite). Mem0 does not build on MemoryBank's design; it is a later contemporary in the same problem space that benchmarks against it.
+**Grew out of**
 
-*(Citation-year note: this vault keys MemoryBank to its **arXiv 2023** preprint — matching the slug `src-memorybank-2023` and the "May 2023" forward-annotations already on the MemGPT and Mem0 pages. The paper was later published at **AAAI 2024**, so it is sometimes cited as "Zhong et al., 2024"; both refer to the same work.)*
+- Ebbinghaus 1964, Memory: A Contribution to Experimental Psychology (`ebbinghaus1964memory`; idea; no page here). For: MemoryBank. Kept: the forgetting curve: memory fades over time by an exponential law, and recalling something makes it last longer. Changed: made into a simplified updating rule for the stored memories of a language model: a strength that rises by one at each recall while the clock is set back to zero. “MemoryBank incorporates a memory updating mechanism, inspired by the Ebbinghaus Forgetting Curve theory.” (PDF p. 1)
+- Zeng 2022, GLM-130B (cited for ChatGLM) (`zeng2022glm130b`; weights; no page here). For: SiliconFriend. Kept: the trained model ChatGLM, an open-source language model for Chinese and English, as the starting point of one of the three variants of SiliconFriend; its original weights stay frozen. Changed: trained further on a data set of psychological dialogues with a parameter-efficient method (LoRA), so that it gives empathetic support; then joined with the MemoryBank memory. “SiliconFriend is implemented with two open-source models, ChatGLM and BELLE, along with one closed-source model, ChatGPT” (PDF p. 2)
+- Ji 2023, BELLE: Be Everyone's Large Language Model Engine (`ji2023belle`; weights; no page here). For: SiliconFriend. Kept: the trained model BELLE, an open-source language model for two languages, as the starting point of one of the three variants of SiliconFriend; its original weights stay frozen. Changed: trained further on a data set of psychological dialogues with a parameter-efficient method (LoRA), so that it gives empathetic support; then joined with the MemoryBank memory. “SiliconFriend is implemented with two open-source models, ChatGLM and BELLE, along with one closed-source model, ChatGPT” (PDF p. 2)
+
+**Source not named**
+
+- Hierarchical event summary and user portrait, components of MemoryBank: the paper names no source.
 
 ## Connections
-- [Mem0](src-mem0-2025.md) — `relates-to`: a later memory system that benchmarks against MemoryBank as a baseline; reciprocal of Mem0's own link back to MemoryBank.
-- [MemGPT](src-memgpt-2023.md) — `relates-to`: a later, parallel long-term-memory-for-LLMs system (OS-paging vs. MemoryBank's forgetting-curve + retrieval); MemoryBank predates it.
-- [GPT-3](src-gpt-3-2020.md) — `relates-to`: MemoryBank's closed-source backbone is **ChatGPT** (a GPT-family model, anchored on this vault's GPT-3 page); the paper names GPT-4 as a landmark instruction-following LLM but does not use it as a backbone. The memory mechanism itself is model-agnostic — the open-source backbones (ChatGLM = GLM-based, BELLE = LLaMA-based) are not GPT-family.
-- [Embedding space](../concepts/embedding-space.md) — `relates-to`: memory retrieval dense-encodes memory pieces and queries into vectors (dual-tower / DPR-style) for nearest-neighbour search.
-- [Language model](../concepts/language-model.md) — `relates-to`: MemoryBank is a memory layer added on top of a frozen or lightly-tuned LLM.
-- [Fine-tuning](../concepts/fine-tuning.md) — `relates-to`: SiliconFriend's open-source backbones are LoRA-tuned on psychological dialogs (a parameter-efficient fine-tuning method) — a demonstrator detail, separate from the MemoryBank mechanism.
+
+- [src-faiss-2024](src-faiss-2024.md) (uses) Faiss: MemoryBank indexes the vector representations of its memories with FAISS, a library for finding similar vectors, so that the memories most relevant to a query can be retrieved efficiently.
+- [src-llama-2023](src-llama-2023.md) (uses) LLaMA: SiliconFriend, the chatbot built with MemoryBank, uses BELLE, an open-source bilingual model fine-tuned from LLaMA.
+- [src-lora-2021](src-lora-2021.md) (uses) LoRA: The open-source language models behind SiliconFriend, the chatbot built with MemoryBank, are tuned on psychological dialogues with LoRA, which trains small added matrices and keeps the original weights frozen.
+- [src-memgpt-2023](src-memgpt-2023.md) (contrasts-with) MemGPT: Both give a language model a long-term memory. MemoryBank stores conversations, summaries and views of the user and lets unused memories fade; MemGPT moves information between the model's context window and external storage, as operating systems do with memory.
+- [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: SiliconFriend, the chatbot built with MemoryBank, is based on several language models. The open-source ones are first tuned on psychological dialogues, so that the chatbot can give empathetic support; then the memory is added.
+- [language-model](../concepts/language-model.md) (applies) Language model: MemoryBank is a long-term memory for large language models: it stores past conversations and puts relevant memories, a portrait of the user and a summary of events into the prompt.
+- [embedding-space](../concepts/embedding-space.md) (related) Embedding space: To find fitting memories, MemoryBank turns every turn of conversation and every event summary into a vector, does the same with the current conversation, and searches for the most relevant stored memories.
+- [src-agent-native-memory-2026](src-agent-native-memory-2026.md) (later-work) Agent-native memory system: A later paper that mentions this work.
+- [src-mem0-2025](src-mem0-2025.md) (later-work) Mem0: A later paper that sets itself beside this work.
 
 ## Common confusions
 - **MemoryBank ≠ SiliconFriend.** *MemoryBank* is the memory **mechanism** (storage + retrieval + Ebbinghaus updating); *SiliconFriend* is the demonstrator **chatbot application** built with it. Results are reported for SiliconFriend variants, but the contribution is the mechanism.

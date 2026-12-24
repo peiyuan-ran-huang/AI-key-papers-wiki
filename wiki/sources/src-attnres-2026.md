@@ -3,7 +3,7 @@ title: "Attention Residuals"
 type: source
 tags: [NLP, LLM, attention, residuals, pretraining, scaling, MoE]
 created: 2026-10-05
-last_updated: 2026-12-10
+last_updated: 2026-12-24
 status: cross-verified
 sources: [chen2026attnres]
 citation_key: chen2026attnres
@@ -13,7 +13,7 @@ category: nlp
 architecture_family: hybrid
 paradigm: self-supervised
 key_innovation: "Replace fixed residual accumulation with input-dependent softmax attention over depth, using block summaries and system optimizations to make the mechanism practical at scale."
-lineage: []
+lineage: [bahdanau2015neural, he2016resnet, vaswani2017attention, milakov2018softmax, zhang2025kimilinear]
 audit_scope: facts-and-teaching
 audited_on: 2026-10-19
 audited_by: paper-audit-v0.20.0
@@ -183,18 +183,38 @@ The structured-matrix analysis (§6.2; Table 5) casts older residual recurrences
 
 ## Lineage
 
-The stated origin is the **sequence–depth duality** (§§1, 3, 6.1), rather than a blanket claim of derivation from every related residual method. The derivation sentence is §3's: “For sequence modeling, the Transformer improved upon RNNs by replacing recurrence with attention [3, 52], allowing each position to selectively access all previous positions with data-dependent weights. We propose the same methodology for depth” (p. 3). Its object is a methodology, replacing recurrence with attention, which the report cites to the two-work bundle [3, 52] (Bahdanau et al.; Vaswani et al.) rather than to one named work it builds on; the Transformer appears as the subject of a statement about sequence modeling, not as the thing derived from. The report's other origin sentences, “Building on this duality” (p. 2) and “Inspired by the duality between sequence and depth” (Conclusion, p. 16), name the duality, not a work. So no per-work derivation claim is made and `lineage: []` records exactly that. This judgment follows a whole-report read, including related work; it is unrelated to whether the cited pages exist in the vault.
+**Grew out of**
 
-Kimi Linear is expressly the experimental host (§5); its architecture and training recipe are used while the residual mechanism is changed. Muon and online softmax are ingredients/tools; DenseFormer and mHC are comparison baselines. These roles do not themselves establish ancestor keys. No later descendant is established by this v1 report.
+- [Bahdanau attention](src-bahdanau-attention-2014.md) (`bahdanau2015neural`; idea). For: AttnRes. Kept: attention with data-dependent weights over all earlier states in place of one compressed state. Changed: applied over the layers of a network instead of the positions of a sequence. “For sequence modeling, the Transformer improved upon RNNs by replacing recurrence with attention \[3, 52\], allowing each position to selectively access all previous positions with data-dependent weights. We propose the same methodology for depth” (PDF p. 3)
+- [ResNet](src-resnet-2015.md) (`he2016resnet`; method). For: AttnRes. Kept: every layer's input is built from the sum of the outputs of earlier layers; plain residual sums remain inside the blocks of Block AttnRes. Changed: fixed unit weights replaced by learned, input-dependent softmax attention weights over earlier layer outputs. “Standard residual connections \[12\] are the de facto building block of modern LLMs” (PDF p. 2)
+- [Transformer](src-transformer-2017.md) (`vaswani2017attention`; idea). For: AttnRes. Kept: replacing a recurrence that compresses the past into one state by softmax attention over all earlier states. Changed: applied over the layers of a network instead of the positions of a sequence; one learned query vector per layer. “For sequence modeling, the Transformer improved upon RNNs by replacing recurrence with attention \[3, 52\], allowing each position to selectively access all previous positions with data-dependent weights. We propose the same methodology for depth” (PDF p. 3)
+- Milakov, 2018, Online normalizer calculation for softmax (`milakov2018softmax`; method; no page here). For: System optimisations for Block AttnRes. Kept: computing a softmax in pieces whose results can be merged exactly. Changed: used to merge attention over finished blocks with attention inside the current block. “a two-phase inference strategy that amortizes cross-block attention via online softmax \[31\]” (PDF p. 2)
+- Zhang, 2025, Kimi Linear: An expressive, efficient attention architecture (`zhang2025kimilinear`; method; no page here). For: The large model built to show the method. Kept: the whole architecture, the data and the training recipe. Changed: residual connections replaced by Block AttnRes; trained anew. “We further integrate AttnRes into the Kimi Linear architecture \[69\] (48B total / 3B activated parameters) and pre-train on 1.4T tokens” (PDF p. 1)
+
+**Line of research**
+
+- AttnRes: prior recurrence-based residual variants (Highway, HC/mHC, DDL and others), which the paper says it generalises as a class; the variants stand together in a table and in the analysis, no single one is named as source.
+
+**Source not named**
+
+- cross-stage caching of block representations under pipeline parallelism: no source given.
+- Block AttnRes, grouping of layers into blocks: no source given.
+
+**Led to**
+
+- [Kimi K3](src-kimi-k3-2026.md) (method)
 
 ## Connections
 
-- [attention](../concepts/attention.md) (applies-over-depth) — queries, keys and values are used to mix earlier representations of the same token.
-- [softmax](../concepts/softmax.md) (uses) — competitive normalization of scores; the pseudo-query and keys determine those scores.
-- [src-resnet-2015](src-resnet-2015.md) (contrasts-with) — fixed unit-weight accumulation is the mechanism AttnRes generalizes; this link does not emit an individual lineage key.
-- [src-transformer-2017](src-transformer-2017.md) (motivating-analogy) — access across sequence positions motivates selective access across depth.
-- [src-bahdanau-attention-2014](src-bahdanau-attention-2014.md) (cited-sequence-attention) — the other work cited in the sequence-attention motivation; not labeled as a proven individual ancestor here.
-- [src-scaling-laws-2020](src-scaling-laws-2020.md) (uses-fitting-form) — the report cites this work for fitting validation loss against training compute; a methodological ingredient.
+- [src-bahdanau-attention-2014](src-bahdanau-attention-2014.md) (builds-on) Bahdanau attention: The report cites Bahdanau’s work when discussing attention in sequence models. Attention Residuals carry that idea across layers, using attention to decide how much each earlier layer contributes.
+- [src-resnet-2015](src-resnet-2015.md) (builds-on) ResNet: Attention Residuals replace the fixed sum in ResNet's residual connections, where every earlier layer output counts equally, with learned weights that depend on the input. In the block variant, plain residual sums remain inside each block.
+- [src-transformer-2017](src-transformer-2017.md) (builds-on) Transformer: The Transformer replaced step-by-step processing of a sequence by attention, so that each position can select from all earlier ones. Attention Residuals propose the same for the depth of a network: each layer selects from the outputs of all earlier layers.
+- [src-chinchilla-2022](src-chinchilla-2022.md) (uses) Chinchilla: To compare Attention Residuals with standard residual connections, the report uses a power-law fit cited to the Chinchilla paper. The fit relates prediction loss on held-out data to training computation.
+- [src-moe-2017](src-moe-2017.md) (uses) Mixture-of-experts layer: The models in which Attention Residuals are tested contain mixture-of-experts layers, in which only a few of many specialised sub-networks work on each input. The paper leaves this part of the design unchanged.
+- [src-scaling-laws-2020](src-scaling-laws-2020.md) (uses) Scaling laws for neural language models: The report trains models of several sizes and fits a power law linking prediction loss on held-out data to training computation. It cites Scaling Laws for Neural Language Models for the fit.
+- [attention](../concepts/attention.md) (applies) Attention: Attention Residuals apply attention across the layers of a network instead of across the words of a text: each layer gives the outputs of all earlier layers weights that depend on the input, and takes in the weighted sum.
+- [softmax](../concepts/softmax.md) (applies) Softmax: Softmax turns the scores that a layer gives to the outputs of earlier layers into weights that add up to one. Because the sources compete for weight, the choice among them is sharper; replacing softmax by a sigmoid gave worse results.
+- [src-kimi-k3-2026](src-kimi-k3-2026.md) (led-to) Kimi K3: A later paper whose core contribution grew out of this one.
 
 ## Common confusions
 

@@ -3,7 +3,7 @@ title: "Tool use: how language models call outside programs"
 type: concept
 tags: [LLM, NLP, agent, tool-use, API, MCP, prompting, fine-tuning, retrieval, benchmark]
 created: 2026-12-23
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [yao2023react, schick2023toolformer, patil2023gorilla, wang2025toolgen, shen2023hugginggpt, everton2026marrvelmcp, xu2026agentskills]
 audit_scope: facts-and-teaching
@@ -187,17 +187,19 @@ Three points help in reading such results.
 
 ## Connections
 
-- [src-react-2022](../sources/src-react-2022.md) (see-also): reasoning and actions in turns, from examples in the prompt.
-- [src-toolformer-2023](../sources/src-toolformer-2023.md) (see-also): a model that filters its own training examples.
-- [src-hugginggpt-2023](../sources/src-hugginggpt-2023.md) (see-also): a language model that directs other models.
-- [src-gorilla-2023](../sources/src-gorilla-2023.md) (see-also): fine-tuning for correct calls; reading documentation.
-- [src-toolgen-2024](../sources/src-toolgen-2024.md) (see-also): finding and calling a tool with one model, without a separate search model.
-- [src-marrvel-mcp-2026](../sources/src-marrvel-mcp-2026.md) (see-also): tools for genetic databases.
-- [src-agent-skills-2026](../sources/src-agent-skills-2026.md) (see-also): MCP, agent skills and their security.
-- [prompting](prompting.md) (builds-on) and [few-shot](few-shot.md) (builds-on): how a frozen model is told about tools.
-- [fine-tuning](fine-tuning.md) (builds-on): how a model is trained to call them.
-- [llm-reasoning](llm-reasoning.md) (see-also): working through a problem in steps, with or without tools.
-- [ai-research-agent](ai-research-agent.md) (see-also): AI research agents.
+- [src-agent-skills-2026](../sources/src-agent-skills-2026.md) (grounded-in) Agent skills for large language models: The survey is the source for an open standard that connects models with tools, for skills, which are written instructions that an agent loads when needed, and for the security risks of such skills.
+- [src-gorilla-2023](../sources/src-gorilla-2023.md) (grounded-in) Gorilla: Gorilla is trained to write calls to outside programs and adapt when their documentation changes. The paper compares written calls with those in its collection, without running them, and counts how often a model invents one.
+- [src-hugginggpt-2023](../sources/src-hugginggpt-2023.md) (grounded-in) HuggingGPT: The paper is the source for a language model that directs other AI models: it splits a request into smaller tasks, picks a suitable model for each from the Hugging Face collection, and writes the answer from their results.
+- [src-marrvel-mcp-2026](../sources/src-marrvel-mcp-2026.md) (grounded-in) MARRVEL-MCP: The paper is the source for a biomedical example: language models receive tools for databases on genes and their variants, and work out by themselves which tools to call and in which order.
+- [src-react-2022](../sources/src-react-2022.md) (grounded-in) ReAct: The paper is the source for a model that takes turns between thinking and acting: guided by a few worked examples in its input, it writes a thought, sends a command such as a Wikipedia search, and reads the reply.
+- [src-toolformer-2023](../sources/src-toolformer-2023.md) (grounded-in) Toolformer: The paper is the source for a model that filters its own training examples: it inserts calls to programs into ordinary text and keeps only those whose result makes the following words easier to predict.
+- [src-toolgen-2024](../sources/src-toolgen-2024.md) (grounded-in) ToolGen: ToolGen gives each tool its own symbol. The model can select a tool by producing that symbol, so it can find the tool without a separate search program.
+- [ai-research-agent](ai-research-agent.md) (part-of) AI research agents: A research agent can use outside programs as it works through a task. For example, it can search for sources and use what comes back to choose its next step.
+- [text-embedding-and-retrieval](text-embedding-and-retrieval.md) (contrasts-with) Text embedding and retrieval: In tool use the language model itself asks for an outside action, which may be a search. If a fixed program always searches first and hands over the passages, the model has called nothing, although the two are easily confused.
+- [few-shot](few-shot.md) (related) Few-shot learning: A few worked examples in the input can show a model when and how to write a request to a tool. The model copies the pattern without any further training.
+- [fine-tuning](fine-tuning.md) (related) Fine-tuning: Fine-tuning can teach a language model to use tools by training it further on examples of when to call a program and how to write the request.
+- [llm-reasoning](llm-reasoning.md) (related) Reasoning in large language models: Reasoning in steps and calling tools can be combined: the model thinks about what it still needs, looks it up and goes on. Reasoning alone looks nothing up and can rest on invented facts.
+- [prompting](prompting.md) (related) Prompting: A prompt can teach a model when and how to use outside programs by describing the available tools and showing how to call them.
 
 ## Open questions (declared gaps)
 

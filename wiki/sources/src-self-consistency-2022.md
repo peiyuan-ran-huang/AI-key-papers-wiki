@@ -3,7 +3,7 @@ title: "Self-consistency improves chain of thought reasoning in language models"
 type: source
 tags: [self-consistency, LLM, NLP, prompting, reasoning, chain-of-thought, in-context-learning, few-shot, decoding, sampling, arithmetic-reasoning, commonsense-reasoning]
 created: 2026-06-26
-last_updated: 2026-10-30
+last_updated: 2026-12-24
 status: cross-verified
 sources: [wang2023selfconsistency]
 citation_key: wang2023selfconsistency
@@ -13,7 +13,7 @@ category: agent
 architecture_family: other
 paradigm: other
 key_innovation: "Replacing the single greedy-decoded chain of thought with 'self-consistency': sample a diverse set of reasoning paths from the model, then marginalize over them by majority vote on the final answer — a training-free, unsupervised, off-the-shelf decoding strategy (no fine-tuning, no verifier, no extra human annotation) that substantially improves arithmetic and commonsense reasoning (e.g. GSM8K +17.9%, AQuA +12.2%, SVAMP +11.0%) and yields a usable confidence/uncertainty signal."
-lineage: [wei2022chain]
+lineage: [stanovich2000individual, wei2022chain]
 task: multi-step-reasoning
 venue: "ICLR 2023 (arXiv:2203.11171)"
 audit_scope: facts-and-teaching
@@ -158,28 +158,53 @@ Ye & Durrett (2022) showed CoT can sometimes hurt vs standard prompting; self-co
 **Self-consistency**: a "sample-and-marginalize" decoding strategy that replaces chain-of-thought's single greedy reasoning path with **many sampled reasoning paths aggregated by majority vote** over the final answer. Its conceptual contributions are: (1) reframing CoT decoding around the insight that a fixed-answer reasoning problem admits **many diverse correct routes**, so **agreement among sampled paths is signal**; (2) achieving large, often state-of-the-art gains over CoT prompting (e.g. GSM8K +17.9%) **with no training, no fine-tuning, no verifier or re-ranker, and no extra human annotation** — a pure inference-time "self-ensemble" over one off-the-shelf model, simpler and stronger than sample-and-rank, beam search, prompt-ensemble, and model-ensemble baselines; and (3) showing the *degree* of consistency is a cheap, usable **uncertainty / calibration signal**.
 
 ## Lineage
-**Builds on** *([CoT](src-cot-2022.md) and [GPT-3](src-gpt-3-2020.md) / the [Transformer](src-transformer-2017.md) are current vault pages; the others are external references):*
-- **[Chain-of-thought prompting](src-cot-2022.md)** (Wei et al., 2022) — the **direct parent**. Self-consistency is a drop-in replacement for CoT's *decoding* step: keep the exact same CoT prompt, swap greedy decoding for sample-and-marginalize. (CoT's own page already lists self-consistency under "Led to" as cited concurrent follow-up.)
-- **[GPT-3](src-gpt-3-2020.md) / few-shot in-context prompting** (Brown et al., 2020) — the few-shot paradigm both CoT and self-consistency operate in; GPT-3-175B is also one of the four evaluated models, and Equation 1's length-normalization follows Brown et al. (2020).
-- **Sampling-based decoding** — temperature sampling (Ackley et al., 1985; Ficler & Goldberg, 2017), top-k sampling (Fan et al., 2018; Radford et al., 2019), nucleus sampling (Holtzman et al., 2020); self-consistency reuses these off-the-shelf to generate diversity.
-- **Verifier / re-ranker line it improves on** — training a verifier (Cobbe et al., 2021) or re-ranker (Thoppilan et al., 2022); self-consistency reaches comparable benefit *without* the extra trained model.
-- All four evaluated models are **transformer** LMs, i.e. descendants of the [Transformer](src-transformer-2017.md).
 
-**Led to** *(external context, post-2022):*
-- The "sample-many-chains-and-aggregate" primitive of the LLM **reasoning/agent** era; a conceptual sibling of search-over-thoughts methods (Tree-of-Thoughts, Yao et al., 2023) and of verifier-guided reasoning; eventually majority-vote / consensus decoding in explicit "reasoning models." *(Not claimed in this paper.)*
+**Grew out of**
+
+- Stanovich and West, 2000, Individual differences in reasoning: implications for the rationality debate? (`stanovich2000individual`; idea; no page here). For: Self-consistency: a decoding strategy that samples several reasoning paths and takes the most consistent answer. Kept: the intuition that a complex reasoning task usually admits several reasoning paths that reach the correct answer. Changed: turned into a decoding method for language models: many reasoning paths are sampled from one model, and the final answer on which most of them agree is taken. “Self-consistency leverages the intuition that complex reasoning tasks typically admit multiple reasoning paths that reach a correct answer (Stanovich & West, 2000).” (PDF p. 1)
+- [Chain-of-thought prompting](src-cot-2022.md) (`wei2022chain`; method). For: self-consistency. Kept: prompting with worked examples so that the model writes a reasoning path before the answer. Changed: the single greedy answer is replaced by sampling many reasoning paths and taking the most frequent final answer. “In this paper, we introduce a novel decoding strategy called self-consistency to replace the greedy decoding strategy used in chain-of-thought prompting (Wei et al., 2022), that further improves language models’ reasoning performance by a signiﬁcant margin.” (PDF p. 1)
+
+**Line of research**
+
+- Taking samples from the decoder instead of the single most likely output is credited to a group of known sampling methods (Ackley 1985, Ficler 2017, Fan 2018, Holtzman 2018 and 2020, Radford 2019), any of which can be used.
+
+**Source not named**
+
+- Majority vote over the sampled answers: no source; the paper only likens it to a "self-ensemble".
+
+**Led to**
+
+- [LATS](src-lats-2023.md) (method)
+- [On-premise medical AI agents](src-onpremise-medical-agents-2026.md) (idea)
 
 ## Connections
-- [src-cot-2022](src-cot-2022.md) (builds-on) — self-consistency replaces only the **decoding** step of chain-of-thought prompting (greedy → sample-and-marginalize); the CoT prompt and exemplars are unchanged.
-- [src-gpt-3-2020](src-gpt-3-2020.md) (uses) — operates in GPT-3-style few-shot prompting; GPT-3 `code-davinci-001/002` are the two Codex engines of GPT-3, one of the four evaluated models; Eq. 1 length-normalization follows Brown et al. (2020). **Retyped from `builds-on` 2026-08-27; no `lineage:` key is warranted.** Brown et al. has **six** running-text sites, counted first-hand, and not one is a derivation: a model evaluated on ("**GPT-3 (Brown et al., 2020) with 175-billion parameters. We use two public engines** code-davinci-001 and code-davinci-002"), a normalisation technique cited, sampling background, and an emergence observation. GPT-3 is the **measurement substrate** here. `wei2022chain` remains the key, and that is where this paper's derivation actually lands.
-- [in-context-learning](../concepts/in-context-learning.md) (extends) — a pure inference-time method: no weight updates, only how outputs are sampled and aggregated.
-- [few-shot](../concepts/few-shot.md) (extends) — uses the same few-shot CoT exemplars (8 for arithmetic).
-- [prompting](../concepts/prompting.md) (extends) — leaves the prompt fixed and changes the **decoding**, orthogonal to prompt-engineering methods.
-- [fine-tuning](../concepts/fine-tuning.md) (contrasts-with) — deliberately uses **no** fine-tuning, verifier, or re-ranker; it is the training-free alternative to verifier-based reasoning (Cobbe et al., 2021).
-- [language-model](../concepts/language-model.md) (builds-on) — the substrate is a large pretrained LM whose stochastic decoder supplies the diverse reasoning paths.
-- [src-transformer-2017](src-transformer-2017.md) (relates-to) — every evaluated model (UL2, GPT-3, LaMDA, PaLM) is a transformer LM (see Common confusions re: `architecture_family`). **Retyped from `builds-on` 2026-08-27; no `lineage:` key is warranted.** Measured first-hand: this paper cites Vaswani et al. **zero** times — the name does not occur in the source at all (positive control: 'self-consistency' occurs 80 times in the same extract, and nine derivation stems fire elsewhere in it, so the zero is a real zero and not a dead search). The typed verb was asserting a derivation on a work this paper does not even cite.
+
+- [src-cot-2022](src-cot-2022.md) (builds-on) Chain-of-thought prompting: Self-consistency keeps the worked examples that prompt the model to explain its reasoning. It replaces generation of a single reasoning path with sampling several paths and choosing the most frequent final answer.
+- [src-gpt-2-2019](src-gpt-2-2019.md) (uses) GPT-2: To draw varied reasoning paths from a language model, the paper follows settings for random sampling similar to those suggested in the GPT-2 paper and in one other work.
+- [src-gpt-3-2020](src-gpt-3-2020.md) (uses) GPT-3: The paper tries self-consistency on GPT-3 using the public Codex engines code-davinci-001 and code-davinci-002.
+- [src-bert-2018](src-bert-2018.md) (compares-with) BERT: The best earlier result on one of the tests of commonsense reasoning came from a system with DeBERTaV3, a later version of BERT. The paper sets the results of self-consistency beside it.
+- [fine-tuning](../concepts/fine-tuning.md) (contrasts-with) Fine-tuning: Fine-tuning trains an existing model further. Self-consistency keeps the trained model as it is and selects an answer by combining several responses it generates.
+- [language-model](../concepts/language-model.md) (applies) Language model: Self-consistency is a way of getting better answers out of a trained language model: it draws several reasoning paths from the same model and keeps the answer on which most of them agree.
+- [prompting](../concepts/prompting.md) (applies) Prompting: Self-consistency starts from a prompt that makes the model write out its reasoning. The prompt stays as it is; what changes is how answers are drawn from the model and combined.
+- [few-shot](../concepts/few-shot.md) (related) Few-shot learning: In the few-shot tests, self-consistency and the chain-of-thought baseline use the same worked examples. The paper also reports that self-consistency works with prompts that ask for reasoning without giving examples.
+- [in-context-learning](../concepts/in-context-learning.md) (related) In-context learning: The models are used as they are, with a few worked examples in the prompt and no training. The paper also shows that self-consistency helps on common language tasks where adding reasoning to such examples had hurt performance.
+- [llm-agent-lineage](../lineages/llm-agent-lineage.md) (treated-in) Lineage of language-model agents: Shows the descent of this work among related ones.
+- [src-lats-2023](src-lats-2023.md) (led-to) LATS: A later paper whose core contribution grew out of this one.
+- [src-onpremise-medical-agents-2026](src-onpremise-medical-agents-2026.md) (led-to) On-premise medical AI agents: A later paper whose core contribution grew out of this one.
+- [src-deepseek-r1-2025](src-deepseek-r1-2025.md) (later-work) DeepSeek-R1: A later paper that takes something from this work into its own.
+- [src-engram-r-2025](src-engram-r-2025.md) (later-work) ENGRAM-R: A later paper that sets itself beside this work.
+- [src-gpt-4v-2023](src-gpt-4v-2023.md) (later-work) GPT-4V: A later paper that takes something from this work into its own.
+- [src-lets-verify-step-by-step-2023](src-lets-verify-step-by-step-2023.md) (later-work) Let's Verify Step by Step: A later paper that sets itself beside this work.
+- [src-llama-2023](src-llama-2023.md) (later-work) LLaMA: A later paper that takes something from this work into its own.
+- [src-llm-social-science-2026](src-llm-social-science-2026.md) (later-work) LLMs predicting social science experiments: A later paper that mentions this work.
+- [src-personal-health-agent-2026](src-personal-health-agent-2026.md) (later-work) Personal health agent: A later paper that mentions this work.
+- [src-plan-and-solve-2023](src-plan-and-solve-2023.md) (later-work) Plan-and-Solve Prompting: A later paper that takes something from this work into its own.
+- [src-rap-2023](src-rap-2023.md) (later-work) RAP: A later paper that sets itself beside this work.
+- [src-react-2022](src-react-2022.md) (later-work) ReAct: A later paper that takes something from this work into its own.
+- [src-tot-2023](src-tot-2023.md) (later-work) Tree of Thoughts: A later paper that sets itself beside this work.
 
 ## Common confusions
-- **`architecture_family: other`, `paradigm: other`, and `category: agent` — disclosed judgments (this page's classification calls).** Self-consistency introduces **no architecture** of its own and does **no training** — it is an inference-time *decoding strategy* over existing models. This page therefore files it **`architecture_family: other`** and **`paradigm: other`**, following [CoT](src-cot-2022.md), which is itself **`architecture_family: other`** + **`paradigm: other`** as an inference-time prompting method whose contribution is a *procedure*, not a network or a training regime. ([PPO](src-ppo-2017.md) is only a *partial* precedent: it is likewise **`architecture_family: other`**, but its **`paradigm`** is **`reinforcement-learning`** — PPO *is* a training regime — so it supports the architecture-family half here, not the paradigm half.) The considered alternative was **`architecture_family: transformer`**, since all four evaluated models (UL2, GPT-3, LaMDA, PaLM) are transformer LMs; that context is preserved by the page's `tags` and the Lineage/Connections note. **`category: agent`** (rather than `nlp`) places the page in the vault's reasoning/agent batch alongside its parent [CoT](src-cot-2022.md) — a batch-organisational choice, not a claim that self-consistency is an agentic method. These judgments are recorded here rather than asserted silently.
+- **`architecture_family: other`, `paradigm: other`, and `category: agent` — disclosed judgments (this page's classification calls).** Self-consistency introduces **no architecture** of its own and does **no training** — it is an inference-time *decoding strategy* over existing models. This page therefore files it **`architecture_family: other`** and **`paradigm: other`**, following [CoT](src-cot-2022.md), which is itself **`architecture_family: other`** + **`paradigm: other`** as an inference-time prompting method whose contribution is a *procedure*, not a network or a training regime. ([PPO](src-ppo-2017.md) is only a *partial* precedent: it is likewise **`architecture_family: other`**, but its **`paradigm`** is **`reinforcement-learning`** — PPO *is* a training regime — so it supports the architecture-family half here, not the paradigm half.) The considered alternative was **`architecture_family: transformer`**, since all four evaluated models (UL2, GPT-3, LaMDA, PaLM) are transformer LMs. **`category: agent`** (rather than `nlp`) places the page in the vault's reasoning/agent batch alongside its parent [CoT](src-cot-2022.md) — a batch-organisational choice, not a claim that self-consistency is an agentic method. These judgments are recorded here rather than asserted silently.
 - **Self-consistency vs chain-of-thought.** [CoT](src-cot-2022.md) is a **prompting** method (what you put in the exemplars); self-consistency is a **decoding** method (how you read the answer out). Self-consistency sits *on top of* CoT — it samples and votes over CoT outputs. They are complementary, not alternatives.
 - **Self-consistency vs sample-and-rank.** Sample-and-rank also samples many sequences, but keeps the **single top-ranked one by log-probability**. Self-consistency ignores per-sequence likelihood and takes a **majority vote over final answers** — and does substantially better (Figure 3). (The paper separately notes the model's normalized likelihoods are poorly calibrated — see the aggregation result in Table 1.)
 - **Self-consistency vs a model-ensemble.** A true ensemble trains/runs **several different models** and pools them. Self-consistency is a **"self-ensemble"**: many stochastic samples from **one** model. Model-ensembles here do *much worse* (Table 10) because weak models drag down strong ones.

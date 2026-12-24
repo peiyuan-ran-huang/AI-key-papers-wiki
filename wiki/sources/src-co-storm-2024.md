@@ -3,7 +3,7 @@ title: "Co-STORM: into the unknown unknowns: engaged human learning through part
 type: source
 tags: [NLP, agent, LLM, multi-agent, information-seeking, human-in-the-loop, retrieval-augmented-generation, mind-map, dataset, evaluation, prompting]
 created: 2026-09-25
-last_updated: 2026-11-01
+last_updated: 2026-12-24
 status: cross-verified
 sources: [jiang2024costorm]
 citation_key: jiang2024costorm
@@ -16,7 +16,7 @@ paradigm: other   # taxonomy bucket: no training of any kind; zero-shot promptin
 task: [complex-information-seeking, long-form-report-generation]
 venue: "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing (EMNLP 2024, Miami, Florida, USA), pp. 9917–9955, DOI 10.18653/v1/2024.emnlp-main.554. arXiv 2408.15232 v1 27 Aug 2024; the ingested PDF is arXiv v2 (17 Oct 2024), whose arXiv comment reads 'EMNLP 2024 Main'."
 key_innovation: Co-STORM, an information-seeking system in which a human user observes, and can join at any time, a round-table discourse among search-grounded LM "experts" with different perspectives and an LM "moderator" that asks questions from retrieved but not-yet-used information, while a dynamically updated mind map organises what has been found and later serves as the outline of a cited report; evaluated on WildSeek, a new dataset of real users' topics and goals.
-lineage: [shao2024storm, qu2019intent]
+lineage: [buzan1974noting, shao2024storm]
 audit_scope: facts-and-teaching
 audited_on: 2026-11-01
 audited_by: paper-audit-v0.21.5
@@ -272,30 +272,30 @@ Figures 13 and 14 show moderator turns on "The effects of NMN supplements on hum
 
 ## Lineage
 
-**Builds on — two per-work `lineage:` keys.**
+**Grew out of**
 
-- `shao2024storm` ([STORM](src-storm-2024.md)). §3.4: "Following STORM (Shao et al., 2024), which uses perspective-guided question asking to improve the question diversity and quality, Co-STORM personalizes simulated experts with different expertise to represent different perspectives." The paper names STORM as the source of its expert design and then describes its own procedure: the experts are generated from a search for the topic's background (§3.4). The contrast with STORM, whose perspectives come from related Wikipedia articles' tables of contents, is drawn by this page from the vault's STORM page; the paper does not state it. §1 also states the delta: "producing the static report as the final outcome, STORM does not support any user interaction", and the system's name is "Collaborative STORM". STORM is also used in other roles, none of which is a claim that Co-STORM's design came from it, among them: as a **baseline** ("STORM + QA", §5); as the **method used to write every system's final report in the automatic evaluation** ("the two-stage approach … as proposed by STORM", §5.1); and as the source of a **rule the experts apply when they retrieve** — footnote 4, attached to step (2) of the expert procedure in §3.4: "Following Shao et al. (2024), when retrieving information with a search engine, we apply rule-based filtering according to the Wikipedia guideline" (restated at system level in the Ethics statement). That filter is a STORM component Co-STORM uses, and Figure 2 draws it inside the expert pipeline. The key does not rest on it: it rests on the separate §3.4 sentence above, which names STORM as the source of the expert design itself.
-- `qu2019intent` (Qu et al., 2019, "User intent prediction in information-seeking conversations"; no vault page). §3.1: "Inspired by the utterance intent taxonomy for information-seeking conversations proposed by Qu et al. (2019), we associate each agent utterance $`u_i`$ with an agent intent type $`a_i`$". The paper names that taxonomy as the source of its utterance-intent design and then lists its own four intent types; it does not state that those four are taken from Qu et al.'s taxonomy, and this page makes no claim about that paper's contents.
+- Buzan, 1974, Noting (chapter of Using both sides of your brain) (`buzan1974noting`; idea; no page here). For: Co-STORM, an information-seeking assistance system: simulated perspective-guided experts and a moderator converse, the user observes and steers, a dynamic mind map tracks the discourse and yields a cited report. Kept: The mind map, a branching overview of a topic that helps people to follow it, is kept. Changed: The mind map becomes dynamic: the system itself keeps sorting newly found information into it while the conversation goes on. “Co-STORM maintains a dynamic, hierarchical mind map to ensure they can easily follow and engage (Buzan, 1974).” (PDF p. 2)
+- [STORM](src-storm-2024.md) (`shao2024storm`; method). For: Co-STORM system. Kept: Perspective-guided question asking by simulated participants grounded in web search, and a cited report written section by section from an outline. Changed: The static report pipeline becomes a live conversation: experts personalised by perspective take turns, a moderator steers, the user can step in, and a dynamic mind map serves as the outline. “Following STORM (Shao et al., 2024), which uses perspective-guided question asking to improve the question diversity and quality, Co-STORM personalizes simulated experts with different expertise to represent different perspectives.” (PDF p. 5)
 
-Derivation-flavoured sentences that emit no key:
-- "Nussbaum (2008) emphasizes the importance of collaborative discourse …, we propose Co-STORM (Figure 2) to emulate this process" (§3.1). The object is a human practice, collaborative discourse, which the citation supports; it is not a named work whose method Co-STORM derives from.
-- "Traum (2003) underscores the necessity of discourse management in multiparty dialogues" (§3.1), "Having shared knowledge or a shared conceptual space is critical for collaboration (Roschelle and Teasley, 1995)" (§3.2) and the mind-map citation of Buzan (1974) (§1) motivate design choices; none is stated as the work a component comes from.
-- "implemented using zero-shot prompting via the DSPy framework (Khattab et al., 2023)" (§4): DSPy is the tool. gpt-4o-2024-05-13, the You.com search API, text-embedding-3-small and Prometheus 2 (Kim et al., 2024) are models, services and an evaluator the system or its evaluation uses.
-- Works Co-STORM is compared with or placed among: the RAG Chatbot and search-engine baselines; QA systems, long-form QA and expository writing systems, conversational search, and multi-agent systems (§7).
+**Line of research**
 
-**Led to.** No "led to" claim is made here: this page's source cannot ground what later work did with it.
+- Collaborative discourse in the classroom (the practice that Co-STORM emulates): Nussbaum 2008, Osborne 2010, Kolodner 2007, Chinn et al. 2000.
+
+**Source not named**
+
+- The simulated moderator who raises questions from unused sources: no source given.
+- WildSeek dataset: no earlier dataset named; the records come from the authors' own STORM web application.
 
 ## Connections
-- [src-storm-2024](src-storm-2024.md) (builds-on) — Co-STORM follows STORM's perspective-guided question asking for its experts (§3.4; the role called "expert" differs between the two papers, Common confusion 10), adds user interaction, a moderator and a mind map, uses "STORM + QA" as a baseline, and writes every system's evaluation report with STORM's two-stage method (§5.1).
-- [src-rag-2020](src-rag-2020.md) (related-to) — §1 cites Lewis et al. for retrieval-augmented generation (the reference list gives the arXiv version, "2021", arXiv:2005.11401). The paper's "RAG Chatbot" baseline is a chatbot that "retrieves information from the search engine" (§5); nothing in the paper says it uses the fine-tuned retriever-plus-generator recipe of the linked page (Common confusion 5).
-- [src-generative-agents-2023](src-generative-agents-2023.md) (related-to) — §7: "Generative Agents (Park et al., 2023) instantiate an interactive environment with twenty-five LM agents to study emergent social behaviors"; Co-STORM "aligns with these broader applications by constructing a multi-agent system to facilitate human learning".
-- [src-camel-2023](src-camel-2023.md) (related-to) — §7 cites Li et al. (2023) among "cooperative role-playing frameworks" that "improve performance on coding or mathematical benchmarks".
-- [src-metagpt-2023](src-metagpt-2023.md) (related-to) — §7 cites Hong et al. (2023) in the same sentence as CAMEL.
-- [src-autogen-2023](src-autogen-2023.md) (related-to) — §7 cites Wu et al. (2023) among research exploring LMs "in multi-agent applications".
-- [prompting](../concepts/prompting.md) (uses) — each agent step is a prompted LM call.
-- [zero-shot](../concepts/zero-shot.md) (uses) — the prompts are zero-shot.
-- [language-model](../concepts/language-model.md) (uses) — gpt-4o-2024-05-13 is the model prompted; another LM call simulates the user in the automatic evaluation.
-- [embedding-space](../concepts/embedding-space.md) (uses) — text embeddings drive the moderator's reranking and the Information Diversity metric; the mind map shortlists placements by "semantic similarity" (§3.2).
+
+- [src-storm-2024](src-storm-2024.md) (builds-on) STORM: Co-STORM keeps STORM's idea of asking questions from several perspectives, now carried by simulated experts. Where STORM ends in a fixed report, Co-STORM holds a conversation that a moderator steers and that the user can join.
+- [src-rag-2020](src-rag-2020.md) (compares-with) RAG: Co-STORM is tested against a chatbot built on retrieval-augmented generation, the approach for which it cites the RAG paper. That chatbot looks up information and answers one question at a time; in Co-STORM the agents also ask questions for the user.
+- [language-model](../concepts/language-model.md) (applies) Language model: Every simulated participant in the conversation, the experts as well as the moderator, is played by a language model that asks or answers questions grounded in web search.
+- [src-generative-agents-2023](src-generative-agents-2023.md) (cites) Generative agents: Cited as an example that groups of language-model agents can do more than automate tasks: Generative Agents uses them to study social behaviour, while Co-STORM uses them to help people learn.
+- [embedding-space](../concepts/embedding-space.md) (related) Embedding space: Co-STORM represents text as numbers to favour information close in meaning to the topic and less like its associated question. It also compares meanings to suggest where new information fits in the mind map.
+- [prompting](../concepts/prompting.md) (related) Prompting: Co-STORM prompts a language model to play the experts and moderator, for example by asking it to write search queries or answers with citations.
+- [zero-shot](../concepts/zero-shot.md) (related) Zero-shot learning: Co-STORM prompts its language model without showing it worked examples of the task.
+- [llm-agent-lineage](../lineages/llm-agent-lineage.md) (treated-in) Lineage of language-model agents: Shows the descent of this work among related ones.
 
 ## Common confusions
 

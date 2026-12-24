@@ -3,7 +3,7 @@ title: "Statistical Methods in Generative Artificial Intelligence"
 type: source
 tags: [generative, LLM, conformal-prediction, calibration, uncertainty, evaluation, causal-mediation]
 created: 2026-11-25
-last_updated: 2026-12-11
+last_updated: 2026-12-24
 status: cross-verified
 sources: [dobriban2026genaistats]
 citation_key: dobriban2026genaistats
@@ -41,7 +41,7 @@ The source is the publisher's Review in Advance PDF. Annual Reviews cites the on
 
 ## Background
 
-A generative model $`\hat p`$ specifies a way to sample $`Y\sim\hat p(\cdot\mid x)`$ for an input $`x\in\mathcal X`$ and an output space $`\mathcal Y`$. The review usually considers one round of interaction. With black-box access, only sampled outputs are visible. Gray-box access can additionally expose quantities such as $`\hat p(Y\mid x)`$. White-box access can expose the intermediate computations required by some interventions (§§1.2–1.4).
+A generative model $`\hat p`$ specifies a way to sample $`Y\sim\hat p(\cdot\mid x)`$ for an input $`x\in\mathcal X`$ and an output space $`\mathcal Y`$. The review usually considers one round of interaction. With black-box access, only sampled outputs are visible. Gray-box access can additionally expose quantities such as $`\hat p(Y\mid x)`$. White-box access can expose the intermediate computations required by some interventions (§§1.2–1.4). The review draws together distribution-free predictive inference and tolerance regions (§§2.1–2.2), forecasting and calibration (§3.2.1), classical inference (§4), and causal mediation (§5.2).
 
 Table 1 gives representative input and output spaces (p. 2.3).
 
@@ -97,14 +97,13 @@ The review puts distinct statistical tasks into a common generative-model settin
 
 ## Lineage
 
-The review draws together distribution-free predictive inference and tolerance regions (§§2.1–2.2), probabilistic forecasting and calibration (§3.2.1), classical inference (§4), and causal mediation (§5.2). It presents these as foundations of the reviewed methods. The synthesis makes no per-work derivation claim for a new method of its own.
+**No parent**: This paper is a review or commentary, and none of its sources is a parent.
 
 ## Connections
 
-- [language model](../concepts/language-model.md) — background for the text generators that supply most examples (§§1.1–1.3).
-- [prompting](../concepts/prompting.md) — the input-side changes surveyed in §2 can operate through choice of prompts. Section 5.1 also considers deliberately paired prompt edits.
-- [embedding space](../concepts/embedding-space.md) — background for the intermediate representations compared and perturbed in §5.1.
-- [latent diffusion](src-stable-diffusion-2022.md) — the review cites Rombach et al. in the discussion of conditional generation (§1.2, footnote 1 on p. 2.4).
+- [language-model](../concepts/language-model.md) (applies) Language model: The review covers statistical methods for generative AI across different kinds of data. It focuses on large language models because that is where existing research is concentrated.
+- [embedding-space](../concepts/embedding-space.md) (related) Embedding space: The review explains how concept vectors estimate changes in a model’s internal representations when a concept such as gender changes. Adding such a vector to another representation can make a behavior more likely.
+- [prompting](../concepts/prompting.md) (related) Prompting: The review lists a statistical method for choosing prompts to control risk.
 
 ## Common confusions
 

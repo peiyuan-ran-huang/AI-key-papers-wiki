@@ -3,7 +3,7 @@ title: 'AutoGen: Enabling next-gen LLM applications via multi-agent conversation
 type: source
 tags: [autogen, agent, multi-agent, conversable-agents, conversation-programming, LLM, RAG, tool-use, human-in-the-loop, group-chat, framework, code-execution]
 created: 2026-07-03
-last_updated: 2026-12-10
+last_updated: 2026-12-24
 status: cross-verified
 sources: [wu2023autogen]
 citation_key: wu2023autogen
@@ -105,18 +105,29 @@ Two intertwined contributions:
 2. **Conversation programming + the auto-reply mechanism** — reframing an LLM application as *computation (conversation-centric) + control flow (conversation-driven)*, written as a **fusion of natural language and code**, and driven by an **auto-reply** rule that needs **no central control plane**. Combined with support for **static and dynamic** patterns (including `GroupChatManager` group chat) and **flexible human involvement**, this let one generic framework cover the six diverse main-text applications while cutting development code (e.g. OptiGuide's >430→100 lines).
 
 ## Lineage
-- **Builds on** — AutoGen orchestrates chat LLMs (GPT-4, GPT-3.5-turbo) as agent back-ends and integrates single-agent prompting/tooling ideas (notably **ReAct** prompting inside application A3; function-calling for tool use). Its `lineage` frontmatter is empty because the paper makes no per-work derivation claim. Its own derivation sentence names no prior work: "we present AutoGen, a generalized multi-agent conversation framework (Figure 1), **based on the following new concepts**" (§1). A whole-paper read (43 pages, appendices included) finds only three sentences attaching an individually named work to a derivation predicate, and in each the paper assigns that work a role other than a source it descends from. (i) **ReAct** — application A3 "integrates ReAct prompting", i.e. adopts it as a component. (ii) **OptiGuide** (Li et al., 2023a) — "we use AutoGen to build a multi-agent coding system based on OptiGuide", so what is derived is the A4 demonstration system, not AutoGen itself. (iii) **Adlakha et al. (2023)** — "following an existing evaluation practice", a convention adopted for comparison. The ReAct and back-end relations are carried as typed `uses` / `relates-to` links in `## Connections`.
-- **Led to** — AutoGen was released as an open-source **generic infrastructure** for multi-agent LLM applications (and has since been widely adopted — a retrospective note, not a 2023-source claim); it is a sibling of the other multi-agent frameworks of 2023 (CAMEL, MetaGPT), which it explicitly compares against in Table 1, and its abstractions (conversable agents, group chat, human-in-the-loop) recur in later agent systems.
+
+**No parent**: The paper names only parts that it uses or joins.
+
+**Source not named**
+
+- Customizable and conversable agents: called a new concept; the paper gives no source.
+- Conversation programming: called a new concept; the paper gives no source.
 
 ## Connections
-- [CAMEL](src-camel-2023.md) — `relates-to`; a contemporaneous multi-agent framework AutoGen compares against (Table 1). Contrast: CAMEL is an infrastructure but **static-only** and does **not** natively support tool/code execution or, per AutoGen's Table 1, native human involvement (CAMEL's optional critic agent may itself be a human, but its core role-play framework runs autonomously with no human in the loop after the start); AutoGen, by contrast, supports flexible (static + dynamic) patterns, code execution, and first-class human-in-the-loop. (CAMEL's own page anticipates AutoGen as a later multi-agent framework.)
-- [MetaGPT](src-metagpt-2023.md) — `contrasts-with`; also a multi-agent-conversation framework, but (per AutoGen's Table 1) a **specialized** solution for automatic software development, not a generic infrastructure.
-- [ReAct](src-react-2022.md) — `uses` **(retyped from `builds-on` 2026-08-27; `lineage:` unchanged)**; ReAct prompting is integrated into AutoGen's ALFWorld application (A3), and ReAct/LangChain-ReAct is also a baseline in A1. Contrast: ReAct interleaves reasoning and acting **within a single agent**; AutoGen distributes work across **multiple conversing agents**.
-- [Generative Agents](src-generative-agents-2023.md) — `relates-to`; a contemporaneous multi-agent-LLM system the paper mentions as lower-relevance (behavioural simulation vs AutoGen's task-solving infrastructure).
-- [Chain-of-Thought](src-cot-2022.md) — `relates-to`; single-agent reasoning-prompting context for the agent line AutoGen generalizes.
-- [GPT-3](src-gpt-3-2020.md) — `relates-to`; AutoGen's agents are **frozen** chat LLMs (GPT-4, GPT-3.5-turbo) descended from the GPT line, used as the substrate for the framework.
-- [Toolformer](src-toolformer-2023.md), [Gorilla](src-gorilla-2023.md) — `relates-to`; tool-use/function-calling methods; AutoGen's tool-backed agents execute tools via code or LLM-suggested function calls.
-- [Prompting](../concepts/prompting.md) — `relates-to`; AutoGen's natural-language control of conversation flow is carried in agents' system messages — and, per Appendix B.1, may also be supplied as instructions in an initial user message "without needing to modify the system message".
+
+- [src-gpt-3-2020](src-gpt-3-2020.md) (uses) GPT-3: Several applications built with AutoGen also run on GPT-3.5-turbo, a later version of GPT-3, among them answering questions from documents and a group chat of several agents. The authors observe that GPT-4 follows instructions better.
+- [src-rag-2020](src-rag-2020.md) (uses) RAG: One sample application is a retrieval-augmented generation system, in which agents answer from outside documents. AutoGen adds a loop to it: when the text that was found does not hold the answer, the search is tried again.
+- [src-react-2022](src-react-2022.md) (uses) ReAct: One sample application, which solves tasks in a simulated household, turns the prompts of ReAct, a way of prompting that alternates reasoning and acting, into a conversation between agents. The paper also uses ReAct as a comparison.
+- [src-sentence-bert-2019](src-sentence-bert-2019.md) (uses) Sentence-BERT: The sample application that answers questions from documents finds the matching text with SentenceTransformers, for which the paper cites Sentence-BERT: texts are turned into vectors and those most similar to the question are taken.
+- [src-camel-2023](src-camel-2023.md) (compares-with) CAMEL: The paper sets AutoGen beside CAMEL, in which chat agents play roles and talk to each other to complete a task. It says that CAMEL has no built-in use of tools and only fixed patterns of conversation, while AutoGen also allows patterns that change.
+- [src-metagpt-2023](src-metagpt-2023.md) (compares-with) MetaGPT: The paper describes MetaGPT as a specialised application for developing software, in which language models with different roles work together. AutoGen differs in being a general basis for applications of many kinds.
+- [src-toolformer-2023](src-toolformer-2023.md) (contrasts-with) Toolformer: Toolformer is trained to decide which tools to call and when. In AutoGen, a separate agent can run code or make calls suggested by a language model.
+- [prompting](../concepts/prompting.md) (applies) Prompting: Prompting is one of the two ways to steer a conversation in AutoGen: instructions in plain language tell the agents, for instance, to correct errors or when to stop. The other way is program code.
+- [src-generative-agents-2023](src-generative-agents-2023.md) (cites) Generative agents: The paper names Generative Agents, whose agents simulate human behaviour, as another specialised system of language-model agents, and leaves it out of its comparison as less relevant.
+- [src-gorilla-2023](src-gorilla-2023.md) (cites) Gorilla: The paper names Gorilla among the other packages that can also serve for simple tasks, those that need no exchange back and forth and no cooperation of several agents.
+- [src-amie-multimodal-2026](src-amie-multimodal-2026.md) (later-work) Multimodal AMIE: A later paper that sets itself beside this work.
+- [src-aris-2026](src-aris-2026.md) (later-work) ARIS: A later paper that sets itself beside this work.
+- [src-hetmedagent-2026](src-hetmedagent-2026.md) (later-work) HetMedAgent: A later paper that sets itself beside this work.
 
 ## Common confusions
 - **AutoGen (framework) vs an individual agent method.** AutoGen is a **generic multi-agent infrastructure**, not a single prompting technique. CoT/ReAct improve one agent's reasoning (and, for ReAct, its acting); AutoGen is the substrate you would *build a multi-agent system in* (and can host ReAct inside an agent).

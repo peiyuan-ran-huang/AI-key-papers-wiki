@@ -3,7 +3,7 @@ title: "Scaling laws: how to split a computing budget between model size and dat
 type: concept
 tags: [NLP, LLM, scaling-laws, power-law, compute-optimal, pretraining, transformer]
 created: 2026-12-23
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [kaplan2020scaling, hoffmann2022chinchilla, brown2020gpt3, touvron2023llama]
 audit_scope: facts-and-teaching
@@ -151,7 +151,11 @@ The paper does not say how much of the difference either reason explains.
 
 ## Connections
 
-- [src-scaling-laws-2020](../sources/src-scaling-laws-2020.md) (draws-on) and [src-chinchilla-2022](../sources/src-chinchilla-2022.md) (draws-on): the two laws. [src-gpt-3-2020](../sources/src-gpt-3-2020.md) (draws-on) and [src-llama-2023](../sources/src-llama-2023.md) (draws-on): GPT-3 refers to the first law, LLaMA to the second.
-- [language-model](language-model.md) (builds-on): what is being trained, and what the loss measures. [self-supervised-learning](self-supervised-learning.md) (see-also): why text needs no labels for this training.
-- [in-context-learning](in-context-learning.md) (see-also) and [few-shot](few-shot.md) (see-also): how GPT-3 is tested with examples in the input.
-- [transformer-lineage](../lineages/transformer-lineage.md) (see-also): how models of the Transformer type relate to each other.
+- [src-chinchilla-2022](../sources/src-chinchilla-2022.md) (grounded-in) Chinchilla: As the training budget grows, Chinchilla's scaling rule grows model size and training data in step. With the same training budget as Gopher, Chinchilla achieved better results with a smaller model.
+- [src-gpt-3-2020](../sources/src-gpt-3-2020.md) (grounded-in) GPT-3: The paper is the source for a very large model that followed the first law: it was trained on fewer pieces of text than was usual for its size, and its prediction error kept falling almost as the curve had foretold.
+- [src-llama-2023](../sources/src-llama-2023.md) (grounded-in) LLaMA: The paper is the source for a limit of the laws: they look for the best model for a training budget and leave out what it costs to use the model. Its authors therefore train on more text than is usual.
+- [src-scaling-laws-2020](../sources/src-scaling-laws-2020.md) (grounded-in) Scaling laws for neural language models: The paper is the source for the first law: prediction error falls in a regular way as model, text and computing grow. Its advice is to train very large models on a modest amount of text.
+- [in-context-learning](in-context-learning.md) (related) In-context learning: As language models grow, tests of in-context learning can track whether better text prediction goes together with better performance on tasks presented in the input.
+- [language-model](language-model.md) (related) Language model: Scaling laws for language models describe how the loss from predicting the next piece of text changes with model size, training data, and computing effort.
+- [self-supervised-learning](self-supervised-learning.md) (related) Self-supervised learning: In self-supervised learning the data supply their own answers, for example the next word of a text. No one has to label anything, so training texts can be made very large, and it is this growth that the scaling laws describe.
+- [transformer-lineage](../lineages/transformer-lineage.md) (related) Transformer lineage: Scaling laws say how large a model should be for a given amount of computing. The family tree of the Transformer shows models built with such rules in mind, among them LLaMA, whose way of training was inspired by the second of these laws.

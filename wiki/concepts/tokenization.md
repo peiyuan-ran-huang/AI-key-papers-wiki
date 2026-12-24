@@ -3,7 +3,7 @@ title: "Tokenization: how text, images and patient records are cut into the piec
 type: concept
 tags: [tokenization, BPE, NLP, CV, ViT, EHR, transformer, patches, codebook]
 created: 2026-12-23
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [radford2019gpt2, devlin2019bert, liu2019roberta, raffel2020t5, dosovitskiy2021vit, ramesh2021dalle, brooks2024sora, shmatko2025delphi, hegselmann2026ehrencoders]
 audit_scope: facts-and-teaching
@@ -12,7 +12,7 @@ audited_by: paper-audit-v0.27.2; claude-opus-5-6
 cross_model_verified_by: provenance-chain
 cross_model_verified_on: 2026-12-23
 ---
-> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: a check of its claims against the wiki's own cross-verified source pages that it cites; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: a check of its claims against the wiki's own cross-verified source pages that it cites; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # Tokenization: how text, images and patient records are cut into the pieces that a model reads
@@ -169,19 +169,19 @@ How much of this comes from being able to read more codes? When the text route i
 
 ## Connections
 
-- [src-bert-2018](../sources/src-bert-2018.md) (see-also): WordPiece and the special tokens.
-- [src-gpt-2-2019](../sources/src-gpt-2-2019.md) (see-also): BPE that starts from bytes.
-- [src-roberta-2019](../sources/src-roberta-2019.md) (see-also): the same model design as BERT with another vocabulary.
-- [src-t5-2019](../sources/src-t5-2019.md) (see-also): a vocabulary made for four languages.
-- [src-vit-2020](../sources/src-vit-2020.md) (see-also): an image as a sequence of patches.
-- [src-dall-e-2021](../sources/src-dall-e-2021.md) (see-also): a learned codebook, and text and image in one sequence.
-- [src-sora-2024](../sources/src-sora-2024.md) (see-also): patches that also cover time.
-- [src-delphi-2m-2025](../sources/src-delphi-2m-2025.md) (see-also): diagnoses as tokens.
-- [src-llm-ehr-encoders-2026](../sources/src-llm-ehr-encoders-2026.md) (see-also): codes compared with plain text.
-- [embedding-space](embedding-space.md) (see-also): what happens to a token next, when it becomes a vector.
-- [self-attention](self-attention.md) (see-also): how a transformer relates the tokens of a sequence to one another.
-- [language-model](language-model.md) (see-also): models that are trained to predict tokens.
-- [ehr-foundation-model](ehr-foundation-model.md) (see-also): more ways to turn a health record into model input, and results.
+- [src-bert-2018](../sources/src-bert-2018.md) (grounded-in) BERT: The paper is the source for cutting text into words and parts of words from a fixed list, and for special pieces that are not text, such as a sign that separates two sentences.
+- [src-dall-e-2021](../sources/src-dall-e-2021.md) (grounded-in) DALL-E: DALL-E learns to represent an image as a grid of pieces chosen from a fixed list. Its transformer learns from caption pieces and image pieces together in a single sequence.
+- [src-delphi-2m-2025](../sources/src-delphi-2m-2025.md) (grounded-in) Delphi-2M: Delphi represents a person’s health history as a sequence of diagnosis codes, with each diagnosis placed at the age when it was first recorded.
+- [src-gpt-2-2019](../sources/src-gpt-2-2019.md) (grounded-in) GPT-2: GPT-2 builds text pieces from bytes, between individual characters and whole words in size. Starting from bytes lets its tokenizer represent any Unicode text.
+- [src-llm-ehr-encoders-2026](../sources/src-llm-ehr-encoders-2026.md) (grounded-in) LLMs as electronic health record encoders: The paper is the source for the other way to read a health record: each medical code is replaced by a description in plain words, so that a general language model can read codes that a fixed list would miss.
+- [src-roberta-2019](../sources/src-roberta-2019.md) (grounded-in) RoBERTa: The paper is the source for a later choice of text pieces: they start from bytes instead of characters, so a list of modest size can encode any text without a stand-in for unknown signs.
+- [src-sora-2024](../sources/src-sora-2024.md) (grounded-in) Sora: The report is the source for cutting video: the clip is first compressed and then divided into patches that cover a small area over a short time. An image is treated as a video with a single frame.
+- [src-t5-2019](../sources/src-t5-2019.md) (grounded-in) T5: T5 builds its vocabulary from English, German, French and Romanian text. Those languages were included to support the translation tasks the model would be trained to do.
+- [src-vit-2020](../sources/src-vit-2020.md) (grounded-in) ViT: The paper is the source for cutting an image into pieces: it is divided into small patches, and the model reads the row of patches as if they were the words of a text.
+- [ehr-foundation-model](ehr-foundation-model.md) (related) EHR foundation model: A health-record model can read diagnoses and other entries as a sequence of codes. Another approach writes the record in plain text and then splits that text into pieces for a language model.
+- [embedding-space](embedding-space.md) (related) Embedding space: Tokenization determines the pieces the model reads. An embedding places each piece at a point in a shared space, using a list of numbers to give its position.
+- [language-model](language-model.md) (related) Language model: A language model learns to predict pieces of text, such as the next one or a hidden one. Tokenization comes first and fixes which pieces there are to predict.
+- [self-attention](self-attention.md) (related) Self-attention: Self-attention compares the pieces of an input with one another. Tokenization decides what these pieces are and how many there are, and with it how much work the comparison takes.
 
 ## Open questions (declared gaps)
 

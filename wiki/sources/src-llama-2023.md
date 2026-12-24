@@ -3,7 +3,7 @@ title: "LLaMA: Open and Efficient Foundation Language Models"
 type: source
 tags: [NLP, LLM, transformer, pretraining, scaling-laws]
 created: 2026-09-28
-last_updated: 2026-10-21
+last_updated: 2026-12-24
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-10-13
@@ -20,7 +20,7 @@ paradigm: self-supervised
 task: language-modeling
 venue: "arXiv:2302.13971v1 (27 February 2023); 27-page PDF with Appendices A–D"
 key_innovation: "Trains foundation language models on more tokens than is typically used, aiming at the best possible performance at various inference budgets, using publicly available data exclusively; reports LLaMA-13B outperforming GPT-3 on most benchmarks and LLaMA-65B competitive with Chinchilla-70B and PaLM-540B."
-lineage: [hoffmann2022chinchilla, brown2020gpt3, chowdhery2022palm, black2022gptneox]
+lineage: [hoffmann2022chinchilla]
 ---
 > **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
@@ -45,7 +45,7 @@ The authors contrast their deployment objective with the compute-budget objectiv
 ## Method
 
 - **Data and tokenization (§2.1; Table 1).** The sampling mixture is English CommonCrawl 67.0%, C4 15.0%, GitHub 4.5%, Wikipedia 4.5%, books 4.5%, arXiv 2.5%, and Stack Exchange 2.0%. The authors apply source-specific filtering and deduplication. Books include Gutenberg and Books3; GitHub projects are filtered by named licenses. They use SentencePiece byte-pair encoding, split numbers into individual digits, and use a byte fallback for unknown UTF-8 characters. The resulting corpus contains roughly 1.4T tokens after tokenization; Wikipedia and books are reused for approximately two epochs.
-- **Model family (§2.2; Table 2).** The four tabled parameter counts are 6.7B, 13.0B, 32.5B and 65.2B, marketed in the paper as 7B, 13B, 33B and 65B. The first two see 1.0T training tokens; the latter two see 1.4T. The model uses pre-normalization with RMSNorm, SwiGLU activation, and rotary positional embeddings at each layer. These are modifications of a Transformer-based network, rather than inventions of those three components by this paper.
+- **Model family (§2.2; Table 2).** The four tabled parameter counts are 6.7B, 13.0B, 32.5B and 65.2B, marketed in the paper as 7B, 13B, 33B and 65B. The first two see 1.0T training tokens; the latter two see 1.4T. The model uses pre-normalization with RMSNorm, SwiGLU activation, and rotary positional embeddings at each layer. These are modifications of a Transformer-based network, rather than inventions of those three components by this paper. In §2.2 the authors name in brackets where they found the inspiration for each change: GPT-3 for pre-normalization, PaLM for SwiGLU and GPT-Neo for the rotary embeddings. The functions themselves the paper credits to other works: RMSNorm to Zhang and Sennrich (2019), SwiGLU to Shazeer (2020) and rotary positional embeddings to Su et al. (2021).
 - **Optimization and training efficiency (§§2.3–2.4).** The authors use AdamW with $`\beta_1=0.9`$, $`\beta_2=0.95`$, a cosine learning-rate schedule ending at 10% of the maximum rate, weight decay 0.1, gradient clipping 1.0 and 2,000 warmup steps. They describe a memory-efficient causal multi-head-attention implementation, selective activation recomputation, model and sequence parallelism, and overlap of computation with communication. Table 2 gives the model-specific learning rates and a 4M-token batch size.
 - **Evaluation (§3).** Zero-shot tests provide a task description and test example; few-shot tests add between 1 and 64 examples. Multiple-choice evaluation ranks candidate completions by conditional likelihood, with the paper specifying normalization exceptions for OpenBookQA and BoolQ. Closed-book question answering provides no evidence documents at inference. Appendix A specifies the answer-extraction and exact-match procedure.
 
@@ -85,22 +85,64 @@ The paper changes the optimization target from training compute alone to the com
 
 ## Lineage
 
-- **Builds on:** [Chinchilla scaling laws](src-chinchilla-2022.md) (`hoffmann2022chinchilla`). The training approach “is inspired by the Chinchilla scaling laws (Hoffmann et al., 2022)” (§2, p. 2), and the paper states where it departs from them: “The objective of the scaling laws from Hoffmann et al. (2022) is to determine how to best scale the dataset and model sizes for a particular training compute budget. However, this objective disregards the inference budget, which becomes critical when serving a language model at scale” (§1, p. 1).
-- **Builds on, for three architectural changes:** §2.2 (p. 3) lists “the main difference with the original architecture, and where we were found the inspiration for this change (in bracket)”: “Pre-normalization [GPT3]”, “SwiGLU activation function [PaLM]” and “Rotary Embeddings [GPTNeo]”. Each bracket names the work the paper credits as the inspiration for one change, so each is carried in `lineage:`: [GPT-3](src-gpt-3-2020.md) (`brown2020gpt3`), PaLM (`chowdhery2022palm`) and GPT-NeoX (`black2022gptneox`). The brackets carry no citation. The paper itself pairs the names with references as “GPT-3 (Brown et al., 2020)” and “PaLM (Chowdhery et al., 2022)” (§3, p. 4), and it uses both “GPT-NeoX (Black et al., 2022)” (§1, p. 1) and “GPT-Neo (Black et al., 2022)” (§3, p. 4) for its one Black et al. reference, *GPT-NeoX-20B*. For SwiGLU the paper also states its departure from PaLM: “We use a dimension of $`\frac{2}{3}4d`$ instead of $`4d`$ as in PaLM” (§2.2, p. 3).
-- **Used as ingredients, so no key:** each changed component is built from a function the paper credits to a different work: “We use the RMSNorm normalizing function, introduced by Zhang and Sennrich (2019)”; “We replace the ReLU non-linearity by the SwiGLU activation function, introduced by Shazeer (2020) to improve the performance”; “add rotary positional embeddings (RoPE), introduced by Su et al. (2021), at each layer of the network” (§2.2, p. 3). The Transformer is likewise not emitted. The paper says “our network is based on the transformer architecture (Vaswani et al., 2017)” (§2.2, p. 3) and describes its own work as “the modifications we made to the transformer architecture (Vaswani et al., 2017)” (§1, p. 1). A named architecture the paper modifies and trains itself is something the model is made of, not the source of one of its ideas (`_meta/decisions/0024`).
-- **Read, but no key:** “Our training approach is similar to the methods described in previous work (Brown et al., 2020; Chowdhery et al., 2022)” (§2, p. 2) credits two works jointly and emits nothing by itself (`_meta/decisions/0020`). The `brown2020gpt3` and `chowdhery2022palm` keys rest on the §2.2 bracket sentence above, not on this one. In §2.2, “Following recent work on large language models” cites no work, and “We leverage various improvements that were subsequently proposed, and used in different models such as PaLM” names a class of improvements with PaLM as one example. In §2.4, “This implementation, available in the xformers library, is inspired by Rabe and Staats (2021)” describes a library's implementation, not this paper's own design.
-- **Led to:** §8 (p. 11) states the authors' plans: “we observed like Chung et al. (2022) that finetuning these models on instructions lead to promising results, and we plan to further investigate this in future work. Finally, we plan to release larger models trained on larger pretraining corpora in the future, since we have seen a constant improvement in performance as we were scaling.” These are the authors' plans; the paper cannot attest to later papers' outcomes. Within this vault (vault-side context, not a claim of this paper): **LLaVA (`liu2023llava`) was removed from this list on 2026-10-21 and is now recorded in `## Connections` as `relates-to`**: its page withdrew `touvron2023llama` that day on owner ruling, which held that its sentence “As LLaVA is built upon LLaMA, Vicuna, and CLIP, it inherits some of the issues associated with LLMs and vision encoders.” emits no key (`_meta/decisions/0024` § Applied case, 2026-10-21). This paper does not mention LLaVA.
+**Grew out of**
+
+- [Chinchilla](src-chinchilla-2022.md) (`hoffmann2022chinchilla`; idea). For: LLaMA, a collection of foundation language models. Kept: The finding that, for a given computing budget, smaller models trained on more data perform better than the largest models. Changed: The models are trained on even more text than is typically used, with the aim of the best performance for a given cost of running the finished model, not only for a given cost of training it. “Our training approach is similar to the methods described in previous work (Brown et al., 2020; Chowdhery et al., 2022), and is inspired by the Chinchilla scaling laws (Hoffmann et al., 2022).” (PDF p. 2)
+
+**Source not named**
+
+- Training objective of LLaMA: the paper never states it for its own models; section 7 only describes next token prediction as the usual task of language models.
+- Training on publicly available data only: offered as LLaMA's own trait, set apart from other models; no source is credited.
+
+**Led to**
+
+- [Vicuna](src-vicuna-2023.md) (weights)
+- [LLaVA](src-llava-2023.md) (weights)
+- [Gorilla](src-gorilla-2023.md) (weights)
+- [LLMs for knowledge graph completion](src-llm-kg-completion-2023.md) (weights)
 
 ## Connections
 
-- [Chinchilla](src-chinchilla-2022.md) — `builds-on`: its scaling-law objective is the stated point of departure (§§1–2).
-- [GPT-3](src-gpt-3-2020.md) — `builds-on`: §2.2 names GPT-3 as where the authors “found the inspiration” for pre-normalization; GPT-3 175B is also a comparison model in §3 (e.g. Table 3).
-- PaLM (Chowdhery et al., 2022; `chowdhery2022palm`) — `builds-on`: §2.2 names PaLM as the inspiration for the SwiGLU change and states the departure, “$`\frac{2}{3}4d`$ instead of $`4d`$ as in PaLM”; PaLM models are also comparison models in §3.
-- GPT-NeoX-20B (Black et al., 2022; `black2022gptneox`) — `builds-on`: §2.2 names “[GPTNeo]” as the inspiration for rotary embeddings; the paper's only Black et al. reference is GPT-NeoX-20B, which it cites as “GPT-NeoX” in §1 and as “GPT-Neo” in §3.
-- [Transformer](src-transformer-2017.md) — `uses`: LLaMA's base architecture (§2.2).
-- [LLaVA](src-llava-2023.md) — `relates-to`: LLaVA's Appendix A names LLaMA among the three works it is “built upon”, but on 2026-10-21 the owner ruled that sentence emits no lineage key, so LLaVA's `lineage:` is now `[]` and its page records LLaMA as related, not derived from (`_meta/decisions/0024` § Applied case, 2026-10-21; this paper does not mention LLaVA). **Retyped from `led-to` 2026-10-21.**
-- [Instruction tuning](../concepts/instruction-tuning.md) — `relates-to`: the LLaMA-I experiment is a separate brief follow-up within this paper (§4).
-- [Zero-shot evaluation](../concepts/zero-shot.md) and [few-shot evaluation](../concepts/few-shot.md) — `evaluated-with`: the paper reports both settings (§3).
+- [src-chinchilla-2022](src-chinchilla-2022.md) (builds-on) Chinchilla: LLaMA's training is inspired by the Chinchilla scaling laws, which show that, for a given computing budget, smaller models trained on more data perform best. LLaMA trains on more tokens than usual, because smaller models are cheaper to run.
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: The LLaMA models are trained with AdamW, a later version of the optimisation method Adam.
+- [src-flashattention-2022](src-flashattention-2022.md) (uses) FlashAttention: LLaMA’s attention implementation saves memory and time during training. It uses FlashAttention’s backward calculation to help determine how the model should be adjusted.
+- [src-gpt-3-2020](src-gpt-3-2020.md) (uses) GPT-3: LLaMA follows GPT-3 by normalising the inputs to each Transformer sublayer for more stable training. It also follows GPT-3 in testing with few or no examples and compares their results.
+- [src-instructgpt-2022](src-instructgpt-2022.md) (uses) InstructGPT: In a test of truthfulness LLaMA takes over the form of the questions put to the model from the InstructGPT paper, and also the GPT-3 results from that paper with which it compares itself.
+- [src-self-consistency-2022](src-self-consistency-2022.md) (uses) Self-consistency: On its mathematics tests LLaMA is also scored with the majority vote of self-consistency: the model writes many answers to each problem, and the answer that occurs most often counts.
+- [src-t5-2019](src-t5-2019.md) (uses) T5: LLaMA trains in part on C4, the publicly available collection of cleaned English web text described in the T5 paper.
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: LLaMA's network is based on the Transformer architecture. It adds improvements that were proposed later, among them another activation function and another way to encode the positions of the words.
+- [few-shot](../concepts/few-shot.md) (related) Few-shot learning: In few-shot testing, LLaMA sees worked examples of a task before it answers a new question.
+- [instruction-tuning](../concepts/instruction-tuning.md) (related) Instruction tuning: In a side experiment, the authors fine-tune LLaMA to follow instructions. The resulting model, LLaMA-I, follows instructions better and performs better on a broad test of knowledge.
+- [zero-shot](../concepts/zero-shot.md) (related) Zero-shot learning: LLaMA is tested, among other ways, in the zero-shot setting: the model gets a description of the task and the question to solve, but no worked example.
+- [transformer-lineage](../lineages/transformer-lineage.md) (treated-in) Transformer lineage: Shows the descent of this work among related ones.
+- [src-gorilla-2023](src-gorilla-2023.md) (led-to) Gorilla: A later paper whose core contribution grew out of this one.
+- [src-llava-2023](src-llava-2023.md) (led-to) LLaVA: A later paper whose core contribution grew out of this one.
+- [src-llm-kg-completion-2023](src-llm-kg-completion-2023.md) (led-to) LLMs for knowledge graph completion: A later paper whose core contribution grew out of this one.
+- [src-vicuna-2023](src-vicuna-2023.md) (led-to) Vicuna: A later paper whose core contribution grew out of this one.
+- [src-agentclinic-2026](src-agentclinic-2026.md) (later-work) AgentClinic: A later paper that studies or tests this work.
+- [src-ai-research-automation-2026](src-ai-research-automation-2026.md) (later-work) The AI Scientist: A later paper that takes something from this work into its own.
+- [src-camel-2023](src-camel-2023.md) (later-work) CAMEL: A later paper that takes something from this work into its own.
+- [src-clinical-agent-benchmark-2026](src-clinical-agent-benchmark-2026.md) (later-work) Benchmark of agent systems for clinical decisions: A later paper that takes something from this work into its own.
+- [src-deepseek-r1-2025](src-deepseek-r1-2025.md) (later-work) DeepSeek-R1: A later paper that takes something from this work into its own.
+- [src-delphi-2m-2025](src-delphi-2m-2025.md) (later-work) Delphi-2M: A later paper that sets itself beside this work.
+- [src-dinov2-2023](src-dinov2-2023.md) (later-work) DINOv2: A later paper that takes something from this work into its own.
+- [src-ehr-r1-2025](src-ehr-r1-2025.md) (later-work) EHR-R1: A later paper that sets itself beside this work.
+- [src-gemma-2-2024](src-gemma-2-2024.md) (later-work) Gemma 2: A later paper that sets itself beside this work.
+- [src-hetmedagent-2026](src-hetmedagent-2026.md) (later-work) HetMedAgent: A later paper that takes something from this work into its own.
+- [src-llm-ehr-encoders-2026](src-llm-ehr-encoders-2026.md) (later-work) LLMs as electronic health record encoders: A later paper that studies or tests this work.
+- [src-logos-2026](src-logos-2026.md) (later-work) LOGOS: A later paper that takes something from this work into its own.
+- [src-mamba-2023](src-mamba-2023.md) (later-work) Mamba: A later paper that takes something from this work into its own.
+- [src-marrvel-mcp-2026](src-marrvel-mcp-2026.md) (later-work) MARRVEL-MCP: A later paper that takes something from this work into its own.
+- [src-medagentbench-2025](src-medagentbench-2025.md) (later-work) MedAgentBench: A later paper that studies or tests this work.
+- [src-medical-interpretability-2025](src-medical-interpretability-2025.md) (later-work) Medical interpretability of large language models: A later paper that studies or tests this work.
+- [src-medical-literature-mining-fm-2025](src-medical-literature-mining-fm-2025.md) (later-work) LEADS: A later paper that sets itself beside this work.
+- [src-memorybank-2023](src-memorybank-2023.md) (later-work) MemoryBank: A later paper that takes something from this work into its own.
+- [src-metagpt-2023](src-metagpt-2023.md) (later-work) MetaGPT: A later paper that sets itself beside this work.
+- [src-open-medical-vlm-2026](src-open-medical-vlm-2026.md) (later-work) MedGemma: A later paper that sets itself beside this work.
+- [src-platonic-representation-jepa-2026](src-platonic-representation-jepa-2026.md) (later-work) Platonic Representation Hypothesis with JEPAs: A later paper that sets itself beside this work.
+- [src-pubmind-2026](src-pubmind-2026.md) (later-work) PubMind: A later paper that takes something from this work into its own.
+- [src-rap-2023](src-rap-2023.md) (later-work) RAP: A later paper that takes something from this work into its own.
+- [src-toolgen-2024](src-toolgen-2024.md) (later-work) ToolGen: A later paper that takes something from this work into its own.
 
 ## Common confusions
 

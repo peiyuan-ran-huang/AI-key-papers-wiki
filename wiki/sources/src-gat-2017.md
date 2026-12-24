@@ -3,7 +3,7 @@ title: Graph Attention Networks
 type: source
 tags: [GNN, attention, self-attention, node-classification]
 created: 2026-11-28
-last_updated: 2026-12-20
+last_updated: 2026-12-24
 status: cross-verified
 sources: [velickovic2018gat]
 citation_key: velickovic2018gat
@@ -15,7 +15,7 @@ architecture_family: other
 paradigm: supervised
 task: node-classification
 key_innovation: A graph attentional layer learns feature-dependent weights for aggregating a node's neighbors using a shared attention mechanism restricted by graph connectivity.
-lineage: []
+lineage: [bahdanau2015neural, vaswani2017attention]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-17
 audited_by: paper-audit-v0.25.0
@@ -57,7 +57,7 @@ e_{ij}=a(\mathbf W\vec h_i,\mathbf W\vec h_j),\qquad
 
 The experiments use the first-order neighbors and $`i`$ itself as $`\mathcal N_i`$. The implemented score is $`e_{ij}=\mathop{\mathrm{LeakyReLU}}\nolimits(\vec a^\top[\mathbf W\vec h_i\mathbin\Vert\mathbf W\vec h_j])`$, where $`\vec a\in\mathbb R^{2F'}`$, $`\Vert`$ denotes concatenation, and the negative-input slope is $`0.2`$. The framework permits other scoring functions $`a`$.
 
-**Aggregation (§2.1, Eqs. 4–6).** With one head, $`\vec h'_i=\sigma(\sum_{j\in\mathcal N_i}\alpha_{ij}\mathbf W\vec h_j)`$. With $`K`$ independent heads, the hidden-layer features are concatenated to produce $`KF'`$ features. For a multi-head prediction layer, the authors average before applying the final activation:
+**Aggregation (§2.1, Eqs. 4–6).** With one head, $`\vec h'_i=\sigma(\sum_{j\in\mathcal N_i}\alpha_{ij}\mathbf W\vec h_j)`$. The authors found extending the mechanism to multi-head attention beneficial for stabilizing the learning process of self-attention. With $`K`$ independent heads, the hidden-layer features are concatenated to produce $`KF'`$ features. For a multi-head prediction layer, the authors average before applying the final activation:
 
 ```math
 \begin{aligned}
@@ -137,16 +137,24 @@ The layer combines graph-local aggregation with coefficients computed from node 
 
 ## Lineage
 
-- **Bahdanau et al. (2015), with no key recorded** — §2.1 says: “The particular attentional setup utilized by us closely follows the work of Bahdanau et al. (2015)—but the framework is agnostic to the particular choice of attention mechanism.” The sentence can be read as naming where the scoring setup came from. It can also be read as naming a replaceable part of the layer: the paper's constant-attention control (§3.3; Const-GAT in §3.4) keeps the architecture and replaces the attention mechanism. See [src-bahdanau-attention-2014](src-bahdanau-attention-2014.md).
-- **Vaswani et al. (2017), with no key recorded** — A paragraph of §1 on attention and self-attention cites Bahdanau et al., Gehring et al., Cheng et al., Lin et al. and Vaswani et al., and ends: “However, Vaswani et al. (2017) showed that not only self-attention can improve a method based on RNNs or convolutions, but also that it is sufficient for constructing a powerful model obtaining state-of-the-art performance on the machine translation task.” The next paragraph opens: “Inspired by this recent work, we introduce an attention-based architecture to perform node classification of graph-structured data.” The paper does not say whether “this recent work” means Vaswani et al. alone or the works of the whole paragraph. §2.1 adds: “we have found extending our mechanism to employ multi-head attention to be beneficial, similarly to Vaswani et al. (2017).” See [src-transformer-2017](src-transformer-2017.md).
-- **The owner's ruling on Bahdanau et al. and Vaswani et al.** — The owner ruled on 2026-12-20 that these sentences give neither work a `lineage` key. The ground put to the owner, for all the works ruled this way together, was that each is cited as a part, a comparator, data, a class of methods or an evaluation design. On this page's reading, each supplies a part of the layer: the scoring setup and multi-head attention. The ruling decides only the sentences recorded for it (`_meta/decisions/0024` § Applied case, 2026-12-20 (second)).
-- The authors describe a reformulation of the layer as a particular instance of MoNet (§2.2). GCN and GraphSAGE enter the comparison (§§2.2, 3.2–3.4). The PPI configuration uses skip connections (§3.3).
+**Grew out of**
+
+- [Bahdanau attention](src-bahdanau-attention-2014.md) (`bahdanau2015neural`; method). For: Graph attention networks. Kept: The attentional setup: a small learned network scores pairs and the scores, normalised, weight a sum. Changed: The scores are computed between a node and its neighbours in a graph (masked self-attention) instead of within a translation model, and every layer consists of this step. “The particular attentional setup utilized by us closely follows the work of Bahdanau et al. (2015)—but the framework is agnostic to the particular choice of attention mechanism.” (PDF p. 3)
+- [Transformer](src-transformer-2017.md) (`vaswani2017attention`; idea). For: Graph attention networks. Kept: The idea that self-attention alone can carry a whole model; also attention with several heads. Changed: Attention runs over the neighbours of a node in a graph instead of over a sequence, and serves node classification. “Vaswani et al. (2017) showed that not only self-attention can improve a method based on RNNs or convolutions, but also that it is sufficient for constructing a powerful model” (PDF p. 2)
+
+**Source not named**
+
+- Masked attention, that is, restricting attention to the neighbours of a node: presented without a source.
 
 ## Connections
 
-- [self-attention](../concepts/self-attention.md) — GAT applies same-input attention restricted to graph neighbors.
-- [src-gcn-2016](src-gcn-2016.md) (contrasts-with) — graph-normalized aggregation provides a baseline for comparing learned attention coefficients.
-- [src-resnet-2015](src-resnet-2015.md) — cited for the PPI configuration's skip connections.
+- [src-bahdanau-attention-2014](src-bahdanau-attention-2014.md) (builds-on) Bahdanau attention: GAT's way of computing attention closely follows the work of Bahdanau and co-authors: a small neural network scores how much one item matters for another. In their work the items are positions in a sentence and its translation; in GAT they are neighbouring nodes of a graph.
+- [src-transformer-2017](src-transformer-2017.md) (builds-on) Transformer: GAT is inspired by the Transformer paper's finding that self-attention alone suffices for a powerful translation model, and carries the idea over to graphs. Like the Transformer, it also runs several attention computations side by side.
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: The GAT models are trained with Adam, the method that adjusts a network's weights step by step to reduce its errors.
+- [src-resnet-2015](src-resnet-2015.md) (uses) ResNet: In the GAT model for graphs never seen in training, the authors add skip connections, which let information pass around a layer, across the middle attention layer. They cite ResNet for them.
+- [src-gcn-2016](src-gcn-2016.md) (compares-with) GCN: The graph convolutional network is one of the methods GAT is tested against. Unlike it, GAT can give the neighbours of one node different importance and learns these weights from the data.
+- [src-lstm-1997](src-lstm-1997.md) (compares-with) LSTM: Graph Attention Networks combine information from neighbouring points without assuming an order among them. The paper sets this beside a rival method, one version of which uses an LSTM, a network that reads items one after another, and so needs the neighbours in some order.
+- [self-attention](../concepts/self-attention.md) (applies) Self-attention: Self-attention is what GAT’s layers consist of. Each node of a graph gets its new description by weighing the information held by its direct neighbours and by itself.
 
 ## Common confusions
 

@@ -3,7 +3,7 @@ title: "World models for biomedicine"
 type: source
 tags: [world-model, biomedical, simulation, causal-inference, multimodal, experimental-design]
 created: 2026-10-17
-last_updated: 2026-10-31
+last_updated: 2026-12-24
 status: cross-verified
 sources: [noori2026worldmodels]
 citation_key: noori2026worldmodels
@@ -112,17 +112,25 @@ The central contribution is to carry a capability-based definition of world mode
 
 ## Lineage
 
-**Builds on:** `lineage: []`. The paper's definition is framed as "Following the use in reinforcement learning" (p. 5847), and the definition sentences carry references 10 and 37 (Ha and Schmidhuber's *World Models*; LeCun's *A path towards autonomous machine intelligence*). The Summary likewise says "We envision extending this paradigm to biomedicine" (p. 5845). The object of "following" and of "extending" is a field's usage or paradigm, a class noun, not a named work from which this Perspective derives a method, so no `lineage:` entry is emitted. Its discussion of particular systems is historical context, examples or candidate components, not a statement that this paper derives a new architecture from each cited system.
+**No parent**: This paper is a review or commentary, and none of its sources is a parent.
 
-**Led to:** no downstream influence is established by this source. Proposed future applications are not recorded as realized descendants.
+**Line of research**
+
+- model-based reinforcement learning (Sutton 1981, 1985, 1990; Schmidhuber 1990, 1991): the idea of a learned internal model of the world, told as the history of the term.
 
 ## Connections
 
-- [embedding-space](../concepts/embedding-space.md) (uses-concept) — learned state representations are one option; the present paper adds the requirement that retained information support action-conditioned future prediction.
-- [fine-tuning](../concepts/fine-tuning.md) (uses-concept) — adapting pretrained representations to dynamics is one proposed route; the paper notes that pre-training "does not guarantee that representations preserve the information needed for intervention-conditioned dynamics" (p. 5854).
-- [src-medical-world-models-2026](src-medical-world-models-2026.md) (related-reading) — a conceptual review and roadmap of world models in the health domain. This is a navigation link, not a derivation claim or an assertion that its taxonomy is identical.
-- [src-ai-virtual-cell-2024](src-ai-virtual-cell-2024.md) (related-reading) — the paper's definition of virtual cells cites this paper (its reference 81, p. 5849). The Perspective calls recent virtual cell models "aspirationally cellular world models" when their predicted output population "can serve as a valid starting state for further iteration". This is a navigation link, not a derivation claim.
-- [src-healthflux-2026](src-healthflux-2026.md) (related-reading) — a patient-world-model source page for separate reading. The HealthFlux page records that HealthFlux cites this Perspective (its reference 25); the link does not imply that this Perspective evaluated HealthFlux or validated its causal claims.
+- [src-delphi-2m-2025](src-delphi-2m-2025.md) (reviews) Delphi-2M: The perspective describes Delphi-2M among the models that generate a patient's next medical events from the earlier ones, counts them as aspiring world models, and warns that models trained on health records may learn how care is delivered rather than how a patient responds to treatment.
+- [src-dreamer-2019](src-dreamer-2019.md) (reviews) Dreamer: The perspective explains how Dreamer uses a model of the environment to simulate what might happen, then learns from those simulations to choose actions and judge their likely outcomes.
+- [src-ijepa-2023](src-ijepa-2023.md) (reviews) I-JEPA: The perspective names I-JEPA as an example of architectures that predict representations instead of rebuilding every detail of an observation, and says this may suit biomedicine because measurement noise and irrelevant image detail can be discarded.
+- [src-scgpt-2024](src-scgpt-2024.md) (reviews) scGPT: The perspective uses scGPT as its example of a foundation model that can lend a world model its starting point: it was pretrained on many cells and then adapted to predict, in one step, the effect of a perturbation.
+- [src-virtues-2026](src-virtues-2026.md) (reviews) VirTues: The article describes VirTues as a model that learns to represent tissue at several scales. In its view such a model is a world model only if it also predicts the state after an action, such as giving a drug.
+- [src-world-models-2018](src-world-models-2018.md) (reviews) World Models: The perspective credits Ha and Schmidhuber with renewing interest in world models. They learned a compact description of an environment and of how it changes, and then trained a game-playing program from scratch inside this learned model.
+- [src-medical-world-models-2026](src-medical-world-models-2026.md) (contrasts-with) Medical world models: Both works discuss using world models to simulate responses to interventions. This perspective spans molecules, cells, tissues and patients, while the medical roadmap focuses on patients and clinical decisions.
+- [src-ai-virtual-cell-2024](src-ai-virtual-cell-2024.md) (cites) AI virtual cell: The perspective cites the paper on the AI virtual cell to define virtual cells as computer models of human cells. It considers them candidates for world models when a predicted state can serve as the starting point for another round of simulation.
+- [embedding-space](../concepts/embedding-space.md) (related) Embedding space: The perspective names a learned latent space as one way to hold the state of a biological system, with an encoder leading into it and a decoder leading back to measurements, but its definition of a world model does not require one.
+- [fine-tuning](../concepts/fine-tuning.md) (related) Fine-tuning: The perspective suggests starting a world model from encoders of pretrained foundation models and then adapting them to predict biological dynamics, instead of learning them from the limited data that contain interventions.
+- [src-healthflux-2026](src-healthflux-2026.md) (later-work) HealthFlux: A later paper that mentions this work.
 
 ## Common confusions
 

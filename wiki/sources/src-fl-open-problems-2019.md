@@ -3,7 +3,7 @@ title: "Advances and open problems in federated learning"
 type: source
 tags: [federated-learning, privacy, optimization, fairness, distributed-learning]
 created: 2026-10-17
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [kairouz2021advances]
 citation_key: kairouz2021advances
@@ -116,16 +116,23 @@ The contribution is the **joint framing of an FL system**: optimization and comm
 
 ## Lineage
 
-**Builds on.** `lineage: []` records that no passage was identified in which this survey claims to build on an individually named predecessor work. Two sentences come closest, and neither supplies one. Section 1's "we propose a somewhat broader definition of federated learning" follows the statement that the term "was initially introduced with an emphasis on mobile and edge device applications", which cites two works together, so it names no single predecessor. Section 1.1.2's "template for FL training that encompasses the Federated Averaging algorithm of McMahan et al." ([src-fedavg-2016](src-fedavg-2016.md)) "and many others" is offered as "a common starting point" for the survey's exposition, not as a contribution derived from that algorithm. The paper also describes Federated Averaging (§3.2), but describing a method and presenting simplified explanatory pseudocode do not make this survey an extension of that method. Section 1's statement that significant related work predates the term federated learning is historical context, not an individually asserted derivation.
+**No parent**: This paper is a review or commentary, and none of its sources is a parent.
 
-**Led to.** Later influence is not established by this source; no successor relationship is asserted.
+**Source not named**
+
+- Collection of open problems: no earlier document is named as its source; the paper says that it originated at the Workshop on Federated Learning and Analytics of June 2019.
+- Cross-device and cross-silo as names of the two settings: the authors coin them ("We term these two federated learning settings") and name no source.
 
 ## Connections
 
-- [src-fedavg-2016](src-fedavg-2016.md) (discusses) — the local-update and aggregation approach explained in §3.2; the survey explores constraints and unresolved theory around it.
-- [src-fl-challenges-2019](src-fl-challenges-2019.md) (compares-with) — §1, footnote 1, notes an independently released survey by Li and colleagues; this is a parallel survey, not a claimed ancestor.
-- [fine-tuning](../concepts/fine-tuning.md) (uses-concept) — §3.3.3 discusses local adaptation after global federated training; the linked concept page teaches continuation of weight training in its narrower NLP setting.
-- [federated-learning](../concepts/federated-learning.md) (explains), differential-privacy (distinguishes), stochastic-gradient-descent (uses-concept) — recurring concepts.
+- [src-fedavg-2016](src-fedavg-2016.md) (reviews) FedAvg: The survey credits the FedAvg paper with the term federated learning and explains its algorithm, Federated Averaging: each client trains the model locally and a server averages the results. It adds that theory does not yet fully explain the effectiveness seen in practice.
+- [src-fl-challenges-2019](src-fl-challenges-2019.md) (compares-with) Federated learning, challenges and methods: Both are surveys of the challenges of federated learning and of directions for further research. The authors of this survey call the other one excellent but less comprehensive, and note that it was released independently while they were preparing their own.
+- differential-privacy (applies) Differential privacy: Differential privacy adds uncertainty to a released model, so that the contribution of any single user is masked. The survey names it among the fields whose techniques could be combined in federated learning, and calls for more work on the trade-off between privacy and accuracy.
+- [federated-learning](../concepts/federated-learning.md) (applies) Federated learning: Federated learning is the subject of the survey. It proposes a broader definition, in which several parties solve a learning problem together under a central coordinator while their raw data stay where they are, and it collects the open problems of the field.
+- [fine-tuning](../concepts/fine-tuning.md) (related) Fine-tuning: The survey describes local fine-tuning as a way to personalise a model: a single model comes out of the federated training, is sent to all clients, and is trained further on each client's own data before it is used.
+- stochastic-gradient-descent (related) Stochastic gradient descent: The survey describes how Federated Averaging adapts parallel stochastic gradient descent. Each client updates its model locally before the models are averaged, and the survey discusses how quickly such methods approach a solution.
+- [src-fl-digital-health-2020](src-fl-digital-health-2020.md) (later-work) Federated learning in digital health: A later paper that mentions this work.
+- [src-fl-field-guide-2021](src-fl-field-guide-2021.md) (later-work) Field guide to federated optimization: A later review that describes this work.
 
 ## Common confusions
 

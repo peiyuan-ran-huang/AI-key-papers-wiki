@@ -3,7 +3,7 @@ title: "TRIPOD+AI statement: updated guidance for reporting clinical prediction 
 type: source
 tags: [AI, clinical-prediction, reporting-guidelines, fairness, open-science, health-bio]
 created: 2026-11-05
-last_updated: 2026-11-10
+last_updated: 2026-12-24
 status: cross-verified
 sources: [collins2024tripodai]
 audit_scope: facts-and-teaching
@@ -21,7 +21,7 @@ paradigm: other
 task: clinical-prediction-reporting
 venue: "BMJ 385:e078378"
 key_innovation: "A unified reporting guideline for regression and machine-learning prediction model studies, with fairness, open science, and patient and public involvement embedded in its recommendations."
-lineage: []
+lineage: [collins2015tripod, heus2020tripodabstracts]
 ---
 > **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
@@ -43,7 +43,7 @@ TRIPOD+AI updates the reporting guidance for studies developing or evaluating cl
 
 The authors describe persistent incomplete reporting, poor methodology, limited reproducibility, and overinterpretation in clinical prediction research. Missing information prevents readers from appraising methods, evaluating a model independently, or judging whether it could be used in their setting. Poor reporting can also conceal flaws that matter for patient safety and health inequalities (main PDF pp. 1–2).
 
-TRIPOD 2015 supplied minimum reporting recommendations and an accompanying explanation and elaboration document. This update responds to methodological developments, the increasing use of machine learning, and greater attention to fairness, open science, and public involvement. The “+” denotes consolidated guidance across regression and machine learning; it is not restricted to neural networks (main PDF pp. 2–3).
+TRIPOD 2015 supplied minimum reporting recommendations and an accompanying explanation and elaboration document. This update responds to methodological developments, the increasing use of machine learning, and greater attention to fairness, open science, and public involvement. The “+” denotes consolidated guidance across regression and machine learning; it is not restricted to neural networks (main PDF pp. 2–3). The explanation and elaboration document of TRIPOD 2015 “remains an important document to provide background and examples for most of the TRIPOD+AI reporting items”, because many items have not changed or have been minimally changed, while the authors prepare an updated document for TRIPOD+AI (main PDF p. 8).
 
 The article is by Gary S Collins and colleagues, published on **16 April 2024** in **BMJ 385:e078378**, DOI [10.1136/bmj-2023-078378](https://doi.org/10.1136/bmj-2023-078378). The contributor statement names Collins and Karel G M Moons as joint first authors (main PDF pp. 1, 12). The [publisher's correction](https://www.bmj.com/content/385/bmj.q902.long) concerns author affiliations; this page makes no institutional attribution.
 
@@ -152,26 +152,33 @@ These are reporting contributions. The article does not establish a new predicti
 
 ## Lineage
 
-**Builds on.** No `lineage:` key; the ground is an owner ruling, read against the paper's own sentences quoted here. The paper presents itself as an update of earlier TRIPOD guidance: “TRIPOD+AI was developed by updating TRIPOD 2015” (main PDF p. 9), and its abstract checklist “updates the TRIPOD for Abstracts statement” (p. 8). It also describes content carried forward from that guidance: the initial item list “was drafted by GSC and KGMM using TRIPOD 2015” (p. 3); the 2015 explanation and elaboration “remains an important document to provide background and examples for most of the TRIPOD+AI reporting items … (because many items have not changed or have been minimally changed), while we produce a detailed and updated document for TRIPOD+AI” (p. 8); and the abstract checklist “is based on the TRIPOD for Abstracts statement published in 2020 … but has been revised and updated for consistency with the TRIPOD+AI statement” (p. 8, Table 3 footnote). The paper runs no ablation. The predecessor guidelines are described here and not entered as `lineage:` keys because on 2026-11-10 the owner ruled that this page, as a successor reporting guideline, withholds its predecessor guidelines' keys and describes them only in this prose; `_meta/decisions/0024` § Applied case, 2026-11-10 records that ruling as an owner decision on the framing presented, not as a verdict established from these quotations. The predecessors are:
+**Grew out of**
 
-- Collins et al. (2015), *Transparent Reporting of a multivariable prediction model for Individual Prognosis or Diagnosis (TRIPOD): the TRIPOD statement*, [doi:10.7326/M14-0697](https://doi.org/10.7326/M14-0697) (reference 16).
-- Moons et al. (2015), *Transparent Reporting of a multivariable prediction model for Individual Prognosis or Diagnosis (TRIPOD): explanation and elaboration*, [doi:10.7326/M14-0698](https://doi.org/10.7326/M14-0698) (reference 17).
-- Heus et al. (2020), *Transparent Reporting of Multivariable Prediction Models in Journal and Conference Abstracts: TRIPOD for Abstracts*, [doi:10.7326/M20-0193](https://doi.org/10.7326/M20-0193) (reference 18 in the body text; see Results for the Table 3 footnote's reference number).
+- Collins, 2015, TRIPOD statement (with its explanation and elaboration document) (`collins2015tripod`; method; no page here). For: TRIPOD+AI statement with its 27 item checklist. Kept: the purpose and most reporting items of the 2015 checklist for prediction model studies. Changed: reworded and enlarged to cover machine learning methods, fairness, open science, and patient and public involvement. “TRIPOD+AI was developed by updating TRIPOD 2015, with recommendations informed by systematic reviews of the literature, a Delphi survey, and an online consensus meeting.” (PDF p. 9)
+- Heus, 2020, TRIPOD for Abstracts (`heus2020tripodabstracts`; method; no page here). For: TRIPOD+AI for Abstracts checklist. Kept: the checklist for abstracts of prediction model studies. Changed: revised and updated to agree with TRIPOD+AI. “This checklist updates the TRIPOD for Abstracts statement, \[18\] reflecting new content and maintaining consistency with TRIPOD+AI” (PDF p. 8)
 
-References 16 and 17 attach to TRIPOD 2015 on pp. 2–3; the p. 9 sentence carries no reference number. The new checklist supersedes the **2015 checklist**, “which should no longer be used” (p. 8).
+**Line of research**
 
-Other guidelines informed candidate generation, but that role alone is not treated here as a per-work derivation claim. **Led to:** later extensions are not evaluated in this source; no forward derivation is asserted from this article alone.
+- Further candidate items drawn from existing checklists: TRIPOD-Cluster, TRIPOD for Abstracts (also named on its own, see above), CAIR, MI-CLAIM, CLAIM, MINIMAR, SPIRIT-AI, CONSORT-AI.
+
+**Led to**
+
+- [TRIPOD-LLM](src-tripod-llm-2025.md) (method)
 
 ## Connections
 
-- model-evaluation (clarifies) — the paper prefers “evaluation” to avoid treating validation as a permanent property of a model (main PDF pp. 3–4).
-- calibration (requires-reporting) and discrimination (requires-reporting) — complementary performance properties, rather than interchangeable accuracy labels (Box 1; supplement p. 7).
-- data-leakage (requires-disclosure) — partitions, repeated patient records, and imputation require explicit reporting (supplement pp. 5–6).
-- algorithmic-fairness (addresses) — data representation, measurement, methods, subgroup results, and interpretation all matter (main PDF p. 9).
-- [src-decide-ai-2022](src-decide-ai-2022.md) (contrasts-with) — DECIDE-AI, which Table 1 assigns to early-stage clinical evaluation, including safety and human factors evaluation, of decision support systems driven by AI: a different study type from developing or evaluating a prediction model (main PDF p. 3).
-- [src-spirit-ai-2020](src-spirit-ai-2020.md) (contrasts-with) — SPIRIT-AI, which Table 1 assigns to protocols for clinical trials evaluating an intervention with an AI component; it is also one of the guidelines from which additional candidate items were identified (main PDF p. 3).
-- [src-consort-ai-2020](src-consort-ai-2020.md) (contrasts-with) — CONSORT-AI, which Table 1 assigns to clinical trial reports evaluating an intervention with an AI component; it is also one of the guidelines from which additional candidate items were identified (main PDF p. 3).
-- [src-panda-2023](src-panda-2023.md) (reading-application) — a separate clinical-prediction paper on which a reader could practise locating the intended population, outcome, threshold choice, and independent evaluation. This is a proposed reading exercise, not a claim that TRIPOD+AI assessed PANDA or that PANDA complied with this checklist.
+- [src-consort-ai-2020](src-consort-ai-2020.md) (uses) CONSORT-AI: TRIPOD+AI drew some of the candidate items for its checklist from CONSORT-AI, among other guidelines. CONSORT-AI covers reports of clinical trials that test an intervention with an AI component.
+- [src-spirit-ai-2020](src-spirit-ai-2020.md) (uses) SPIRIT-AI: TRIPOD+AI drew some of the candidate items for its checklist from SPIRIT-AI, among other guidelines. SPIRIT-AI covers protocols of clinical trials that test an intervention with an AI component.
+- [src-decide-ai-2022](src-decide-ai-2022.md) (compares-with) DECIDE-AI: TRIPOD+AI lists DECIDE-AI beside itself in a table of reporting guidelines. DECIDE-AI covers the early clinical evaluation of decision support systems driven by AI, whereas TRIPOD+AI covers studies that develop or evaluate a prediction model.
+- algorithmic-fairness (applies) Algorithmic fairness: TRIPOD+AI defines fairness as avoiding discrimination against individuals or groups. It emphasizes fairness in checklist items on the study background, methods, results and discussion.
+- model-evaluation (applies) Model evaluation: TRIPOD+AI says what to report when the performance of a prediction model is evaluated. To avoid ambiguity it uses the word evaluation for what is often called validation; it adds that there is no such thing as a validated prediction model.
+- calibration (related) Calibration: TRIPOD+AI expects reports to state the calibration of a prediction model, that is, how well its estimated values agree with the outcomes that were observed, together with its discrimination.
+- data-leakage (related) Data leakage: To check for data leakage, TRIPOD+AI asks authors to confirm that no individual's records or samples cross data partitions and, if missing values were filled in, that this was done separately for the training data and any test data.
+- discrimination (related) Discrimination: TRIPOD+AI expects reports to state the discrimination of a prediction model, that is, how well its predictions separate people with the outcome from people without it, together with its calibration.
+- [ai-reporting-guidelines](../comparisons/ai-reporting-guidelines.md) (treated-in) Reporting guidelines for medical-AI studies: Sets this work beside others on the same question.
+- [src-tripod-llm-2025](src-tripod-llm-2025.md) (led-to) TRIPOD-LLM: A later paper whose core contribution grew out of this one.
+- [src-fahr-face-2026](src-fahr-face-2026.md) (later-work) FAHR-Face: A later paper that takes something from this work into its own.
+- [src-jama-summit-ai-2025](src-jama-summit-ai-2025.md) (later-work) JAMA Summit report on artificial intelligence: A later paper that mentions this work.
 
 ## Common confusions
 

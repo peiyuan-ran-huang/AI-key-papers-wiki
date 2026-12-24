@@ -3,7 +3,7 @@ title: "Large language model powered knowledge graph construction for mental hea
 type: source
 tags: [LLM, NLP, knowledge-graph, information-extraction, mental-health, EHR, prediction, health-bio]
 created: 2026-11-08
-last_updated: 2026-12-10
+last_updated: 2026-12-24
 status: cross-verified
 sources: [gao2025mentalhealthkg]
 audit_scope: facts-and-teaching
@@ -50,7 +50,7 @@ The schema identifies nine entity types: Health Factors, Anatomy, Phenotype, Sig
 
 1. **Annotate entities.** BERN2 provides initial biomedical recognition. A dictionary of reviewed entities, GPT-4 noun-phrase extraction and QuickUMLS matching extend coverage. Reviewed annotations update the dictionary for subsequent batches.
 2. **Annotate relations.** GPT-4 first answers whether a specified relation occurs in a sentence, then identifies the entity pairs if it does. Human annotators review the outputs using relation guidelines. Active learning prioritizes informative sentences using uncertainty and diversity; the described procedure uses weighted clustering and samples uncertain sentences from selected clusters.
-3. **Train the extractor.** The authors use the span-based SpERT.PL framework with a BERT-based encoder and joint entity/relation classifiers. Their stated changes include active learning, the biomedical CODER++ encoder and NoisyTune parameter perturbations. A selected model is subsequently trained using all annotated data for extraction from unannotated text.
+3. **Train the extractor.** The authors use the span-based SpERT.PL framework with a BERT-based encoder and joint entity/relation classifiers. Their stated changes include active learning, the biomedical CODER++ encoder and NoisyTune parameter perturbations. SpERT.PL was fine-tuned on 400 abstracts and tested on 100 others (SI, note to Table 6, p. 10). A selected model is subsequently trained using all annotated data for extraction from unannotated text.
 4. **Refine outputs.** GPT-4o checks entity spans, types and relationships, and assigns an accuracy score. Triplets scoring below **5** on the stated **1–10** scale are reprocessed. Conflicting triplets are retained when GPT-4o attributes them to differing conclusions in their source articles; otherwise it selects a triplet. This remains model-mediated refinement. (Main, pp.11–13; SI §4.1–4.2.)
 
 ### Preserve context and integrate databases
@@ -135,17 +135,21 @@ The contribution is a mental-health knowledge resource that makes context and pr
 
 ## Lineage
 
-**Builds on:** `lineage: []`. The Methods name SpERT.PL as the framework used for entity and relation extraction and say: "Our model training followed the SpERT.PL methodology with three key modifications to enhance performance", then list active learning, CODER++ and NoisyTune (Main, p.13). The SI describes the extractor as "a BERT-based classification model (Spert.pl) was fine-tuned on the MDIEC annotated dataset" (SI §4.2, p.7) and notes that "Spert.pl was fine-tuned on 400 abstracts" (SI Table 6 note, p.10). The "followed ... with three key modifications" sentence, about a whole named framework, emits no key for the work the paper cites for SpERT.PL (its ref. 34: Eberts & Ulges, "Span-based joint entity and relation extraction with transformer pre-training", 2020, Main p.15, whose title does not name SpERT.PL): SpERT.PL, fine-tuned on the paper's annotated data, is a constituent of the extraction pipeline rather than an idea source, as the owner ruled on 2026-12-09 (ADR 0024, § Applied case, 2026-12-09 (second)). BERT/CODER++, the LLMs, SapBERT and RDF2Vec are component models or methods. Under the vault's constituent rule (ADR 0024), those uses do not themselves emit design-ancestor keys. This withholding is about their stated role, not whether those works already have wiki pages. The active-learning procedure similarly instantiates a cited region-aware sampling strategy. No separate per-work idea-origin claim was identified in the full main/SI reading.
+**No parent**: The paper names only parts that it uses or joins.
 
-**Led to:** no downstream work is established by these sources. LLM-based public-facing question answering is proposed as future work, rather than a demonstrated outcome. (Discussion, p.10.)
+**Source not named**
+
+- Enriching each relation with context (conditional statements, characteristics of the study population, side information): presented as the authors' own, no source named.
+- Large language models, named in title and abstract: GPT-4, GPT-4o and ChatGPT are used without a reference.
 
 ## Connections
 
-- [src-bert-2018](src-bert-2018.md) (uses) — transformer-based extraction component; this is an ingredient connection.
-- [fine-tuning](../concepts/fine-tuning.md) (uses) — the annotated MDIEC task adapts the extraction model.
-- [embedding-space](../concepts/embedding-space.md) (uses) — graph embeddings compress aligned medical-history concepts into numeric features; their meaning depends on the representation procedure.
-- [prompting](../concepts/prompting.md) (uses) — LLM prompts support annotation, refinement and tabular extraction.
-- [src-deepevidence-2026](src-deepevidence-2026.md) (see-also) — a vault navigation link for graph-based biomedical evidence work, not a derivation claimed by the 2025 paper.
+- [src-bert-2018](src-bert-2018.md) (uses) BERT: The authors fine-tune an extraction model built around BERT on an annotated dataset so it can identify entities and classify their relationships.
+- [src-faiss-2024](src-faiss-2024.md) (uses) Faiss: The authors use Faiss to find the closest vector match for a term. They treat terms as referring to the same entity when their vectors are sufficiently similar.
+- [src-deepevidence-2026](src-deepevidence-2026.md) (contrasts-with) DeepEvidence: MDKG is a public graph that consolidates evidence on mental disorders. DeepEvidence queries separate sources during a research task and keeps an internal graph of the entities and relationships it finds.
+- [embedding-space](../concepts/embedding-space.md) (related) Embedding space: The authors turn their knowledge graph into vectors and average the vectors of the medical codes recorded for a patient. This summary of the patient's medical history then helps to predict mental disorders.
+- [fine-tuning](../concepts/fine-tuning.md) (related) Fine-tuning: The authors further train an existing extraction model on annotated data, then use it to identify entities and relationships in unannotated abstracts.
+- [prompting](../concepts/prompting.md) (related) Prompting: The authors prompt language models to identify types of relationships in sentences, refine extracted relationships, and answer questions about content extracted from tables.
 
 ## Common confusions
 

@@ -3,7 +3,7 @@ title: Development and Validation of a Deep Learning Algorithm for Detection of 
 type: source
 tags: [CNN, CV, diabetic-retinopathy, diagnostic-accuracy, medical-imaging, transfer-learning]
 created: 2026-11-25
-last_updated: 2026-12-13
+last_updated: 2026-12-24
 status: cross-verified
 sources: [gulshan2016retinopathy]
 citation_key: gulshan2016retinopathy
@@ -112,13 +112,23 @@ The contribution is the combination of learned image features, a referral-orient
 
 ## Lineage
 
-The Discussion says that “the present study extends this body of work” after discussing earlier automated grading studies by Abràmoff et al., Solanki et al. and Philip et al. and the Kaggle diabetic retinopathy competition (p. 2408, refs. 4, 12 and 21–24). This is a claim about the line of work collectively. Inception-v3, batch normalization, ImageNet initialization and the prior ensembling reference supply components or precedents for the implementation (Methods, p. 2404, refs. 7–8, 17 and 19).
+**No parent**: Every possible source is undecided and named below.
+
+**Undecided**
+
+- Szegedy, 2015, Rethinking the Inception Architecture (Inception-v3). For: The paper says that its neural network is the Inception-v3 architecture proposed in this work, and that training started from weights of the same network trained on everyday objects in the ImageNet data set. Against: The paper names the architecture only in its methods, reports no change to it, and does not say whether the starting weights came from this work or from a separate training of the same design.
+
+**Line of research**
+
+- Automated grading of diabetic retinopathy (Abramoff 2013, Solanki 2015, Philip 2007, Kaggle competition): the task, which the study extends with deep convolutional networks and a large data set with several grades per image; nothing definite is said to be taken over.
 
 ## Connections
 
-- [convolution](../concepts/convolution.md) explains the local feature operations used in the image classifier.
-- [src-googlenet-2014](src-googlenet-2014.md) is an earlier Inception-family architecture. Gulshan et al. specify Inception-v3 and cite Szegedy et al.'s *Rethinking the Inception Architecture for Computer Vision* as reference 8.
-- [src-batchnorm-2015](src-batchnorm-2015.md) (uses) corresponds to reference 7. The study uses batch normalization during training.
+- [src-alexnet-2012](src-alexnet-2012.md) (uses) AlexNet: The study trains several networks on the same data and averages their predictions, and cites the AlexNet paper for this step; there, averaging the predictions of similar networks lowered the error rate.
+- [src-batchnorm-2015](src-batchnorm-2015.md) (uses) Batch normalization: The study uses batch normalisation to speed up training. The method normalises the inputs to network layers using each small batch of training examples.
+- [src-googlenet-2014](src-googlenet-2014.md) (uses) GoogLeNet: The study uses Inception-v3, a later version of the Inception design introduced in the GoogLeNet paper. Training starts from weights learned by classifying objects in ImageNet images.
+- [convolution](../concepts/convolution.md) (applies) Convolution: The algorithm is a deep convolutional neural network: it combines neighbouring pixels of a retinal photograph into local features, gathers these into global features, and computes from them how severe the eye disease is.
+- [src-high-performance-medicine-2019](src-high-performance-medicine-2019.md) (later-work) High-performance medicine: A later review that describes this work.
 
 ## Common confusions
 

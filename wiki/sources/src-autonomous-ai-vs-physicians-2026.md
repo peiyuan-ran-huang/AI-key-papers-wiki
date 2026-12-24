@@ -3,7 +3,7 @@ title: Will Autonomous AI Exceed AI-Aided Physicians as the Best Medical Care?
 type: source
 tags: [AI, LLM, medicine, clinical-evaluation, human-AI-collaboration]
 created: 2026-10-04
-last_updated: 2026-12-10
+last_updated: 2026-12-24
 status: cross-verified
 sources: [emanuel2026autonomous]
 citation_key: emanuel2026autonomous
@@ -106,15 +106,16 @@ The useful organizing distinction is between **augmentation relative to unaided 
 
 ## Lineage
 
-`lineage: []` reflects the complete article and eTables 1–2: cited models, trials and reviews supply evidence for an argument, rather than individually named methods from which the authors derive a new model or algorithm. The conditional collaboration findings and their sources are retained in Results. The paper argues against a physician-led framing and uses results from AMIE and other systems without asserting that it extends their architectures. No downstream influence is inferred from the publication date.
+**No parent**: This paper is a review or commentary, and none of its sources is a parent.
 
 ## Connections
 
-- [src-amie-ddx-2025](src-amie-ddx-2025.md) (relates-to) — AMIE differential-diagnosis evidence discussed in the McDuff rows; distinguish AI alone from assisted clinicians and note case/information differences.
-- [src-amie-multimodal-2026](src-amie-multimodal-2026.md) (relates-to) — companion reading on a different conversational-AI evaluation; this thematic link does not identify it as the Tu study in the article.
-- [src-llm-physician-reasoning-2026](src-llm-physician-reasoning-2026.md) (relates-to) — the Brodeur comparison helps distinguish newer-model performance from direct comparisons of matched hybrid workflows.
-- [clinical-ai-diagnostic-evaluation](../comparisons/clinical-ai-diagnostic-evaluation.md) (relates-to) — companion comparison of evaluation settings.
-- [src-llm-vs-clinical-ai-2026](src-llm-vs-clinical-ai-2026.md) (relates-to) — companion on comparator choice; model-versus-model benchmarks answer a different question from medical-care workflows.
+- [src-amie-ddx-2025](src-amie-ddx-2025.md) (reviews) AMIE: The commentary discusses AMIE’s diagnostic accuracy. In the study’s published cases, AMIE included the correct diagnosis among its leading suggestions more often than physicians working alone or with the system.
+- [src-llm-physician-reasoning-2026](src-llm-physician-reasoning-2026.md) (reviews) LLM on a physician's reasoning tasks: The commentary reports that o1-preview working alone scored higher on the same cases than an earlier model. It notes that the study made no direct comparison with physicians using o1-preview.
+- [src-sequential-diagnosis-2026](src-sequential-diagnosis-2026.md) (reviews) Sequential diagnosis with language models: The commentary uses the study on sequential diagnosis as its example that AI can choose tests better than physicians: held to a fixed budget, the system reached the right diagnosis more often and at lower cost than physicians who had no colleagues, textbooks or internet to consult.
+- [src-amie-multimodal-2026](src-amie-multimodal-2026.md) (related) Multimodal AMIE: Both discuss tests of Google’s AMIE against physicians in simulated consultations. The commentary reports how AMIE elicited patients’ complaints, and the other study tests a version that can also interpret images and documents.
+- [src-llm-vs-clinical-ai-2026](src-llm-vs-clinical-ai-2026.md) (related) General-purpose LLMs and clinical AI tools compared: Both ask how well AI performs medical tasks, but against different comparators: the commentary weighs AI alone against physicians and against physicians aided by AI, while the other study compares general-purpose language models with specialised clinical AI tools.
+- [clinical-ai-diagnostic-evaluation](../comparisons/clinical-ai-diagnostic-evaluation.md) (related) Clinical-AI diagnostic evaluation: The commentary discusses how studies compare AI with physicians on diagnosis and other medical tasks. It notes that most studies simulate individual tasks instead of observing real clinical encounters.
 
 ## Common confusions
 

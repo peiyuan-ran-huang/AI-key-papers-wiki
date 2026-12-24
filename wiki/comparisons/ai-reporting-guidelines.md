@@ -3,7 +3,7 @@ title: "Reporting guidelines for medical-AI studies: SPIRIT-AI, CONSORT-AI, DECI
 type: comparison
 tags: [health-bio, AI, LLM, reporting-guidelines, clinical-trials, clinical-prediction, evaluation]
 created: 2026-12-23
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [cruzrivera2020spiritai, liu2020consortai, vasey2022decideai, collins2024tripodai, gallifant2025tripodllm]
 compares: [src-spirit-ai-2020, src-consort-ai-2020, src-decide-ai-2022, src-tripod-ai-2024, src-tripod-llm-2025]
@@ -30,7 +30,7 @@ A reporting guideline is a checklist of what a study report, or a trial protocol
 - **[TRIPOD+AI](../sources/src-tripod-ai-2024.md)** (2024): the development or evaluation of a clinical **prediction model**, by regression or machine learning.
 - **[TRIPOD-LLM](../sources/src-tripod-llm-2025.md)** (2025): biomedical and healthcare studies that develop, tune or evaluate a **large language model**.
 
-They also relate to their parent guidelines in different ways. SPIRIT-AI and CONSORT-AI are **added to** the parent checklist. TRIPOD+AI **replaces** the parent checklist. TRIPOD-LLM is called an extension but has **its own** checklist. DECIDE-AI's source page names no parent guideline. All five are about reporting: a completed checklist does not show that a study was well designed.
+They also relate to their parent guidelines in different ways. SPIRIT-AI and CONSORT-AI are **added to** the parent checklist. TRIPOD+AI **replaces** the parent checklist. TRIPOD-LLM is called an extension but has **its own** checklist. DECIDE-AI extends no earlier reporting guideline. It takes the idea of giving recommendations for one stage of evaluation from the IDEAL framework for new surgical procedures. All five are about reporting: a completed checklist does not show that a study was well designed.
 
 ## 🎓 For the newcomer
 
@@ -70,7 +70,7 @@ One project may need more than one guideline over the years: one for the model p
 |---|---|---|---|---|---|
 | **Published** | 9 September 2020, *Nature Medicine* | 9 September 2020, *Nature Medicine* | 18 May 2022, *BMJ* (and *Nature Medicine*) | 16 April 2024, *BMJ* | 8 January 2025, *Nature Medicine* |
 | **Object** | Trial protocol | Trial report | Early live clinical evaluation | Prediction model study | LLM study |
-| **Parent** | SPIRIT 2013 | CONSORT 2010 | None named on its source page | TRIPOD 2015 | TRIPOD+AI |
+| **Guideline it extends or updates** | SPIRIT 2013 | CONSORT 2010 | None; the idea of stages comes from the IDEAL framework | TRIPOD 2015 | TRIPOD+AI, itself an update of TRIPOD 2015 |
 | **Relation to the parent** | Added to it | Added to it | – | Updates it; supersedes its checklist | Extension with its own checklist |
 | **Items** | 15 additions: 12 extensions, 3 elaborations | 14 additions: 11 extensions, 3 elaborations | 27 items: 17 AI-specific (with 28 subitems) and 10 generic | 27 main items, 52 subitems; a separate 13-item checklist for abstracts | 19 main items, 50 subitems; a separate checklist for abstracts |
 | **Which items apply** | Its additions and the parent's items | Its additions and the parent's items | AI-specific and generic items | By activity: development, evaluation or both | By research design and by language task |
@@ -196,8 +196,12 @@ A dash means that the source page describes no such step.
 
 ## Connections
 
-- [src-spirit-ai-2020](../sources/src-spirit-ai-2020.md) (compares) and [src-consort-ai-2020](../sources/src-consort-ai-2020.md) (compares) — companion guidelines for the protocol and the report of a trial.
-- [src-decide-ai-2022](../sources/src-decide-ai-2022.md) (compares) — the guideline tied to a stage of evaluation.
-- [src-tripod-ai-2024](../sources/src-tripod-ai-2024.md) (compares) and [src-tripod-llm-2025](../sources/src-tripod-llm-2025.md) (compares) — a guideline for prediction models and its extension to large language models.
-- [clinical-ai-diagnostic-evaluation](clinical-ai-diagnostic-evaluation.md) (contrasts-with) — compares how four studies of clinical AI were designed; the present page compares what a study should report.
-- [fine-tuning](../concepts/fine-tuning.md), [prompting](../concepts/prompting.md) and [instruction-tuning](../concepts/instruction-tuning.md) — steps on which TRIPOD-LLM asks for details.
+- [src-consort-ai-2020](../sources/src-consort-ai-2020.md) (grounded-in) CONSORT-AI: The paper is the source for what the report of a finished clinical trial should say when the treatment includes AI. It was developed in parallel with a companion guideline for trial plans and adds items to the general checklist for trial reports.
+- [src-decide-ai-2022](../sources/src-decide-ai-2022.md) (grounded-in) DECIDE-AI: The paper is the source for what to report when an AI system that supports medical decisions is first tried on a small scale in real care. It asks about usefulness, safety and how people work with the system.
+- [src-spirit-ai-2020](../sources/src-spirit-ai-2020.md) (grounded-in) SPIRIT-AI: The paper is the source for what the written plan of a clinical trial should contain when the treatment under test includes AI. Its items are added to the general checklist for such plans.
+- [src-tripod-ai-2024](../sources/src-tripod-ai-2024.md) (grounded-in) TRIPOD+AI: The paper is the source for what to report about a model that predicts whether a person has or will get a health condition. One checklist serves both regression, a classical statistical method, and machine learning, and it replaces the earlier version.
+- [src-tripod-llm-2025](../sources/src-tripod-llm-2025.md) (grounded-in) TRIPOD-LLM: The paper is the source for what medical studies of large language models should report. It extends the guideline for prediction models, and some items apply only to certain study designs or language tasks.
+- [clinical-ai-diagnostic-evaluation](clinical-ai-diagnostic-evaluation.md) (contrasts-with) Clinical-AI diagnostic evaluation: Two questions that are easily confused: how a test of medical AI is built, for example with actors as patients or with real cases, and what its report must tell the reader. A complete report does not make the test a good one.
+- [fine-tuning](../concepts/fine-tuning.md) (related) Fine-tuning: When a medical study fine-tunes a language model, reporting the data and training procedure helps readers judge how the model was adapted.
+- [instruction-tuning](../concepts/instruction-tuning.md) (related) Instruction tuning: Instruction tuning trains a language model on examples of requests with suitable answers. When a medical study has used it, the reporting guideline for language models asks which instructions and data were used.
+- [prompting](../concepts/prompting.md) (related) Prompting: Prompts can affect a language model’s answers. Reporting the prompts used and how they were chosen helps readers assess or repeat a study.

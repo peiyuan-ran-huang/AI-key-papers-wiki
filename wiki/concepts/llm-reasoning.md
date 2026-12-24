@@ -3,7 +3,7 @@ title: "Reasoning in large language models: one chain, many attempts, training w
 type: concept
 tags: [LLM, reasoning, chain-of-thought, prompting, search, MCTS, verification, RL, NLP]
 created: 2026-12-23
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [wei2022chain, wang2023plansolve, wang2023selfconsistency, yao2023tree, hao2023rap, zhou2024lats, lightman2024verify, guo2025deepseekr1]
 audit_scope: facts-and-teaching
@@ -140,7 +140,7 @@ Three of the limits that the paper reports:
 
 - **The reward must be reliable.** The method depends on it. For complex tasks that no reliable reward model can evaluate, such as writing, it "remains an open challenge".
 - **The starting model matters.** DeepSeek-V3 Base had already seen much mathematics and code. Early attempts with two smaller models “consistently failed to yield meaningful improvements” on AIME, although the paper also reports gains on AIME for another small model, Qwen2-Math-7B, over the version of that model that had been trained to follow instructions.
-- **Step rewards and search did not work here.** The authors also tried learned rewards for single steps and Monte Carlo Tree Search, and report both attempts as unsuccessful. *This page's reading:* that is a result for this project, and it does not show that the methods of the second group fail elsewhere.
+- **Step rewards and search did not work here.** The authors also tried learned rewards for single steps and an iterative search, and report both attempts as unsuccessful. *This page's reading:* that is a result for this project, and it does not show that the methods of the second group fail elsewhere.
 
 ## What each approach costs
 
@@ -181,16 +181,20 @@ Two questions are easily mixed up. *The distinction is this page's reading.*
 
 ## Connections
 
-- [src-cot-2022](../sources/src-cot-2022.md) (see-also): chain-of-thought prompting, which Plan-and-Solve, the vote and the searches here use, extend or compare with.
-- [src-plan-and-solve-2023](../sources/src-plan-and-solve-2023.md) (see-also): a plan-first instruction without worked examples.
-- [src-self-consistency-2022](../sources/src-self-consistency-2022.md) (see-also): a majority vote over many chains.
-- [src-tot-2023](../sources/src-tot-2023.md) (see-also) (Tree of Thoughts), [src-rap-2023](../sources/src-rap-2023.md) (see-also) (RAP), [src-lats-2023](../sources/src-lats-2023.md) (see-also) (LATS): search through a tree of partial solutions.
-- [src-lets-verify-step-by-step-2023](../sources/src-lets-verify-step-by-step-2023.md) (see-also): a judge trained on single steps.
-- [src-deepseek-r1-2025](../sources/src-deepseek-r1-2025.md) (see-also): training with rewards for correct answers.
-- [prompting](prompting.md) (builds-on) (prompting), [few-shot](few-shot.md) (uses) (few-shot), [zero-shot](zero-shot.md) (uses) (zero-shot), [in-context-learning](in-context-learning.md) (see-also) (in-context learning): how a frozen model is steered through its input.
-- [fine-tuning](fine-tuning.md) (contrasts-with): the methods of the first two groups do not train the writing model further. In Let's Verify Step by Step that model was prepared beforehand and then kept fixed.
-- [preference-optimisation](preference-optimisation.md) (see-also): training a model towards what people prefer.
-- [tool-use](tool-use.md) (see-also): models that act through outside tools, as LATS does in part.
+- [src-cot-2022](../sources/src-cot-2022.md) (grounded-in) Chain-of-thought prompting: The paper shows that large language models solve reasoning problems better when the few worked examples in the input also show the steps in between. The authors leave open whether the network is really reasoning.
+- [src-deepseek-r1-2025](../sources/src-deepseek-r1-2025.md) (grounded-in) DeepSeek-R1: The paper is the source for changing the model itself: DeepSeek-R1-Zero is trained with rewards for correct final answers, and nothing is prescribed about how it should reason on the way there.
+- [src-lats-2023](../sources/src-lats-2023.md) (grounded-in) LATS: The paper combines search with action: the model can act in an outside environment, and what it gets back, together with its own notes on failed attempts, guides the further search.
+- [src-lets-verify-step-by-step-2023](../sources/src-lets-verify-step-by-step-2023.md) (grounded-in) Let's Verify Step by Step: The paper trains a second model that ranks finished solutions, so that the best one can be chosen. It ranked more reliably after learning from feedback on every step than from feedback on the final result alone.
+- [src-plan-and-solve-2023](../sources/src-plan-and-solve-2023.md) (grounded-in) Plan-and-Solve Prompting: The paper is the source for an instruction that needs no worked examples: the model is told first to make a plan that divides the task into smaller ones, and then to carry it out step by step.
+- [src-rap-2023](../sources/src-rap-2023.md) (grounded-in) RAP: In the paper the same language model plays two parts: it proposes the next step, and it predicts the situation after that step. A search guided by scores then looks for a good path.
+- [src-self-consistency-2022](../sources/src-self-consistency-2022.md) (grounded-in) Self-consistency: The paper is the source for answering by agreement: the model writes many different solutions to the same question, and the answer on which they agree most is taken, not that of a single solution.
+- [src-tot-2023](../sources/src-tot-2023.md) (grounded-in) Tree of Thoughts: The paper is the source for searching through partial solutions arranged as a tree: the model proposes several next steps, judges how promising they are, and can go back when a path fails.
+- [few-shot](few-shot.md) (related) Few-shot learning: A few worked examples in the input can show the steps of a solution and not only its result. A large language model then tends to write such steps for a new question as well.
+- [fine-tuning](fine-tuning.md) (related) Fine-tuning: Some ways to better reasoning leave the language model as it is and work through its input or through many attempts. Others train it further, as fine-tuning does, for example with rewards for correct answers.
+- [preference-optimisation](preference-optimisation.md) (related) Preference optimisation: Reasoning training can reward answers that pass a correctness check. Preference optimisation can reward answers judged more suitable, for example by learning from comparisons.
+- [prompting](prompting.md) (related) Prompting: Prompting is the simplest way to get a language model to reason in steps: only the text given to the model changes, for example by showing solved problems or by asking for a plan.
+- [tool-use](tool-use.md) (related) Tool use: Reasoning in steps and the use of outside programs can be combined: the model works out a step, lets a web search or a program carry it out, and goes on with the result.
+- [zero-shot](zero-shot.md) (related) Zero-shot learning: Reasoning in steps can also be asked for zero-shot, that is, by an instruction without any worked examples, such as the request to think step by step or to make a plan first.
 
 ## Open questions (declared gaps)
 

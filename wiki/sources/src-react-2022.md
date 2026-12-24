@@ -3,7 +3,7 @@ title: "ReAct: Synergizing reasoning and acting in language models"
 type: source
 tags: [ReAct, LLM, agent, reasoning, tool-use, prompting, in-context-learning, decision-making, NLP]
 created: 2026-07-01
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [yao2023react]
 citation_key: yao2023react
@@ -13,7 +13,7 @@ category: agent
 architecture_family: other
 paradigm: other
 key_innovation: "A prompting paradigm that interleaves free-form natural-language reasoning traces ('thoughts') with task-specific actions in a single frozen-LLM trajectory, so reasoning helps the model induce, track, and update action plans and handle exceptions (reason-to-act) while actions query external environments — e.g. a Wikipedia API — to inject fresh information and ground/correct the reasoning (act-to-reason); a general few-shot recipe that reduces chain-of-thought hallucination on knowledge tasks and beats imitation/RL agents on ALFWorld and WebShop with only one or two in-context examples."
-lineage: [wei2022chain, wang2023selfconsistency, huang2022zeroshot]
+lineage: [huang2022monologue, wei2022chain]
 task: reasoning-and-acting
 venue: "ICLR 2023 (arXiv:2210.03629; in-hand v3, 10 Mar 2023, ICLR camera-ready; cs.CL)"
 audit_scope: facts-and-teaching
@@ -129,22 +129,54 @@ One-shot Act already matches IL/IL+RL; adding sparse reasoning (ReAct) gives a f
 The single idea: **augment the action space with language itself** ($`\hat{\mathcal{A}} = \mathcal{A} \cup \mathcal{L}`$), so that "thinking" becomes just another kind of action the model emits, interleaved with environment-affecting actions in one trajectory. This closes the loop that CoT and action-only prompting each leave open — reasoning without grounding (CoT hallucinates) and acting without planning (Act cannot decompose goals or recover). It requires **no new architecture and no training** in its core form (few-shot prompting of a frozen LLM), yet unifies knowledge-intensive reasoning and interactive decision-making under one prompt format, and yields traces that are interpretable and human-editable. ReAct is the canonical "reason–act–observe" agent loop.
 
 ## Lineage
-**Builds on.**
-- [Chain-of-thought prompting (Wei et al., 2022)](src-cot-2022.md) — the reasoning root; ReAct generalises CoT from a static internal monologue into reasoning interleaved with grounded actions.
-- [Self-consistency / CoT-SC (Wang et al., 2022a)](src-self-consistency-2022.md) — used as a strong baseline and as the fallback the ReAct↔CoT-SC combinations switch to.
-- [Language Models as Zero-Shot Planners (Huang et al., 2022a)](src-zero-shot-planners-2022.md) — the LLM-planning/acting root ReAct positions itself against and extends with explicit reasoning.
-- Non-vault ancestors: **Inner Monologue** (Huang et al., 2022b) — the closest prior closed-loop system, "which ReAct builds on", but whose monologue is limited to environment observations; **WebGPT** (Nakano et al., 2021) and **SayCan** (Ahn et al., 2022) — LLM acting/planning without explicit reasoning traces; **STaR** (Zelikman et al., 2022) — the bootstrapping recipe reused for ReAct's fine-tuning.
 
-**Led to.** ReAct is a foundational agent paradigm whose "think→act→observe" loop is the backbone of most later tool-using / web-browsing LLM agents. Two vault pages **use that loop as a component**: [Reflexion](src-reflexion-2023.md) (verbal-RL self-reflection over ReAct-style trajectories) and [LATS](src-lats-2023.md) (tree search unifying reasoning/acting/planning). **The wording was corrected on 2026-08-25 and the correction is the point**: this paragraph called them "direct descendants" that "the vault registers" — a claim read off the counterpart pages' `lineage:` **fields**, which is the circular-warrant shape, and which stopped being true the same day those fields were re-derived. Reflexion "explore[s] various Actor models, **including** Chain of Thought and ReAct" and LATS "follow[s] the ReAct instantiation" — each **uses** ReAct rather than claiming to derive from it, so neither carries `yao2023react` in `lineage:` any longer. The influence is real; *direct descendant* overstated it.
+**Grew out of**
+
+- Huang, 2022, Inner Monologue: embodied reasoning through planning with language models (`huang2022monologue`; idea; no page here). For: ReAct, a prompt-based paradigm that interleaves reasoning traces and actions. Kept: The closed loop: a language model acts in an environment, gets feedback, and verbal thoughts in between motivate the next action. Changed: The thoughts are no longer injected feedback on the state of the environment but free, sparse reasoning by the model itself (goals, plans, common sense). “To our knowledge, Inner Monologue is the first work that demonstrates such a closed-loop system, which ReAct builds on.” (PDF p. 9)
+- [Chain-of-thought prompting](src-cot-2022.md) (`wei2022chain`; idea). For: ReAct, a prompt-based paradigm that interleaves reasoning traces and actions. Kept: Prompting a large language model with a few examples so that it writes out its reasoning steps. Changed: The reasoning steps alternate with actions and the observations they return, instead of running from the question to the answer inside the model. “this 'chain-of-thought' reasoning is a static black box, in that the model uses its own internal representations to generate thoughts and is not grounded in the external world” (PDF p. 2)
+
+**Line of research**
+
+- Acting with language models: pre-trained language models that plan and act in interactive environments by predicting actions (Ahn 2022, SayCan; Nakano 2021, WebGPT; Yao 2020, CALM; Huang 2022a, zero-shot planners).
+
+**Led to**
+
+- [LATS](src-lats-2023.md) (method)
+- [Personal health agent](src-personal-health-agent-2026.md) (method)
+- [Super-agent design](src-dsh-superagent-2026.md) (method)
 
 ## Connections
-- [src-cot-2022](src-cot-2022.md) (extends) — reasoning-only CoT.
-- [src-self-consistency-2022](src-self-consistency-2022.md) (builds-on) — CoT-SC baseline & fallback.
-- [src-zero-shot-planners-2022](src-zero-shot-planners-2022.md) (builds-on) — LLM action planning.
-- [src-tot-2023](src-tot-2023.md) (contrasts-with) — Tree of Thoughts (same first author, Shunyu Yao): ToT does *deliberate internal search* over thoughts; ReAct does *grounded external acting*. Complementary axes (search vs. tool-grounding).
-- [src-rap-2023](src-rap-2023.md) (contrasts-with) — RAP frames reasoning as planning with an *internal* world model + MCTS; ReAct grounds in a *real external* environment instead of an *internal, self-simulated* world model (RAP's frozen LLM predicting the next state — it trains nothing).
-- [src-hugginggpt-2023](src-hugginggpt-2023.md) (relates-to) — a later, thematically-related point on the LLM-agent acting/tool-use line (HuggingGPT does not cite ReAct — a sibling on that line, not a direct descendant).
-- Concept pages: [in-context learning](../concepts/in-context-learning.md), [prompting](../concepts/prompting.md), [few-shot](../concepts/few-shot.md), [language model](../concepts/language-model.md).
+
+- [src-cot-2022](src-cot-2022.md) (builds-on) Chain-of-thought prompting: ReAct also prompts a language model to write out its reasoning in steps, but alternates these steps with actions that bring in outside information. Chain-of-thought prompting alone serves as its reasoning-only baseline.
+- [src-gpt-3-2020](src-gpt-3-2020.md) (uses) GPT-3: The authors test ReAct with GPT-3 as well as PaLM to see whether the prompting method works across different language models.
+- [src-self-consistency-2022](src-self-consistency-2022.md) (uses) Self-consistency: ReAct switches to self-consistency if it cannot answer within the allotted steps. The combined method switches from self-consistency to ReAct if too few sampled reasoning paths agree on the most common answer.
+- [src-rag-2020](src-rag-2020.md) (compares-with) RAG: The table of results for question answering and fact checking sets ReAct beside the best supervised systems, with RAG as one of the two sources cited. The paper says that all prompting methods are still far from them.
+- [src-zero-shot-planners-2022](src-zero-shot-planners-2022.md) (compares-with) Language models as zero-shot planners: ReAct sets itself apart from earlier work such as this study of zero-shot planners, in which a language model proposes actions or plans. The model there, it says, does not reason about high-level goals or keep a working memory.
+- [src-hugginggpt-2023](src-hugginggpt-2023.md) (contrasts-with) HuggingGPT: Both let a language model act through something outside itself. ReAct takes turns between a thought, an action and its result; HuggingGPT first splits a request into a list of tasks and then assigns a fitting AI model to each.
+- [src-rap-2023](src-rap-2023.md) (contrasts-with) RAP: Both let a language model reason in steps. ReAct acts on something outside the model and reasons on with what comes back, whereas RAP has the same model predict the outcome of each step and search for a good path.
+- [few-shot](../concepts/few-shot.md) (applies) Few-shot learning: The authors test ReAct in a few-shot setting by giving the language model a handful of examples in its prompt before asking it to solve a new task.
+- [in-context-learning](../concepts/in-context-learning.md) (applies) In-context learning: ReAct is taught by examples in the prompt: a language model that is not trained further sees a few solved tasks and then produces thoughts and actions for a new task in the same way.
+- [language-model](../concepts/language-model.md) (applies) Language model: ReAct is a method for large language models: the same model writes the reasoning in words and the actions that the task needs, in turn.
+- [prompting](../concepts/prompting.md) (applies) Prompting: ReAct is itself a way of prompting: people write example solutions made of thoughts, actions and observations, and these examples are put into the prompt of the language model.
+- [llm-agent-lineage](../lineages/llm-agent-lineage.md) (treated-in) Lineage of language-model agents: Shows the descent of this work among related ones.
+- [src-dsh-superagent-2026](src-dsh-superagent-2026.md) (led-to) Super-agent design: A later paper whose core contribution grew out of this one.
+- [src-lats-2023](src-lats-2023.md) (led-to) LATS: A later paper whose core contribution grew out of this one.
+- [src-personal-health-agent-2026](src-personal-health-agent-2026.md) (led-to) Personal health agent: A later paper whose core contribution grew out of this one.
+- [src-autogen-2023](src-autogen-2023.md) (later-work) AutoGen: A later paper that takes something from this work into its own.
+- [src-biomni-2026](src-biomni-2026.md) (later-work) Biomni: A later paper that sets itself beside this work.
+- [src-camel-2023](src-camel-2023.md) (later-work) CAMEL: A later paper that mentions this work.
+- [src-clinical-agent-benchmark-2026](src-clinical-agent-benchmark-2026.md) (later-work) Benchmark of agent systems for clinical decisions: A later paper that takes something from this work into its own.
+- [src-deepevidence-2026](src-deepevidence-2026.md) (later-work) DeepEvidence: A later paper that takes something from this work into its own.
+- [src-gpt-4v-2023](src-gpt-4v-2023.md) (later-work) GPT-4V: A later paper that takes something from this work into its own.
+- [src-marrvel-mcp-2026](src-marrvel-mcp-2026.md) (later-work) MARRVEL-MCP: A later paper that sets itself beside this work.
+- [src-memgpt-2023](src-memgpt-2023.md) (later-work) MemGPT: A later paper that sets itself beside this work.
+- [src-metagpt-2023](src-metagpt-2023.md) (later-work) MetaGPT: A later paper that takes something from this work into its own.
+- [src-paper2agent-2026](src-paper2agent-2026.md) (later-work) Paper2Agent: A later paper that mentions this work.
+- [src-reflexion-2023](src-reflexion-2023.md) (later-work) Reflexion: A later paper that takes something from this work into its own.
+- [src-robin-2025](src-robin-2025.md) (later-work) Robin: A later paper that takes something from this work into its own.
+- [src-scbasecount-2026](src-scbasecount-2026.md) (later-work) scBaseCount: A later paper that takes something from this work into its own.
+- [src-toolformer-2023](src-toolformer-2023.md) (later-work) Toolformer: A later paper that sets itself beside this work.
+- [src-toolgen-2024](src-toolgen-2024.md) (later-work) ToolGen: A later paper that takes something from this work into its own.
 
 ## Common confusions
 - **ReAct vs. CoT.** CoT ([src-cot-2022](src-cot-2022.md)) is reasoning-*only*: a static internal chain with no external grounding, so it can hallucinate facts. ReAct interleaves thoughts with grounded actions/observations. (ReAct's critique of CoT is *scoped to knowledge-intensive tasks* — it does not claim CoT is bad at, e.g., arithmetic; the two are complementary, and ReAct's best knowledge-task results actually *combine* them.)
@@ -175,7 +207,7 @@ The single idea: **augment the action space with language itself** ($`\hat{\math
 - **Decoding.** ReAct's repetitive-thought failure pattern (a frequent reasoning-error mode where the model regenerates its prior thoughts/actions and fails to break the loop) is attributed partly to sub-optimal greedy decoding; better decoding (e.g. beam search) is left to future work (footnote 4). (The higher *overall* reasoning-error rate vs. CoT is attributed to ReAct's structural interleaving constraint, not to decoding — see `## Results`.)
 - **Better/more fine-tuning data.** Initial fine-tuning is promising; learning from more high-quality human annotations is flagged as the way to close the large gap to supervised SoTA.
 - **Scaling + RL.** Multi-task training and combining ReAct with complementary paradigms like reinforcement learning are proposed as routes to stronger agents.
-- **Vault follow-ups.** How do the pages [Reflexion](src-reflexion-2023.md) and [LATS](src-lats-2023.md) **use** this loop? (See [llm-agent-lineage](../lineages/llm-agent-lineage.md).) *Reworded 2026-08-25 with the `## Lineage` paragraph above: both use ReAct as an interchangeable component rather than deriving from it, so neither is a descendant in the `lineage:` sense.*
+- **Vault follow-ups.** How do the pages [Reflexion](src-reflexion-2023.md) and [LATS](src-lats-2023.md) **use** this loop? (See [llm-agent-lineage](../lineages/llm-agent-lineage.md).)
 
 ## Wiki Log
 

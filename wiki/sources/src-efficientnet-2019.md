@@ -3,7 +3,7 @@ title: "EfficientNet: rethinking model scaling for convolutional neural networks
 type: source
 tags: [CNN, CV, efficiency, model-scaling, NAS]
 created: 2026-06-07
-last_updated: 2026-12-09
+last_updated: 2026-12-24
 status: cross-verified
 sources: [tan2019efficientnet]
 audit_scope: facts-and-teaching
@@ -18,7 +18,7 @@ category: cv
 architecture_family: cnn
 paradigm: supervised
 key_innovation: "Compound scaling: grow a ConvNet's depth, width, and input resolution together by fixed ratios (depth α^φ, width β^φ, resolution γ^φ with α·β²·γ² ≈ 2) instead of one dimension at a time; applied to a NAS-designed mobile-size baseline (EfficientNet-B0) it yields the B0–B7 family, with B7 reaching state-of-the-art 84.3% ImageNet top-1 while 8.4x smaller and 6.1x faster on inference than the best existing ConvNet (GPipe)."
-lineage: [tan2019mnasnet]
+lineage: [zoph2017nas, tan2019mnasnet]
 task: image-classification
 venue: "ICML 2019, PMLR 97 (in-source: p.1 footnote 'Proceedings of the 36th International Conference on Machine Learning, Long Beach, California, PMLR 97, 2019'); the in-hand PDF is arXiv:1905.11946v5, 11 Sep 2020"
 ---
@@ -167,24 +167,32 @@ All numbers verbatim from the source (transcribed from the visual PDF renders).
 
 ## Lineage
 
-**Builds on** — **MnasNet (Tan et al., 2019)**, the sole `lineage:` entry and a **forward reference**: it has no vault page, which §2 says governs only whether a key *resolves*, never whether it is *written*. The warrant is §4, in the paper's own words — "**Inspired by (Tan et al., 2019), we develop our baseline network** by leveraging a multi-objective neural architecture search that optimizes both accuracy and FLOPS"; "**we use the same search space as (Tan et al., 2019)**"; "**Unlike (Tan et al., 2019; Cai et al., 2019), here we optimize FLOPS rather than latency**"; and "the architecture is similar to MnasNet, except our EfficientNet-B0 is slightly bigger due to the larger FLOPS target." Subject *we*, object the paper's own baseline network, one named work as its source, and an explicit stated delta against that work — §2's emission criterion met **textually**, which is the only way it can be met (`_meta/decisions/0019`).
+**Grew out of**
 
-**Withheld, with the paper's own words for why.** [ResNet](src-resnet-2015.md) and [MobileNets](src-mobilenet-2017.md) are **scaling-demo targets and comparison baselines**, never works this paper claims to derive from: "We demonstrate that our scaling method work well on existing MobileNets (Howard et al., 2017; Sandler et al., 2018) and ResNet (He et al., 2016)" (§1) and "As a proof of concept, we first apply our scaling method to the widely-used MobileNets … and ResNet" (§5.1, Table 3). Every other site is an excluded class — for ResNet, background ("ResNet … can be scaled up from ResNet-18 to ResNet-200", §1), a practice attribution ("scale up ConvNets by their depth (He et al., 2016)", §1), an illustration ("ResNet … has five stages", §3.1), a collective bundle ("other computer vision tasks such as object detection (He et al., 2016; Tan et al., 2019)", §2), a technique attribution ("skip connections (He et al., 2016) … alleviate the training problem", §3.2) and the comparison anchors that carry the citation itself — **two rows of Table 2, one row of Table 3, the Table 5 source note, and the Figure 1 and Figure 6 insets**. **Not** Table 4 or Table 6, which the enumeration named until 2026-08-28: Table 4 prints "ResNet-152" with no citation attached, and Table 6 is the transfer-dataset inventory and cites He nowhere. For MobileNets, the same width-scaling practice attribution (§2 *Model Scaling*, §3.2 *Width (w)*), the §2 background list of handcrafted mobile ConvNets ("such as SqueezeNets …, MobileNets (Howard et al., 2017; Sandler et al., 2018), and ShuffleNets"), and Table 3. **Note which knob that leaves**: §3.2's *Resolution (r)* paragraph cites Szegedy et al. (2016), Zoph et al. (2018), Huang et al. (2018), He et al. (2017) and Lin et al. (2017) — **not** Howard et al. — so MobileNet's own ρ multiplier is not among this paper's cited resolution precursors, and the "width **and resolution** multipliers" framing this page carried until 2026-08-25 over-attributed the second half.
+- Zoph and Le, 2017, Neural architecture search with reinforcement learning (`zoph2017nas`; method; no page here). For: EfficientNet, a new baseline network and the family scaled up from it. Kept: Neural architecture search, a procedure that lets a computer search for a good network design, is kept as the way to obtain the starting network. Changed: The search looks for a network that is both accurate and cheap to compute, and the network found is then scaled up to a family of models. “we use neural architecture search (Zoph & Le, 2017; Tan et al., 2019) to develop a new baseline network, and scale it up to obtain a family of models, called EfficientNets” (PDF p. 2)
+- Tan, 2019, MnasNet: platform-aware neural architecture search for mobile (`tan2019mnasnet`; method; no page here). For: EfficientNet, a new baseline network and the family scaled up from it. Kept: The multi-objective architecture search with its search space and optimisation goal; the resulting network is similar to MnasNet. Changed: The search optimises the number of operations (FLOPS) instead of the latency on a device and has a larger target; the network found is then scaled up with the compound method. “Inspired by (Tan et al., 2019), we develop our baseline network by leveraging a multi-objective neural architecture search that optimizes both accuracy and FLOPS” (PDF p. 5)
 
-**Why both keys were there, in the vault's own words.** The ingest record (`wiki/log.md`, 2026-06-07) wrote them as "scaling-demo targets + per-dimension-knob precursors; MnasNet/MobileNetV2/SE **out-of-vault** in prose" — the abolished in-vault-only convention, and this page shows it running in **both** directions at once: it admitted two works because they had pages, and suppressed the one work the paper actually derives from because it did not.
+**Source not named**
 
-**Cited, but components rather than ancestors** — MobileNetV2 (Sandler et al., 2018) and MnasNet supply the **MBConv** inverted-bottleneck block and Hu et al. (2018) the **squeeze-and-excitation** optimization, both instantiated off the shelf, which §2 excludes "however central they are to the system that was built"; WideResNet (width scaling) and GPipe (the accuracy frontier B7 displaced) are framing and comparison references.
-
-**Led to** — the EfficientNet family became a standard efficiency baseline and the compound-scaling recipe a reusable design tool *(post-publication context — not in this source)*.
+- compound scaling method: the paper names no earlier work as its source; it presents the method as following from its own observations on scaling.
 
 ## Connections
 
-- [src-resnet-2015](src-resnet-2015.md) — depth-scaling exemplar and Table-3 demo target, **not** an ancestor; the typed verb was cut with the `lineage:` key on 2026-08-25 rather than replaced, since Convention 12 always permits a plain wikilink and minting a different verb would be a fresh claim. ResNet-50/152 are recurring comparison anchors (Tables 2, 3, 4); "ResNet-1000 has similar accuracy as ResNet-101" motivates Observation 1.
-- [src-mobilenet-2017](src-mobilenet-2017.md) — the **width** multiplier as a single-dimension precursor and MobileNetV1 as a Table-3 demo target, **not** an ancestor (typed verb cut with the `lineage:` key on 2026-08-25); §2 *Model Scaling* and §3.2 *Width (w)* cite Howard et al. for width scaling only, while §3.2 *Resolution (r)* cites Szegedy et al. (2016), Zoph et al. (2018), Huang et al. (2018), He et al. (2017) and Lin et al. (2017); footnote 2 maps "depth multiplier" naming onto this paper's width coefficient w.
-- [src-batchnorm-2015](src-batchnorm-2015.md) — cited among techniques that "alleviate the training problem" of deep networks (with skip connections).
-- [src-googlenet-2014](src-googlenet-2014.md) (contrasts-with) — the 2014 ImageNet-winner reference point (74.8% top-1, ~6.8M params) in the accuracy-growth narrative.
-- [src-alexnet-2012](src-alexnet-2012.md) (contrasts-with) — "Since AlexNet … won the 2012 ImageNet competition, ConvNets have become increasingly more accurate by going bigger."
-- [convolution](../concepts/convolution.md) · neural-architecture-search · [transfer-learning](../concepts/transfer-learning.md) · image-classification
+- [src-batchnorm-2015](src-batchnorm-2015.md) (uses) Batch normalization: EfficientNet is trained with batch normalization. The paper also names the technique as one of those that ease the training of very deep networks, although the gain in accuracy from more depth still shrinks.
+- [src-mobilenet-2017](src-mobilenet-2017.md) (uses) MobileNets: EfficientNet tries its compound scaling on MobileNets, networks that can be scaled by width, and reports better accuracy than with scaling a single dimension. They are a test case; the baseline of EfficientNet itself is a newly developed network.
+- [src-resnet-2015](src-resnet-2015.md) (uses) ResNet: EfficientNet applies its compound scaling to an existing ResNet to show that the method works beyond its own network, and finds it better than scaling only depth, width or resolution. ResNets also serve as comparison models for accuracy, size and speed.
+- [src-googlenet-2014](src-googlenet-2014.md) (compares-with) GoogLeNet: The paper compares EfficientNet with Inception-v3 and Inception-v4, later versions of the Inception design behind GoogLeNet. EfficientNet recognises images about as accurately or better with far fewer parameters, the numbers that a network learns.
+- [convolution](../concepts/convolution.md) (applies) Convolution: EfficientNet is a convolutional network, and the paper studies how such networks should be enlarged: by raising depth, width and image resolution together in fixed proportions, without changing the operations inside the layers.
+- image-classification (applies) Image classification: EfficientNets are trained on ImageNet, a collection used for image classification. The paper asks how to enlarge convolutional networks so that their accuracy there rises while the computing cost stays within a given limit.
+- neural-architecture-search (applies) Neural architecture search: The baseline network of EfficientNet was found by neural architecture search. The search weighs accuracy against the number of computing operations, and the network it produced was then scaled up to give the whole family.
+- [src-alexnet-2012](src-alexnet-2012.md) (cites) AlexNet: The EfficientNet paper takes the ImageNet victory of AlexNet as the starting point of the trend towards ever bigger and more accurate convolutional networks, and argues that further gains now need better efficiency.
+- [transfer-learning](../concepts/transfer-learning.md) (related) Transfer learning: The authors test transfer learning by training EfficientNets from ImageNet further on other datasets. The models are more accurate than the comparison models on most of those datasets and use far fewer parameters.
+- [image-network-designs](../comparisons/image-network-designs.md) (treated-in) Image network designs: Sets this work beside others on the same question.
+- [src-clip-2021](src-clip-2021.md) (later-work) CLIP: A later paper that takes something from this work into its own.
+- [src-deit-2020](src-deit-2020.md) (later-work) DeiT: A later paper that sets itself beside this work.
+- [src-hetmedagent-2026](src-hetmedagent-2026.md) (later-work) HetMedAgent: A later paper that sets itself beside this work.
+- [src-scaling-laws-2020](src-scaling-laws-2020.md) (later-work) Scaling laws for neural language models: A later paper that sets itself beside this work.
+- [src-vit-2020](src-vit-2020.md) (later-work) ViT: A later paper that sets itself beside this work.
 
 ## Common confusions
 
@@ -192,7 +200,7 @@ All numbers verbatim from the source (transcribed from the visual PDF renders).
 - **"Depth multiplier" ≠ depth coefficient d** — the paper's footnote 2: "In some literature, scaling number of channels is called 'depth multiplier', which means the same as our width coefficient (w)." So MobileNet's α (its width multiplier) maps to *w* here — not to *d* — and the generic alternate name "depth multiplier" that the footnote attributes to "some literature" likewise refers to channel scaling (w). See [src-mobilenet-2017](src-mobilenet-2017.md).
 - **d/w/r vs α/β/γ vs φ** — d, w, r are the actual per-dimension scaling coefficients; α, β, γ are the *base ratios* fixed by one grid search at φ=1; φ is the only user-facing dial: $`d=\alpha^\phi`$, $`w=\beta^\phi`$, $`r=\gamma^\phi`$.
 - **Why α·β²·γ² ≈ 2** — width and resolution cost FLOPS *quadratically* (β², γ²) while depth costs linearly (α); the constraint makes each φ-step approximately double FLOPS (≈2^φ total).
-- **FLOPS ≠ parameters ≠ latency** — three different budgets: e.g. ρ-style resolution scaling adds FLOPS but no parameters; Table 4 measures real CPU latency separately (B1 5.7x faster than ResNet-152) rather than inferring it from FLOPS.
+- **FLOPS ≠ parameters ≠ latency** — three different budgets: e.g. resolution scaling adds FLOPS but no parameters; Table 4 measures real CPU latency separately (B1 5.7x faster than ResNet-152) rather than inferring it from FLOPS.
 - **EfficientNet-B0 vs MnasNet** — same search space, but B0 was searched with a 400M-FLOPS target (optimizing FLOPS, not hardware-specific latency), so it is "slightly bigger" than MnasNet.
 
 ## Glossary terms

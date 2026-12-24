@@ -3,7 +3,7 @@ title: "Gemma 2: Improving Open Language Models at a Practical Size"
 type: source
 tags: [NLP, transformer, language-modeling, knowledge-distillation, attention, instruction-tuning, RLHF]
 created: 2026-11-25
-last_updated: 2026-12-11
+last_updated: 2026-12-24
 status: cross-verified
 sources: [gemmateam2024gemma2]
 citation_key: gemmateam2024gemma2
@@ -16,7 +16,7 @@ architecture_family: transformer
 paradigm: generative
 task: language-modeling
 key_innovation: "Train smaller decoder-only language models on a larger teacher's next-token distributions over long token budgets, and release them with a separately trained larger model."
-lineage: []
+lineage: [hinton2015distilling, vaswani2017attention, gemmateam2024gemma]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-11
 audited_by: paper-audit-v0.25.0; claude-opus-5-5 (Claude Code orchestrator)
@@ -57,7 +57,7 @@ The collective byline is Gemma Team, Google DeepMind (p. 1). The contributor lis
 
 §5 refers to the target 27B-to-9B distillation and separately documents a 7B teacher for its small-model ablations. Table 3 records TPU configurations and how the training work is replicated and sharded.
 
-- **Post-training (§4, Tables 4–5, pp. 3–4).** The team applies supervised fine-tuning on English-only synthetic and human-generated prompt–response pairs, followed by reinforcement learning from human feedback (RLHF) with a reward model trained on English-only preferences. The supervised stage also uses teacher distillation on the student's distribution. The final recipe averages models trained with different hyperparameters. It reuses Gemma control tokens with a changed conversation format.
+- **Post-training (§4, Tables 4–5, pp. 3–4).** The team applies supervised fine-tuning on English-only synthetic and human-generated prompt–response pairs, followed by reinforcement learning from human feedback (RLHF) with a reward model trained on English-only preferences. The post-training data extend those of Gemma 1.1 with a mixture of internal and external public data, and the reward model is a different one. The supervised stage also uses teacher distillation on the student's distribution. The final recipe averages models trained with different hyperparameters. It reuses Gemma control tokens with a changed conversation format.
 
 Model dimensions and counts reported in Tables 1–2 (p. 2), with pre-training token budgets from §3.1 (p. 3). The short model names are the report's size labels. Table 2 gives embeddings and other parameters separately.
 
@@ -101,18 +101,29 @@ The practical advance is the use of long teacher-distilled pre-training runs to 
 
 ## Lineage
 
-**Builds on: no key, by the owner's ruling.** The abstract introduces Gemma 2 as "a new addition to the Gemma family" and says: "In this new version, we apply several known technical modifications to the Transformer architecture, such as interleaving local-global attentions (Beltagy et al., 2020a) and group-query attention (Ainslie et al., 2023)." Section 2 says: "Similar to previous Gemma models (Gemma Team, 2024), the Gemma 2 models are based on a decoder-only transformer architecture (Vaswani et al., 2017)." The owner ruled on 2026-12-11 that these sentences emit no key for the Transformer of Vaswani et al. (2017), and that no key is emitted for the earlier Gemma models (Gemma Team, 2024). The Gemma 1 question was put as a question about the key, with the report's further Gemma 1 sentences shown, so the ruling also covers them: among them "We use the same tokenizer as Gemma 1 and Gemini" (§3.1), "We extended the post-training data from Gemma 1.1 with a mixture of internal and external public data" and "We use a similar RLHF algorithm as Gemma 1.1 (Gemma Team, 2024) but a different reward model" (§4) (`_meta/decisions/0024` § Applied case, 2026-12-11 (second)).
+**Grew out of**
 
-**Works the paper uses (no lineage key).** The paper names further cited works as mechanisms its models or training contain: local sliding-window attention (Beltagy et al.) alternating with global attention (Luong et al.) (§2); grouped-query attention (Ainslie et al.), "We use GQA with num_groups = 2" (§2); and knowledge distillation (Hinton et al., 2015), with which the 2B and 9B models are trained "instead of next token prediction" (abstract). The paper's verbs for these works are "apply", "leverage", "alternate between", "use" and "train ... with" (abstract, §§1–2), and no sentence predicates a derivation of Gemma 2 on any one of them, so they stay in the emission criterion's excluded "merely uses" class (`_meta/constitution/lineage-emission.md`) and none is a `lineage:` key.
-
-**Led to.** The report releases its models and says: "We hope that releasing these models to the community will unlock access to capabilities previously only seen in large-scale LLMs and fuel future waves of research and development" (§9). Downstream adoption is outside the v3 report's evidence.
+- [Knowledge distillation (the 2015 paper)](src-knowledge-distillation-2015.md) (`hinton2015distilling`; method). For: Gemma 2, a new addition to the Gemma family of open models. Kept: a small model learns from the probabilities that a large teacher model gives, instead of from the single correct token. Changed: used on very large quantities of tokens, to simulate training beyond the tokens available, not to shorten the training of small models. “We also train the 2B and 9B models with knowledge distillation (Hinton et al., 2015) instead of next token prediction.” (PDF p. 1)
+- [Transformer](src-transformer-2017.md) (`vaswani2017attention`; method). For: Gemma 2, a new addition to the Gemma family of open models. Kept: The transformer, a type of neural network, is kept as the basis of the model, in its decoder-only form. Changed: The paper applies several known technical changes to it, among them a switch between attention to nearby text and attention to the whole text. “Similar to previous Gemma models (Gemma Team, 2024), the Gemma 2 models are based on a decoder-only transformer architecture (Vaswani et al., 2017).” (PDF p. 2)
+- Gemma Team, 2024, Gemma: Open models based on Gemini research and technology (Gemma 1) (`gemmateam2024gemma`; method; no page here). For: Gemma 2, a new addition to the Gemma family of open models. Kept: the decoder-only design with context length, position embeddings and activation of the first version; tokenizer, data filtering, control tokens and a similar RLHF algorithm. Changed: deeper networks, local and global attention in turn, grouped-query attention, soft-capped logits, extra normalisation; the two small models trained by distillation. “In this new version, we apply several known technical modifications to the Transformer architecture” (PDF p. 1)
 
 ## Connections
 
-- [architecture background](src-transformer-2017.md) covers the attention-based family used in Gemma 2's decoder.
-- [src-chinchilla-2022](src-chinchilla-2022.md) (motivates) gives the compute-optimal training comparison behind §1's token-budget framing.
-- [related post-training](src-instructgpt-2022.md) provides context for supervised fine-tuning (SFT) and RLHF as distinct stages.
-- [src-bge-m3-2024](src-bge-m3-2024.md) (contrasts-with) uses self-knowledge distillation: the model's integrated dense, lexical (sparse) and multi-vector relevance score teaches each retrieval method's score, rather than a larger model's next-token probabilities teaching smaller models.
+- [src-knowledge-distillation-2015](src-knowledge-distillation-2015.md) (builds-on) Knowledge distillation (the 2015 paper): The two smaller Gemma 2 models are trained by knowledge distillation: they learn from a large model's probabilities for the next token instead of from the actual next token. Gemma 2 uses this to imitate training on more text than is available.
+- [src-transformer-2017](src-transformer-2017.md) (builds-on) Transformer: Gemma 2 uses a decoder-only architecture based on the Transformer. It alternates layers that focus on nearby text with layers that can also draw on text farther away.
+- [src-cot-2022](src-cot-2022.md) (uses) Chain-of-thought prompting: Gemma 2 takes one of its tests with chain-of-thought prompting, that is, with a few worked examples in the prompt whose reasoning steps are written out.
+- [src-chinchilla-2022](src-chinchilla-2022.md) (compares-with) Chinchilla: The Chinchilla paper asks how many tokens of text a language model should be trained on under a given compute budget. Gemma 2 sets its own training beside that prediction: its smaller, distilled models are trained on far more tokens than the predicted optimum.
+- [src-llama-2023](src-llama-2023.md) (compares-with) LLaMA: Gemma 2 compares its models with Llama 3, a later version of LLaMA, on standard benchmarks and in human ratings: on the benchmarks its largest model comes close to a Llama 3 model that is much larger.
+- [src-bge-m3-2024](src-bge-m3-2024.md) (related) BGE-M3: Both are trained with knowledge distillation, in different ways. Gemma 2 trains smaller models on a larger model’s predictions for each token; BGE-M3 uses the combined score of its own retrieval methods to teach each method.
+- [src-instructgpt-2022](src-instructgpt-2022.md) (related) InstructGPT: Both papers describe fine-tuning a language model and then training it further using rewards based on predicted human preferences.
+- [src-clinical-agent-benchmark-2026](src-clinical-agent-benchmark-2026.md) (later-work) Benchmark of agent systems for clinical decisions: A later paper that sets itself beside this work.
+- [src-embeddinggemma-2-2026](src-embeddinggemma-2-2026.md) (later-work) EmbeddingGemma 2: A later paper that takes something from this work into its own.
+- [src-llm-social-science-2026](src-llm-social-science-2026.md) (later-work) LLMs predicting social science experiments: A later paper that studies or tests this work.
+- [src-medagentbench-2025](src-medagentbench-2025.md) (later-work) MedAgentBench: A later paper that studies or tests this work.
+- [src-medical-interpretability-2025](src-medical-interpretability-2025.md) (later-work) Medical interpretability of large language models: A later paper that studies or tests this work.
+- [src-onpremise-medical-agents-2026](src-onpremise-medical-agents-2026.md) (later-work) On-premise medical AI agents: A later paper that sets itself beside this work.
+- [src-open-medical-vlm-2026](src-open-medical-vlm-2026.md) (later-work) MedGemma: A later paper that takes something from this work into its own.
+- [src-weight-space-programming-2026](src-weight-space-programming-2026.md) (later-work) Weight-space programming: A later paper that takes something from this work into its own.
 
 ## Common confusions
 

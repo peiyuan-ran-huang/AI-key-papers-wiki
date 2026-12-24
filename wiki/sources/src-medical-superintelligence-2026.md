@@ -3,7 +3,7 @@ title: "Medical superintelligence: foundations and aspirations"
 type: source
 tags: [AI, health-bio, medical-intelligence, clinical-reasoning, longitudinal-context, coordination, human-values, evaluation]
 created: 2026-11-07
-last_updated: 2026-12-10
+last_updated: 2026-12-24
 status: cross-verified
 sources: [liu2026medicalsuperintelligence]
 audit_scope: facts-and-teaching
@@ -83,13 +83,15 @@ The central contribution is a **system-level framing of medical intelligence thr
 
 ## Lineage
 
-`lineage: []` records that no per-work derivation claim for this article's own framework was identified in the complete text (pp. 1–5). References supporting its motivation, examples and proposed evaluation agenda remain contextual citations rather than asserted methodological ancestors. In particular, citing diagnostic reasoning studies or longitudinal disease models does not establish that this framework extends any one of them. The article's scope is a proposed starting point for discussion; no downstream descendant is asserted here.
+**No parent**: This paper is a review or commentary, and none of its sources is a parent.
+
+**Source not named**
+
+- The six dimensions: the paper names no earlier framework from which they are taken.
 
 ## Connections
 
-- [provides background](../concepts/language-model.md) — the language-model concept helps orient a reader to part of the medical AI literature. This article's intelligence framework also encompasses people, teams and organisations.
-- [discusses as diagnostic context](src-amie-ddx-2025.md) — the article cites the differential-diagnosis study in its diagnostic reasoning discussion (ref. 9); this is a contextual link, not a lineage edge or evidence that the full framework has been achieved.
-- [discusses as longitudinal context](src-delphi-2m-2025.md) — the natural-history modelling paper appears in the discussion of longitudinal stewardship and prevention (ref. 11). A disease-trajectory model is a relevant component example, not interchangeable with the integrated capacity proposed here.
+No links to other pages.
 
 ## Common confusions
 

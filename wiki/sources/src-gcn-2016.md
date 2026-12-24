@@ -3,7 +3,7 @@ title: Semi-Supervised Classification with Graph Convolutional Networks
 type: source
 tags: [CNN, GCN, graph-learning, semi-supervised-learning, node-classification]
 created: 2026-11-27
-last_updated: 2026-12-16
+last_updated: 2026-12-24
 status: cross-verified
 sources: [kipf2017gcn]
 citation_key: kipf2017gcn
@@ -16,7 +16,7 @@ architecture_family: cnn
 paradigm: other
 task: node-classification
 key_innovation: "A first-order spectral approximation motivates a renormalized graph convolution that learns from node features and their neighbors under sparse label supervision."
-lineage: [bruna2014spectral, defferrard2016convolutional]
+lineage: [hammond2011wavelets, bruna2014spectral, defferrard2016chebnet]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-14
 audited_by: paper-audit-v0.25.0
@@ -57,7 +57,7 @@ H^{(l+1)}=\sigma\left(\tilde D^{-1/2}\tilde A\tilde D^{-1/2}H^{(l)}W^{(l)}\right
 
 The added self-connections ($`I_N`$) give each node an edge to itself, so its own features enter the sum. The normalization uses degrees at both endpoints. $`W^{(l)}`$ is a trainable matrix shared across the nodes at layer $`l`$. The same adjacency structure is reused across layers.
 
-**Spectral motivation (Sections 2.1–2.2).** A spectral filter scales the coefficients of a graph signal in the eigenvector basis of the normalized Laplacian $`L=I_N-D^{-1/2}AD^{-1/2}`$. A truncated Chebyshev expansion replaces the eigenvector-based computation with a polynomial in the rescaled Laplacian (Eq. 5). The paper takes $`K=1`$, approximates $`\lambda_{\max}\approx 2`$, and ties the two scalar coefficients as $`\theta=\theta'_0=-\theta'_1`$. This gives $`\theta(I_N+D^{-1/2}AD^{-1/2})x`$ (Eq. 7). It then replaces the operator in parentheses with $`\tilde D^{-1/2}\tilde A\tilde D^{-1/2}`$ to alleviate instability when layers are stacked. This last step is the paper's renormalization trick. Section 2.2 reports filtering complexity $`O(|\mathcal E|FC)`$ for $`C`$ input channels and $`F`$ output channels.
+**Spectral motivation (Sections 2.1–2.2).** A spectral filter scales the coefficients of a graph signal in the eigenvector basis of the normalized Laplacian $`L=I_N-D^{-1/2}AD^{-1/2}`$. A truncated Chebyshev expansion replaces the eigenvector-based computation with a polynomial in the rescaled Laplacian (Eq. 5). The paper takes $`K=1`$, approximates $`\lambda_{\max}\approx 2`$, and ties the two scalar coefficients as $`\theta=\theta'_0=-\theta'_1`$. This gives $`\theta(I_N+D^{-1/2}AD^{-1/2})x`$ (Eq. 7). It then replaces the operator in parentheses with $`\tilde D^{-1/2}\tilde A\tilde D^{-1/2}`$ to alleviate instability when layers are stacked. This last step is the paper's renormalization trick. Section 2.2 reports filtering complexity $`O(|\mathcal E|FC)`$ for $`C`$ input channels and $`F`$ output channels. Appendix A offers an alternative interpretation of the layer rule, based on the 1-dim Weisfeiler-Lehman algorithm (Weisfeiler & Lehmann, 1968), which repeatedly assigns each node a label computed from the labels of its neighbors. With a trainable differentiable function in place of that algorithm's hash function, the GCN can, loosely speaking, be read as a differentiable and parameterized generalization of the algorithm.
 
 **Classifier and loss (Eqs. 9–10).** With $`\hat A=\tilde D^{-1/2}\tilde A\tilde D^{-1/2}`$, the two-layer example uses
 
@@ -129,17 +129,24 @@ Use one shared trainable transformation per layer with degree-normalized aggrega
 
 ## Lineage
 
-- **Builds on: Bruna et al. (2014) and Defferrard et al. (2016), by the owner's ruling.** Section 4.2 says: “Our method is based on spectral graph convolutional neural networks, introduced in Bruna et al. (2014) and later extended by Defferrard et al. (2016) with fast localized convolutions.” It adds that “a number of simplifications (see Section 2.2) can be introduced to the original frameworks of Bruna et al. (2014) and Defferrard et al. (2016) that improve scalability and classification performance in large-scale networks.” Section 2.1 says that “Defferrard et al. (2016) use this K-localized convolution to define a convolutional neural network on graphs”, and Section 2.2 builds the GCN layer from that convolution (Eq. 5) by limiting it to $`K=1`$. The owner ruled on 2026-12-16 that both works get a key; the ground put to the owner was that Section 4.2 names both as what the method is based on and says it simplifies the “original frameworks” of both. So `lineage:` carries `bruna2014spectral` and `defferrard2016convolutional`. The ruling decides these sentences only (`_meta/decisions/0024` § Applied case, 2026-12-16). The works are Bruna et al. (2014), *Spectral Networks and Locally Connected Networks on Graphs* (ICLR 2014), and Defferrard et al. (2016), *Convolutional Neural Networks on Graphs with Fast Localized Spectral Filtering* (NIPS 2016).
-- **Related derivation tools.** Section 1 says the propagation rule “can be motivated from a first-order approximation of spectral graph convolutions (Hammond et al., 2011)”, and Section 2 that its form “can be motivated via a first-order approximation of localized spectral filters on graphs (Hammond et al., 2011; Defferrard et al., 2016)” (footnote marker omitted). Section 2.1 credits Hammond et al. with the Chebyshev approximation the derivation uses: “it was suggested in Hammond et al. (2011) that $`g_\theta(\Lambda)`$ can be well-approximated by a truncated expansion in terms of Chebyshev polynomials”. The page reads Hammond et al. as supplying an ingredient of the derivation and gives it no `lineage:` key.
-- **Interpretation, not a derivation.** Footnote 1 offers “an alternative interpretation of this propagation rule based on the Weisfeiler-Lehman algorithm (Weisfeiler & Lehmann, 1968) in Appendix A.” Appendix A replaces the hash function of that algorithm with a trainable differentiable function and concludes: “This—loosely speaking—allows us to interpret our GCN model as a differentiable and parameterized generalization of the 1-dim Weisfeiler-Lehman algorithm on graphs.” The owner ruled on 2026-12-16 that this pair of sentences emits no `lineage:` key; the ground put to the owner was that the paper offers it only as an interpretation after the fact (`_meta/decisions/0024` § Applied case, 2026-12-16).
-- **Proposed extensions.** Section 7.2 discusses neighborhood-aware mini-batching and a learnable self-connection weight as directions for extending the approach.
+**Grew out of**
+
+- Hammond, 2011, Wavelets on graphs via spectral graph theory (`hammond2011wavelets`; method; no page here). For: layer-wise propagation rule for neural networks that operate directly on graphs (GCN). Kept: the expansion of a spectral graph filter in Chebyshev polynomials. Changed: cut to the first order, reduced to one parameter, renormalised, and stacked in layers. “show how it can be motivated from a first-order approximation of spectral graph convolutions (Hammond et al., 2011).” (PDF p. 1)
+- Bruna, 2013, Spectral networks and locally connected networks on graphs (`bruna2014spectral`; method; no page here). For: layer-wise propagation rule for neural networks that operate directly on graphs (GCN). Kept: neural networks with spectral convolutions on graphs. Changed: localised first-order filters in place of the original framework. “Our method is based on spectral graph convolutional neural networks, introduced in Bruna et al. (2014) and later extended by Defferrard et al. (2016) with fast localized convolutions.” (PDF p. 5)
+- Defferrard, 2016, Convolutional neural networks on graphs with fast localized spectral filtering (`defferrard2016chebnet`; method; no page here). For: layer-wise propagation rule for neural networks that operate directly on graphs (GCN). Kept: a convolutional network on graphs with localised filters. Changed: each layer sees only direct neighbours and has one weight matrix; self-connections are added and the matrix is renormalised. “Our method is based on spectral graph convolutional neural networks, introduced in Bruna et al. (2014) and later extended by Defferrard et al. (2016) with fast localized convolutions.” (PDF p. 5)
+
+**Line of research**
+
+- Graph-based semi-supervised learning and neural networks that operate on graphs are named as fields that inspired the model, without one work being credited.
 
 ## Connections
 
-- [convolution](../concepts/convolution.md) for the grid operation whose vocabulary of filters and feature maps the paper borrows (Section 2.2); *Common confusions* sets out how a GCN layer differs from it. The adjacency matrix supplies the neighborhoods here.
-- [embedding-space](../concepts/embedding-space.md) (illustrates) through the Cora hidden-activation visualization (Fig. 1) and the karate club node vectors learned during training (Fig. 4); the Fig. 3 vectors come from an untrained GCN with random weights.
-- [src-adam-2014](src-adam-2014.md) (uses) for optimization in Section 5.2 and Appendices A and B.
-- [src-resnet-2015](src-resnet-2015.md) (uses) for the residual connections (He et al., 2016) of the model variant in the Appendix B depth study (Eq. 14).
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: The paper trains its networks with Adam, a procedure for adjusting the weights of a network during training.
+- [src-resnet-2015](src-resnet-2015.md) (uses) ResNet: The paper tries ResNet’s residual connections in a deeper graph network. They let information bypass a layer, with the aim of making the network easier to train.
+- [convolution](../concepts/convolution.md) (applies) Convolution: The paper's network is a variant of convolutional networks that works directly on graphs. In every layer a node takes in the features of its neighbours; with more layers, neighbours further away count as well.
+- [embedding-space](../concepts/embedding-space.md) (related) Embedding space: The paper shows the vectors that its network computes for the nodes of a graph as points in a picture, and how training on a few labelled nodes moves them until the groups can be separated.
+- [src-gat-2017](src-gat-2017.md) (later-work) GAT: A later paper that sets itself beside this work.
+- [src-xunzi-2026](src-xunzi-2026.md) (later-work) XunZi: A later paper that takes something from this work into its own.
 
 ## Common confusions
 

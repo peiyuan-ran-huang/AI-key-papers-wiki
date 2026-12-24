@@ -3,7 +3,7 @@ title: "Dream-RSI: Recursive Self-Improvement through Evolving Worlds"
 type: source
 tags: [recursive-self-improvement, exploration, replay, lasso, kernel-optimization, agent-harness]
 created: 2026-11-24
-last_updated: 2026-12-10
+last_updated: 2026-12-24
 status: cross-verified
 sources: [zheng2026dreamrsi]
 citation_key: zheng2026dreamrsi
@@ -15,7 +15,7 @@ paradigm: other
 task: exploration-policy-optimization
 venue: "arXiv preprint v2"
 key_innovation: "Completed discovery trees become replay simulators for evaluating and improving the policy that allocates future discovery attempts."
-lineage: []
+lineage: [ha2018worldmodels, hafner2023dreamerv3]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-10
 audited_by: paper-audit-v0.23.0; claude-code (claude-opus-5-5)
@@ -87,15 +87,28 @@ A completed search contributes both its best candidate and the evidence needed t
 
 ## Lineage
 
-**Builds on.** The paper uses model-based reinforcement learning and the Dreamer family as methodological analogies (§2). SimpleTES and Meta-Harness provide evaluation settings in §§4.3–4.4, and Terminus-Kira is the harness seed for that experiment. These uses and comparisons do not establish a per-work derivation claim for Dream-RSI.
+**Grew out of**
 
-**Led to.** Downstream lineage remains open at this draft stage.
+- [World Models](src-world-models-2018.md) (`ha2018worldmodels`; idea). For: History as Replay Simulator. Kept: Policies are evaluated and improved inside a model of the environment instead of by repeated real interaction. Changed: The simulator is not a learned network but the recorded tree of past discovery attempts, replayed without generating new outcomes. “By analogy to model-based reinforcement learning and World Models (Ha and Schmidhuber, 2018; Hafner et al., 2023) (§2), this discovery history can serve as a replay simulator” (PDF p. 2)
+- Hafner, 2023, Mastering diverse domains through world models (DreamerV3) (`hafner2023dreamerv3`; idea; no page here). For: Dream-RSI, dreaming-based policy improvement. Kept: A policy is improved by letting it act inside a simulator built from collected experience ('dreaming'). Changed: Nothing is imagined by a learned dynamics model; recorded outcomes are replayed, and an agent rewrites the policy code. “By analogy to model-based reinforcement learning and World Models (Ha and Schmidhuber, 2018; Hafner et al., 2023) (§2), this discovery history can serve as a replay simulator” (PDF p. 2)
+
+**Line of research**
+
+- Dreamer family (learn a dynamics model from experience, improve the policy by imagined trajectories inside it): Hafner et al. 2019, 2020, 2023, 2025; the work of 2023 is also cited without the others, where the paper draws the analogy to its replay simulator.
+
+**Source not named**
+
+- The lightweight orchestration layer that makes branching, parallelism and stopping programmable: no source given.
+- Replacing the policy code by an agent that inspects replay scores and rewrites it: no source given.
 
 ## Connections
 
-- [src-lats-2023](src-lats-2023.md) (contrasts-with) LATS uses tree search to choose task actions. Dream-RSI evaluates rules for managing a series of discovery runs.
-- [src-rap-2023](src-rap-2023.md) (contrasts-with) RAP uses a language model to predict states for planning. Dream-RSI's formal replay reveals recorded outcomes.
-- [src-medrsi-2026](src-medrsi-2026.md) (related-to) MedRSI proposes and qualifies new clinical tools. Dream-RSI revises the policy that allocates discovery attempts. Both distinguish the evolving part of the system from a fixed reasoning model.
+- [src-world-models-2018](src-world-models-2018.md) (builds-on) World Models: Dream-RSI takes up the idea that a policy can be trained or tested inside a model of its environment instead of by repeated real trials. Its model is not a learned network: it is the recorded tree of past discovery attempts.
+- [src-vggnet-2014](src-vggnet-2014.md) (uses) VGGNet: One test task of Dream-RSI is built on VGG16, the version of VGGNet with sixteen layers. The AI has to write program code that computes this network faster on a graphics processor without changing its results.
+- [src-lats-2023](src-lats-2023.md) (contrasts-with) LATS: LATS uses tree search to guide an agent’s decisions. Dream-RSI tests new rules for choosing which branches to explore by replaying records of earlier searches.
+- [src-medrsi-2026](src-medrsi-2026.md) (contrasts-with) MedRSI: Two frameworks with similar names, both for self-improvement from past experience. MedRSI turns diagnostic failures into new clinical tools; Dream-RSI uses past searches to improve the rules that guide later searches.
+- [src-rap-2023](src-rap-2023.md) (contrasts-with) RAP: Both try out decisions in a simulated world. In RAP a language model plays the world and predicts what would happen; in Dream-RSI the simulator only returns outcomes recorded in earlier discovery runs, and exploration policies are compared in it.
+- [src-dreamer-2019](src-dreamer-2019.md) (cites) Dreamer: Dream-RSI cites Dreamer as an example of improving policies through imagined experience in a learned model. Dream-RSI tests its exploration policies by replaying recorded outcomes from earlier searches.
 
 ## Common confusions
 

@@ -3,7 +3,7 @@ title: "C-Pack: packed resources for general Chinese embeddings (C-MTEB, C-MTP, 
 type: source
 tags: [NLP, BERT, transformer, text-embedding, contrastive, retrieval, benchmark, MTEB, C-MTEB, dataset, Chinese, pretraining, fine-tuning]
 created: 2026-09-25
-last_updated: 2026-09-25
+last_updated: 2026-12-24
 status: cross-verified
 sources: [xiao2023cpack]
 citation_key: xiao2023cpack
@@ -16,14 +16,14 @@ paradigm: contrastive   # taxonomy bucket for BGE's headline training stage: §3
 task: [text-embedding, retrieval, benchmark]
 venue: "SIGIR '24 (Proceedings of the 47th International ACM SIGIR Conference on Research and Development in Information Retrieval, July 14–18, 2024, Washington, DC, USA), pp. 641–649, DOI 10.1145/3626772.3657878. arXiv 2309.07597 v1 14 Sep 2023; the ingested PDF is arXiv v5 (24 Sep 2024)."
 key_innovation: A released package for general Chinese text embedding — a 35-dataset, 6-task benchmark (C-MTEB), a ~100M-pair weakly-supervised plus ~838K-pair labelled training set (C-MTP), and a family of BERT-like embedding models (BGE) trained by an open three-stage recipe (MAE-style pre-training, large-batch contrastive learning, instruction-based multi-task fine-tuning), which the authors report as outperforming prior Chinese embeddings on C-MTEB at release.
-lineage: []
+lineage: [muennighoff2023mteb]
 audit_scope: facts-and-teaching
 audited_on: 2026-09-25
 audited_by: paper-audit-v0.14.0
 cross_model_verified_by: codex(gpt-6-sol)
 cross_model_verified_on: 2026-09-25
 ---
-> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. It passed its last audit on 2026-09-25, under the wiki's earlier rule, which let a page pass with up to two major problems outstanding; minor problems and claims the checkers could not confirm may also remain. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. It passed its last audit on 2026-09-25, under the wiki's earlier rule, which let a page pass with up to two major problems outstanding; minor problems and claims the checkers could not confirm may also remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # C-Pack: Packed Resources For General Chinese Embeddings (2023)
@@ -252,35 +252,35 @@ The E5 rows here differ from the E5 paper's own MTEB averages as the vault's [sr
 
 ## Lineage
 
-**Builds on — no per-work `lineage:` key.** The array is empty, and that is a statement about the paper's own words, not about the vault. The candidate sentences, and why each withholds:
+**Grew out of**
 
-- **MTEB [35].** §1 says "The benchmark is established as a Chinese extension of MTEB." That names MTEB as an origin, but the paper's own description of C-MTEB also names MTEB as part of what C-MTEB is made of: its classification task "re-uses the logistic regression classifier from MTEB [35]", its clustering task is run "Following the original setting in MTEB [35]", and Figure 3's evaluation code runs each C-MTEB task through "MTEB(tasks=[task])". (The paper itself describes the evaluation pipeline as its own development: "We also develop the evaluation pipeline".) Because the paper's own sentences place MTEB inside the benchmark as its classifier and its clustering setting, MTEB is recorded as an ingredient, and no key is emitted. The connection is kept in `## Connections`.
-- **RetroMAE [30, 58].** "We leverage the MAE-style approach presented in RetroMAE [30, 58]" — the stage-1 pre-training uses that approach, so RetroMAE is part of the recipe rather than the thing the recipe is derived from.
-- **[61] (Xiong et al., ANN negative sampling).** "following the ANN-style sampling strategy in [61]" — the method stage 3 follows to mine its hard negatives.
-- **Instruction-based fine-tuning [7, 50].** "we leverage instruction-based fine-tuning [7, 50]" — a technique the recipe uses, and cited to two works together rather than to one.
-- **BERT [15].** "Our models are based on the BERT-like architecture [15]" — the object is "the BERT-like architecture", a class of architectures rather than one named work.
+- [MTEB](src-mteb-2022.md) (`muennighoff2023mteb`; method). For: C-MTEB. Kept: A benchmark that joins many datasets under several kinds of task for embeddings, with its evaluation settings. Changed: Chinese datasets collected and sorted into six kinds of task, with its own test pipeline. “The benchmark is established as a Chinese extension of MTEB.” (PDF p. 2)
 
-Other works the paper relies on are used, not derived from: in-batch negatives are cited to DPR [25]; the large batch is made possible by "gradient checkpointing and cross-device embedding sharing [18]"; the semantic filter uses the third-party Text2Vec-Chinese model; the retrieval metric follows "the setting from BEIR [51]"; the STS setting follows "the original setting in Sentence-BERT [46]".
+**Source not named**
 
-**Led to.** No "led to" claim is made here: this page's source cannot ground what later work did with it. (Footnote 1's "New methods are continually developed on top of the benchmark, data, and models from C-Pack" is the authors' own statement and names no work.)
+- C-MTP: the procedure for extracting and filtering text pairs has no named source.
+- BGE: the paper does not say whether the encoders start from existing weights.
 
 ## Connections
-- [src-mteb-2022](src-mteb-2022.md) (related-to) — the English benchmark that C-MTEB is "established as a Chinese extension of" and whose classifier and clustering setting it reuses.
-- [src-e5-2022](src-e5-2022.md) (related-to) — an English weakly-supervised contrastive embedding recipe; C-Pack cites E5 among prior "well-known works", evaluates "multilingual E5 [53]" as a Chinese baseline (Table 2) and English E5 models on MTEB (Table 5).
-- [src-bert-2018](src-bert-2018.md) — BGE is "based on the BERT-like architecture [15]".
-- [src-roberta-2019](src-roberta-2019.md) — the "BGE w.o. pre-train" ablation swaps the pre-trained encoder for "the widely used Chinese-RoBERTa", which footnote 15 identifies as the checkpoint huggingface.co/hfl/chinese-roberta-wwm-ext-large, cited separately from RoBERTa [29]; §4.2 names BERT [15] and RoBERTa [29] as "common choices" for the encoder.
-- [src-sentence-bert-2019](src-sentence-bert-2019.md) — C-MTEB's STS task follows "the original setting in Sentence-BERT [46]"; §2 lists Sentence-Transformer [46] among well-known embedding works.
-- [src-rag-2020](src-rag-2020.md) (related-to) — §1 cites "retrieval-augmented language modeling [26, 56, 59, 64]" among the applications of text embeddings; [26] is Lewis et al. (RAG).
-- [src-t5-2019](src-t5-2019.md) — §1 names T5 [45] among "generic pre-trained models like BERT [15] and T5 [45]".
-- [contrastive-learning](../concepts/contrastive-learning.md) (uses) — the stage-2 training principle.
-- [embedding-space](../concepts/embedding-space.md) (related-to) — what the models produce.
-- [fine-tuning](../concepts/fine-tuning.md) (uses) — stage 3.
+
+- [src-mteb-2022](src-mteb-2022.md) (builds-on) MTEB: C-MTEB is a Chinese extension of MTEB, a benchmark that tests text embeddings on many kinds of task at once. It keeps MTEB's way of scoring classification and clustering and uses Chinese datasets.
+- [src-bert-2018](src-bert-2018.md) (uses) BERT: BGE uses a BERT-like architecture and pre-trains its text encoder specifically to produce embeddings.
+- [src-mae-2021](src-mae-2021.md) (uses) MAE: The text model of C-Pack is first trained with RetroMAE, an earlier method for text in the style of the masked autoencoder (MAE): a damaged text is turned into numbers, from which a light decoder recovers the clean text.
+- [src-roberta-2019](src-roberta-2019.md) (uses) RoBERTa: In one test the authors start BGE from a Chinese version of RoBERTa, a BERT model with improved training, instead of from their own pre-trained encoder. The comparison shows that their own pre-training helps in searching for texts.
+- [src-sentence-bert-2019](src-sentence-bert-2019.md) (uses) Sentence-BERT: C-MTEB borrows Sentence-BERT’s scoring method for sentence similarity. It ranks sentence pairs by the similarity of their embeddings and measures how closely that ranking agrees with the reference judgements.
+- [src-e5-2022](src-e5-2022.md) (compares-with) E5: E5 is another family of general text-embedding models, also trained on a very large collection of text pairs. The paper measures BGE against E5 in English and against its multilingual version in Chinese.
+- [src-t5-2019](src-t5-2019.md) (compares-with) T5: Sentence-T5, a version of T5 that turns sentences into embeddings, is one of the models beside which the English BGE models are set. Of T5 itself the paper says that a general model gives better embeddings after special pretraining.
+- [contrastive-learning](../concepts/contrastive-learning.md) (applies) Contrastive learning: Contrastive learning is one of the three stages in which BGE is trained: the model learns to tell the text that belongs to a given text from other texts that do not.
+- [embedding-space](../concepts/embedding-space.md) (applies) Embedding space: BGE turns each text into a vector, a list of numbers that stands for its meaning, so that texts can be compared by the similarity of their vectors.
+- [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: After contrastive training on a large collection of unlabelled text pairs, BGE is fine-tuned for specific tasks using a smaller, higher-quality labelled collection.
+- [src-bge-m3-2024](src-bge-m3-2024.md) (later-work) BGE-M3: A later paper that takes something from this work into its own.
+- [src-onpremise-medical-agents-2026](src-onpremise-medical-agents-2026.md) (later-work) On-premise medical AI agents: A later paper that takes something from this work into its own.
 
 ## Common confusions
 
 1. **C-Pack, C-MTEB, C-MTP, BGE.** C-Pack is the package; C-MTEB the benchmark; C-MTP the training data; BGE ("BAAI General Embeddings") the models. The arXiv listing's abstract names the model family "C-TEM" where the v5 PDF's abstract says "BGE" (see Open Questions Q2).
 2. **C-MTP (unlabeled) vs C-MTP (labeled).** The unlabeled part (~100M pairs) is mined from web and public text and filtered automatically; the labeled part (838,465 pairs) comes from existing datasets, of which the paper says "most of the data is curated from human annotation". They are used in different stages: the unlabeled part in contrastive learning, the labeled part in task-specific fine-tuning.
-3. **"BGE-pretrain" is not the output of the pre-training stage.** In Table 3, BGE-*pretrain* is "the intermediate checkpoint" produced after contrastive training on C-MTP (unlabeled) — the second stage. The first stage is the MAE-style (masked auto-encoder) pre-training on plain text, taken from RetroMAE, whose effect is ablated by "BGE w.o. pre-train". The paper also calls stage 2 "General purpose fine-tuning", although it trains on the unlabeled pairs; on this page the [fine-tuning](../concepts/fine-tuning.md) concept is linked to stage 3.
+3. **"BGE-pretrain" is not the output of the pre-training stage.** In Table 3, BGE-*pretrain* is "the intermediate checkpoint" produced after contrastive training on C-MTP (unlabeled) — the second stage. The first stage is the MAE-style (masked auto-encoder) pre-training on plain text, taken from RetroMAE, whose effect is ablated by "BGE w.o. pre-train". The paper also calls stage 2 "General purpose fine-tuning", although it trains on the unlabeled pairs.
 4. **"Instruction-based fine-tuning" here is not instruction tuning of a chat model.** In C-Pack, a short task instruction $`I_t`$ (for example "search relevant passages for the query") is attached to the *query* side of each training pair while an embedding model is trained with a contrastive loss; the model produces vectors, not responses. *(Reading aid, not from the paper:)* the vault's [instruction-tuning](../concepts/instruction-tuning.md) page describes a different use of the word — fine-tuning a pretrained model's weights on (instruction, response) data so it learns to follow user instructions.
 5. **"All aspects" vs the table.** §1's "outperforms … on all aspects of C-MTEB by large margins" is broader than Table 2 supports: M3E (large) has the best Cluster score (48.88 vs BGE (large)'s 48.39). §4.1 itself says classification and clustering are only "on par or slightly better".
 6. **Bigger batches help on average, not on every task.** In Table 4, Pair CLF and Cluster are best at batch size 256; only the average and four of the six tasks rise to 19,200.

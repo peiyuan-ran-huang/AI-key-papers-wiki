@@ -3,7 +3,7 @@ title: Long Short-Term Memory
 type: source
 tags: [RNN, LSTM, vanishing-gradient, sequence-learning]
 created: 2026-11-26
-last_updated: 2026-12-20
+last_updated: 2026-12-24
 status: cross-verified
 sources: [hochreiter1997lstm]
 citation_key: hochreiter1997lstm
@@ -15,7 +15,7 @@ architecture_family: rnn-lstm
 paradigm: supervised
 task: sequence-prediction
 key_innovation: "A fixed unit-weight recurrence carries error through each memory cell under an architecture-specific gradient truncation, while learned input and output gates control access to the state."
-lineage: []
+lineage: [robinson1987rtrl, williams1990bptt]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-20
 audited_by: paper-audit-v0.25.0
@@ -34,7 +34,7 @@ Sepp Hochreiter and Juergen Schmidhuber designed a recurrent network that can le
 ## 🎓 For the newcomer
 
 - **Intuition.** Picture a model reading observations in order and predicting an outcome at the end. A prediction error needs to tell the model which earlier observations to store. In a conventional recurrent network, that feedback can shrink at each step until it is too small to help. LSTM gives the feedback a route through a cell that preserves its strength along that route. Learned gates let the model decide when to add information to the cell and when to use what it has stored.
-- **Prerequisites.** A recurrent neural network passes a state from one time step to the next. Backpropagation through time traces a prediction error through those steps to compute weight updates. A vanishing gradient is the shrinking training signal this design addresses. These three concept links are forward references.
+- **Prerequisites.** A recurrent neural network passes a state from one time step to the next. Backpropagation through time traces a prediction error through those steps to compute weight updates. A vanishing gradient is the shrinking training signal this design addresses.
 - **Analogy.** In a longitudinal record, a predictor might benefit from carrying a past exposure measurement through many intervening visits. Imagine a running summary that takes new measurements only when an update is warranted and feeds the summary to a prediction only when it is relevant. The carryover corresponds to the cell state. The decisions to update and read correspond to the two gates. This is an analogy for prediction and memory, with no implication for estimating causal effects.
 - **Why it mattered.** Their experiments showed that learning when to store and retrieve information can work even if every training example has a long gap between the relevant input and the teacher signal. The 1997 paper demonstrated this on constructed sequences and proposed real-world time-series prediction and speech processing as next applications (§§5, 7).
 
@@ -127,14 +127,41 @@ Combining an additive state recurrence with a fixed self-connection and learned 
 
 ## Lineage
 
-**Builds on** — **no work, as a derivation claim.** `lineage: []` records that the paper makes no claim deriving its own contribution from an individually named prior work; the cited works have the roles below. Hochreiter's 1991 thesis supplies the analysis of the training problem that §3.1 reviews: it is the problem analysis, not a method the paper extends. Section 3.1.5 adds a “slightly extended vanishing error analysis”; this page classifies that extension as part of the problem analysis, not as a derivation of the LSTM method, and so records no key for Hochreiter (1991). The authors develop their own CEC in §3.2 and equip it with gates in §4; §3.2.1 notes the CEC's similarity to Mozer's fixed time constant system (1992), a similarity rather than a derivation. Section 1 names the algorithm as “real-time recurrent learning (RTRL; Robinson & Fallside, 1987)”, and §4.5 says, “We use a variant of RTRL (e.g., Robinson & Fallside, 1987) that takes into account the altered, multiplicative dynamics caused by input and output gates.” Section 4.5 thus describes the paper's learning algorithm as a variant of RTRL. This page classifies RTRL as a constituent of that algorithm, an existing training algorithm that the paper uses and adapts to its gates, and so records no key for Robinson & Fallside (1987). That classification, like the one for Hochreiter (1991), is this page's own under the vault's lineage criterion, not a statement the paper makes. Section 4.5 compares the truncation with truncated BPTT, and §4.6 compares the derivative storage with Mozer's focused recurrent backpropagation. The acknowledgments identify the 1995 technical report as a previous version of this work.
+**Grew out of**
 
-**Led to.** In later work, Gers, Schmidhuber and Cummins modified LSTM for continual prediction by introducing a learned forget gate that can reset the state. This is follow-up context from the successor paper. [Gers et al. (2000), Neural Computation](https://doi.org/10.1162/089976600300015015)
+- Robinson, 1987, The utility driven dynamic error propagation network (RTRL) (`robinson1987rtrl`; method; no page here). For: an appropriate gradient-based learning algorithm for this architecture (truncated). Kept: real-time recurrent learning, a gradient-based learning rule for recurrent networks. Changed: adapted to the multiplicative input and output gates, and truncated outside the memory cells. “We use a variant of RTRL (e.g., Robinson & Fallside, 1987) that takes into account the altered, multiplicative dynamics caused by input and output gates.” (PDF p. 12)
+- Williams, 1990, An efficient gradient-based algorithm for on-line training of recurrent network trajectories (truncated BPTT) (`williams1990bptt`; method; no page here). For: an appropriate gradient-based learning algorithm for this architecture (truncated). Kept: cutting off the backward flow of the error signal instead of following it further back in time. Changed: the cut is made where the error reaches the inputs of a memory cell or gate, while inside the cell the error still flows back. “To ensure nondecaying error backpropagation through internal states of memory cells, as with truncated BPTT (e.g., Williams & Peng, 1990), errors arriving at memory cell net inputs ... do not get propagated back further in time” (PDF p. 12)
+
+**Source not named**
+
+- The multiplicative input and output gate units: no source is given; earlier networks with multiplicative units are only listed as previous work that differs.
+- The constant error carousel: derived in the paper itself; no source is given beyond the reviewed error-flow analysis.
+
+**Led to**
+
+- [Seq2Seq](src-seq2seq-2014.md) (method)
+- [Mixture-of-experts layer](src-moe-2017.md) (method)
 
 ## Connections
 
-- [src-transformer-2017](src-transformer-2017.md) (contrasts-with) — LSTM processes a sequence through recurrent state updates. The Transformer relates positions using attention, with a different computation path across the sequence.
-- [src-resnet-2015](src-resnet-2015.md) (relates-to) — a structural analogy drawn by this page, not by the 1997 paper: both offer an explicit additive route that carries an identity term. The LSTM route runs across sequence time inside a memory cell. The ResNet shortcut runs across network depth.
+- [src-moe-2017](src-moe-2017.md) (led-to) Mixture-of-experts layer: A later paper whose core contribution grew out of this one.
+- [src-seq2seq-2014](src-seq2seq-2014.md) (led-to) Seq2Seq: A later paper whose core contribution grew out of this one.
+- [src-bert-2018](src-bert-2018.md) (later-work) BERT: A later paper that takes something from this work into its own.
+- [src-fedavg-2016](src-fedavg-2016.md) (later-work) FedAvg: A later paper that takes something from this work into its own.
+- [src-fhir-ehr-prediction-2018](src-fhir-ehr-prediction-2018.md) (later-work) Deep learning with electronic health records (FHIR): A later paper that takes something from this work into its own.
+- [src-flamingo-2022](src-flamingo-2022.md) (later-work) Flamingo: A later paper that takes something from this work into its own.
+- [src-gat-2017](src-gat-2017.md) (later-work) GAT: A later paper that sets itself beside this work.
+- [src-gpt-1-2018](src-gpt-1-2018.md) (later-work) GPT-1: A later paper that sets itself beside this work.
+- [src-hetmedagent-2026](src-hetmedagent-2026.md) (later-work) HetMedAgent: A later paper that takes something from this work into its own.
+- [src-llm-memory-survey-2026](src-llm-memory-survey-2026.md) (later-work) Survey of memory for large language models: A later review that describes this work.
+- [src-mamba-2023](src-mamba-2023.md) (later-work) Mamba: A later paper that mentions this work.
+- [src-metabolite-anticipation-2026](src-metabolite-anticipation-2026.md) (later-work) DeepMet: A later paper that takes something from this work into its own.
+- [src-resnet-2015](src-resnet-2015.md) (later-work) ResNet: A later paper that mentions this work.
+- [src-scaling-laws-2020](src-scaling-laws-2020.md) (later-work) Scaling laws for neural language models: A later paper that sets itself beside this work.
+- [src-sentence-bert-2019](src-sentence-bert-2019.md) (later-work) Sentence-BERT: A later paper that sets itself beside this work.
+- [src-transformer-2017](src-transformer-2017.md) (later-work) Transformer: A later paper that mentions this work.
+- [src-world-models-2018](src-world-models-2018.md) (later-work) World Models: A later paper that takes something from this work into its own.
+- [src-zero-shot-planners-2022](src-zero-shot-planners-2022.md) (later-work) Language models as zero-shot planners: A later paper that sets itself beside this work.
 
 ## Common confusions
 

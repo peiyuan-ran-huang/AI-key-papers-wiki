@@ -3,7 +3,7 @@ title: "Let's Verify Step by Step"
 type: source
 tags: [NLP, reasoning, verification, reward-modeling, active-learning]
 created: 2026-11-29
-last_updated: 2026-12-20
+last_updated: 2026-12-24
 status: cross-verified
 sources: [lightman2024verify]
 citation_key: lightman2024verify
@@ -16,7 +16,7 @@ architecture_family: transformer
 paradigm: supervised
 task: mathematical-reasoning
 key_innovation: "Human judgments of individual reasoning steps trained a verifier that selected correct MATH answers more often than a verifier trained on final answers."
-lineage: []
+lineage: [uesato2022process, openai2023gpt4]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-17
 audited_by: paper-audit-v0.25.0
@@ -45,11 +45,11 @@ A correct final number is an imperfect training label for a sound argument. A wr
 
 ## Method
 
-**Generate, rank, then grade.** At each scale the researchers fixed one generator. The large models started from base GPT-4 and received additional math pretraining. The generator learned to put each step on a separate line. At evaluation it sampled $`N`$ solutions per problem. A reward model ranked them, and an automatic grader checked the final answer of the highest-ranked solution. The measured outcome was the fraction of problems solved (Sections 2.1–2.3).
+**Generate, rank, then grade.** At each scale the researchers fixed one generator. The large models started from base GPT-4 and received additional math pretraining. The small-scale base models are similar in design to GPT-4 but were pretrained with roughly 200 times less compute (Section 2.2). The generator learned to put each step on a separate line. At evaluation it sampled $`N`$ solutions per problem. A reward model ranked them, and an automatic grader checked the final answer of the highest-ranked solution. The measured outcome was the fraction of problems solved (Sections 2.1–2.3).
 
 **What the verifier learned.** For the outcome-supervised reward model (ORM), each token in a solution received the same correctness target during training. Its prediction at the final token scored the complete solution. For the process-supervised reward model (PRM), a labeler judged a step in the context of the preceding work. In the main collection phase, labeling ended at the first negative step. Labelers saw the reference final answer and could accept different valid paths. The PRM predicted a positive, neutral or negative label after each step. At selection time the authors counted neutral as positive and multiplied the step scores. A low score at one step therefore reduced the score for the entire solution. This product also slightly favored shorter solutions (Sections 2.4–2.6, Appendices D–F).
 
-**Where the labels came from.** The unfiltered PRM800K collection contained 1,085,590 step-level labels over 101,599 solution samples. After exclusions for quality control and unfinished tasks, the training data contained about 800,000 labels over 75,000 solutions (Appendix B). The researchers preferentially sent human labelers wrong-answer solutions the current PRM found convincing. The large ORM instead trained on 100 uniformly sampled solutions per problem. Its training set was an order of magnitude larger and did not overlap the PRM training set (Section 3).
+**Where the labels came from.** The unfiltered PRM800K collection contained 1,085,590 step-level labels over 101,599 solution samples. After exclusions for quality control and unfinished tasks, the training data contained about 800,000 labels over 75,000 solutions (Appendix B). The authors released PRM800K to promote related research (Section 1). The researchers preferentially sent human labelers wrong-answer solutions the current PRM found convincing. The large ORM instead trained on 100 uniformly sampled solutions per problem. Its training set was an order of magnitude larger and did not overlap the PRM training set (Section 3).
 
 **A controlled comparison.** The small-model experiment reused identical sampled solutions for three kinds of feedback. The large PRM supplied either step labels through the first predicted error or a whole-solution label requiring every step to pass. The third condition checked only the final answer. For the synthetic labels, a step counted as incorrect when the large PRM assigned the negative class greater than 20% probability (Section 4.1, Appendix H).
 
@@ -80,15 +80,21 @@ Training a verifier to locate the first bad step gave it a way to distinguish co
 
 ## Lineage
 
-**Uesato et al. (2022) and Lewkowycz et al. (2022), with no key recorded.** Section 2 opens: "We perform a comparison of outcome and process supervision, following a similar methodology to Uesato et al. (2022)." Section 7.1 calls that study "work closely related to our own" and says: "While our core methodology is very similar, there are three main details that differ." The differences it lists are a more capable model, the more challenging MATH dataset and a much larger quantity of process supervision data. Appendix A says of the paper's math pretraining dataset: "Similar to Lewkowycz et al. (2022) we construct a large-scale dataset of high-quality math-relevant tokens for use in a lightweight pretraining stage, before finetuning on comparably smaller datasets like MATH and PRM800K. This dataset, which we call MathMix, has two main differences compared to the one used to train Minerva. First, it is smaller and more aggressively filtered to high-quality math problem-solving content, and second, it does not explicitly mix in general language data." The owner ruled on 2026-12-20 that these sentences give neither work a `lineage` key. The ground put to the owner, for all the works ruled this way together, was that each is cited as a part, a comparator, data, a class of methods or an evaluation design. On this page's reading, Uesato et al. (2022) is cited for an evaluation design and Lewkowycz et al. (2022) for data. The ruling decides only the sentences recorded for it (`_meta/decisions/0024` § Applied case, 2026-12-20 (second)). Cobbe et al. (2021) supplied the token-level verifier procedure for the ORM comparison arm (Appendix E). GPT-4 supplies the starting weights of the large-scale models; the small-scale base models are similar in design to GPT-4 but were pretrained with roughly 200 times less compute (Section 2.2). MATH supplies the problems (Section 2).
+**Grew out of**
 
-**Led to.** The authors released PRM800K so others could study step supervision with their labels. They identify using the verifier to fine-tune the generator with reinforcement learning as a future experiment (Section 2.1 and the reproducibility statement).
+- Uesato, 2022, Solving math word problems with process- and outcome-based feedback (`uesato2022process`; method; no page here). For: comparison of outcome and process supervision. Kept: the two ways of training a reward model, by the final result or by each step, and the plan of comparing them on mathematics problems. Changed: a more capable base model, much more human feedback, and harder problems. “We perform a comparison of outcome and process supervision, following a similar methodology to Uesato et al. (2022).” (PDF p. 2)
+- OpenAI, 2023, GPT-4 technical report (`openai2023gpt4`; weights; no page here). For: process-supervised reward model (PRM). Kept: the trained base model. Changed: trained further on mathematical text and then on step labels, so that it judges the steps of a solution. “All large-scale models are finetuned from the base GPT-4 model (OpenAI, 2023).” (PDF p. 2)
+
+**Source not named**
+
+- active learning by showing labellers convincing wrong answers: no source named.
+- PRM800K: no earlier dataset of step labels named as its source.
 
 ## Connections
 
-- [Chain-of-thought prompting](src-cot-2022.md) elicits intermediate work. Here that written work gives a labeler something to assess.
-- [Self-consistency](src-self-consistency-2022.md) pools votes across sampled final answers. It supplies a comparison for the trained verifier's ranking in Figure 3.
-- [InstructGPT](src-instructgpt-2022.md) illustrates another use of a reward model, namely updating a policy with reinforcement learning. Lightman and colleagues hold the generator fixed during their ranking experiments.
+- [src-self-consistency-2022](src-self-consistency-2022.md) (compares-with) Self-consistency: Majority voting, for which the paper cites self-consistency, takes the answer that most sampled solutions reach. The paper uses it as a baseline for its trained reward models, which score the sampled solutions and pick the best one.
+- [src-cot-2022](src-cot-2022.md) (cites) Chain-of-thought prompting: Chain-of-thought prompting makes a language model write out its intermediate steps. The paper cites it for this way of solving problems; written steps are also what its human labellers judge one by one.
+- [src-deepseek-r1-2025](src-deepseek-r1-2025.md) (later-work) DeepSeek-R1: A later paper that takes something from this work into its own.
 
 ## Common confusions
 

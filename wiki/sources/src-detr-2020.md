@@ -3,7 +3,7 @@ title: "End-to-End Object Detection with Transformers"
 type: source
 tags: [CV, CNN, attention, object-detection, segmentation, set-prediction]
 created: 2026-11-27
-last_updated: 2026-12-20
+last_updated: 2026-12-24
 status: cross-verified
 sources: [carion2020detr]
 citation_key: carion2020detr
@@ -15,7 +15,7 @@ paradigm: supervised
 task: object-detection
 venue: "ECCV 2020, LNCS, pp. 213–229"
 key_innovation: "A Transformer decoder predicts an unordered set of detections in parallel, with one-to-one assignment during training."
-lineage: []
+lineage: [stewart2015people, vaswani2017attention]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-16
 audited_by: paper-audit-v0.25.0
@@ -70,7 +70,7 @@ The no-object classification term is down-weighted by a factor of 10. The box te
 
 The authors used COCO 2017 with 118k training images and 5k validation images. The main comparisons report validation AP at the last training epoch. The ablation AP is the median over the last 10 epochs (main §4).
 
-**Box detection on COCO validation (selected rows, main Table 1).** The plus baselines use the authors' stronger recipe with GIoU, random crops and a 9x schedule of 109 epochs. The DETR rows use the 500-epoch schedule. Rows without R101 in the name use a ResNet-50 backbone, so each DETR row is best read against the baseline with the same backbone.
+**Box detection on COCO validation (selected rows, main Table 1).** The plus baselines use the authors' stronger recipe with GIoU, random crops and a 9x schedule of 109 epochs. The DETR rows use the 500-epoch schedule. Rows without R101 in the name use a ResNet-50 backbone, so each DETR row is best read against the baseline with the same backbone. The baselines in the table are Detectron2 models of Faster R-CNN with a feature pyramid network (FPN), not the original version of that detector.
 
 | Model | GFLOPS/FPS | Params | AP | AP50 | AP75 | AP small | AP medium | AP large |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -124,17 +124,44 @@ The matching objective gives each real target a unique assignment. Parallel deco
 
 ## Lineage
 
-- **The Transformer, with no key recorded.** Main §1 says “We adopt an encoder-decoder architecture based on transformers [46]”. Main §3.2 says “The decoder follows the standard architecture of the transformer” and adds that “The difference with the original transformer is that our model decodes the N objects in parallel at each decoder layer”, while Vaswani et al. [46] generate the output one element at a time. Main §5 calls DETR “a new design for object detection systems based on transformers and bipartite matching loss”, and Supplement §1.1 begins “Since our model is based on the Transformer architecture”. Reference [46] is [the Transformer](src-transformer-2017.md) paper. The abstract lists “a transformer encoder-decoder architecture” among DETR's main ingredients, which points to a component and not to the source of its idea. The owner ruled on 2026-12-20 that these sentences give the Transformer paper no `lineage` key. The ground put to the owner, for all the works ruled this way together, was that each is cited as a part, a comparator, data, a class of methods or an evaluation design. On this page's reading, the encoder-decoder transformer is a part. The ruling decides only the sentences recorded for it (`_meta/decisions/0024` § Applied case, 2026-12-20 (second)).
-- **Collective antecedents.** Main §2 opens with “Our work build on prior work in several domains: bipartite matching losses for set prediction, encoder-decoder architectures based on the transformer, parallel decoding, and object detection methods”. This sentence credits whole lines of work together, so it gives no single paper a key. The discussion cites Kuhn for Hungarian assignment, Stewart et al. for earlier end-to-end detection, and earlier parallel-generation work in audio, translation and word representations. The ResNet checkpoint, GIoU loss and previously described 2D spatial encoding are used as components.
-- The paper demonstrates an extension of its own decoder outputs to panoptic segmentation in §4.3.
+**Grew out of**
+
+- Stewart 2015, End-to-end people detection in crowded scenes (`stewart2015people`; method; no page here). For: DETR (the set-based bipartite matching loss). Kept: end-to-end detection as set prediction, with a one-to-one matching of predictions and true objects computed by the Hungarian algorithm. Changed: the recurrent, one-by-one decoder is replaced by a transformer with parallel decoding; the matching cost and box loss are defined anew. “This optimal assignment is computed efficiently with the Hungarian algorithm, following prior work (e.g. \[42\]).” (PDF p. 5)
+- [Transformer](src-transformer-2017.md) (`vaswani2017attention`; method). For: DETR. Kept: the encoder-decoder transformer with multi-head self-attention and encoder-decoder attention. Changed: the decoder outputs all objects in parallel instead of one element at a time, starting from learned object queries, and works on image features. “We adopt an encoder-decoder architecture based on transformers \[46\], a popular architecture for sequence prediction.” (PDF p. 2)
+
+**Line of research**
+
+- Parallel (non-autoregressive) decoding: van den Oord 2017 (Parallel WaveNet), Gu 2018, Ghazvininejad 2019 (Mask-Predict), Devlin 2018 (BERT).
+
+**Source not named**
+
+- The learned object queries: the paper describes them as learnt positional encodings and gives no source.
+
+**Led to**
+
+- [Deformable DETR](src-deformable-detr-2021.md) (method)
+- [Flamingo](src-flamingo-2022.md) (method)
+- [Segment Anything](src-segment-anything-2023.md) (idea)
 
 ## Connections
 
-- [src-transformer-2017](src-transformer-2017.md) (uses) supplies the encoder-decoder architecture.
-- [src-faster-rcnn-2015](src-faster-rcnn-2015.md) (compares-with) is the original version of the proposal-based detector compared in main §4.1. The baselines in the table above are much later Detectron2 models with a feature pyramid network (FPN), so their AP is far above the linked page's COCO results.
-- [src-resnet-2015](src-resnet-2015.md) (uses) supplies the CNN feature extractor.
-- [self-attention](../concepts/self-attention.md) (uses) connects slots in the decoder and positions in the encoder.
-- [cross-attention](../concepts/cross-attention.md) (uses) lets decoder slots read the encoded image.
+- [src-transformer-2017](src-transformer-2017.md) (builds-on) Transformer: DETR takes over the encoder-decoder transformer and uses it to detect objects in images. Its decoder gives all objects at once, whereas the original model gives its output one element at a time.
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: DETR is trained with AdamW, a later version of the optimisation method Adam.
+- [src-batchnorm-2015](src-batchnorm-2015.md) (uses) Batch normalization: The ResNet that DETR uses as its first stage contains batch normalisation layers. They are kept frozen while DETR is trained.
+- [src-bert-2018](src-bert-2018.md) (uses) BERT: DETR produces all its answers at once instead of one after another. It credits this way of working to several earlier systems, among them BERT for learning representations of words.
+- [src-fpn-2016](src-fpn-2016.md) (uses) FPN: For panoptic segmentation, which labels every pixel of an image, DETR gets an extra part that draws a mask for each object. This part uses a network in the style of FPN to raise the resolution of the masks.
+- [src-mask-rcnn-2020](src-mask-rcnn-2020.md) (uses) Mask R-CNN: DETR follows the example of Mask R-CNN by extending its detector with a component that predicts which pixels belong to each detected object.
+- [src-resnet-2015](src-resnet-2015.md) (uses) ResNet: DETR uses a ResNet that was already trained on ImageNet as its first stage. This network turns the image into a compact set of features, which the transformer then works on.
+- [src-faster-rcnn-2015](src-faster-rcnn-2015.md) (compares-with) Faster R-CNN: DETR is measured against Faster R-CNN. Faster R-CNN predicts boxes relative to proposed regions, which training rules assign to the true objects; DETR predicts the set of boxes directly and matches each true object to one prediction.
+- [src-yolo-2016](src-yolo-2016.md) (compares-with) YOLO: DETR counts YOLO among earlier detectors that also used a matching loss. Unlike DETR, these relate their predictions to one another only through convolutional or fully connected layers, and a hand-designed removal of duplicates can still improve them.
+- [self-attention](../concepts/self-attention.md) (applies) Self-attention: DETR uses self-attention in the encoder, over all positions of the image, and in the decoder, where it relates the predicted objects to one another. This helps the model not to predict the same object twice.
+- [cross-attention](../concepts/cross-attention.md) (related) Cross-attention: In the decoder, each of DETR's object slots reads the encoded image through cross-attention, the attention between encoder and decoder.
+- [src-deformable-detr-2021](src-deformable-detr-2021.md) (led-to) Deformable DETR: A later paper whose core contribution grew out of this one.
+- [src-flamingo-2022](src-flamingo-2022.md) (led-to) Flamingo: A later paper whose core contribution grew out of this one.
+- [src-segment-anything-2023](src-segment-anything-2023.md) (led-to) Segment Anything: A later paper whose core contribution grew out of this one.
+- [src-hugginggpt-2023](src-hugginggpt-2023.md) (later-work) HuggingGPT: A later paper that takes something from this work into its own.
+- [src-swav-2020](src-swav-2020.md) (later-work) SwAV: A later paper that takes something from this work into its own.
+- [src-swin-2021](src-swin-2021.md) (later-work) Swin Transformer: A later paper that takes something from this work into its own.
 
 ## Common confusions
 

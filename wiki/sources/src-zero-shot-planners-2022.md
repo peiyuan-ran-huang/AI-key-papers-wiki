@@ -3,7 +3,7 @@ title: "Language models as zero-shot planners: extracting actionable knowledge f
 type: source
 tags: [zero-shot-planning, LLM, planning, embodied-agents, prompting, in-context-learning, grounding, GPT-3, Codex, VirtualHome, robotics]
 created: 2026-07-01
-last_updated: 2026-11-02
+last_updated: 2026-12-24
 status: cross-verified
 sources: [huang2022zeroshot]
 citation_key: huang2022zeroshot
@@ -144,22 +144,24 @@ Key readings: (i) **large Vanilla LLMs are barely executable** — Vanilla GPT-3
 
 ## Lineage
 
-**`lineage: []` — no ancestor key, settled 2026-08-19.** Both keys that stood here, `brown2020gpt3` and `liu2019roberta`, were **removed**: the paper *uses* both as frozen, evaluated, explicitly interchangeable tools and predicates no derivation of its own work on either, which `_meta/decisions/0019` places in the excluded **merely uses** class “**however central**”. The works below are listed by **the role the paper assigns them**. The framing this replaces partitioned them instead by *which ones are current vault pages* — constitution §2 forbids exactly that: whether a target has a page governs only whether a key **resolves**, never whether it is **written**, so page existence can never be a reason to write a key or to withhold one. **Related, not ancestors:**
-- **[In-context learning / few-shot prompting (GPT-3)](src-gpt-3-2020.md)** (Brown et al., 2020) — the enabling capability: a frozen LLM solving a new task from a prompt with no gradient updates; GPT-3 175B is also the largest Planning LM evaluated here, with the highest Vanilla correctness (77.86%) — though Translated Codex 12B attains higher executability. **No key**: GPT-3 is one of seven Planning LMs the paper *evaluates*, all “kept frozen without additional training”, and the paper's other citations of Brown et al. are not derivation claims either: three are collective survey citations (§1, §3.1, §6), one names GPT-3 as an evaluated model (§1), and one credits in-context learning, after which the paper writes “We adopt the same approach to query LLMs” (§3.1) — a querying procedure it follows, not a work it claims to extend (`_meta/decisions/0020`, `0021`, `0024`). The paper's explicit contrast — “In contrast, we investigate *existing* knowledge in LLMs without any additional training” — is aimed at the concurrent work of Li et al. 2022, not at Brown et al. An evaluated, frozen tool is the excluded *uses* class.
-- **[RoBERTa](src-roberta-2019.md)** (Liu et al., 2019) — the basis of the default **Sentence-RoBERTa** Translation LM used for the embedding-similarity action translation (Sentence-BERT objective, Reimers & Gurevych 2019). **No key**, and the paper says so itself: it is introduced as one option — “**but other choices are possible**” — used off the shelf, and §5.3 finds no significant difference in executability or LCS across the Sentence-BERT and Sentence-RoBERTa variants (averaged GloVe embeddings, by contrast, perform significantly worse). An interchangeable component is the excluded *uses* class by definition.
-- *(Other models and tools in the same excluded roles — components, environments and baselines; listed by role, not by whether this vault happens to hold a page for them):* **Codex** (Chen et al., 2021) — a strong Planning LM and the source of the multi-sample strategy; **VirtualHome** (Puig et al., 2018) — the environment and the ActivityPrograms dataset; **GPT-2** ([Radford et al., 2019](src-gpt-2-2019.md)) and **GPT-Neo** — smaller Planning-LM baselines.
+**No parent**: The paper names only parts that it uses or joins.
 
-**Led to / situates among** *(external context, not claimed in this 2022 paper):*
-- An early anchor of the **"LLMs as planners / embodied agents"** research line; the *decompose high-level task → ground to admissible actions* pattern recurs in later LLM-agent work such as [ReAct](src-react-2022.md), SayCan, and beyond (see this vault's `agent` batch).
+**Source not named**
+
+- Semantic translation of the plans into admissible actions: no source given.
 
 ## Connections
 
-- [src-gpt-3-2020](src-gpt-3-2020.md) (relates-to) — **in-context learning (GPT-3)**: the whole approach rests on prompting a *frozen* LLM; GPT-3 175B is the largest Planning LM evaluated (highest Vanilla correctness, 77.86%). Typed `relates-to` and not `builds-on` since 2026-08-19 — an evaluated frozen model is a tool the paper uses, not a work it claims to build on (`_meta/decisions/0019`).
-- [src-roberta-2019](src-roberta-2019.md) (relates-to) — **RoBERTa / Sentence-RoBERTa**: the Translation LM that embeds phrases for the admissible-action nearest-match. Typed `relates-to` and not `builds-on` since 2026-08-19 — the paper calls it one option among possible choices and ablates it away without significant difference.
-- [src-gpt-2-2019](src-gpt-2-2019.md) (contrasts-with) — **GPT-2**: used here as a *smaller* Planning LM whose high executability is a task-ignoring failure mode, illustrating the scale dependence.
-- [src-cot-2022](src-cot-2022.md) (contrasts-with) — **chain-of-thought**: both are training-free prompting methods that elicit *structured* multi-step output from a frozen LLM, but CoT targets *reasoning traces* for a final answer, whereas this work targets *executable action sequences* grounded in an environment.
-- [src-react-2022](src-react-2022.md) (led-to) — **ReAct** (forward link): a later LLM-agent method that interleaves reasoning and *acting*; this paper is an early precursor of grounding LLM output in an environment's action space.
-- [embedding-space](../concepts/embedding-space.md) (relates-to) — **embedding space**: action translation is nearest-neighbour retrieval in sentence-embedding space by cosine similarity.
+- [src-bert-2018](src-bert-2018.md) (uses) BERT: The paper tries sentence-embedding versions of BERT in its procedure. They turn phrases into representations the procedure can compare to match each generated phrase to an allowed action.
+- [src-gpt-2-2019](src-gpt-2-2019.md) (uses) GPT-2: The paper tries GPT-2 as a model for writing action plans. Most of its executable plans are incorrect, often because they repeat the example or omit necessary steps.
+- [src-gpt-3-2020](src-gpt-3-2020.md) (uses) GPT-3: The paper shows GPT-3 one example task with its plan and then a new household task, and GPT-3 writes a plan without further training. The paper's procedure then turns these plans into actions that a simulated home allows.
+- [src-roberta-2019](src-roberta-2019.md) (uses) RoBERTa: The paper uses Sentence-RoBERTa to represent both the language model’s phrases and the actions the simulated home allows. It compares those representations to match each phrase to the closest allowed action.
+- [src-sentence-bert-2019](src-sentence-bert-2019.md) (uses) Sentence-BERT: The paper takes a ready-made encoder trained by the Sentence-BERT method as its translation model. The encoder's embeddings serve to match the language model's phrases to allowed actions and to choose the example task most similar to the new one.
+- [src-lstm-1997](src-lstm-1997.md) (compares-with) LSTM: The paper compares its language models’ translated plans with published results for an LSTM trained on human annotations. The plans come close to that baseline in how well they match human-written programs.
+- [src-cot-2022](src-cot-2022.md) (contrasts-with) Chain-of-thought prompting: Both prompt a ready-made language model with worked examples (in this paper a single one) so that it writes out a series of steps. In chain-of-thought prompting they are steps of reasoning; in this paper they are actions for an agent in a simulated home.
+- [embedding-space](../concepts/embedding-space.md) (related) Embedding space: The paper's procedure turns the language model's free-text steps and the allowed actions into sentence embeddings, whose similarity can be measured. It then picks the allowed action with the most similar embedding, measured by cosine similarity.
+- [llm-agent-lineage](../lineages/llm-agent-lineage.md) (treated-in) Lineage of language-model agents: Shows the descent of this work among related ones.
+- [src-react-2022](src-react-2022.md) (later-work) ReAct: A later paper that sets itself beside this work.
 
 ## Common confusions
 

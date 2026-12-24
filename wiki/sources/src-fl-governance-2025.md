@@ -3,7 +3,7 @@ title: A scoping review of the governance of federated learning in healthcare
 type: source
 tags: [federated-learning, health-bio, data-governance, privacy, ethics, scoping-review]
 created: 2026-10-07
-last_updated: 2026-10-21
+last_updated: 2026-12-24
 status: cross-verified
 sources: [eden2025scoping]
 citation_key: eden2025scoping
@@ -14,7 +14,7 @@ category: health-bio
 architecture_family: other
 paradigm: other
 key_innovation: 'A scoping-review framework that organises healthcare federated-learning governance into procedural, relational, and structural mechanisms while identifying where relevance and implementation still need study.'
-lineage: []
+lineage: [abraham2019governance]
 task: healthcare-federated-learning-governance
 venue: 'npj Digital Medicine 8, Article 427 (10 July 2025); Article, scoping review'
 audit_scope: facts-and-teaching
@@ -146,18 +146,16 @@ The review combines a deductive governance classification with inductive coding 
 
 ## Lineage
 
-**`lineage: []` rationale.** Stage 5 says the prior Conceptual Framework for Data Governance was **used** as a deductive coding framework (reference 21; [Abraham, Schneider, and vom Brocke, 2019](https://doi.org/10.1016/j.ijinfomgt.2019.07.008), *Data governance: A conceptual framework, structured review, and research agenda*). This is an analytic framework instantiated for the review, rather than a textual per-work claim that the paper derives a new method from that work. It therefore stays in method context under the wiki's uses-versus-builds-on distinction. The paper's broader statement that its findings extend beyond previous FL literature does not identify an individual derivation target.
+**Grew out of**
 
-**Related source.** [src-fl-digital-health-2020](src-fl-digital-health-2020.md) (reviews-and-contextualises) is Rieke et al.'s healthcare perspective, included as reference 5 in this review. Its discussion supplies context for FL's promise and challenges; inclusion and citation do not by themselves establish a builds-on edge. No downstream led-to claim is inferred.
+- Abraham 2019, Data governance: a conceptual framework, structured review, and research agenda (`abraham2019governance`; method; no page here). For: a consolidated framework of the data governance mechanisms for federated learning in healthcare. Kept: The division of data governance into procedural, relational and structural mechanisms is kept. Changed: Within each of these themes, the paper derives the single mechanisms for federated learning in healthcare anew from the articles it reviewed. “For the deductive analysis, the Conceptual Framework for Data Governance \[21\] was used to capture the themes of procedural, relational, and structural mechanisms (Table 6). Within each theme, inductive coding was performed” (PDF p. 8)
 
 ## Connections
 
-- [federated-learning](../concepts/federated-learning.md) (governs) — the healthcare collaboration whose data, models, outputs, and use the framework addresses.
-- data-governance (organises) — procedural, relational, and structural arrangements, distinguished from high-level principles alone.
-- differential-privacy (discusses) — one additional protection mentioned in the review's privacy discussion, not a guarantee inherent to FL.
-- [src-fl-digital-health-2020](src-fl-digital-health-2020.md) (reviews-and-contextualises) — the included healthcare FL perspective (reference 5); a reading connection, not a builds-on edge.
-
-Connections organise further reading.
+- [src-fl-digital-health-2020](src-fl-digital-health-2020.md) (reviews) Federated learning in digital health: This paper is one of those that the review covers. The review takes from it that federated learning still leaves a risk of identifying people, and that agreements are complex because many parties must coordinate any change.
+- data-governance (applies) Data governance: Data governance is the lens of the review. It sorts all mechanisms that it finds into procedures, relations between those involved, and structures such as roles and responsibilities.
+- [federated-learning](../concepts/federated-learning.md) (applies) Federated learning: Federated learning, in which a model is sent to the data owners for training and the data stay in place, is the subject of the review: it collects the mechanisms that can be used to govern it in healthcare.
+- differential-privacy (related) Differential privacy: The review names differential privacy in a list of safeguards that studies suggest because people might still be identified although their data never leave the owner's systems.
 
 ## Common confusions
 

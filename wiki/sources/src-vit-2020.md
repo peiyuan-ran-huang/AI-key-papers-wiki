@@ -3,7 +3,7 @@ title: "An image is worth 16x16 words: Transformers for image recognition at sca
 type: source
 tags: [ViT, transformer, attention, self-attention, CV, image-classification, pretraining, CNN]
 created: 2026-06-21
-last_updated: 2026-12-09
+last_updated: 2026-12-24
 status: cross-verified
 sources: [dosovitskiy2021vit]
 citation_key: dosovitskiy2021vit
@@ -15,7 +15,7 @@ paradigm: supervised
 task: image-classification
 venue: "ICLR 2021"
 key_innovation: "A pure Transformer applied directly to sequences of fixed-size image patches (patches treated as tokens) matches or exceeds state-of-the-art CNNs on many image-classification benchmarks when pre-trained at large scale, removing the need for convolution-specific inductive biases."
-lineage: [vaswani2017attention, devlin2019bert]
+lineage: [vaswani2017attention, cordonnier2020attention]
 audit_scope: facts-and-teaching
 audited_on: 2026-06-22
 audited_by: paper-audit-v0.6.0
@@ -36,7 +36,7 @@ The Vision Transformer (ViT) shows that the convolution-free Transformer — alr
 - **Prerequisites.**
   - [src-transformer-2017](src-transformer-2017.md) — the Transformer encoder ViT adopts almost unchanged (multi-head self-attention, LayerNorm, residual connections, MLP blocks).
   - [attention](../concepts/attention.md) — self-attention and multi-head attention, the core operation.
-  - [src-bert-2018](src-bert-2018.md) — where the prepended learnable `[class]` token and the "Base/Large" model sizes come from, and the pre-train-then-fine-tune recipe.
+  - [src-bert-2018](src-bert-2018.md) — where the prepended learnable `[class]` token and the "Base/Large" model sizes come from.
   - [src-resnet-2015](src-resnet-2015.md) — the CNN family that was state of the art in vision and serves as ViT's baseline (as "BiT" ResNets).
   - *inductive bias* — the prior assumptions a model architecture encodes (see Glossary); ViT's whole story is about having *less* of it.
 - **Analogy** *(illustration, not an identity)*. The central result — a model with **few built-in assumptions needs lots of data** to beat one with strong assumptions — is the bias–variance / parametric-vs-nonparametric trade-off epidemiologists know well. A heavily-parametric model (e.g. a Cox model with a strong functional form) is efficient and often wins in **small samples** because its assumptions substitute for data; a flexible, assumption-light estimator (e.g. a fully nonparametric / machine-learning estimator) needs a **large sample** to perform well but can dominate once data is abundant. The CNN is the assumption-rich model (locality, translation-equivariance "baked in"); ViT is the assumption-light one — it loses to CNNs on ImageNet-only pre-training (small data) and wins on JFT-300M (large data). *(Analogy only: ViT's "assumptions" are architectural, not a likelihood's parametric form.)*
@@ -186,19 +186,60 @@ Configurations are based on BERT; notation `ViT-L/16` means the "Large" variant 
 Treat an image as a sequence of patch tokens and process it with a **standard, unmodified Transformer encoder** — no convolutions, almost no vision-specific inductive bias. The paper's deeper contribution is empirical: it demonstrates that this simple, scalable design, *coupled with large-scale pre-training*, matches or exceeds the best CNNs on many benchmarks at lower pre-training cost (on *small*-data pre-training ViT instead only *approaches* the top CNNs, where the convolutional inductive bias earns its keep) — establishing that this bias helps mainly in the small-data regime and is dispensable given enough data.
 
 ## Lineage
-- **Builds on**: [src-transformer-2017](src-transformer-2017.md) (builds-on) (adopts the Transformer encoder "as closely as possible" — multi-head self-attention, residual connections, the MLP-block structure; ViT does use *pre-norm* LayerNorm, after Wang et al. 2019 and Baevski & Auli 2019, and a GELU MLP, rather than the original Transformer's post-norm placement and ReLU); [src-bert-2018](src-bert-2018.md) (builds-on) (the prepended learnable `[class]` token, the Base/Large model sizes, and the pre-train-then-fine-tune paradigm). The baseline CNNs are ResNets ([src-resnet-2015](src-resnet-2015.md)) in their "BiT" form (Group Norm + standardized convolutions).
-- **Led to**: [src-mae-2021](src-mae-2021.md) (led-to) (masked-autoencoder self-supervised pre-training *of a ViT*); [src-clip-2021](src-clip-2021.md) (led-to) (CLIP uses a ViT image encoder); [src-blip-2022](src-blip-2022.md) (led-to) (BLIP's vision-language pre-training uses a ViT image encoder, §3.1); [src-dit-2023](src-dit-2023.md) (led-to) (DiT replaces the U-Net with a ViT-style transformer over latent patches). Also seeded DeiT, Swin, BEiT, DINO.
+
+**Grew out of**
+
+- [Transformer](src-transformer-2017.md) (`vaswani2017attention`; method). For: Vision Transformer (ViT). Kept: the standard Transformer encoder: layers of multi-head self-attention and MLP blocks over a sequence of embedded tokens. Changed: the input is a sequence of linearly embedded image patches instead of words; only the encoder is kept, with a classification head trained on labelled images. “In model design we follow the original Transformer (Vaswani et al., 2017) as closely as possible.” (PDF p. 3)
+- Cordonnier, 2020, On the relationship between self-attention and convolutional layers (`cordonnier2020attention`; method; no page here). For: Vision Transformer (ViT): a pure transformer applied directly to sequences of image patches, pre-trained at large scale and transferred to image classification. Kept: The image is cut into small patches, and full self-attention (every patch can draw on every other) is applied to them. Changed: The model is first trained on a very large scale, and larger images can be handled, where the earlier model with its very small patches suits only images of low resolution. “Most related to ours is the model of Cordonnier et al. (2020), which extracts patches of size 2 × 2 from the input image and applies full self-attention on top.” (PDF p. 2)
+
+**Source not named**
+
+- Supervised pre-training on very large image collections followed by transfer: earlier studies of this are named as neighbours, none as the source.
+
+**Led to**
+
+- [DeiT](src-deit-2020.md) (method)
+- [DINO](src-dino-2021.md) (method)
+- [MAE](src-mae-2021.md) (method)
+- [DiT](src-dit-2023.md) (method)
+- [DINOv2](src-dinov2-2023.md) (method)
 
 ## Connections
-- [src-transformer-2017](src-transformer-2017.md) (builds-on) — the encoder ViT reuses essentially unchanged.
-- [src-bert-2018](src-bert-2018.md) (builds-on) — `[class]` token, model-size naming, pretrain/finetune recipe.
-- [attention](../concepts/attention.md) — the multi-head self-attention operation at ViT's core.
-- [src-resnet-2015](src-resnet-2015.md) (contrasts-with) — the CNN backbone ViT competes against and ultimately displaces as the default vision backbone.
-- [src-dall-e-2021](src-dall-e-2021.md) (contrasts-with) — both feed image patches to a transformer, but for opposite ends: ViT embeds raw 16×16 pixel patches for *recognition*, whereas DALL-E learns a discrete codebook so a transformer can *generate* images token-by-token (reciprocates DALL-E's `contrasts-with` forward link).
-- [src-mae-2021](src-mae-2021.md) (led-to) — self-supervised ViT pre-training (MAE), which the §4.6 preliminary masked-patch experiment foreshadows.
-- [src-clip-2021](src-clip-2021.md) (led-to) — ViT as the image encoder in vision-language pre-training.
-- [src-blip-2022](src-blip-2022.md) (led-to) — ViT image encoder reused in BLIP's multimodal mixture-of-encoder-decoder for vision-language pre-training (§3.1).
-- [src-dit-2023](src-dit-2023.md) (led-to) — transformer-on-patches carried into diffusion generative models.
+
+- [src-transformer-2017](src-transformer-2017.md) (builds-on) Transformer: ViT takes the encoder of the Transformer, a network first made for translating text, and changes it as little as possible. Instead of words it reads an image that has been cut into small patches.
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: All models of the paper, the ResNets used for comparison included, are trained in the first stage with Adam, a gradient-based optimisation method. The later fine-tuning uses another method.
+- [src-bert-2018](src-bert-2018.md) (uses) BERT: ViT adds an extra token similar to BERT's and uses its output to represent the image. It adopts BERT's Base and Large models, and a preliminary experiment imitates BERT's training task by predicting hidden image patches.
+- [src-resnet-2015](src-resnet-2015.md) (uses) ResNet: ResNet, a convolutional network, has two roles here. In a modified form it is a model with which ViT is compared, and in the hybrid models its intermediate outputs replace the raw image patches as the input to the Transformer.
+- [src-efficientnet-2019](src-efficientnet-2019.md) (compares-with) EfficientNet: ViT is compared with Noisy Student, a large EfficientNet trained using a mix of labelled and unlabelled images.
+- [attention](../concepts/attention.md) (applies) Attention: ViT relies on self-attention in place of convolution: every image patch can draw on every other patch, so information from the whole image can be combined from the lowest layers on.
+- [src-dall-e-2021](src-dall-e-2021.md) (related) DALL-E: Both represent images as sequences for a Transformer. ViT embeds patches directly to classify images, while DALL-E compresses images into discrete tokens for generating images from text.
+- [image-network-designs](../comparisons/image-network-designs.md) (treated-in) Image network designs: Sets this work beside others on the same question.
+- [transformer-lineage](../lineages/transformer-lineage.md) (treated-in) Transformer lineage: Shows the descent of this work among related ones.
+- [src-deit-2020](src-deit-2020.md) (led-to) DeiT: A later paper whose core contribution grew out of this one.
+- [src-dino-2021](src-dino-2021.md) (led-to) DINO: A later paper whose core contribution grew out of this one.
+- [src-dinov2-2023](src-dinov2-2023.md) (led-to) DINOv2: A later paper whose core contribution grew out of this one.
+- [src-dit-2023](src-dit-2023.md) (led-to) DiT: A later paper whose core contribution grew out of this one.
+- [src-mae-2021](src-mae-2021.md) (led-to) MAE: A later paper whose core contribution grew out of this one.
+- [src-ai-virtual-cell-2024](src-ai-virtual-cell-2024.md) (later-work) AI virtual cell: A later review that describes this work.
+- [src-blip-2022](src-blip-2022.md) (later-work) BLIP: A later paper that takes something from this work into its own.
+- [src-clip-2021](src-clip-2021.md) (later-work) CLIP: A later paper that takes something from this work into its own.
+- [src-drifting-2026](src-drifting-2026.md) (later-work) Generative modeling via drifting: A later paper that sets itself beside this work.
+- [src-embeddinggemma-2-2026](src-embeddinggemma-2-2026.md) (later-work) EmbeddingGemma 2: A later paper that takes something from this work into its own.
+- [src-fahr-face-2026](src-fahr-face-2026.md) (later-work) FAHR-Face: A later paper that takes something from this work into its own.
+- [src-flashattention-2022](src-flashattention-2022.md) (later-work) FlashAttention: A later paper that takes something from this work into its own.
+- [src-genie-2024](src-genie-2024.md) (later-work) Genie: A later paper that takes something from this work into its own.
+- [src-hetmedagent-2026](src-hetmedagent-2026.md) (later-work) HetMedAgent: A later paper that sets itself beside this work.
+- [src-hugginggpt-2023](src-hugginggpt-2023.md) (later-work) HuggingGPT: A later paper that takes something from this work into its own.
+- [src-ijepa-2023](src-ijepa-2023.md) (later-work) I-JEPA: A later paper that takes something from this work into its own.
+- [src-kimi-k3-2026](src-kimi-k3-2026.md) (later-work) Kimi K3: A later paper that takes something from this work into its own.
+- [src-llava-2023](src-llava-2023.md) (later-work) LLaVA: A later paper that takes something from this work into its own.
+- [src-oncoformer-2026](src-oncoformer-2026.md) (later-work) Oncoformer: A later paper that takes something from this work into its own.
+- [src-panda-2023](src-panda-2023.md) (later-work) PANDA: A later paper that takes something from this work into its own.
+- [src-platonic-representation-jepa-2026](src-platonic-representation-jepa-2026.md) (later-work) Platonic Representation Hypothesis with JEPAs: A later paper that takes something from this work into its own.
+- [src-radar-2026](src-radar-2026.md) (later-work) RADAR: A later paper that takes something from this work into its own.
+- [src-segment-anything-2023](src-segment-anything-2023.md) (later-work) Segment Anything: A later paper that takes something from this work into its own.
+- [src-swin-2021](src-swin-2021.md) (later-work) Swin Transformer: A later paper that takes something from this work into its own.
+- [src-virtues-2026](src-virtues-2026.md) (later-work) VirTues: A later paper that takes something from this work into its own.
 
 ## Common confusions
 - **ViT vs CNN.** ViT is *not* a CNN with attention bolted on; it removes convolutions almost entirely. Its price is data hunger — it needs large-scale pre-training to learn the spatial structure a CNN gets for free.

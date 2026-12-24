@@ -3,7 +3,7 @@ title: "DrugTargetWorld: A Synthetic Biobank for Training and Benchmarking AI Sc
 type: source
 tags: [agent, LLM, biobank, causal-inference, drug-discovery, benchmark, synthetic-data, MRI]
 created: 2026-11-11
-last_updated: 2026-12-10
+last_updated: 2026-12-24
 status: cross-verified
 sources: [margolis2026drugtargetworld]
 audit_scope: facts-and-teaching
@@ -19,7 +19,7 @@ category: health-bio
 architecture_family: other
 paradigm: other
 key_innovation: "Procedurally generated multimodal biobanks with concealed causal ground truth make phenotype construction, causal target discovery and budgeted experiments jointly scoreable."
-lineage: []
+lineage: [chen2026causalgame, leban2026causalds, lievin2026residencyrl, yang2026causalab]
 task: end-to-end-drug-target-discovery
 venue: arXiv preprint
 source_version: v1
@@ -37,7 +37,7 @@ DrugTargetWorld generates synthetic biobanks whose causal answers are known to t
 ## 🎓 For the newcomer
 
 - **Intuition:** Give an AI scientist a biobank without an answer sheet or a prescribed analysis. Because the investigators generated the world, they can tell whether its final target claims are correct even when strong-looking associations are misleading. The task includes deciding what the disease phenotype should measure, before testing proteins against it. The scorer judges that phenotype against one hidden severity, so a different but defensible disease definition loses credit by design; the authors call this a limitation of version 1.
-- **Prerequisites:** [Language models](../concepts/language-model.md) and [biomedical agents that execute analyses](src-biomni-2026.md); structural causal models, Mendelian randomization, selection bias and surrogate endpoints help explain the planted traps. The causal-method links are forward reading references where pages have not yet been authored.
+- **Prerequisites:** [Language models](../concepts/language-model.md) and [biomedical agents that execute analyses](src-biomni-2026.md); structural causal models, Mendelian randomization, selection bias and surrogate endpoints help explain the planted traps.
 - **Analogy — explicitly an analogy:** This resembles an epidemiology simulation study in which the investigator writes the data-generating mechanism, hides it from an analyst, and checks whether the analyst recovers it. Here the analyst must also choose the phenotype and spend a virtual experimental budget. Recovery of an implanted effect checks performance under that mechanism; it does not establish that the mechanism reproduces a real disease.
 - **Why it mattered:** It makes the connections between research steps measurable: a program can run successfully, and a final answer can even be correct, while its causal justification remains inadequate. Freshly generated worlds could supply a verifiable training reward; the paper evaluates agents and proposes that training use rather than demonstrating reinforcement-learning gains on this benchmark. (§§2, 4.5, 5.)
 
@@ -157,19 +157,30 @@ The contribution is a procedurally generated research environment in which measu
 
 ## Lineage
 
-**Builds on — collective conceptual relation:** Section 2's causal-benchmark paragraph discusses CausalDS (Leban and Sun, 2026), CausalGame (Chen et al., 2026) and CausaLab (Yang et al., 2026), then says, “DrugTargetWorld builds on these ideas”. The object is the preceding collection of ideas, rather than a separate derivation claim for each named benchmark, so this relation is retained in prose and does not emit individual `lineage` keys.
+**Grew out of**
 
-The interactive-environment paragraph likewise says, “DrugTargetWorld applies this framework”, after discussing procedural environments, ScienceWorld, AgentGym/SWE-Gym, Aviary and ResidencyRL. It transfers the general interactive-environment framing to target discovery without identifying one of those systems as the artifact extended. MESA summary calibration and ACDC rendering templates have their explicitly described resource roles; contextual bias references and evaluated language models are not asserted here as individual derivation ancestors. (§2; Supplementary Methods S1.)
+- Chen Z., 2026, CausalGame: Benchmarking causal thinking of LLM agents in games (`chen2026causalgame`; idea; no page here). For: DrugTargetWorld, an environment that procedurally generates simulated biobanks with known, hidden causal structure. Kept: Agents act and design experiments in a generated setting where hidden confounding, selection bias and measurement error make the evidence misleading. Changed: Moved into a simulated population biobank; causal reasoning is one part beside phenotype construction and the search among thousands of proteins. “CausalGame asks agents to design experiments in settings with hidden confounding, selection bias, and measurement error, and thereby tests their actions when causal evidence is misleading (Chen et al., 2026) ... DrugTargetWorld builds on these ideas but treats causal reasoning as one part of drug target discovery” (PDF p. 7)
+- Leban, 2026, CausalDS: Benchmarking causal reasoning in data-science agents (`leban2026causalds`; idea; no page here). For: DrugTargetWorld, an environment that procedurally generates simulated biobanks with known, hidden causal structure. Kept: Data are generated from structural causal models, and the agent is tested on whether its causal conclusions about them are right. Changed: The causal model generates a whole biobank with images, records and outcomes; the agent must also construct the phenotype and find the drivers. “CausalDS generates structural causal models and tests whether agents can draw the correct causal conclusions about the resulting data (Leban & Sun, 2026) ... DrugTargetWorld builds on these ideas but treats causal reasoning as one part of drug target discovery” (PDF p. 7)
+- Liévin, 2026, ResidencyRL: Reinforcement learning in simulated clinical environments (`lievin2026residencyrl`; idea; no page here). For: DrugTargetWorld, an environment that procedurally generates simulated biobanks with known, hidden causal structure. Kept: The idea of a simulated environment in which AI agents work through a task over many steps and can be trained by reward is kept. Changed: The paper moves the idea from simulated patient encounters to the search for drug targets in population-scale data. “ResidencyRL trains clinical agents with reinforcement learning through simulated multi-turn patient encounters (Liévin et al., 2026, doi:10.48550/arXiv.2608.07418). DrugTargetWorld applies this framework to population-scale drug target discovery.” (PDF p. 7)
+- Yang J., 2026, CausaLab: A scalable environment for interactive causal discovery (`yang2026causalab`; idea; no page here). For: DrugTargetWorld, an environment that procedurally generates simulated biobanks with known, hidden causal structure. Kept: Agents intervene in a synthetic laboratory and are scored on recovering the hidden causal mechanism. Changed: Interventions are paid virtual knockdowns and cell perturbations under a budget, within an end-to-end drug target task on a biobank. “In CausaLab, agents intervene in a synthetic laboratory and are scored both on whether they solve a prediction task and on whether they recover the underlying causal mechanism (J. Yang et al., 2026) DrugTargetWorld builds on these ideas but treats causal reasoning as one part of drug target discovery” (PDF p. 7)
 
-**Led to:** Training on new worlds, revised harnesses and transfer to real biobanks are proposed directions in §5, not demonstrated successors. The injection-and-recovery analogy to the Kepler survey concerns a proposed future real-data design, rather than the current world's derivation.
+**Line of research**
+
+- Interactive environments for evaluating and training agents: Cobbe 2020, ScienceWorld (Wang 2022), AgentGym (Xi 2025), SWE-Gym (Pan 2025), Aviary (Narayanan 2024); ResidencyRL, which the paper also describes on its own, is named above.
+- Causal benchmarks on causal direction, graph recovery and questions about interventions: Jin 2023, Mooij 2016, Zhou 2024.
+- Biobank studies that use Mendelian randomization and colocalization to find drug targets: Henry 2022, Lind 2024, Rasooly 2023 and 2025, Reddy 2025, Zheng 2020.
+
+**Source not named**
+
+- The scoring scheme (target identification, causal confidence, direction, bias identification, phenotype construction, safety penalty): the paper names no source.
 
 ## Connections
 
-- [src-biomni-2026](src-biomni-2026.md) (contrasts-with) — a biomedical research agent that the paper cites in its introduction and its discussion; DrugTargetWorld supplies an environment in which such systems could be tested against hidden causal truth. The paper does not benchmark Biomni itself in the nine-agent panel. (§§1, 3.6, 5.)
-- [src-biomedical-world-models-2026](src-biomedical-world-models-2026.md) (related-reading) — useful companion reading on simulation and causal interpretation. Here the mechanism is designed and known to the evaluator; benchmark performance is not evidence that learned intervention predictions are valid in real patients.
-- [language-model](../concepts/language-model.md) (uses) — language-model systems write and execute analyses through the shared harness.
-- mendelian-randomization (uses) — genetic instruments are central to many agent strategies, while shared instruments and pleiotropy expose the limits of a convincing-looking MR result.
-- surrogate-endpoint (illustrates) — an imaging improvement can oppose the clinical outcome, which the T8 trap makes explicit.
+- [src-biomedical-world-models-2026](src-biomedical-world-models-2026.md) (contrasts-with) World models for biomedicine: In both, interventions are simulated in a computed world. The other paper focuses on models that learn how biological systems change under interventions; DrugTargetWorld designs the causal rules itself, hides them, and tests whether AI agents can identify the proteins that drive disease.
+- surrogate-endpoint (applies) Surrogate endpoint: A surrogate endpoint is a measure that stands in for the outcome that matters. Every simulated biobank in DrugTargetWorld hides a protein that improves heart-image measures but increases deaths from heart disease; AI agents lose points if they recommend it and predict better survival.
+- [src-biomni-2026](src-biomni-2026.md) (cites) Biomni: Biomni is named as an example of an agent that carries out varied biomedical research tasks but cannot yet be scored against the true causal structure of its data. The authors suggest that such systems could be evaluated in their simulated worlds.
+- [language-model](../concepts/language-model.md) (related) Language model: DrugTargetWorld tests agents built from language models that write and run code to carry out multistep tasks in simulated biobanks.
+- mendelian-randomization (related) Mendelian randomization: The leading agents mainly nominated proteins using Mendelian randomization. With only one genetic instrument near each protein’s gene, they could not compare independent estimates to check whether the instrument affected disease only through that protein.
 
 ## Common confusions
 

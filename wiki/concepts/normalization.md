@@ -3,7 +3,7 @@ title: "Normalisation: rescaling the numbers inside a network"
 type: concept
 tags: [normalization, BN, CNN, CV, NLP, transformer, GAN, diffusion]
 created: 2026-12-23
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [ioffe2015batchnorm, he2016resnet, vaswani2017attention, dosovitskiy2021vit, touvron2023llama, karras2019stylegan, peebles2023dit, chen2026attnres]
 audit_scope: facts-and-teaching
@@ -201,9 +201,14 @@ The experiments above show *that* training went faster in that network. They do 
 
 ## Connections
 
-- [src-batchnorm-2015](../sources/src-batchnorm-2015.md) (draws-on): the operation, the two modes, the experiment and three of the explanations. [src-resnet-2015](../sources/src-resnet-2015.md) (draws-on): its use in very deep networks, and its limit.
-- [src-transformer-2017](../sources/src-transformer-2017.md) (draws-on), [src-vit-2020](../sources/src-vit-2020.md) (draws-on) and [src-llama-2023](../sources/src-llama-2023.md) (draws-on): layer normalisation and RMSNorm, after or before the sub-layer. [src-attnres-2026](../sources/src-attnres-2026.md) (draws-on): the argument about the two placements.
-- [src-stylegan-2019](../sources/src-stylegan-2019.md) (draws-on) and [src-dit-2023](../sources/src-dit-2023.md) (draws-on): scale and shift steered by a condition.
-- [residual-connection](residual-connection.md) (see-also): the addition next to which the step stands. [convolution](convolution.md) (see-also): why a whole feature map is treated alike.
-- [softmax](softmax.md) (contrasts-with): another rescaling, with another purpose. [diffusion-process](diffusion-process.md) (see-also) and [gan-vs-vae-vs-diffusion](../comparisons/gan-vs-vae-vs-diffusion.md) (see-also): the two kinds of image generator.
-- [transformer-lineage](../lineages/transformer-lineage.md) (see-also): how models of the Transformer type relate to each other.
+- [src-attnres-2026](../sources/src-attnres-2026.md) (grounded-in) Attention Residuals: Normalising after the addition keeps values in check but changes the signals that train earlier layers. Normalising before the block gives those signals a direct path, while values can grow across layers.
+- [src-batchnorm-2015](../sources/src-batchnorm-2015.md) (grounded-in) Batch normalization: Batch normalisation uses statistics from each batch during training, followed by a learned scale and shift. When the trained model is used, fixed statistics replace the batch statistics.
+- [src-dit-2023](../sources/src-dit-2023.md) (grounded-in) DiT: The paper lets a condition set the rescaling: in its image generator, the scale and shift of layer normalisation are calculated from the current noise step and the wanted class instead of being learned directly.
+- [src-llama-2023](../sources/src-llama-2023.md) (grounded-in) LLaMA: The paper shows a language model that rescales the input of each part of a layer instead of its output, in order to make training more stable. It uses a normalising function called RMSNorm.
+- [src-resnet-2015](../sources/src-resnet-2015.md) (grounded-in) ResNet: The paper uses batch normalisation after each convolution of its image networks. It also shows a limit: among networks that simply stack layers, a deeper one trained this way still had a higher training error.
+- [src-stylegan-2019](../sources/src-stylegan-2019.md) (grounded-in) StyleGAN: The paper uses normalisation to steer an image generator: each feature map is first rescaled, and then a style, calculated from the generator's input, sets its new scale and shift.
+- [src-transformer-2017](../sources/src-transformer-2017.md) (grounded-in) Transformer: The paper is the source for the placement after the addition: the input of each part of a layer is added to its result, and layer normalisation follows, in the encoder as well as in the decoder.
+- [src-vit-2020](../sources/src-vit-2020.md) (grounded-in) ViT: The paper is the source for the placement before the block: a Transformer for images, whose design follows the original as closely as possible, applies layer normalisation before every block.
+- [softmax](softmax.md) (contrasts-with) Softmax: Both rescale a list of numbers, but for different ends. Softmax turns scores into positive weights that add up to one; normalisation usually centres numbers around zero, so that the next calculation receives them on a steady scale.
+- [convolution](convolution.md) (related) Convolution: A convolution applies the same filter at every place of an image. Batch normalisation respects this: it treats all positions of a filter's output alike, with one mean and one scale for the whole map.
+- [residual-connection](residual-connection.md) (related) Residual connection: In many deep networks the two stand side by side: the residual connection adds a block's input to its result, and normalisation rescales the numbers either before the block or after the addition.

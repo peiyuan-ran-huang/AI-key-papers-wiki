@@ -3,7 +3,7 @@ title: "Foundation artificial intelligence models for health recognition by use 
 type: source
 tags: [CV, ViT, self-supervised-learning, foundation-model, ageing, survival, oncology]
 created: 2026-11-07
-last_updated: 2026-12-10
+last_updated: 2026-12-24
 status: cross-verified
 sources: [haugg2026fahrface]
 audit_scope: facts-and-teaching
@@ -20,7 +20,7 @@ paradigm: self-supervised
 task: facial-age-estimation-and-survival-prediction
 venue: The Lancet Digital Health
 key_innovation: "A facial-image foundation model supports separately fine-tuned age and survival biomarkers evaluated in radiotherapy cohorts."
-lineage: []
+lineage: [he2021mae]
 ---
 > **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
@@ -113,17 +113,26 @@ The contribution is a reusable facial representation adapted to two differently 
 
 ## Lineage
 
-**Builds on / ingredients.** `lineage: []` withholds per-work derivation keys under the vault's emission rule. The appendix explicitly describes ViT architecture and transfer of pretrained `facebook/vit-mae-base` weights as instantiated components, then adds task-specific heads and further training. These component-use statements are recorded here and in Connections rather than converted into per-work idea-source claims. The prior FaceAge work is discussed and benchmarked, and WebFace42M is training data. The introduction's broad “Building on these AI advancements” passage refers to a field-level context rather than a specific per-work derivation. (Main, pp 1–2; appendix, pp 1–7.)
+**Grew out of**
 
-**Led to.** No later-work claim is made from this source.
+- [MAE](src-mae-2021.md) (`he2021mae`; method and weights). For: FAHR-Face, a foundation model trained on facial photographs. Kept: the trained base-sized model and its training task: most image patches are hidden and their pixels reconstructed. Changed: smaller input images with interpolated position embeddings; training continued on face photographs. “The fine-tuning process leverages transfer learning from the pre-trained weights of the 'facebook/vit-mae-base' \[3\] model” (supplement, PDF p. 2)
+
+**Undecided**
+
+- Bontempi et al., 2025, FaceAge. For: The paper says that the authors developed FaceAge in their previous study to estimate biological age from facial photographs, and its new FAHR-FaceAge has nearly the same name and the same task. Against: The paper uses FaceAge as the earlier model against which the new one is compared, and it names no design, training method or weights that were taken over from it.
+
+**Source not named**
+
+- the two-stage, age-balanced fine-tuning of FAHR-FaceAge: no source given.
+- the ranking loss that trains FAHR-FaceSurvival: described as custom, no source given.
 
 ## Connections
 
-- [uses architecture from](src-vit-2020.md) — the foundation backbone is a ViT.
-- [uses method and pretrained weights from](src-mae-2021.md) — masked image reconstruction supplies the foundation-learning objective and initial model.
-- [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) — foundation-stage learning precedes the supervised age and survival tasks.
-- [uses for interpretation](../concepts/attention.md) — averaged attention maps localize model attention, subject to the interpretability limits above.
-- [reporting context](src-tripod-ai-2024.md) — the main article says reporting followed TRIPOD+AI. No reporting-compliance assessment is inherited from it.
+- [src-mae-2021](src-mae-2021.md) (builds-on) MAE: FAHR-Face starts from the released masked-autoencoder model and continues its training on face photographs with the same task: most patches of an image are hidden and their pixels reconstructed. It is then fine-tuned for age and for survival.
+- [src-tripod-ai-2024](src-tripod-ai-2024.md) (uses) TRIPOD+AI: The FAHR-Face study follows TRIPOD+AI guidance for reporting clinical prediction models that use regression or machine learning.
+- [src-vit-2020](src-vit-2020.md) (uses) ViT: The FAHR-Face models use the Vision Transformer as their network: it treats a photograph as a sequence of small patches. The same network with random starting weights is the baseline that shows what the pretraining contributes.
+- [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: FAHR-Face learns from unlabelled face photographs by reconstructing hidden patches. It is then fine-tuned with labels in two separate models, one for estimating age from a face and one for predicting survival.
+- [attention](../concepts/attention.md) (related) Attention: From the trained FAHR-Face models the authors generate attention maps, which show the regions of the face that contribute most to a prediction. The age model and the survival model turn out to rely on distinct regions.
 
 ## Common confusions
 

@@ -3,7 +3,7 @@ title: Dermatologist-level classification of skin cancer with deep neural networ
 type: source
 tags: [CNN, CV, medical-imaging, diagnostic-accuracy, skin-cancer, transfer-learning]
 created: 2026-11-26
-last_updated: 2026-12-13
+last_updated: 2026-12-24
 status: cross-verified
 sources: [esteva2017skincancer]
 citation_key: esteva2017skincancer
@@ -14,7 +14,7 @@ category: health-bio
 architecture_family: cnn
 paradigm: supervised
 key_innovation: "One CNN learns fine-grained skin disease classes and sums their probabilities into different task-specific classes using a clinician-built taxonomy."
-lineage: []
+lineage: [szegedy2015inceptionv3]
 task: image-classification
 venue: Nature
 audit_scope: facts-and-teaching
@@ -99,23 +99,29 @@ The taxonomy serves two purposes in one classifier. It lets training retain clin
 
 ## Lineage
 
-- **Builds on** — None; `lineage:` is `[]`. The paper predicates no derivation of its own method on a prior work. Its own method contribution is the disease taxonomy and partitioning procedure.
-- **Used, not derived from** — The paper uses Inception v3 pretrained on ImageNet and adapts its weights to lesion images. It cites Szegedy et al., *Rethinking the Inception Architecture for Computer Vision* (ref. 9), for the backbone and Pan & Yang (ref. 28) for transfer learning. These references document the backbone and training approach.
-- **Led to** — The authors propose testing the method in clinical settings and discuss applications on mobile devices. These are proposed uses in the source.
+**Grew out of**
+
+- Szegedy, 2015, Rethinking the Inception architecture (Inception v3) (`szegedy2015inceptionv3`; weights; no page here). For: a CNN that classifies skin lesions from images (deep learning system for automated dermatology). Kept: The Inception v3 network with its weights pretrained on ImageNet. Changed: The final classification layer is removed and all layers are trained further on the skin images, with the training classes of the new taxonomy. “We utilize a GoogleNet Inception v3 CNN architecture \[9\] that was pretrained on approximately 1.28 million images (1,000 object categories) from the 2014 ImageNet Large Scale Visual Recognition Challenge \[6\], and train it on our dataset using transfer learning.” (PDF p. 1)
+
+**Source not named**
+
+- Disease taxonomy: the paper says that dermatologists derived it bottom-up and names no earlier taxonomy.
+- Disease-partitioning algorithm: no source named.
 
 ## Connections
 
-- [fine-tuning](../concepts/fine-tuning.md) (uses) — The authors update the pretrained CNN across all layers on labelled lesion images.
-- [softmax](../concepts/softmax.md) (uses) — Fig. 1 labels the final softmax. Its fine-grained probabilities feed the taxonomy aggregation.
-- [src-googlenet-2014](src-googlenet-2014.md) — This page covers GoogLeNet, which the paper cites as ref. 10. The lesion classifier uses Inception v3, cited separately as ref. 9.
-- [src-diabetic-retinopathy-2016](src-diabetic-retinopathy-2016.md) — A parallel clinical imaging study. The retinal study evaluates decisions on fundus photographs against panel grades. The skin-lesion comparison in Fig. 3 uses biopsy-confirmed labels and image-only reader decisions.
+- [src-googlenet-2014](src-googlenet-2014.md) (uses) GoogLeNet: The skin classifier is built from Inception v3, a later version of the GoogLeNet network: the authors take it with its trained weights, remove its final classification layer and train it further on skin images.
+- [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: The skin classifier starts from a network already trained on images of general objects; its last layer is removed and all layers are then trained further on labelled pictures of skin lesions.
+- [src-diabetic-retinopathy-2016](src-diabetic-retinopathy-2016.md) (related) Deep learning for diabetic retinopathy: Both studies use Inception v3 to classify medical photographs and compare its performance with specialists’ judgments. One classifies skin lesions and the other detects diabetic retinopathy in retinal photographs.
+- [softmax](../concepts/softmax.md) (related) Softmax: The softmax in the skin lesion classifier's network gives a probability for each fine disease class. These probabilities are then added up to obtain the probabilities of broader disease classes.
+- [src-high-performance-medicine-2019](src-high-performance-medicine-2019.md) (later-work) High-performance medicine: A later review that describes this work.
 
 ## Common confusions
 
 - **Training classes and inference classes** — The CNN's [softmax](../concepts/softmax.md) output is a distribution over 757 training classes. A diagnostic comparison selects and groups the relevant descendant classes.
 - **Curve and operating point** — AUC summarizes a threshold sweep. Each dermatologist contributes a single decision point for a given task. The scope of the comparison is the displayed images and reader question.
 - **General validation and biopsy-proven testing** — The first measures agreement with dermatologist-assigned disease labels. The second evaluates selected malignancy tasks against biopsy-confirmed labels.
-- **Reader results and clinical use** — The authors acknowledge that a dermatologist's clinical impression and diagnosis rest on contextual factors beyond inspection of a lesion in isolation, and they call for evaluation across the full spectrum of lesions encountered in typical practice (p. 118). The reader tests do not settle clinical use.
+- **Reader results and clinical use** — The authors acknowledge that a dermatologist's clinical impression and diagnosis rest on contextual factors beyond inspection of a lesion in isolation, and they call for evaluation across the full spectrum of lesions encountered in typical practice (p. 118). The reader tests do not settle clinical use. The authors discuss applications on mobile devices, which they say can potentially extend the reach of dermatologists outside of the clinic. This is a proposed use in the source.
 - **Transfer learning and fine-tuning** — The paper calls its training procedure transfer learning. Inception v3 is first pretrained as a classifier of the 1,000 ImageNet object classes, a labelled task, and then fine-tuned across all layers on lesion images (p. 115 and Methods). The vault's [fine-tuning](../concepts/fine-tuning.md) page describes fine-tuning after self-supervised pretraining on unlabelled text, so its first stage differs from this paper's. [Transfer learning](../concepts/transfer-learning.md) is the broader idea that covers both routes.
 
 ## Glossary terms

@@ -3,7 +3,7 @@ title: The future of digital health with federated learning
 type: source
 tags: [federated-learning, health-bio, privacy, heterogeneity, data-governance, medical-imaging]
 created: 2026-10-06
-last_updated: 2026-10-20
+last_updated: 2026-12-24
 status: cross-verified
 sources: [rieke2020future]
 citation_key: rieke2020future
@@ -146,18 +146,21 @@ The contribution is a healthcare synthesis and implementation agenda. It connect
 
 ## Lineage
 
-**`lineage: []` rationale.** The authors present a consensus perspective on an existing learning paradigm. They discuss prior methods and applications; Algorithm 1 explicitly illustrates previously cited work. The article makes no per-work claim that a new contribution of its own is derived from an individually named method. Being central to a review does not itself establish a builds-on relationship under this wiki's criterion.
+**No parent**: This paper is a review or commentary, and none of its sources is a parent.
 
-**Method context.** [src-fedavg-2016](src-fedavg-2016.md) (surveys) (reference 9), [src-fl-challenges-2019](src-fl-challenges-2019.md) (related-review) (reference 10), and [src-fl-open-problems-2019](src-fl-open-problems-2019.md) (related-review) (reference 12) provide bibliographic context. No downstream led-to claim is inferred from this perspective.
+**Line of research**
+
+- definitions of federated learning: Konecny 2016 beside McMahan 2017, Yang 2019, Kairouz 2019, Xu and Wang 2019.
 
 ## Connections
 
-- [federated-learning](../concepts/federated-learning.md) (explains) — collaborative learning with local data and governance/technical conditions.
-- distributed-optimization (discusses) — local learning and aggregation across parties with different data and network choices.
-- differential-privacy (discusses) — an additional protection considered with FL, with privacy–performance tradeoffs.
-- [src-fl-challenges-2019](src-fl-challenges-2019.md) (contrasts-with) — the cited broader technical review; this article foregrounds healthcare institutions and stakeholders.
-- [src-fedavg-2016](src-fedavg-2016.md) (surveys) — the previously proposed aggregation method named in Algorithm 1.
-- [src-fl-open-problems-2019](src-fl-open-problems-2019.md) (related-review) — the cited broader open-problems survey.
+- [src-fedavg-2016](src-fedavg-2016.md) (reviews) FedAvg: The perspective shows FedAvg as its example of how a central server combines the models of the participants, warns that it tends to fail when the data differ between sites, and contrasts its setting of consumer devices with better equipped hospitals.
+- [federated-learning](../concepts/federated-learning.md) (applies) Federated learning: Federated learning is the subject of the perspective. It explains how medical institutions could train a shared model together while patient data stay where they are, and discusses the challenges that need to be addressed.
+- [src-fl-challenges-2019](src-fl-challenges-2019.md) (cites) Federated learning, challenges and methods: The perspective cites the review of the challenges of federated learning for two technical points: participants may share only a part of the model's parameters, which can protect privacy better, and techniques that protect privacy may reduce the accuracy of the final model.
+- [src-fl-open-problems-2019](src-fl-open-problems-2019.md) (cites) Open problems in federated learning: The perspective directs readers to the survey of open problems in federated learning for technical detail. It also cites it for the uses for which federated learning was first developed, such as mobile and edge devices, and for ongoing research on protection against attacks.
+- differential-privacy (related) Differential privacy: The perspective names differential privacy as one of the additional protections that federated learning may need, because shared model updates can still reveal private data, and warns that such protections may cost accuracy.
+- distributed-optimization (related) Distributed optimization: The perspective writes federated learning as an optimisation problem spread over several parties: the overall error is a weighted sum of each party's own error, and each party improves the shared model locally before sending updates.
+- [src-fl-governance-2025](src-fl-governance-2025.md) (later-work) Governance of federated learning in healthcare: A later review that describes this work.
 
 ## Common confusions
 

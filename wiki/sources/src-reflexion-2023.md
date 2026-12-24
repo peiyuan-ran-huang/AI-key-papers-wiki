@@ -3,7 +3,7 @@ title: "Reflexion: Language agents with verbal reinforcement learning"
 type: source
 tags: [Reflexion, LLM, agent, RL, self-reflection, memory, reasoning, decision-making, code-generation, prompting, NLP]
 created: 2026-07-01
-last_updated: 2026-12-09
+last_updated: 2026-12-24
 status: cross-verified
 sources: [shinn2023reflexion]
 citation_key: shinn2023reflexion
@@ -119,23 +119,38 @@ Omitting **test generation** *hurts* (0.52 vs 0.60 baseline): without unit tests
 The single idea: **replace the numeric gradient of reinforcement learning with a linguistic one.** A Reflexion agent converts sparse feedback into a written self-reflection and accumulates those reflections in an episodic memory that conditions a **frozen** LLM on later trials — "reinforcing" the agent "not by updating weights, but instead through linguistic feedback". The paper frames this as parameterising "a policy as an agent's memory encoding paired with a choice of LLM parameters": learning lives in the *text of the memory*, not in the weights. This makes self-correction lightweight (no fine-tuning), able to carry nuanced targeted feedback (rather than a scalar), interpretable (the memory is human-readable), and a source of explicit hints — at the cost of relying on the LLM's own self-evaluation and offering no formal success guarantee. A secondary contribution is the **LeetcodeHardGym** benchmark (40 post-GPT-4-cutoff "hard" Leetcode problems, 19 languages).
 
 ## Lineage
-**Builds on.**
-- [ReAct (Yao et al., 2023)](src-react-2022.md) — **`yao2023react` WITHDRAWN 2026-08-25**, on the reading this bullet already carried: ReAct is used *as* the Actor / action generator, and §2 excludes a component the paper instantiates off the shelf "however central". The paper's own sentence is §3.1's "**We explore various Actor models, including Chain of Thought [26] and ReAct [30].** These diverse generation models allow us to explore different aspects of text and action generation within the Reflexion framework" — interchangeable components, named in a pair. Reflexion is the outer loop that reflects on ReAct trajectories.
-- [Chain-of-thought prompting (Wei et al., 2022)](src-cot-2022.md) — **`wei2022chain` WITHDRAWN 2026-08-25**, for the same reason and from the same sentence as ReAct: used *as* an Actor (reasoning-only HotPotQA) and *as* the prompt that generates the programming unit tests. Both typed `builds-on` verbs were **cut** in `## Connections`, not replaced (Convention 12).
-- **`brooks2022icpi` — the sole `lineage:` entry since 2026-08-25, and a forward reference** (no vault page; §2 says a target's absence governs only whether a key *resolves*, never whether it is *written*). §3.1 states it: "we also add a memory component *mem* that provides additional context to this agent. **This adaption was inspired by Brooks et al. [3], who suggest a policy iteration approach using in-context learning.**" Subject the paper's own adaption — the episodic memory that is Reflexion's central contribution — object one named work. **This is the second time the abolished in-vault-only convention is caught suppressing a real ancestor rather than admitting a false one** (after `src-efficientnet-2019` in group 8): the warrant was already written on this page, filed under "Non-vault ancestors", where the array could not reach it. Other non-vault works, which are **not** ancestors: **Sutton & Barto** (the credit-assignment framing); the programming baselines **AlphaCode** [14], **CodeT** [5], **Self-Debugging** [7], **CodeRL** [12]; **MultiPL-E** [4] (Rust translation); **StarChat** [13].
 
-**Concurrent / related (not an ancestor).**
-- [Self-Refine (Madaan et al., 2023)](src-self-refine-2023.md) — a *concurrent* single-generation self-improvement method (both are March 2023 arXiv preprints; Reflexion's arXiv ID 2303.11366 precedes Self-Refine's 2303.17651), so Reflexion does **not** build on it. The two **contrast**: Self-Refine iteratively refines a *single* generation in place, whereas Reflexion adds a persistent, cross-trial **episodic memory** over multi-step decision-making, reasoning, and coding. The Reflexion paper discusses Self-Refine only in its related work (§2).
+**Grew out of**
 
-**Led to.** Reflexion is a foundational **self-improving agent** pattern — the "reflect on failure → store the lesson in memory → retry" loop reused widely in later agent frameworks. The vault registers a direct sibling/descendant on the reasoning–acting–planning line not yet fully cross-linked: **LATS** (`src-lats-2023`, Language Agent Tree Search, which unifies reasoning, acting, and planning with tree search).
+- Brooks, 2022, In-context policy iteration (`brooks2022icpi`; idea; no page here). For: Reflexion framework. Kept: improving a policy through what stands in the context of the model instead of through its weights. Changed: the context is filled with the agent's own verbal reflections on failed trials, kept in a memory. “In addition, we also add a memory component mem that provides additional context to this agent. This adaption was inspired by Brooks et al. \[3\], who suggest a policy iteration approach using in-context learning.” (PDF p. 4)
+
+**Source not named**
+
+- LeetcodeHardGym: the paper names no earlier environment from which its design was taken.
+- Self-reflection: the paper calls it an emergent property of language models and names no single source for it.
+
+**Led to**
+
+- [ARIS](src-aris-2026.md) (idea)
 
 ## Connections
-- [src-react-2022](src-react-2022.md) — ReAct is Reflexion's Actor / action generator (the trajectories it reflects on); a component used, so the typed verb was cut with the `lineage:` key on 2026-08-25.
-- [src-cot-2022](src-cot-2022.md) — CoT is the other Actor and the unit-test-generation prompt; typed verb cut with the `lineage:` key on 2026-08-25.
-- [src-self-refine-2023](src-self-refine-2023.md) (contrasts-with) — Self-Refine (concurrent, both March 2023) iterates on a *single generation* via self-feedback; Reflexion persists reflections in an *episodic memory* across whole trials and covers multi-step decision-making.
-- [src-tot-2023](src-tot-2023.md) (contrasts-with) — Tree of Thoughts does deliberate *search over thoughts within one attempt*; Reflexion learns *across attempts* by accumulating verbal memory (different axis: within-trial search vs cross-trial memory).
-- [src-hugginggpt-2023](src-hugginggpt-2023.md) (relates-to) — a sibling LLM-agent-line paper Reflexion cites in its intro survey of agents (not a direct methodological ancestor).
-- Concept pages: [in-context learning](../concepts/in-context-learning.md), [prompting](../concepts/prompting.md), [few-shot](../concepts/few-shot.md), [language model](../concepts/language-model.md).
+
+- [src-cot-2022](src-cot-2022.md) (uses) Chain-of-thought prompting: Reflexion uses chain-of-thought prompting to work through reasoning step by step and to generate tests for code. The paper also compares Reflexion with chain-of-thought prompting alone.
+- [src-gpt-3-2020](src-gpt-3-2020.md) (uses) GPT-3: In its experiments with household tasks in a text-based environment, Reflexion runs its agents on GPT-3 as the language model.
+- [src-react-2022](src-react-2022.md) (uses) ReAct: Reflexion uses ReAct, which lets a language model alternate between reasoning and acting, as one of the actors that generate its actions. ReAct without self-reflection is the baseline it is compared with.
+- [src-self-refine-2023](src-self-refine-2023.md) (compares-with) Self-Refine: Reflexion describes Self-Refine as revising an individual response through repeated feedback from the model itself. Reflexion keeps the model’s written reflections across attempts so they can guide later decisions.
+- [in-context-learning](../concepts/in-context-learning.md) (applies) In-context learning: Reflexion improves an agent without changing the weights of its language model: lessons from failed trials are written as text and added to the context that the model reads in the next trial.
+- [language-model](../concepts/language-model.md) (applies) Language model: Reflexion is a method for agents built on large language models: one model acts, and a language model also writes the verbal reflections from which the agent learns in later trials.
+- [few-shot](../concepts/few-shot.md) (related) Few-shot learning: Reflexion gives its language models a few worked examples in the prompt, both for solving the tasks and for writing the self-reflections.
+- [prompting](../concepts/prompting.md) (related) Prompting: Reflexion prompts its actor to produce text and actions. Its prompts for ReAct and for writing self-reflections include worked examples.
+- [llm-agent-lineage](../lineages/llm-agent-lineage.md) (treated-in) Lineage of language-model agents: Shows the descent of this work among related ones.
+- [src-aris-2026](src-aris-2026.md) (led-to) ARIS: A later paper whose core contribution grew out of this one.
+- [src-ai-research-automation-2026](src-ai-research-automation-2026.md) (later-work) The AI Scientist: A later paper that takes something from this work into its own.
+- [src-gpt-4v-2023](src-gpt-4v-2023.md) (later-work) GPT-4V: A later paper that takes something from this work into its own.
+- [src-lats-2023](src-lats-2023.md) (later-work) LATS: A later paper that takes something from this work into its own.
+- [src-metagpt-2023](src-metagpt-2023.md) (later-work) MetaGPT: A later paper that sets itself beside this work.
+- [src-toolgen-2024](src-toolgen-2024.md) (later-work) ToolGen: A later paper that sets itself beside this work.
+- [src-tot-2023](src-tot-2023.md) (later-work) Tree of Thoughts: A later paper that mentions this work.
 
 ## Common confusions
 - **Reflexion vs. Self-Refine.** Both use an LLM's self-feedback, but Self-Refine ([src-self-refine-2023](src-self-refine-2023.md)) refines *one* generation in place and is "limited to single-generation reasoning tasks"; Reflexion adds a **persistent episodic memory** of reflections that carries across *whole trials* and works on multi-step decision-making, coding, and reasoning.

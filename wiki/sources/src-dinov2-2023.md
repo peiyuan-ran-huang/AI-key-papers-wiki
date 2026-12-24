@@ -3,7 +3,7 @@ title: "DINOv2: Learning Robust Visual Features without Supervision"
 type: source
 tags: [ViT, CV, SSL, knowledge-distillation]
 created: 2026-11-28
-last_updated: 2026-12-20
+last_updated: 2026-12-24
 status: cross-verified
 sources: [oquab2024dinov2]
 citation_key: oquab2024dinov2
@@ -15,7 +15,7 @@ category: vit-ssl
 architecture_family: transformer
 paradigm: self-supervised
 key_innovation: "Training image-level and patch-level visual features at scale with retrieval-curated image data, an adapted iBOT training recipe, and distillation from a frozen ViT-g teacher."
-lineage: []
+lineage: [hinton2015distilling, wenzek2020ccnet, caron2021dino, dosovitskiy2021vit, zhou2022ibot]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-17
 audited_by: paper-audit-v0.25.0
@@ -136,19 +136,42 @@ The paper adapts a discriminative self-supervised recipe to make large curated p
 
 ## Lineage
 
-- **iBOT, with no key recorded.** Section 2 says “we build on top of Zhou et al. (2022a) that we find particularly suited for scaling”. Section 6.1 says “Our approach improves over the iBOT method by combining it with several existing components described in Sec. 4”, and its ablation adds components to a baseline iBOT model. The cited work is [iBOT](https://openreview.net/forum?id=ydopy-e6Dg) (Jinghao Zhou et al., ICLR 2022). These sentences name iBOT as the starting point of the whole method. Other passages treat parts of iBOT as parts of DINOv2. Section 4 describes “a combination of DINO and iBOT losses with the centering of SwAV”, and Table 3b removes the iBOT masked-image loss while the rest of the recipe stays. The owner ruled on 2026-12-20 that the first two sentences give iBOT no `lineage` key. The ground put to the owner, for all the works ruled this way together, was that each is cited as a part, a comparator, data, a class of methods or an evaluation design, and that where the paper takes over the work's parts the reading as a part wins. On this page's reading, iBOT supplies parts of the training recipe. The ruling decides only the sentences recorded for it (`_meta/decisions/0024` § Applied case, 2026-12-20 (second)).
-- **Training components.** DINO contributes the class-token objective and SwAV the Sinkhorn–Knopp normalisation used for teacher centering (§4). Both enter the new training procedure as components, so no key is recorded for them. Appendix B.1 also credits the DINO and iBOT codebases, which are tools.
-- **Data curation.** The curation approach is “inspired by text curation pipelines” (§2), with Wenzek et al. (2020) as the one cited example. Section 1 also says that the pipeline “is inspired by pipelines used in NLP” and cites the same work. Each sentence names a class of pipelines and not one work, so no key is recorded for either. Section 2 also says “Our dataset construction borrows from the image retrieval community” and cites Weinzaepfel et al. (2021), Radenović et al. (2018b), Berman et al. (2019), Douze et al. (2009), Tolias et al. (2016) and Revaud et al. (2019). This is a collective credit to a community, so it gives no key.
-- **Led to** — Section 10 proposes scaling further and integrating the features into a language-enabled system. These are the authors' proposed directions.
+**Grew out of**
+
+- [Knowledge distillation (the 2015 paper)](src-knowledge-distillation-2015.md) (`hinton2015distilling`; method). For: DINOv2 models. Kept: training a small model to reproduce the output of a large one. Changed: done within the self-supervised training loop, with the large model as frozen teacher and the averaged student as final model. “we train a ViT model (Dosovitskiy et al., 2021) with 1B parameters and distill it into a series of smaller models” (PDF p. 1)
+- Wenzek 2020, CCNet: extracting high quality monolingual datasets from web crawl data (`wenzek2020ccnet`; idea; no page here). For: automatic pipeline for a curated image dataset. Kept: automatic curation of a raw web collection by its likeness to a trusted reference collection. Changed: moved from text to images; visual similarity to curated image datasets replaces the score of a language model. “This pipeline is inspired by pipelines used in NLP (Wenzek et al., 2020), where data similarities are used instead of external metadata and do not require manual annotation.” (PDF p. 2)
+- [DINO](src-dino-2021.md) (`caron2021dino`; method). For: DINOv2 models. Kept: the image-level loss between a student and a teacher network on different crops of one image. Changed: joined with the iBOT loss under separate heads; the centering step is replaced; a regularizer is added. “We learn our features with a discriminative self-supervised method that can be seen as a combination of DINO and iBOT losses with the centering of SwAV (Caron et al., 2020).” (PDF p. 5)
+- [ViT](src-vit-2020.md) (`dosovitskiy2021vit`; method). For: DINOv2 models. Kept: the Vision Transformer as the architecture of all released encoders. Changed: sizes adapted for compute efficiency; trained without labels. “In terms of models, we train a ViT model (Dosovitskiy et al., 2021) with 1B parameters and distill it into a series of smaller models” (PDF p. 1)
+- Zhou 2022, iBOT: image BERT pre-training with online tokenizer (`zhou2022ibot`; method; no page here). For: training method that combines and scales existing techniques. Kept: the self-distillation training with an image-level and a masked patch-level objective. Changed: separate heads for the two objectives, Sinkhorn-Knopp centering, an added regularizer, a high-resolution phase and a faster implementation. “We revisit existing discriminative self-supervised approaches that learn features at both the image and patch level, such as iBOT (Zhou et al., 2022a), and we reconsider some of their design choices under the lens of a larger dataset.” (PDF p. 2)
+
+**Line of research**
+
+- Image retrieval (Weinzaepfel 2021, Radenović 2018, Berman 2019, Douze 2009, Tolias 2016, Revaud 2019): the dataset construction 'borrows from the image retrieval community'.
+
+**Source not named**
+
+- Rebalancing of concepts by clustering, named in the introduction as 'a naive clustering approach': no source is given.
 
 ## Connections
 
-- **Architecture** — [ViT](src-vit-2020.md) supplies the patch and class-token encoder.
-- **Objectives** — [DINO](src-dino-2021.md) supplies the image-level loss and [SwAV](src-swav-2020.md) supplies the Sinkhorn–Knopp normalisation used for teacher centering.
-- **Training relation** — [Knowledge distillation](src-knowledge-distillation-2015.md) explains transfer from a large frozen teacher to smaller students.
-- **Concept** — [Self-supervised learning](../concepts/self-supervised-learning.md) explains pretraining targets derived from inputs.
-- **Contrast** — [Contrastive learning](../concepts/contrastive-learning.md) scores matching pairs against non-matching ones, which the DINO and iBOT losses do not do. [MAE](src-mae-2021.md) is trained to predict the masked part of an image from the rest.
-- **Comparison group** — [CLIP](src-clip-2021.md) and OpenCLIP are what the paper calls weakly supervised models (§7). Their features are trained with the help of text, which §1 calls text-guided pretraining. OpenCLIP ViT-G/14 stands for this group in the later comparisons (§7.1).
+- [src-dino-2021](src-dino-2021.md) (builds-on) DINO: DINOv2 combines DINO’s training objective with iBOT’s. The DINO objective compares features from different crops of the same image.
+- [src-knowledge-distillation-2015](src-knowledge-distillation-2015.md) (builds-on) Knowledge distillation (the 2015 paper): The smaller DINOv2 models are made by knowledge distillation, for which the paper cites Hinton and co-authors: a small model learns to reproduce the outputs of a large, finished one instead of being trained from scratch.
+- [src-vit-2020](src-vit-2020.md) (builds-on) ViT: DINOv2 trains a Vision Transformer without labels and uses it to train smaller models. The Vision Transformer treats patches of an image like words in a text.
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: DINOv2 is trained with AdamW, a later version of the optimisation method Adam.
+- [src-deit-2020](src-deit-2020.md) (uses) DeiT: For one check, DINOv2 adopts the fine-tuning procedure from DeiT III, a later version of DeiT, and keeps its training settings.
+- [src-faiss-2024](src-faiss-2024.md) (uses) Faiss: DINOv2 uses Faiss to index numerical descriptions of images and search them in batches, both to find duplicates and to retrieve similar images.
+- [src-flashattention-2022](src-flashattention-2022.md) (uses) FlashAttention: DINOv2 uses its own version of FlashAttention, a way of computing the attention layers of the network that needs less memory and time.
+- [src-llama-2023](src-llama-2023.md) (uses) LLaMA: To estimate training emissions, DINOv2 uses the LLaMA paper’s assumptions about data centre energy efficiency and the carbon intensity of grid electricity.
+- [src-moco-2019](src-moco-2019.md) (uses) MoCo: DINOv2 builds part of its teacher network as a running average of earlier states of the student network, and cites MoCo for this way of updating.
+- [src-simclr-2020](src-simclr-2020.md) (uses) SimCLR: DINOv2 takes over a test procedure from SimCLR: the same set of image classification tasks, each solved by a simple classifier on top of the finished image features.
+- [src-swav-2020](src-swav-2020.md) (uses) SwAV: DINOv2 borrows one step from SwAV: a procedure that normalises the teacher network's outputs over a whole batch of images. It replaces the centering step of DINO and iBOT.
+- [src-clip-2021](src-clip-2021.md) (compares-with) CLIP: DINOv2 compares its features with CLIP’s. CLIP learns from images paired with text, while DINOv2 learns from images alone.
+- [src-mae-2021](src-mae-2021.md) (compares-with) MAE: DINOv2 compares itself with MAE, which learns by filling in hidden parts of an image. According to the paper, MAE features need further training with labels, while those of DINOv2 work as they are.
+- [src-swin-2021](src-swin-2021.md) (compares-with) Swin Transformer: DINOv2 is set beside other self-trained models in a test of image classification, among them EsViT, whose underlying network is a Swin Transformer.
+- [contrastive-learning](../concepts/contrastive-learning.md) (contrasts-with) Contrastive learning: Contrastive learning distinguishes between examples, while the DINOv2 objective described here trains a student network to agree with a teacher network on different crops of one image.
+- [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: DINOv2 is a large-scale test of this idea: it asks whether a model that learns from images alone, without labels or captions, can deliver image features that serve many tasks.
+- [src-oncoformer-2026](src-oncoformer-2026.md) (later-work) Oncoformer: A later paper that takes something from this work into its own.
+- [src-platonic-representation-jepa-2026](src-platonic-representation-jepa-2026.md) (later-work) Platonic Representation Hypothesis with JEPAs: A later paper that takes something from this work into its own.
 
 ## Common confusions
 

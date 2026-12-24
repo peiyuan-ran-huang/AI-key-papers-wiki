@@ -3,7 +3,7 @@ title: "Neural machine translation by jointly learning to align and translate (B
 type: source
 tags: [NLP, RNN, attention, alignment, encoder-decoder, machine-translation, softmax]
 created: 2026-07-29
-last_updated: 2026-12-09
+last_updated: 2026-12-24
 status: cross-verified
 sources: [bahdanau2015neural]
 audit_scope: facts-and-teaching
@@ -20,7 +20,7 @@ architecture_family: rnn-lstm   # taxonomy bucket, not a claim about the unit: �
 paradigm: supervised
 task: machine-translation
 key_innovation: "Replaces the encoder–decoder's single fixed-length context vector with a per-target-word context vector computed as a softmax-weighted sum over all encoder annotations, where the weights come from a jointly-trained feedforward alignment model — the soft-alignment mechanism the paper describes as implementing 'a mechanism of attention in the decoder'."
-lineage: [cho2014rnnencdec, sutskever2014seq2seq]
+lineage: [graves2013generating, cho2014rnnencdec, sutskever2014seq2seq]
 ---
 > **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. It passed its last audit on 2026-08-24, under the wiki's earlier rule, which let a page pass with up to two major problems outstanding; minor problems and claims the checkers could not confirm may also remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
@@ -29,7 +29,7 @@ lineage: [cho2014rnnencdec, sutskever2014seq2seq]
 
 ## TL;DR
 
-Bahdanau, Cho and Bengio **conjecture that** the **fixed-length context vector** is **a** bottleneck in RNN encoder–decoder neural machine translation, and remove it. Instead of compressing the whole source sentence into one vector `c`, their model (**RNNsearch**) computes a *distinct* context vector `c_i` for every target word `y_i`, as a weighted sum of encoder annotations `h_j`. The weights `α_ij` are produced by a single-layer feedforward **alignment model** trained jointly with everything else, so the model learns *where to look* by backpropagation rather than by a separate alignment step. On WMT'14 English-to-French, RNNsearch beats the comparable RNNencdec baseline in Table 1. On how that advantage varies with length, the paper's own summary is: "The improvement is more apparent with longer sentences, but can be observed with sentences of any length." The paper describes this mechanism, in its own words, as "a mechanism of attention in the decoder". Note that the paper does not claim the idea of aligning an output symbol to an input symbol as its own: §6.1 credits Graves (2013) with "a similar approach" in handwriting synthesis, and distinguishes this work from it (see *Lineage*).
+Bahdanau, Cho and Bengio **conjecture that** the **fixed-length context vector** is **a** bottleneck in RNN encoder–decoder neural machine translation, and remove it. Instead of compressing the whole source sentence into one vector `c`, their model (**RNNsearch**) computes a *distinct* context vector `c_i` for every target word `y_i`, as a weighted sum of encoder annotations `h_j`. The weights `α_ij` are produced by a single-layer feedforward **alignment model** trained jointly with everything else, so the model learns *where to look* by backpropagation rather than by a separate alignment step. On WMT'14 English-to-French, RNNsearch beats the comparable RNNencdec baseline in Table 1. On how that advantage varies with length, the paper's own summary is: "The improvement is more apparent with longer sentences, but can be observed with sentences of any length." The paper describes this mechanism, in its own words, as "a mechanism of attention in the decoder". Note that the paper does not claim the idea of aligning an output symbol to an input symbol as its own: §6.1 credits Graves (2013) with "a similar approach" in handwriting synthesis, and distinguishes this work from it (see *Method*).
 
 ## 🎓 For the newcomer
 
@@ -78,7 +78,7 @@ where `e_ij = a(s_{i-1}, h_j)` is an **alignment model** that "scores how well t
 Two design points the paper makes explicitly:
 
 - The alignment model `a` is "a feedforward neural network which is jointly trained with all the other components". Concretely it is, in the paper's own phrase, "a single-layer multilayer perceptron": `a(s_{i-1}, h_j) = v_a^\top \tanh(W_a s_{i-1} + U_a h_j)` (Appendix A.1.2). Because `U_a h_j` does not depend on `i`, it can be pre-computed to reduce cost. **The two appendix sections state its dimensions differently** — A.1.2 writes `W_a ∈ R^{n×n}`, `U_a ∈ R^{n×2n}`, `v_a ∈ R^{n}`, while the detailed model description in A.2.2 writes `v_a ∈ R^{n'}`, `W_a ∈ R^{n'×n}`, `U_a ∈ R^{n'×2n}`. The primed form is the consistent one, since A.2.3 defines `n'` as the alignment model's own hidden size (1000); this is a paper-internal inconsistency, not a transcription choice made here.
-- "unlike in traditional machine translation, the alignment is not considered to be a latent variable. Instead, the alignment model directly computes a soft alignment, which allows the gradient of the cost function to be backpropagated through." That gradient trains the alignment model and the translation model jointly.
+- "unlike in traditional machine translation, the alignment is not considered to be a latent variable. Instead, the alignment model directly computes a soft alignment, which allows the gradient of the cost function to be backpropagated through." That gradient trains the alignment model and the translation model jointly. The paper distinguishes its mechanism from the similar approach of Graves (2013) for handwriting synthesis: there "the modes of the weights of the annotations only move in one direction", which the paper calls "a severe limitation" for translation, where "(long-distance) reordering is often needed" (§6.1).
 
 The paper also offers a probabilistic reading: the weighted sum can be understood "as computing an expected annotation, where the expectation is over possible alignments", with `α_ij` the probability that target word `y_i` is aligned to (or translated from) source word `x_j`.
 
@@ -149,24 +149,33 @@ A **per-target-word context vector** produced by a **jointly-trained, differenti
 
 ## Lineage
 
-**Builds on** — the paper names **two** works jointly as the framework it builds upon, and both are mirrored in this page's `lineage:` frontmatter. §2.1: "Here, we describe briefly the underlying framework, called RNN Encoder–Decoder, proposed by Cho et al. (2014a) and Sutskever et al. (2014) **upon which we build** a novel architecture that learns to align and translate simultaneously." The Conclusion restates it: "We extended the basic encoder–decoder by letting a model (soft-)search for a set of input words..." The items after those two are motivation, components, and related work the paper does *not* claim to derive from. (A `lineage:` entry records the paper's own claim and is written whether or not the ancestor yet has a vault page.)
+**Grew out of**
 
-- **Cho et al. (2014a), RNN Encoder–Decoder** — the baseline architecture this paper extends, and the source of its gated hidden unit. The paper notes the reduction explicitly: "the model becomes RNN Encoder–Decoder (Cho et al., 2014a), if we fix `c_i` to `→h_{T_x}`." **`lineage:` ancestor** (`cho2014rnnencdec`).
-- **Sutskever et al. (2014), sequence-to-sequence with LSTM** — the **co-named** half of that same RNN Encoder–Decoder framework: §2.1 credits it jointly with Cho et al. (2014a) as what this paper builds upon, not as a parallel line it merely cites. It is also the reported prior result that NMT could approach phrase-based performance. **`lineage:` ancestor** (`sutskever2014seq2seq`).
-- **Cho et al. (2014b)** — an empirical demonstration that basic encoder–decoder performance degrades with input length, which motivates this paper. (§1 names Cho et al. (2014b) alone; §7 pairs it with Pouget-Abadie et al. (2014) as the basis for the conjecture.)
-- **Schuster and Paliwal (1997), bidirectional RNNs** — the encoder.
-- **Graves (2013), handwriting synthesis** — related prior work rather than an ancestor: §6.1 calls it "a similar approach" and then *distinguishes* this paper's mechanism from it — there "the modes of the weights of the annotations only move in one direction", a monotonicity restriction the paper calls "a severe limitation" for translation, where "(long-distance) reordering is often needed". Listed here for context; the paper does not present itself as building on it.
-- Supporting components: Hochreiter and Schmidhuber (1997) for LSTM as the alternative gated unit; Goodfellow et al. (2013) maxout; Pascanu et al. (2014) deep output; Zeiler (2012) Adadelta; Axelrod et al. (2011) data selection.
+- Graves 2013, Generating sequences with recurrent neural networks (`graves2013generating`; idea; no page here). For: an extension to the encoder-decoder model that (soft-)searches the source sentence and learns to align and translate jointly. Kept: aligning an output symbol with the input symbols through weights of the annotations that an alignment model gives. Changed: the weights need not move in one direction only: a weight is computed for every source word at each target word, so that reordering is possible. “A similar approach of aligning an output symbol with an input symbol was proposed recently by Graves (2013) in the context of handwriting synthesis.” (PDF p. 8)
+- Cho 2014, Learning phrase representations using RNN encoder-decoder for statistical machine translation (Cho et al., 2014a) (`cho2014rnnencdec`; method; no page here). For: an extension to the encoder-decoder model that (soft-)searches the source sentence and learns to align and translate jointly. Kept: one recurrent network that reads the source sentence and one that writes the translation, trained together; also its gated hidden unit. Changed: the single fixed-length vector is replaced by a separate context vector for each target word, a learned weighted sum over all source annotations. “Here, we describe briefly the underlying framework, called RNN Encoder–Decoder, proposed by Cho et al. (2014a) and Sutskever et al. (2014) upon which we build a novel architecture” (PDF p. 2)
+- [Seq2Seq](src-seq2seq-2014.md) (`sutskever2014seq2seq`; method). For: an extension to the encoder-decoder model that (soft-)searches the source sentence and learns to align and translate jointly. Kept: The encoder-decoder framework is kept: one network reads the source sentence and a second network writes the translation. Changed: Instead of relying on one fixed-length summary of the sentence, the model searches the source sentence for the parts that matter for each word it is about to write. “Here, we describe briefly the underlying framework, called RNN Encoder–Decoder, proposed by Cho et al. (2014a) and Sutskever et al. (2014) upon which we build a novel architecture” (PDF p. 2)
 
-**Led to.** [The Transformer](src-transformer-2017.md) retains an attention mechanism and removes the recurrence around it. The Transformer page records that attention predates it and credits this paper as a predecessor.
+**Source not named**
+
+- The (soft-)search itself, a learned weighted sum over all positions of the source sentence: the paper names a similar mechanism (Graves, 2013) but no source from which it took the idea.
+
+**Led to**
+
+- [GAT](src-gat-2017.md) (method)
+- [Attention Residuals](src-attnres-2026.md) (idea)
 
 ## Connections
 
-- [attention](../concepts/attention.md) (relates-to) — the mechanism is named as "a mechanism of attention in the decoder" in §3.1.
-- [src-transformer-2017](src-transformer-2017.md) (led-to) — the Transformer keeps attention and drops the RNN, and cites this work as *a* predecessor that used attention alongside recurrence — not the only one: its §1 cites attention mechanisms as `[2, 19]`, where `[2]` is this paper and `[19]` is Kim et al., *Structured attention networks* (ICLR 2017).
-- [cross-attention](../concepts/cross-attention.md) (relates-to) — `α_ij` scores a *decoder* state against *encoder* annotations: attention relating two **different** sequences, which is the relation the vault's cross-attention page is about. The verb here is *relates-to*, deliberately neither *introduces* nor *led-to*: whether that page's construction descends specifically from this one is not something this vault's sources establish, so no descent is asserted here. Not *introduces*, because that page defines the concept by the `softmax(QK^\top/\sqrt{d_k})V` form and a query/key/value split, and **neither is present in this paper** — its scorer `a(s_{i-1}, h_j) = v_a^\top \tanh(W_a s_{i-1} + U_a h_j)` is a single-layer MLP, not a scaled dot product (see *Common confusions*).
-- [softmax](../concepts/softmax.md) (builds-on) — Eq. (6) is a softmax over the alignment scores `e_ij`, which is what makes the weights a normalised, differentiable distribution over source positions.
-- [self-attention](../concepts/self-attention.md) (contrasts-with) — this paper's attention relates two *different* sequences (source and translation); self-attention relates a sequence to itself. The term appears nowhere in this paper, and its scorer relates the decoder state to encoder annotations, never a sequence to itself.
+- [src-seq2seq-2014](src-seq2seq-2014.md) (builds-on) Seq2Seq: The paper builds its model on the encoder-decoder of Seq2Seq and of Cho et al., which turns the source sentence into one fixed-length vector. The new model instead searches the source sentence for the relevant parts each time it writes a word.
+- [self-attention](../concepts/self-attention.md) (contrasts-with) Self-attention: As it generates the translation, the decoder uses its current state to decide which parts of the source sentence to focus on, directing attention across the two sequences.
+- [attention](../concepts/attention.md) (introduces) Attention: The paper gives the part that writes the translation what it calls a mechanism of attention: for each word, the model decides which parts of the source sentence to pay attention to, and it learns this together with translating.
+- [cross-attention](../concepts/cross-attention.md) (introduces) Cross-attention: The paper adds a way to link the translation to the source sentence. For each new word, the model uses what it has translated so far to decide which parts of the source sentence matter most.
+- [softmax](../concepts/softmax.md) (related) Softmax: The paper uses softmax to give each possible next word a probability in the translation.
+- [src-attnres-2026](src-attnres-2026.md) (led-to) Attention Residuals: A later paper whose core contribution grew out of this one.
+- [src-gat-2017](src-gat-2017.md) (led-to) GAT: A later paper whose core contribution grew out of this one.
+- [src-fhir-ehr-prediction-2018](src-fhir-ehr-prediction-2018.md) (later-work) Deep learning with electronic health records (FHIR): A later paper that takes something from this work into its own.
+- [src-mamba-2023](src-mamba-2023.md) (later-work) Mamba: A later paper that mentions this work.
+- [src-transformer-2017](src-transformer-2017.md) (later-work) Transformer: A later paper that takes something from this work into its own.
 
 ## Common confusions
 

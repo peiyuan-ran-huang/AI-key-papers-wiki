@@ -3,7 +3,7 @@ title: "Ensemble learning of pathology foundation models for precision oncology"
 type: source
 tags: [CV, pathology, foundation-model, ensemble-learning, contrastive-learning, weak-supervision, precision-oncology]
 created: 2026-11-08
-last_updated: 2026-12-10
+last_updated: 2026-12-24
 status: cross-verified
 sources: [luo2026pathologyensemble]
 audit_scope: facts-and-teaching
@@ -19,7 +19,7 @@ category: health-bio
 architecture_family: hybrid
 paradigm: other
 key_innovation: "ELF trains a shared slide encoder across heterogeneous pathology foundation-model features and concatenates attention-pooled native embeddings for downstream oncology prediction."
-lineage: []
+lineage: [ilse2018abmil, vandenoord2018cpc, he2020moco]
 task: [disease-subtyping, biomarker-prediction, treatment-response-prediction]
 venue: "Cancer Cell 44(10):1981-1996.e8"
 ---
@@ -47,7 +47,7 @@ ELF (Ensemble Learning of Foundation models) combines five pretrained pathology 
 
 The paper motivates ELF by the heterogeneous pretraining datasets and strategies of existing pathology foundation models. A single model need not perform best across all downstream problems. The proposed contribution is to exploit complementary representations at the slide level while retaining information specific to each constituent model (Introduction and Discussion).
 
-The five tile encoders are UNI, CONCHV1.5, GigaPath, H-Optimus-0, and Virchow2. The main slide-level comparators are CHIEF, Prov-GigaPath, and TITAN. Additional ablations compare pooling, attention-based multiple instance learning (ABMIL), COBRAII, and the distillation-based GPFM. These are ingredients or comparators, not automatically method-lineage ancestors.
+The five tile encoders are UNI, CONCHV1.5, GigaPath, H-Optimus-0, and Virchow2. The main slide-level comparators are CHIEF, Prov-GigaPath, and TITAN. Additional ablations compare pooling, attention-based multiple instance learning (ABMIL), COBRAII, and the distillation-based GPFM. These are ingredients or comparators.
 
 ## Method
 
@@ -159,17 +159,28 @@ The contribution is a jointly pretrained, shared slide-aggregation module for he
 
 ## Lineage
 
-`lineage: []` records the absence of an identified per-work derivation claim under the vault's textual criterion. The methods **use** ABMIL as the backbone, MoCoV3 as the training framework, CLAM for preprocessing, LayerNorm for normalization, and five existing tile encoders for features. Those explicit use relationships do not by themselves assert that this paper extends each cited work. GPFM and COBRAII are also evaluated as alternative approaches; benchmark comparison is not a derivation claim. No later descendant is established by the ingested source.
+**Grew out of**
+
+- Ilse, 2018, Attention-based deep multiple instance learning (ABMIL) (`ilse2018abmil`; method; no page here). For: ELF. Kept: a learned attention weight for each image tile, with which the tiles are averaged into one description of the slide. Changed: eight such networks side by side, shared by the features of five models and trained in advance without task labels. “ELF employs the attention-based multiple instance learning (ABMIL) model \[28,71\] with multiple attention heads as a backbone, \[6,29,74\] because many recent studies \[18,75,76\] have demonstrated that ABMIL is a broadly applicable and effective method” (PDF p. 20)
+- van den Oord, 2018, Representation learning with contrastive predictive coding (InfoNCE) (`vandenoord2018cpc`; method; no page here). For: ELF (Ensemble Learning of Foundation models), a pretrained slide-level foundation model. Kept: the InfoNCE contrastive loss: pull a query to its positive key and away from negative samples. Changed: positive and negative pairs are formed across foundation models and tissue regions, and a weakly supervised classification loss is added. “The contrastive loss follows the InfoNCE formulation,80 where for a given query q, the objective maximizes agreement with its corresponding positive key k+ while minimizing similarity to negative samples:” (PDF p. 21)
+- [MoCo](src-moco-2019.md) (`he2020moco`; method). For: ELF. Kept: contrastive learning with a base encoder and a slowly updated momentum encoder. Changed: what counts as a matching pair: the same tissue seen by different pathology models, or overlapping regions seen by one model; a classification task is added. “We trained ELF with the momentum contrastive learning framework (MoCoV3), \[16\] which consists of a base encoder and a momentum encoder to learn discriminative slide-level representations.” (PDF p. 20)
+
+**Source not named**
+
+- combining several pathology models by ensemble learning: earlier attempts are named only as what does not work well enough.
+- the added classification task (cancer or not, organ of origin): the text gives no source; only a supplement table puts a citation of CHIEF beside it.
 
 ## Connections
 
-- [contrastive-learning](../concepts/contrastive-learning.md) (uses) — matching tissue representations across models/views supplies the contrastive training signal.
-- [self-supervised-learning](../concepts/self-supervised-learning.md) (see-also) — explains one component of the learning setup; ELF additionally uses cancer/normal and organ labels.
-- [embedding-space](../concepts/embedding-space.md) (uses) — separates tile embeddings, harmonized vectors, and final slide features.
-- [softmax](../concepts/softmax.md) (uses) — normalizes the shared slide encoder's patch attention weights.
-- [src-moco-2019](src-moco-2019.md) (see-also) — conceptual context for momentum encoders; the method named by this paper is MoCoV3, not a claim to reproduce the earlier MoCo configuration.
-- [self-attention](../concepts/self-attention.md) (contrasts-with) — the query-key-value mechanism that ELF's gated ABMIL attention heads do not use; each head scores patches with its own gated ABMIL network, and the head scores are averaged before softmax (p. e3).
-- [fine-tuning](../concepts/fine-tuning.md) (contrasts-with) — the adaptation route ELF's evaluation does not take: the slide encoder stays frozen and only a probe is fitted per task (p. e4).
+- [src-moco-2019](src-moco-2019.md) (builds-on) MoCo: ELF trains with MoCo v3, using a slowly updated encoder. It matches descriptions of the same tissue region from different models, or descriptions of overlapping regions from the same model.
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: ELF is pretrained with AdamW, a later version of the optimisation method Adam.
+- [src-mae-2021](src-mae-2021.md) (uses) MAE: For its tests ELF adopts linear probing and cites MAE for it: the trained model is frozen, and only a simple classifier is fitted on its output for each task.
+- [fine-tuning](../concepts/fine-tuning.md) (contrasts-with) Fine-tuning: For downstream tasks, ELF leaves the slide encoder unchanged and fits a simple classifier to its output. The authors suggest this can help when there are too few data to fine-tune a model.
+- [self-attention](../concepts/self-attention.md) (contrasts-with) Self-attention: ELF’s multi-head pooling differs from self-attention. Each head scores the image tiles, and the combined scores determine how much each tile contributes to the slide summary.
+- [contrastive-learning](../concepts/contrastive-learning.md) (applies) Contrastive learning: ELF uses contrastive learning to bring together slide descriptions from different models or different views of the same slide. It pushes apart descriptions from separate tissue regions.
+- [embedding-space](../concepts/embedding-space.md) (applies) Embedding space: ELF turns each tissue slide into one list of numbers, a point in an embedding space, by joining what five pathology models say about it. In this space, slides of the same brain tumour type lie in clusters.
+- [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: One part of ELF's training is self-supervised: it learns from the slides themselves, without labels. The other part uses simple labels, namely whether a slide shows cancer and from which organ it comes.
+- [softmax](../concepts/softmax.md) (related) Softmax: ELF uses softmax as a standard step: it turns the raw attention scores of all image tiles of a slide into weights for averaging them, so that slides with few or many tiles can be treated alike.
 
 ## Common confusions
 

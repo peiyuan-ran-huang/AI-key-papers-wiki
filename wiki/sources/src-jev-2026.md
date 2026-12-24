@@ -3,7 +3,7 @@ title: "Jev: TypeSafe AI documentation, cookbooks, and reference"
 type: source
 tags: [NLP, RL, classification, calibration, uncertainty, structured-decisions, SDK]
 created: 2026-10-06
-last_updated: 2026-10-21
+last_updated: 2026-12-24
 status: cross-verified
 sources: [typesafe2026jev]
 citation_key: typesafe2026jev
@@ -38,7 +38,7 @@ TypeSafe presents Jev as a text decision model: provide shared context and narro
 ## 🎓 For the newcomer
 
 - **Intuition.** Instead of asking a chatbot to write an explanation and then parsing it, ask a small question with a defined answer space: which category, how strong on a rubric, or how likely a yes/no condition is. Ask several independent questions about the same record, then use ordinary code to decide what happens next. [Introduction](https://docs.typesafe.ai/introduction), [Primitives](https://docs.typesafe.ai/primitives).
-- **Prerequisites.** [Language models — see-also](../concepts/language-model.md) provides the text-model background; [prompting — see-also](../concepts/prompting.md) explains specifying tasks through input. [Fine-tuning — contrasts-with](../concepts/fine-tuning.md) helps distinguish request-level adaptation from changing model weights. These links explain concepts, not Jev's undisclosed backbone.
+- **Prerequisites.** The page on [language models](../concepts/language-model.md) provides the text-model background; the one on [prompting](../concepts/prompting.md) explains specifying tasks through input. The one on [fine-tuning](../concepts/fine-tuning.md) helps distinguish request-level adaptation from changing model weights. These links explain concepts, not Jev's undisclosed backbone.
 - **Analogy.** An epidemiology workflow might turn a narrative record into several adjudication fields, preserve uncertainty, and send ambiguous records for review before applying a deterministic eligibility rule. This is an analogy only: Jev probabilities are model judgments about supplied text, not validated clinical measurements, causal effects or guarantees about the underlying patient. A missing statement and a false statement need separate criteria.
 - **Why it mattered.** The useful design target is a small semantic decision inside a controlled software workflow. The documentation connects typed outputs, uncertainty and batching to applications such as extraction checks, retrieval filtering and routing. Its description of Jev as the first “System One” model is publisher positioning; historical priority is not established here. [System One](https://docs.typesafe.ai/concepts/system-one).
 
@@ -146,16 +146,27 @@ The source's central design is a typed judgment interface that exposes the outco
 
 ## Lineage
 
-`lineage: []` records no established per-work derivation claim in the cited Jev design/training descriptions. The primer's derivation-flavoured sentence about RLCD is about a class, not a named work: "Pretrained language models have been adapted in two major ways. TypeSafe adds a third. RLHF and RLVR are shown here for context; TypeSafe's training path is RLCD." It names no individual model or paper that Jev builds on, and the backbone is undisclosed, so it warrants no key. Recipes use other models, BM25, CatBoost, taxonomies and datasets as tools or examples; those uses do not warrant ancestral keys. This is not a claim that Jev has no antecedents or is foundational. No downstream scholarly derivation is established in this digest.
+**No parent**: Every possible source is undecided and named below.
+
+**Undecided**
+
+- Kahneman, 2011, Thinking, fast and slow. For: The documentation presents Jev as the first "System One model" and says that this name comes from the concept of fast, intuitive thinking that Kahneman popularised in his book. Against: The documentation credits the book only with the name and the emphasis on fast judgments, and does not say that anything in the design or training of Jev was taken from it.
+
+**Source not named**
+
+- Jev: the documentation names neither the architecture nor a pretrained model from which training started.
+- RLCD: named and described by its goal; no algorithm and no source given.
+- The three question types (primitives): likened to software primitives, no source named.
 
 ## Connections
 
-- [Language model — see-also](../concepts/language-model.md): background on probabilities over text; Jev's typed decision interface does not identify its backbone or pretraining objective.
-- [Prompting — see-also](../concepts/prompting.md): request text defines decision instructions and criteria; ambiguity and ordering sensitivity still matter.
-- [Fine-tuning — contrasts-with](../concepts/fine-tuning.md): the publisher describes adaptation through requests, with shared weights rather than per-customer training.
-- [Embedding space — see-also](../concepts/embedding-space.md): the RAG-passage recipe retrieves candidates by cosine similarity over embeddings before Jev classifies them, while the re-ranking recipe shortlists with BM25 and can only reorder passages that reach that shortlist. This connection is explanatory, not a Jev derivation claim.
-- [InstructGPT — contrasts-with](src-instructgpt-2022.md): the primer shows RLHF for context beside RLCD and notes that RLHF was used to train InstructGPT; the InstructGPT page describes that route.
-- [LoRA — contrasts-with](src-lora-2021.md): the publisher says Jev is not fine-tuned or LoRA-adapted with customer data; adaptation happens through the request.
+- [src-rag-2020](src-rag-2020.md) (uses) RAG: A worked example in the Jev documentation builds on retrieval-augmented generation, in which passages are first searched and then handed to a language model that writes the answer. Between the two steps, Jev checks which passages are usable.
+- [src-instructgpt-2022](src-instructgpt-2022.md) (compares-with) InstructGPT: The documentation sets Jev's training beside learning from human feedback, the method used for InstructGPT. That method teaches a model to give answers that people prefer; Jev is trained to return decisions with probabilities that match how often they are correct.
+- [src-lora-2021](src-lora-2021.md) (compares-with) LoRA: LoRA adapts a trained model by adding small trainable matrices while its weights stay frozen. Jev is not adapted to customers in this way: the same weights serve all of them, and the content of the request shapes the answers.
+- [embedding-space](../concepts/embedding-space.md) (contrasts-with) Embedding space: An embedding turns a text into a few hundred numbers with no question attached, whereas Jev answers the questions that the user sends along with the text. The documentation suggests Jev as a replacement for, or an addition to, embeddings when searching for relevant passages.
+- [fine-tuning](../concepts/fine-tuning.md) (contrasts-with) Fine-tuning: Jev is not fine-tuned with a customer's data. The same trained model serves every account, and users adapt its answers through what they write in the request.
+- [language-model](../concepts/language-model.md) (contrasts-with) Language model: Like a language model, Jev understands text written in natural language. It does not generate text, however: it answers questions with typed decisions and probabilities that software can use directly.
+- [prompting](../concepts/prompting.md) (contrasts-with) Prompting: Jev offers an alternative to prompting a language model for a fixed format. Users send material and questions with instructions, add criteria for Choice or Score, and get answers their software can use directly.
 
 ## Common confusions
 

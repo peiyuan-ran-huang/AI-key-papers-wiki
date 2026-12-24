@@ -3,7 +3,7 @@ title: 'A field guide to federated optimization'
 type: source
 tags: [FL, SGD, NLP, optimization, distributed-learning, heterogeneity, privacy]
 created: 2026-10-06
-last_updated: 2026-10-20
+last_updated: 2026-12-24
 status: cross-verified
 sources: [wang2021field]
 citation_key: wang2021field
@@ -225,18 +225,27 @@ The contribution is a practical framework for reasoning about federated optimiza
 
 ## Lineage
 
-**Builds on.** This is a guide explaining earlier methods. It credits FedAvg to McMahan et al. [181] and the generalized FedOpt framework to Reddi et al. [211], and uses them for exposition and simulated evaluation (§§2.2, 4.1; Appendix B). The simple proof is presented as showcasing techniques from earlier literature, not as a new per-work algorithmic derivation (§6.1). `lineage: []` therefore records no individually warranted derivation claim for this guide's own method; it does not mean that the reviewed methods have no ancestors or that missing vault pages justify withholding a key.
+**No parent**: This paper is a review or commentary, and none of its sources is a parent.
 
-**Led to.** No later derivation edge is inferred from this 2021 source. Its open problems are research directions, not verified claims about later papers.
+**Line of research**
+
+- Convergence proof shown for FedAvg: techniques credited to previous literature, seven works cited together [138, 142, 237, 260, 270, 271, 289], among them SCAFFOLD (Karimireddy, 2020) and Local SGD (Stich, 2019).
 
 ## Connections
 
-- [src-fedavg-2016](src-fedavg-2016.md) (explains) — explains FedAvg and presents the FedOpt framework credited to Reddi et al.; this is a contextual link, not an assertion that the guide invented either method.
-- [src-fl-challenges-2019](src-fl-challenges-2019.md) (related-perspective) — cited as Li et al. [160], alongside other FL reviews; the guide focuses on practical formulation and evaluation rather than a comprehensive literature survey (§1).
-- [language-model](../concepts/language-model.md) (evaluates-with) and [convolution](../concepts/convolution.md) (evaluates-with) — background for text and image experiments, not algorithmic ancestry.
-- [federated-learning](../concepts/federated-learning.md) (clarifies-setting), non-iid-data (analyzes), and distributed-optimization (contrasts-with).
-- differential-privacy (constrained-by) and secure-aggregation (constrained-by) — separate privacy mechanisms whose assumptions and compatibility matter (§7.1).
-- personalization (discusses) — client-specific models and local adaptation are distinct from optimizing one global model (§7.5).
+- [src-fedavg-2016](src-fedavg-2016.md) (reviews) FedAvg: The guide explains how federated averaging trains in rounds and describes a generalised version, proposed by Reddi and colleagues, in which clients and the server have separate rules for updating the model. It also gives a simple proof that the basic algorithm converges, that is, comes close to the best solution under stated assumptions.
+- [src-fl-open-problems-2019](src-fl-open-problems-2019.md) (reviews) Open problems in federated learning: The guide presents the work’s broader definition of federated learning and points readers to its sections on learning settings, optimisation methods and open problems, privacy, robustness, fairness and system challenges.
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: In the guide's FedAdam example, the server uses Adam, an adaptive optimisation method, to update the shared model based on the combined changes from clients.
+- [src-mobilenet-2017](src-mobilenet-2017.md) (uses) MobileNets: The guide trains a modified MobileNetV2, the second version of MobileNet, to label landmark images divided among clients by their contributor. This is one of the simulations with which it illustrates its advice on evaluating federated algorithms.
+- [src-resnet-2015](src-resnet-2015.md) (uses) ResNet: The guide trains a ResNet, with its normalisation layers exchanged for another kind, to label images that are divided among simulated clients. This is one of the simulations with which it illustrates its advice on evaluating federated algorithms.
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: The guide trains a modified Transformer to predict the next word in posts from an online forum. This is one of the simulations with which it illustrates its advice on evaluating federated algorithms.
+- distributed-optimization (applies) Distributed optimization: The guide treats federated learning as a distributed optimisation problem with constraints of its own: in conventional distributed optimisation one party divides the data among the workers, whereas here the data stay with the clients that typically produced them.
+- [federated-learning](../concepts/federated-learning.md) (applies) Federated learning: Federated learning, in which several clients solve a learning problem together under a central server while each keeps its raw data, is the guide's subject: it advises how to formulate, design, evaluate and analyse the optimisation algorithms for it.
+- non-iid-data (applies) Non-IID data: Data whose distribution differs from client to client are one of the main difficulties the guide deals with: training on them locally lets the clients' models drift apart, and the guide recommends designing algorithms that allow for such differences.
+- differential-privacy (related) Differential privacy: The guide describes differential privacy, a guarantee that makes it hard to tell from a result whether a particular item was in the data. It explains how limiting the clients' updates and adding noise provides it, often at some cost in accuracy.
+- [language-model](../concepts/language-model.md) (related) Language model: Language models are among the guide's examples: it mentions one trained by federated learning for a mobile keyboard, and in its own simulations it trains a model to predict the next word in posts from an online forum.
+- personalization (related) Personalization: The guide describes personalisation as adapting a model to each client’s data when a single shared model may serve individual users poorly.
+- secure-aggregation (related) Secure aggregation: The guide describes secure aggregation, which lets the server average the clients' updates without seeing any single one, and warns that algorithms which combine updates in ways that sums cannot express do not work with it.
 
 ## Common confusions
 

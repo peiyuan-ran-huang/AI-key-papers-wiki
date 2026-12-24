@@ -3,7 +3,7 @@ title: "Exploring Simple Siamese Representation Learning"
 type: source
 tags: [SSL, CV, CNN, self-supervised, representation-learning]
 created: 2026-11-27
-last_updated: 2026-12-17
+last_updated: 2026-12-24
 status: cross-verified
 sources: [chen2021simsiam]
 citation_key: chen2021simsiam
@@ -15,7 +15,7 @@ architecture_family: cnn
 paradigm: self-supervised
 task: image-representation-learning
 key_innovation: "A shared encoder learns from two augmented views using a predictor and stop-gradient targets, with no negative pairs or momentum encoder."
-lineage: []
+lineage: [bromley1994siamese, caron2020swav, chen2020simclr, grill2020byol]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-17
 audited_by: paper-audit-v0.25.0
@@ -40,7 +40,7 @@ SimSiam trains an image encoder to predict the representation of a second augmen
 
 ## Background
 
-Xinlei Chen and Kaiming He at Facebook AI Research studied Siamese networks for visual representation learning (CVF open-access CVPR 2021 paper, pp. 15750–15758, and separate CVF supplement, §§A–D). A Siamese design applies an encoder to two inputs with shared or related weights. A positive pair is formed by transforming the same image twice. Matching the two representations alone admits a constant-output solution. The paper compares three ways prior work addressed this problem. SimCLR contrasts views of different images, SwAV uses balanced online clustering, and BYOL matches positive views with a momentum encoder (§§1–2).
+Xinlei Chen and Kaiming He at Facebook AI Research studied Siamese networks for visual representation learning (CVF open-access CVPR 2021 paper, pp. 15750–15758, and separate CVF supplement, §§A–D). A Siamese design applies an encoder to two inputs with shared or related weights. A positive pair is formed by transforming the same image twice. Matching the two representations alone admits a constant-output solution. The paper compares three ways prior work addressed this problem. SimCLR contrasts views of different images, SwAV uses balanced online clustering, and BYOL matches positive views with a momentum encoder (§§1–2). On one point the paper disputes an earlier one. BYOL, it says, hypothesised that the momentum encoder is important to avoid collapse, and reported 0.3% accuracy without it. SimSiam's authors write that their "empirical study challenges the necessity of the momentum encoder for preventing collapsing" and that "the stop-gradient operation is critical" (§2). They add that a later version of the BYOL paper reports 66.9% accuracy after 300 epochs without the momentum encoder, with the predictor's learning rate raised tenfold (footnote 3).
 
 ## Method
 
@@ -109,17 +109,38 @@ Use asymmetry in the backward pass while sharing the encoder in the forward pass
 
 ## Lineage
 
-The paper relates SimSiam to [BYOL](src-byol-2020.md), [SimCLR](src-simclr-2020.md) and [SwAV](src-swav-2020.md) by removing one core component from each method (§§1, 6.2). It says that the method can be thought of as “BYOL without the momentum encoder”, and likewise as “SimCLR without negative pairs” and “SwAV without online clustering” (§1, p. 15750). These sentences compare the methods. They do not say that SimSiam was derived from any of them. Section 3 follows BYOL for the symmetric loss, which Section 4.6 tests as an optional recipe component. It also uses the BYOL-style prediction head and the SimCLR-style projection head as components. The paper makes no claim to build on a particular earlier work, so no `lineage` key is recorded. The paper proposes testing other optimizers for the target subproblem as future work (§6.2).
+**Grew out of**
+
+- Bromley, 1994, Signature verification using a "Siamese" time delay neural network (`bromley1994siamese`; method; no page here). For: SimSiam, a simple Siamese network method for unsupervised representation learning. Kept: The Siamese network: the same neural network, with shared weights, is applied to two or more inputs so that they can be compared. Changed: The two inputs are two altered views of one image, and a stop-gradient operation (one side is held fixed while the other learns) keeps the network from giving the same answer to everything. “these methods generally involve certain forms of Siamese networks \[4\]. Siamese networks are weight-sharing neural networks applied on two or more inputs.” (PDF p. 1)
+- [SwAV](src-swav-2020.md) (`caron2020swav`; method). For: SimSiam, a simple Siamese network method for unsupervised representation learning. Kept: two views of one image, one encoder with directly shared weights, stop-gradient on the target branch. Changed: the online clustering (balanced assignment to prototypes) is removed; a predictor is added. “Unlike BYOL but like SimCLR and SwAV, our method directly shares the weights between the two branches, so it can also be thought of as 'SimCLR without negative pairs', and 'SwAV without online clustering” (PDF p. 1)
+- [SimCLR](src-simclr-2020.md) (`chen2020simclr`; method). For: SimSiam, a simple Siamese network method for unsupervised representation learning. Kept: two views of one image, one encoder with directly shared weights, projection head. Changed: the negative pairs are removed; a predictor and a stop-gradient are added. “Unlike BYOL but like SimCLR and SwAV, our method directly shares the weights between the two branches, so it can also be thought of as 'SimCLR without negative pairs', and 'SwAV without online clustering” (PDF p. 1)
+- [BYOL](src-byol-2020.md) (`grill2020byol`; method). For: SimSiam, a simple Siamese network method for unsupervised representation learning. Kept: two views of one image, a predictor that matches one branch to the other, positive pairs only, symmetrised loss. Changed: the momentum encoder is removed: both branches share their weights directly, and a stop-gradient alone prevents collapse. “our method can be thought of as 'BYOL without the momentum encoder'.” (PDF p. 1)
+
+**Line of research**
+
+- contrastive learning (learning from unlabelled images by comparing them) for unsupervised representation learning: eleven works cited together as background; one of them, SimCLR, is also named on its own (the paper describes SimSiam as "SimCLR without negatives", that is, without comparison with other images).
+
+**Source not named**
+
+- the stop-gradient operation as the means against collapse: presented as the discovery of the paper; it notes that a momentum encoder is always accompanied by one.
 
 ## Connections
 
-- [self-supervised-learning](../concepts/self-supervised-learning.md) (example-of) — the target is generated from another view of the input image.
-- [contrastive-learning](../concepts/contrastive-learning.md) (contrasts-with) — contrastive methods also push apart views of different images. SimSiam's loss uses only views of the same image (§§1–3).
-- [data-augmentation](../concepts/data-augmentation.md) (uses) — random transformations of one image supply the two views.
-- [src-byol-2020](src-byol-2020.md) (contrasts-with) — both train a predictor on positive views. BYOL updates a target encoder by moving average, while SimSiam uses the same encoder weights on both sides. The SimSiam paper also disputes a point: BYOL hypothesized that the momentum encoder is important for avoiding collapse and reported 0.3% accuracy without it, whereas SimSiam's authors find that “the stop-gradient operation is critical” (§2). BYOL's later arXiv v3 reports 66.9% at 300 epochs without the momentum encoder, when the predictor's learning rate is raised tenfold (footnote 3).
-- [src-simclr-2020](src-simclr-2020.md) (contrasts-with) — both use two augmented views. SimCLR also uses negative views.
-- [src-moco-2019](src-moco-2019.md) (contrasts-with) — the MoCo framework uses a queue of negatives and a momentum key encoder.
-- [src-resnet-2015](src-resnet-2015.md) (uses) — the default experiments use a ResNet-50 backbone.
+- [src-byol-2020](src-byol-2020.md) (builds-on) BYOL: SimSiam keeps BYOL's extra prediction step and its matching of two views of an image in both directions. It drops BYOL's momentum encoder and instead passes both views through one and the same network.
+- [src-simclr-2020](src-simclr-2020.md) (builds-on) SimCLR: The authors describe SimSiam as SimCLR without negative pairs: it keeps the directly shared weights and the projection head, no longer pushes different images apart, and adds a predictor and a stop-gradient.
+- [src-swav-2020](src-swav-2020.md) (builds-on) SwAV: The authors describe SimSiam as SwAV without online clustering: like SwAV it shares weights between the two branches, but it drops the balanced sorting of images into groups that SwAV uses to avoid collapse.
+- [src-batchnorm-2015](src-batchnorm-2015.md) (uses) Batch normalization: SimSiam uses batch normalization in its projection and prediction heads. It helps training when used appropriately, and the authors found no evidence that it keeps all image outputs from becoming alike.
+- [src-faster-rcnn-2015](src-faster-rcnn-2015.md) (uses) Faster R-CNN: To test whether what SimSiam learned carries over to finding objects in pictures, its pre-trained network is fine-tuned inside the detector Faster R-CNN.
+- [src-mask-rcnn-2020](src-mask-rcnn-2020.md) (uses) Mask R-CNN: To test whether what SimSiam learned carries over to other tasks, its pre-trained network is fine-tuned inside Mask R-CNN for finding objects and outlining them.
+- [src-moco-2019](src-moco-2019.md) (uses) MoCo: SimSiam’s experiments use MoCo’s public code and compare results with MoCo v2. SimSiam trains without MoCo’s queue of examples from other images or its slowly updated second encoder.
+- [src-resnet-2015](src-resnet-2015.md) (uses) ResNet: The image network inside SimSiam is a ResNet: the default backbone in its experiments is a ResNet-50, on which the projection and prediction heads are placed.
+- [contrastive-learning](../concepts/contrastive-learning.md) (contrasts-with) Contrastive learning: Contrastive learning brings two views of the same image together and pushes different images apart (negative pairs), which keeps the outputs from all becoming alike. SimSiam uses no negative pairs and instead blocks the training signal on one side.
+- [data-augmentation](../concepts/data-augmentation.md) (applies) Data augmentation: SimSiam makes its training signal from data augmentation: two random alterations of the same image are the two views whose outputs the network must match.
+- [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: SimSiam learns to represent images without labels: it is trained to make its outputs for two altered versions of the same picture agree.
+- [src-barlow-twins-2021](src-barlow-twins-2021.md) (later-work) Barlow Twins: A later paper that takes something from this work into its own.
+- [src-dino-2021](src-dino-2021.md) (later-work) DINO: A later paper that sets itself beside this work.
+- [src-drifting-2026](src-drifting-2026.md) (later-work) Generative modeling via drifting: A later paper that takes something from this work into its own.
+- [src-mae-2021](src-mae-2021.md) (later-work) MAE: A later paper that sets itself beside this work.
 
 ## Common confusions
 

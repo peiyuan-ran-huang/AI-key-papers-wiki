@@ -3,7 +3,7 @@ title: "Self-Refine: Iterative refinement with self-feedback"
 type: source
 tags: [self-refine, LLM, NLP, prompting, in-context-learning, feedback, iterative-refinement, test-time, code-generation, reasoning, GPT-4]
 created: 2026-06-26
-last_updated: 2026-10-30
+last_updated: 2026-12-24
 status: cross-verified
 sources: [madaan2023selfrefine]
 citation_key: madaan2023selfrefine
@@ -13,7 +13,7 @@ category: agent
 architecture_family: other
 paradigm: other
 key_innovation: "Showing that a single frozen LLM can iteratively improve its own output at test time by alternating two prompted steps — generating natural-language FEEDBACK on its own output, then REFINING the output given that feedback — with no additional training, supervised data, or reinforcement learning, using the same model as generator, feedback-provider, and refiner; ∼20% average absolute gains across 7 diverse tasks (up to 49.2% on one)."
-lineage: []
+lineage: [welleck2022selfcorrect]
 task: iterative-self-refinement
 venue: "NeurIPS 2023 (arXiv:2303.17651)"
 audit_scope: facts-and-teaching
@@ -122,20 +122,37 @@ A **single frozen LLM, used three ways at test time, refines its own output with
 
 ## Lineage
 
-**Builds on** *(the [GPT-3](src-gpt-3-2020.md) link is a current vault page; the remaining named works — Welleck et al. 2022 (Self-Correction), Shinn et al. 2023 (Reflexion), Ouyang et al. 2022 (InstructGPT/RLHF), etc. — are external references in the paper):*
-- **[Few-shot prompting / in-context learning](src-gpt-3-2020.md)** (Brown et al., 2020) — **`brown2020gpt3` WITHDRAWN 2026-08-25; `lineage:` is now `[]`**, which under `_meta/decisions/0020` asserts that the paper makes no *per-work* derivation claim. Brown et al. **2020** has exactly two sites and both are technique use: §2, "**We use few-shot prompting (Brown et al., 2020)** to guide M to both generate feedback and incorporate the feedback into an improved draft", and §2 footnote 2's definition of a prompt as "k in-context examples … (Brown et al., 2020)". A third "Brown" in the paper is **Brown et al., 2001** (the Wilson confidence interval, Appendix), a different work a surname grep would merge. The mechanism is exactly what this bullet says — the thing Self-Refine *relies on* — and the vault constitution's §2 (CLAUDE.md) excludes a component instantiated off the shelf "however central". A sweep of the paper's derivation predicates finds none with a named work as object. The typed `builds-on` verb was **cut** in `## Connections` (Convention 12).
+**Grew out of**
 
-**Led to / situates among** *(external context, not claimed in this 2023 paper):*
-- One of the **inference-time LLM self-improvement** methods that [Tree of Thoughts](src-tot-2023.md) (Yao et al., 2023) groups together — ToT lists "self-refinement" (this work) as a special case of its more general search over thoughts. *(The paper's own in-paper relations — concurrent with Reflexion, closest to Self-Correction — are in `## Common confusions`.)*
-- A widely-used building block for later **agentic** "critique-and-revise" loops (self-critique, self-correction at inference time).
+- Welleck, 2022, Self-Correction (`welleck2022selfcorrect`; idea; no page here). For: Self-Refine, iterative refinement in which one language model writes, criticises and improves its own output. Kept: The idea of repeatedly refining a first output of a language model until it is better. Changed: No separate correcting model is trained for each task: the same model is told by instructions and a few examples to write explicit feedback and to improve its text. “The closest work to ours may be Self-Correction (Welleck et al., 2022); however, Self-Correction has several disadvantages compared to SELF-REFINE” (PDF p. 15)
+
+**Line of research**
+
+- Human problem-solving and writing as repeated drafting and revising: Simon 1962, Flower and Hayes 1981, Amabile 1983.
+- Refinement models trained on data of one domain (what the paper wants to do without): Reid and Neubig 2022, Schick et al. 2022, Welleck et al. 2022.
+
+**Source not named**
+
+- A single model as writer, critic and refiner: the paper calls itself the only method that does this and names no source.
+
+**Led to**
+
+- [ARIS](src-aris-2026.md) (idea)
 
 ## Connections
 
-- [src-gpt-3-2020](src-gpt-3-2020.md) — **few-shot prompting (GPT-3)**: Self-Refine is *entirely* few-shot-prompt-driven; no weight updates. Typed verb cut with the `lineage:` key on 2026-08-25 — relying on a mechanism is using it.
-- [src-cot-2022](src-cot-2022.md) (contrasts-with) — **chain-of-thought**: both are test-time prompting methods, but CoT shapes a *single forward* reasoning chain, whereas Self-Refine adds *backward* self-critique-and-revision over a finished output.
-- [src-self-consistency-2022](src-self-consistency-2022.md) (contrasts-with) — **self-consistency**: samples *many* independent chains and **majority-votes** the answer (no feedback, no revision); Self-Refine iteratively *edits one* output using feedback. Orthogonal axes (sample-and-vote vs critique-and-revise).
-- [src-tot-2023](src-tot-2023.md) (contrasts-with) — **Tree of Thoughts**: ToT *searches a tree* of partial solutions with lookahead/backtracking and subsumes "self-refinement" as a special case; Self-Refine is a *linear* refine chain over complete outputs.
-- [src-ppo-2017](src-ppo-2017.md) (contrasts-with) — **PPO / RLHF**: improves a model by **updating its weights** against a learned reward; Self-Refine improves *outputs* at test time with **no parameter updates and no reward model** (the feedback is natural language from the same model).
+- [src-cot-2022](src-cot-2022.md) (uses) Chain-of-thought prompting: Self-Refine uses chain-of-thought-style feedback. For example, the model explains its reasons before giving an acronym a score.
+- [src-gpt-3-2020](src-gpt-3-2020.md) (uses) GPT-3: Self-Refine uses GPT-3’s few-shot prompting technique. Worked examples show an already trained model how to critique and revise its draft without further training.
+- [src-instructgpt-2022](src-instructgpt-2022.md) (uses) InstructGPT: For the task of making program code easier to read, the paper uses text-davinci-003, which it identifies as an InstructGPT model, both for the model that critiques the code and for the one that revises it.
+- [src-vicuna-2023](src-vicuna-2023.md) (uses) Vicuna: The paper tries Self-Refine with Vicuna-13B, a less powerful language model. Vicuna-13B can produce a first draft and has difficulty refining it.
+- [src-constitutional-ai-2022](src-constitutional-ai-2022.md) (compares-with) Constitutional AI: Self-Refine uses one model to critique and revise its own output without additional training, whereas Constitutional AI trains on automatically generated pairs of critiques and revisions.
+- [src-reflexion-2023](src-reflexion-2023.md) (compares-with) Reflexion: The paper sets itself beside Reflexion, a concurrent work: Reflexion reflects in free form on whether a step was done correctly and looks for the next best plan, while Self-Refine corrects an output with structured feedback on several aspects.
+- [src-self-consistency-2022](src-self-consistency-2022.md) (contrasts-with) Self-consistency: Both aim to improve a language model's answers without further training. Self-consistency samples several lines of reasoning and picks the most consistent answer, while Self-Refine improves one draft step by step using the model's own feedback.
+- [src-aris-2026](src-aris-2026.md) (led-to) ARIS: A later paper whose core contribution grew out of this one.
+- [src-gpt-4v-2023](src-gpt-4v-2023.md) (later-work) GPT-4V: A later paper that takes something from this work into its own.
+- [src-lats-2023](src-lats-2023.md) (later-work) LATS: A later paper that takes something from this work into its own.
+- [src-personal-health-agent-2026](src-personal-health-agent-2026.md) (later-work) Personal health agent: A later paper that takes something from this work into its own.
+- [src-tot-2023](src-tot-2023.md) (later-work) Tree of Thoughts: A later paper that sets itself beside this work.
 
 ## Common confusions
 

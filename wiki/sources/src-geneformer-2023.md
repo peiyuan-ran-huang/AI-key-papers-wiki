@@ -3,7 +3,7 @@ title: Transfer learning enables predictions in network biology
 type: source
 tags: [transformer, self-supervised, transfer-learning, single-cell, transcriptomics, cardiomyopathy]
 created: 2026-11-29
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 status: cross-verified
 sources: [theodoris2023geneformer]
 citation_key: theodoris2023geneformer
@@ -15,7 +15,7 @@ architecture_family: transformer
 paradigm: self-supervised
 task: single-cell-gene-and-cell-classification
 key_innovation: "A transformer learns the identities of masked genes from ranked single-cell expression profiles, yielding context-dependent representations that transfer to gene and cell classification with limited labelled data."
-lineage: []
+lineage: [devlin2019bert]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-21
 audited_by: paper-audit-v0.26.0
@@ -75,15 +75,32 @@ Geneformer uses a large unlabelled corpus twice. First it supplies a gene-specif
 
 ## Lineage
 
-The authors cite Vaswani et al. and Devlin et al. (refs. 1–2) together when describing self-attention, encoder units and the background to masked pretraining. The model “is composed of six transformer encoder units”, and its masked learning objective “has been shown in other informational fields” to improve generalizability (Methods). The first sentence names a component and the second a precedent from other fields. The article’s text, Methods and captions and the Supplementary Information contain no sentence that presents Geneformer as extending a particular named work. The 2023 article does not establish a downstream successor.
+**Grew out of**
+
+- [BERT](src-bert-2018.md) (`devlin2019bert`; method). For: Geneformer, a context-aware, attention-based deep learning model pretrained on single-cell transcriptomes. Kept: The masked learning objective is kept: parts of the input are hidden, and the model learns by predicting them from the rest. Changed: The hidden parts are genes: the model predicts which gene belongs in each hidden position from the remaining genes of the same cell. “Pretraining was accomplished using a masked learning objective, which has been shown in other informational fields \[1,2\] to improve generalizability of the foundational knowledge learned during pretraining” (PDF p. 3)
+
+**Line of research**
+
+- Transfer learning by pretraining on large general data and fine-tuning on small task data, credited in one sentence to natural language understanding (Vaswani et al. 2017; Devlin et al. 2019) and computer vision (He et al. 2016).
+
+**Source not named**
+
+- the in silico deletion approach: the paper says that it designed it and gives no source.
+- the rank value encoding of transcriptomes, the input form of Geneformer: 'We developed', no source given.
 
 ## Connections
 
-- [Transformer](src-transformer-2017.md) supplies the self-attention mechanism. Here the position of a token reflects a gene’s rank within one cell, after its expression is scaled by that gene’s corpus reference.
-- [BERT](src-bert-2018.md) is a useful comparison for masked-token prediction. In Geneformer the missing token is a gene identity, and the available context is the ranked profile from that cell.
-- [Embedding space](../concepts/embedding-space.md) helps explain Fig. 6. A cell can move closer to the model’s reference for non-failing cardiomyocytes after an in silico perturbation. Contractile stress is a separate, experimentally measured endpoint.
-- [scGPT](src-scgpt-2024.md) is another transformer pretrained on single-cell profiles. It represents expression by within-cell bins, where Geneformer uses ranks scaled by a corpus reference.
-- [single-cell-foundation-model](../concepts/single-cell-foundation-model.md) (see-also): the concept page on foundation models for single-cell data and the idea of a virtual cell.
+- [src-bert-2018](src-bert-2018.md) (builds-on) BERT: Geneformer applies the masked training known from BERT to single cells: some genes in each cell's activity profile are hidden, and the model learns to predict them from the genes that remain visible.
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: Geneformer uses Adam with a correction to weight decay to adjust its weights during training.
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: Geneformer is made of the Transformer's encoder units, which use self-attention to learn which inputs matter most in each context. The inputs are not words but the genes of one cell, ranked by their expression relative to the whole training collection.
+- [single-cell-foundation-model](../concepts/single-cell-foundation-model.md) (applies) Single-cell foundation model: Geneformer is a model of this kind: it is trained once, without labels, on a large collection of single-cell expression profiles and is then fine-tuned for many different biological questions for which only few data exist.
+- [embedding-space](../concepts/embedding-space.md) (related) Embedding space: Geneformer places genes in a learned space that reflects their context. It measures the effects of simulated changes by tracking shifts in gene and cell representations.
+- [src-ai-proteomics-2026](src-ai-proteomics-2026.md) (later-work) AI proteomics: A later review that describes this work.
+- [src-multimodal-ai-virtual-cells-2026](src-multimodal-ai-virtual-cells-2026.md) (later-work) Multimodal AI for virtual cells: A later review that describes this work.
+- [src-omicos-2026](src-omicos-2026.md) (later-work) OmicOS: A later paper that takes something from this work into its own.
+- [src-scgpt-2024](src-scgpt-2024.md) (later-work) scGPT: A later paper that sets itself beside this work.
+- [src-transcriptformer-2026](src-transcriptformer-2026.md) (later-work) TranscriptFormer: A later paper that sets itself beside this work.
+- [src-uce-2026](src-uce-2026.md) (later-work) UCE: A later paper that sets itself beside this work.
 
 ## Common confusions
 

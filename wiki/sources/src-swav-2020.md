@@ -3,7 +3,7 @@ title: Unsupervised Learning of Visual Features by Contrasting Cluster Assignmen
 type: source
 tags: [SSL, CNN, clustering, pretraining]
 created: 2026-11-27
-last_updated: 2026-12-20
+last_updated: 2026-12-24
 status: cross-verified
 sources: [caron2020swav]
 citation_key: caron2020swav
@@ -15,7 +15,7 @@ paradigm: self-supervised
 venue: "Advances in Neural Information Processing Systems 33 (NeurIPS 2020)"
 task: image-representation-learning
 key_innovation: "SwAV learns image representations by predicting soft prototype assignments across augmented views, with balanced assignments computed online."
-lineage: []
+lineage: [caron2018deepcluster, wu2018instance, asano2020sela]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-17
 audited_by: paper-audit-v0.25.0
@@ -85,7 +85,7 @@ For COCO, Supplementary Table 5 gives small-object AP of 19.7 for SwAV and 20.1 
 
 **Small batches and crop settings.** Main Table 3 reports ImageNet top-1 with a frozen ResNet-50 and batch size 256. With 3,840 stored features, SwAV reaches 72.0 at 200 epochs using $`2\times160+4\times96`$ crops and 74.3 at 400 epochs using $`2\times224+6\times96`$ crops. The table reports 71.1 for MoCov2 at 800 epochs with $`2\times224`$ crops, 65,536 stored features and a momentum encoder, so the crop settings differ as well. At 200 epochs MoCov2 reaches 67.5. Epochs also differ in cost: the paper puts SwAV with $`2\times160+4\times96`$ crops at around 1.4 times slower than MoCov2 (main §4.3).
 
-Main Fig. 3 (left) compares two crop settings at 400 epochs for the self-supervised models and 200 epochs for the supervised row. Supplementary Table 1 reports runtime per 100 epochs and peak memory per GPU in the authors' 64-GPU, batch-size-4096 setup. SimCLR with $`2\times224`$ crops took 4h00 with peak memory 8.6G per GPU, and SwAV with the same crops took 4h09 with 8.6G. With $`2\times160+4\times96`$ it took 4h50 with 8.5G, and with $`2\times224+6\times96`$ it took 6h15 with 12.8G.
+Main Fig. 3 (left) compares two crop settings at 400 epochs for the self-supervised models and 200 epochs for the supervised row. Supplementary Table 1 reports runtime per 100 epochs and peak memory per GPU in the authors' 64-GPU, batch-size-4096 setup. SimCLR with $`2\times224`$ crops took 4h00 with peak memory 8.6G per GPU, and SwAV with the same crops took 4h09 with 8.6G. With $`2\times160+4\times96`$ it took 4h50 with 8.5G, and with $`2\times224+6\times96`$ it took 6h15 with 12.8G. DeepCluster-v2 and SeLa-v2 are the authors' own improved versions of DeepCluster and SeLa, so their scores are not those of the originals (main §5.1, Supplementary §D). In SwAV's best setting (800 epochs, 8 crops) DeepCluster-v2 reaches 75.2 top-1 against 75.3 for SwAV; the advantage the authors claim for SwAV is that it works online, whereas DeepCluster-v2 needs several passes over the dataset.
 
 | Method | Two $`224`$ crops | Two $`160`$ and four $`96`$ crops | Reported change |
 | --- | ---: | ---: | ---: |
@@ -119,20 +119,34 @@ SwAV makes a batch-level balanced assignment and cross-view prediction work toge
 
 ## Lineage
 
-- **SeLa, with no key recorded** (Asano, Rupprecht and Vedaldi, 2020, main reference [2]). Main §3.1 says of the equal-partition constraint: “They work on the full dataset, and we propose to adapt their solution to work on minibatches by restricting the transportation polytope to the minibatch”. Main §2 says that the authors consider “a similar formulation to map representations to prototype vectors, but unlike [2] we keep the soft assignment produced by the Sinkhorn-Knopp algorithm [12]”. The first statement names SeLa as a starting point, and the constraint it supplies is also part of SwAV's own assignment step. The owner ruled on 2026-12-20 that these sentences give SeLa no `lineage` key. The ground put to the owner, for all the works ruled this way together, was that each is cited as a part, a comparator, data, a class of methods or an evaluation design. On this page's reading, the constraint is a part of SwAV's assignment step. The ruling decides only the sentences recorded for it (`_meta/decisions/0024` § Applied case, 2026-12-20 (second)). [SeLa paper](https://www.robots.ox.ac.uk/~vedaldi/assets/pubs/asano20self-labelling.pdf)
-- **Contrastive instance learning, with no key recorded.** Main §3 says “This solution is inspired by contrastive instance learning [49] as we do not consider the codes as a target, but only enforce consistent mapping between views of the same image”. Reference [49] is Wu, Xiong, Yu and Lin (2018), on non-parametric instance discrimination (NPID). The sentence names a class of methods, for which the paper elsewhere uses SimCLR as its example (main §5.1), and not the method of Wu et al. as the source of SwAV's design. It therefore gives no key. [NPID proceedings paper](https://openaccess.thecvf.com/content_cvpr_2018/html/Wu_Unsupervised_Feature_Learning_CVPR_2018_paper.html)
-- **Offline comparison.** For main §5.1 and Supplementary §D the authors “re-implement and improve” DeepCluster and SeLa as DeepCluster-v2 and SeLa-v2, so the scores of the two -v2 methods are not those of the originals. In the authors' comparison, DeepCluster-v2 can be interpreted as swapping assignments across epochs, while SwAV swaps at the batch level. In SwAV's best setting DeepCluster-v2 reaches 75.2 top-1 against 75.3. The advantage the authors claim for SwAV is that it is online, whereas DeepCluster-v2 needs several passes over the dataset. The paper also says “we also improve DeepCluster model by introducing explicit comparisons to k-means centroids”. That sentence concerns the comparison method and not SwAV. By the same ruling it gives no key: on this page's reading, DeepCluster is a comparator.
-- **Later use.** [src-dino-2021](src-dino-2021.md) (led-to) documents how DINO used SwAV as a source for its projection-head design and multi-crop setup (DINO main §3.1 and Supplementary §C).
+**Grew out of**
+
+- Caron, 2018, Deep clustering for unsupervised learning of visual features (DeepCluster) (`caron2018deepcluster`; idea; no page here). For: SwAV, an online clustering loss that predicts the cluster assignment (code) of one view from another view. Kept: Images are sorted into groups of similar ones (clusters), and the group of an image serves as the label from which the network learns, without labels made by people. Changed: The groups are worked out during training from small batches of images, not from the whole dataset, and the group of one view of an image is predicted from another view of it. “Typical clustering-based methods \[2, 6\] are offline in the sense that they alternate between a cluster assignment step where image features of the entire dataset are clustered, and a training step” (PDF p. 3)
+- Wu, 2018, Unsupervised feature learning via non-parametric instance discrimination (`wu2018instance`; idea; no page here). For: SwAV, an online clustering loss that predicts the cluster assignment (code) of one view from another view. Kept: The model learns by making different views of the same image agree with each other. Changed: The views are compared through their cluster assignments instead of their features, so that no comparison with many other images is needed. “This solution is inspired by contrastive instance learning \[49\] as we do not consider the codes as a target, but only enforce consistent mapping between views of the same image.” (PDF p. 3)
+- Asano, 2020, Self-labelling via simultaneous clustering and representation learning (SeLa) (`asano2020sela`; method; no page here). For: SwAV, an online clustering loss that predicts the cluster assignment (code) of one view from another view. Kept: Images are assigned to clusters by solving an optimal transport problem that spreads them equally over all clusters. Changed: The problem is solved within each small batch instead of over the whole data set, so that it works online, and the assignments stay soft. “Asano et al. \[2\] enforce an equal partition by constraining the matrix Q to belong to the transportation polytope. They work on the full dataset, and we propose to adapt their solution to work on minibatches by restricting the transportation polytope to the minibatch” (PDF p. 4)
+
+**Source not named**
+
+- The multi-crop strategy: works are cited as evidence and as a contrast, none as its source.
+
+**Led to**
+
+- [SimSiam](src-simsiam-2021.md) (method)
 
 ## Connections
 
-- [contrastive-learning](../concepts/contrastive-learning.md) (contrasts-with) — SwAV compares cluster assignments across views and does not compare image features directly (main Fig. 1).
-- [data-augmentation](../concepts/data-augmentation.md) (uses) — the views come from random crops, flips, color distortion and blur, and the paper presents multi-crop as a new augmentation strategy (main abstract, Supplementary §A.2).
-- [src-simclr-2020](src-simclr-2020.md) (compares-with) — Direct instance-level comparisons and a reference for the SwAV training recipe. Supplementary §A.8 adapts the SimCLR comparison to multiple positive views for the multi-crop experiment.
-- [src-moco-2019](src-moco-2019.md) (compares-with) — Momentum encoding and a large feature queue provide a comparison for SwAV's smaller feature queue in main §4.3. Table 3 reports the later MoCov2 configuration.
-- [src-resnet-2015](src-resnet-2015.md) (uses-backbone) — The main comparisons use the ResNet-50 image encoder.
-- [src-detr-2020](src-detr-2020.md) (transfer-evaluation) — SwAV pretraining supplies the backbone features for a COCO detection experiment.
-- [transfer-learning](../concepts/transfer-learning.md) — Frozen-feature evaluation and fine-tuning test different uses of the pretrained representation.
+- [src-detr-2020](src-detr-2020.md) (uses) DETR: The object detector DETR serves as a test: it is started from an image encoder pretrained with SwAV, to see whether these features also help to find objects. It was chosen because it depends strongly on a pretrained encoder.
+- [src-faster-rcnn-2015](src-faster-rcnn-2015.md) (uses) Faster R-CNN: The object detector Faster R-CNN is one of two detectors used as a test: started from an image encoder pretrained with SwAV, it is trained further to find objects and compared with a start from an encoder pretrained with labels.
+- [src-resnet-2015](src-resnet-2015.md) (uses) ResNet: ResNet-50, one of the networks of the ResNet family, is the image encoder that is trained with SwAV in the main experiments; wider versions of it show how the method behaves with larger networks.
+- [src-simclr-2020](src-simclr-2020.md) (uses) SimCLR: SwAV adopts SimCLR’s design for the small network after the image encoder, its image distortions and some training settings. The paper also compares the two methods’ performance.
+- [src-moco-2019](src-moco-2019.md) (compares-with) MoCo: MoCo, tested in its later version MoCo v2, is a baseline. It needs a large store of image features and a second, slowly changing copy of the network; SwAV does without the copy and keeps a much smaller store.
+- [contrastive-learning](../concepts/contrastive-learning.md) (contrasts-with) Contrastive learning: SwAV keeps the aim of contrastive learning, that views of the same image should match, but compares the clusters to which the views are assigned instead of the image features themselves, so no large set of pairwise comparisons is needed.
+- [data-augmentation](../concepts/data-augmentation.md) (applies) Data augmentation: The paper proposes a data augmentation of its own, multi-crop: besides two views of normal resolution, the model also sees several small, low-resolution cut-outs of the same image, which adds views at little extra cost.
+- [transfer-learning](../concepts/transfer-learning.md) (related) Transfer learning: The study carries features SwAV learned from unlabelled images over to other vision tasks and compares their performance with that of features learned from labelled images.
+- [src-simsiam-2021](src-simsiam-2021.md) (led-to) SimSiam: A later paper whose core contribution grew out of this one.
+- [src-barlow-twins-2021](src-barlow-twins-2021.md) (later-work) Barlow Twins: A later paper that sets itself beside this work.
+- [src-dino-2021](src-dino-2021.md) (later-work) DINO: A later paper that takes something from this work into its own.
+- [src-dinov2-2023](src-dinov2-2023.md) (later-work) DINOv2: A later paper that takes something from this work into its own.
 
 ## Common confusions
 
