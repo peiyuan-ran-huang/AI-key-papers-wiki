@@ -136,7 +136,7 @@ The paper makes the distribution of positive pairs explicit as the condition gov
 
 **Undecided**
 
-- Balestriero & LeCun 2025, LeJEPA: Provable and Scalable Self-Supervised Learning Without the Heuristics. For: Good-view JEPAs are trained with the LeJEPA objective, cited by name; B's own step replaces the positive pairs by two observations of one scene. Against: The good-view models reuse LeJEPA’s objective unchanged. The contribution text names the pairing design and JEPAs in general.
+- Balestriero & LeCun 2025, LeJEPA: Provable and Scalable Self-Supervised Learning Without the Heuristics. For: The paper trains its image and text models with the learning objective (the quantity that training optimises) of LeJEPA, which it cites by name. These models are JEPAs, which learn without labels from pairs of views of the same thing; the paper's own step is to use two observations of one scene as such a pair, for example two captions of one image, mainly for the text models. Against: The objective of LeJEPA is used unchanged. Where the paper states what is new, it names the way of pairing and JEPAs in general.
 
 **Line of research**
 

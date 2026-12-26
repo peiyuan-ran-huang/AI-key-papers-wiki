@@ -129,7 +129,7 @@ The paper moves medical LLM evaluation from answering questions to acting in a r
 
 **Undecided**
 
-- Liu, 2023, AgentBench: evaluating LLMs as agents. For: B built its codebase, which the abstract names, with what the earlier benchmark AgentBench proposed, and added models to it for clinical tasks. Against: The excerpt leaves the borrowed element unspecified. It establishes that MedAgentBench added agents, while adaptation of AgentBench’s framework remains unshown.
+- Liu, 2023, AgentBench: evaluating LLMs as agents. For: The paper says that it built the program code of its benchmark, code that the abstract lists among what the paper offers, with the framework proposed by AgentBench, an earlier benchmark (a standard test) for language models that act as agents, that is, that plan and use tools to carry out a task. It added several language models as agents, and its tasks are clinical ones. Against: The paper does not say what it takes over from that framework. It states that it added language models as agents, but not that it adapted the framework itself.
 
 **Source not named**
 

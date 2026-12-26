@@ -191,7 +191,7 @@ The structured-matrix analysis (§6.2; Table 5) casts older residual recurrences
 
 **Undecided**
 
-- Bahdanau, 2014, Neural machine translation by jointly learning to align and translate. For: B proposes "the same methodology for depth", namely replacing recurrence with attention, credited to two works; the entry is that attention moved to depth. Against: Bahdanau’s citation accompanies the general term attention. The passage credits the Transformer with replacing recurrence by attention.
+- Bahdanau, 2014, Neural machine translation by jointly learning to align and translate. For: The paper proposes "the same methodology for depth": attention, by which each step draws on all earlier steps with weights that depend on the data, takes the place of recurrence, by which one running summary is passed on. It credits this to two works, this one among them, and its new method is that attention moved to the depth of a network, across its layers. Against: This work is cited at the general term attention. It is the Transformer, the network design of the other of the two works, that the paper credits with replacing recurrence by attention.
 
 **Line of research**
 

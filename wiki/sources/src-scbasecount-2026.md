@@ -143,7 +143,7 @@ The paper couples agent-driven interpretation of public archive metadata with un
 
 **Undecided**
 
-- Yao, 2022, ReAct: Synergizing reasoning and acting in language models. For: scBaseCount’s discovery agent replaces a single ReAct agent with a supervisor-worker hierarchy of ReAct agents. Against: ReAct agents serve unchanged as units inside a hierarchy that makes the database; the contribution text says only "an AI agent" and never names ReAct.
+- Yao, 2022, ReAct: Synergizing reasoning and acting in language models. For: The agent that finds the data for scBaseCount, a database of gene activity in single cells, is a hierarchy of ReAct agents, language models that alternate between reasoning and using tools, with a supervisor that hands out parts of the work. The paper chose this instead of a single ReAct agent, for which it found the task too complicated. Against: The ReAct agents serve unchanged as units inside that hierarchy, which finds and labels the data for the database. Where the abstract and the introduction state what is new, they speak only of "an AI agent" and never name ReAct.
 
 **Source not named**
 
