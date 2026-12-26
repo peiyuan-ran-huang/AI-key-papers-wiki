@@ -3,7 +3,7 @@ title: "Tree of thoughts: deliberate problem solving with large language models 
 type: source
 tags: [tree-of-thoughts, LLM, NLP, prompting, reasoning, search, planning, chain-of-thought, in-context-learning, deliberate-reasoning, problem-solving, BFS, DFS]
 created: 2026-06-26
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [yao2023tree]
 citation_key: yao2023tree
@@ -13,7 +13,7 @@ category: agent
 architecture_family: other
 paradigm: other
 key_innovation: "Generalizing chain-of-thought prompting into a deliberate tree search over 'thoughts' (coherent intermediate language steps): at each state the LM generates multiple candidate thoughts, the LM itself heuristically self-evaluates how promising each partial solution is, and classical search (BFS / DFS) explores the resulting tree with lookahead and backtracking — a training-free, inference-only framework that lifts GPT-4 on Game of 24 from 4% (chain-of-thought) to 74%."
-lineage: [newell1959gps, newell1972problem, wei2022chain]
+lineage: [newell1959gps, newell1972problem, wang2023selfconsistency, wei2022chain]
 task: deliberate-problem-solving
 venue: "NeurIPS 2023 (arXiv:2305.10601)"
 audit_scope: facts-and-teaching
@@ -141,12 +141,12 @@ Two linked ideas ToT is remembered for:
 
 - Newell, 1959, Report on a general problem solving program (`newell1959gps`; idea; no page here). For: Tree of Thoughts (ToT), a framework for language model inference that searches over a tree of intermediate thoughts. Kept: Problem solving seen as search through a space of partial solutions, represented as a tree and guided by heuristics. Changed: The nodes hold thoughts written by a language model, and the same model proposes the branches and judges them. “drawing inspiration from the planning processes explored by Newell, Shaw, and Simon starting in the 1950s \[21, 22\].” (PDF p. 2)
 - Newell, 1972, Human problem solving (`newell1972problem`; idea; no page here). For: Tree of Thoughts (ToT), a framework for language model inference that searches over a tree of intermediate thoughts. Kept: People solve problems by searching a tree of partial solutions, guided by heuristics. Changed: A language model produces and judges the partial solutions, written as text. “drawing inspiration from the planning processes explored by Newell, Shaw, and Simon starting in the 1950s \[21, 22\].” (PDF p. 2)
+- [Self-consistency](src-self-consistency-2022.md) (`wang2023selfconsistency`; idea). For: Tree of Thoughts (ToT), a framework for language model inference that searches over a tree of intermediate thoughts. Kept: The language model is asked several times, and a vote among its answers decides. Changed: In one of its two ways of judging partial solutions, the vote is taken at each step, on which of them to pursue, and no longer only on the final answers of complete chains of thought. “This is similar in spirit to a 'step-wise' self-consistency strategy, i.e. cast 'which state to explore' as a multi-choice QA, and use LM samples to vote for it.” (PDF p. 4)
 - [Chain-of-thought prompting](src-cot-2022.md) (`wei2022chain`; method). For: Tree of Thoughts (ToT), a framework for language model inference that searches over a tree of intermediate thoughts. Kept: Intermediate steps written in language (thoughts) between the question and the answer. Changed: One chain becomes a tree: the steps are cut up explicitly, several candidates are produced for each step, judged by the model, and searched with lookahead and backtracking. “which generalizes over the popular 'Chain of Thought' approach to prompting language models, and enables exploration over coherent units of text ('thoughts')” (PDF p. 1)
 
 **Undecided**
 
-- Wang, 2022, Self-consistency improves chain of thought reasoning in language models. For: The paper says that its approach is inspired by the existing methods that it sets out, self-consistency among them, and describes its voting step as similar in spirit to a "step-wise" self-consistency strategy. Against: The paper only likens the voting step to self-consistency, uses self-consistency as a method for comparison, and calls it a special case of its own framework.
-- Xie, 2023, Decomposition enhances reasoning via self-evaluation guided decoding. For: The paper calls this work very relevant and says that, similar to its own method, it searches a tree of steps that the language model itself evaluates; it names the difference that thoughts are represented as code there. Against: The paper only likens the two methods to each other, calls the other work recent, and does not say that it took anything from it.
+- Xie, 2023, Decomposition enhances reasoning via self-evaluation guided decoding. For: The paper calls this work very relevant and says that, similar to its own method, it searches a tree of steps that the language model itself evaluates; it names the difference that thoughts are represented as code there. Against: The paper only compares the two methods, naming a likeness and a difference, calls the other work recent, does not say that it took anything from it, and describes guiding a search by the model's own evaluation as novel.
 
 **Line of research**
 
@@ -165,12 +165,12 @@ Two linked ideas ToT is remembered for:
 ## Connections
 
 - [src-cot-2022](src-cot-2022.md) (builds-on) Chain-of-thought prompting: ToT generalises chain-of-thought prompting. It keeps the idea of intermediate steps written in language, but explores a tree of such steps instead of a single chain; the model judges the steps itself and can look ahead or go back.
+- [src-self-consistency-2022](src-self-consistency-2022.md) (builds-on) Self-consistency: Tree of Thoughts names self-consistency among the methods that inspired it and compares itself with it. One of its ways to choose the next step, a vote among repeated samples of the model, resembles self-consistency applied at each step.
 - [src-gpt-3-2020](src-gpt-3-2020.md) (uses) GPT-3: The authors also ran Tree of Thoughts with GPT-3.5-turbo, a later version of GPT-3, on creative writing and on a number game, to see how the method works with other language models.
 - [src-alphago-2016](src-alphago-2016.md) (compares-with) AlphaGo: Tree of Thoughts proposes having a language model reason about possible steps as an alternative to the learned guidance AlphaGo uses in its search.
 - [src-rap-2023](src-rap-2023.md) (compares-with) RAP: ToT’s authors describe RAP as a similar approach that plans using the language model’s internal representation of the world. They say RAP tackles simpler tasks and its design makes it harder to swap search methods.
-- [src-self-consistency-2022](src-self-consistency-2022.md) (compares-with) Self-consistency: Tree of Thoughts names self-consistency among the methods that inspired it and compares itself with it. One of its ways to choose the next step, a vote among repeated samples of the model, resembles self-consistency applied at each step.
 - [src-self-refine-2023](src-self-refine-2023.md) (compares-with) Self-Refine: The ToT authors describe self-refinement, in which a model improves its own output, as a special case of ToT: a tree of limited depth and breadth. They cite Self-Refine, with two other works, for letting models give feedback on their own candidates.
-- [language-model](../concepts/language-model.md) (applies) Language model: ToT is a framework for using a language model that is already trained. Instead of only writing text from left to right, the same model proposes intermediate steps and also judges which of them are worth pursuing.
+- [language-model](../concepts/language-model.md) (applies) Language model: Tree of Thoughts works with an already trained language model. The framework uses the model itself to judge how promising the options are when deciding what to explore next.
 - [prompting](../concepts/prompting.md) (applies) Prompting: ToT generalises one way of prompting, chain of thought, into a search: some prompts make the language model produce candidate next steps, others make it give each partial solution a value or vote for the best.
 - [src-reflexion-2023](src-reflexion-2023.md) (cites) Reflexion: Tree of Thoughts cites Reflexion as one of the works that introduced self-reflection, in which a language model gives feedback on its own candidate answers.
 - [few-shot](../concepts/few-shot.md) (related) Few-shot learning: The paper gives the model several examples in a standard input-output prompt and a single example in the prompt that asks it to propose next steps.

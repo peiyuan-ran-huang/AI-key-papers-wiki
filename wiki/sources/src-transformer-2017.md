@@ -240,6 +240,7 @@ Sequence transduction performed with **attention alone** — specifically multi-
 - [GPT-2](src-gpt-2-2019.md) (method)
 - [T5](src-t5-2019.md) (method)
 - [DETR](src-detr-2020.md) (method)
+- [Deformable DETR](src-deformable-detr-2021.md) (method)
 - [ViT](src-vit-2020.md) (method)
 - [Swin Transformer](src-swin-2021.md) (method)
 - [DALL-E](src-dall-e-2021.md) (method)
@@ -271,6 +272,7 @@ Sequence transduction performed with **attention alone** — specifically multi-
 - [src-attnres-2026](src-attnres-2026.md) (led-to) Attention Residuals: A later paper whose core contribution grew out of this one.
 - [src-bert-2018](src-bert-2018.md) (led-to) BERT: A later paper whose core contribution grew out of this one.
 - [src-dall-e-2021](src-dall-e-2021.md) (led-to) DALL-E: A later paper whose core contribution grew out of this one.
+- [src-deformable-detr-2021](src-deformable-detr-2021.md) (led-to) Deformable DETR: A later paper whose core contribution grew out of this one.
 - [src-detr-2020](src-detr-2020.md) (led-to) DETR: A later paper whose core contribution grew out of this one.
 - [src-ehrformer-lifeclock-2025](src-ehrformer-lifeclock-2025.md) (led-to) LifeClock: A later paper whose core contribution grew out of this one.
 - [src-gat-2017](src-gat-2017.md) (led-to) GAT: A later paper whose core contribution grew out of this one.
@@ -297,7 +299,6 @@ Sequence transduction performed with **attention alone** — specifically multi-
 - [src-chinchilla-2022](src-chinchilla-2022.md) (later-work) Chinchilla: A later paper that takes something from this work into its own.
 - [src-clip-2021](src-clip-2021.md) (later-work) CLIP: A later paper that takes something from this work into its own.
 - [src-ddpm-2020](src-ddpm-2020.md) (later-work) DDPM: A later paper that takes something from this work into its own.
-- [src-deformable-detr-2021](src-deformable-detr-2021.md) (later-work) Deformable DETR: A later paper that takes something from this work into its own.
 - [src-deit-2020](src-deit-2020.md) (later-work) DeiT: A later paper that takes something from this work into its own.
 - [src-delphi-2m-2025](src-delphi-2m-2025.md) (later-work) Delphi-2M: A later paper that takes something from this work into its own.
 - [src-dino-2021](src-dino-2021.md) (later-work) DINO: A later paper that takes something from this work into its own.

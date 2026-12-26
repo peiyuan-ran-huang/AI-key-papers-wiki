@@ -3,7 +3,7 @@ title: "The Virtual Tissues foundation model resolves spatial proteomics across 
 type: source
 tags: [VirTues, spatial-proteomics, foundation-model, transformer, self-supervised, cancer, biomarkers]
 created: 2026-09-28
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [wenckstern2026virtues]
 citation_key: wenckstern2026virtues
@@ -15,7 +15,7 @@ architecture_family: transformer
 paradigm: self-supervised
 task: spatial-proteomics representation learning and downstream tissue analysis
 key_innovation: "A protein-sequence-aware, factorized-attention masked autoencoder learns reusable spatial-proteomics representations across changing marker panels and biological scales."
-lineage: [he2021mae, bunne2024virtualcell]
+lineage: [bertasius2021timesformer, he2021mae, bunne2024virtualcell]
 audit_scope: facts-and-teaching
 audited_on: 2026-10-16
 audited_by: paper-audit-v0.19.2
@@ -112,12 +112,9 @@ Protein-sequence marker tokens let a transformer recognize channel identity acro
 
 **Grew out of**
 
+- Bertasius, 2021, Is space-time attention all you need for video understanding? (`bertasius2021timesformer`; idea; no page here). For: VirTues (Virtual Tissues), a general-purpose foundation model for spatial proteomics that combines protein language model embeddings with a new factorized transformer. Kept: Attention is split into two separate kinds, one of them over positions in space, so that not every token (small piece of the input) attends to every other. Changed: The second kind of attention runs over the markers measured at one position, where the video transformers use time. “In contrast to standard ViTs, which use full multi-head self-attention where all tokens attend pairwise to each other, we use two specialized sparse multi-head self-attention mechanisms—marker attention and spatial attention, akin to space and time attention used in video transformers40.” (PDF p. 12)
 - [MAE](src-mae-2021.md) (`he2021mae`; method). For: VirTues (Virtual Tissues). Kept: learning by reconstructing masked patches, with an asymmetric encoder-decoder in which the decoder is shallower. Changed: masking is drawn separately for each marker channel, and the decoder rebuilds each channel alone, mainly from learnable patch summary tokens. “Built on the masked autoencoder (MAE) framework \[15\], VirTues comprises an Encoder and Decoder trained jointly” (PDF p. 3)
 - [AI virtual cell](src-ai-virtual-cell-2024.md) (`bunne2024virtualcell`; idea). For: VirTues (Virtual Tissues). Kept: the vision of a computational representation of biological state that can be queried and reused. Changed: from the single cell to measured, spatially resolved tissue. “We use the term ‘virtual tissue’ for a computational, spatially resolved representation” (PDF p. 1)
-
-**Undecided**
-
-- Vaswani, 2017, Attention is all you need. For: The paper says that it separates the transformer's attention, for which it cites this work and one other, into a marker part and a spatial part. Against: The paper says that its encoder was made by modifying the vision transformer, which is a nearer source than the original Transformer.
 
 ## Connections
 
@@ -126,15 +123,15 @@ Protein-sequence marker tokens let a transformer recognize channel identity acro
 - [src-adam-2014](src-adam-2014.md) (uses) Adam: The paper trains VirTues with AdamW, for which it cites the Adam paper, and also reports using the Adam optimiser itself.
 - [src-esmfold-2023](src-esmfold-2023.md) (uses) ESMFold: VirTues describes each protein marker by the output of ESM-2, the protein language model described in the ESMFold paper, for the protein's amino-acid sequence. This tells it how the measured proteins are related and lets it take in markers it was not trained on.
 - [src-flashattention-2022](src-flashattention-2022.md) (uses) FlashAttention: VirTues uses FlashAttention-2, a later version of FlashAttention, to keep attention within separate groups of inputs.
-- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: VirTues takes the attention mechanism of the Transformer and splits it into one part for markers and one for positions, so that it can be trained on images with dozens of channels.
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: VirTues splits the Transformer’s attention mechanism into separate parts for protein markers and spatial positions, allowing it to train on images with many channels.
 - [src-u-net-2015](src-u-net-2015.md) (uses) U-Net: VirTues builds the part that outlines single cells and names their type on a decoder in the style of U-Net, which it takes over from an earlier tool, CellViT.
-- [src-uce-2026](src-uce-2026.md) (uses) UCE: VirTues cites Universal Cell Embedding, together with one other paper, for its own way of turning tissue images into units that the model can read and of describing tissue at several scales. This design lets it handle markers that it did not see during training.
+- [src-uce-2026](src-uce-2026.md) (uses) UCE: VirTues cites Universal Cell Embedding, together with one other work, for its design across several scales. Along with a new way of turning tissue data into units, this design lets it handle markers that it did not see during training.
 - [src-vit-2020](src-vit-2020.md) (uses) ViT: VirTues modifies the Vision Transformer, which reads an image as a sequence of patches, so that it copes with a varying set of protein markers and captures relations between markers and patterns in space separately.
 - [src-resnet-2015](src-resnet-2015.md) (compares-with) ResNet: One of the models with which the paper compares VirTues is a ResNet-50 network trained beforehand on ImageNet photographs, which looks at each channel of a tissue image separately.
 - [self-attention](../concepts/self-attention.md) (applies) Self-attention: VirTues splits self-attention into two kinds: in one, only the different markers measured at the same place attend to each other; in the other, only the different places within one marker do.
-- [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: VirTues learns without labels: parts of the tissue images are hidden, and the model is trained to reconstruct them.
 - [zero-shot](../concepts/zero-shot.md) (applies) Zero-shot learning: VirTues is tested zero-shot: it is applied, without further training, to patient cohorts that were withheld from training and to protein markers that it never saw during training.
 - [src-ai-proteomics-2026](src-ai-proteomics-2026.md) (related) AI proteomics: Both works concern AI for analysing protein measurements. The perspective focuses on mass spectrometry, while VirTues learns from tissue images that capture many protein markers.
+- [self-supervised-learning](../concepts/self-supervised-learning.md) (related) Self-supervised learning: VirTues learns without labels: parts of the tissue images are hidden, and the model is trained to reconstruct them.
 - [src-biomedical-world-models-2026](src-biomedical-world-models-2026.md) (later-work) World models for biomedicine: A later review that describes this work.
 
 ## Common confusions

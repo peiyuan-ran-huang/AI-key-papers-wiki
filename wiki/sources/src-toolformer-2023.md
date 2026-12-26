@@ -3,7 +3,7 @@ title: "Toolformer: Language models can teach themselves to use tools"
 type: source
 tags: [NLP, agent, tool-use, self-supervised, LLM, API, zero-shot]
 created: 2026-07-01
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [schick2023toolformer]
 citation_key: schick2023toolformer
@@ -216,10 +216,6 @@ The single most important contribution is a **self-supervised recipe for general
 
 - Self-supervised loss that keeps only the API calls that help to predict later tokens: no source; TALM's objective is only called similar.
 
-**Led to**
-
-- [MemGPT](src-memgpt-2023.md) (idea)
-
 ## Connections
 
 - [src-gpt-2-2019](src-gpt-2-2019.md) (uses) GPT-2: The approach of Toolformer is also applied to smaller models of the GPT-2 family, to see how the size of a language model affects its ability to gain from tools.
@@ -228,11 +224,11 @@ The single most important contribution is a **self-supervised recipe for general
 - [in-context-learning](../concepts/in-context-learning.md) (applies) In-context learning: Toolformer makes its training data by in-context learning: the language model is shown a few examples of tool calls written by people and then adds possible calls to a large collection of text.
 - [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: Toolformer learns to use tools in a self-supervised way: it keeps those tool calls that help the model to predict the text that follows, and so needs no large amounts of labels made by people.
 - [llm-agent-lineage](../lineages/llm-agent-lineage.md) (treated-in) Lineage of language-model agents: Shows the descent of this work among related ones.
-- [src-memgpt-2023](src-memgpt-2023.md) (led-to) MemGPT: A later paper whose core contribution grew out of this one.
 - [src-agent-skills-2026](src-agent-skills-2026.md) (later-work) Agent skills for large language models: A later review that describes this work.
 - [src-ai-research-automation-2026](src-ai-research-automation-2026.md) (later-work) The AI Scientist: A later paper that takes something from this work into its own.
 - [src-gorilla-2023](src-gorilla-2023.md) (later-work) Gorilla: A later paper that sets itself beside this work.
 - [src-hugginggpt-2023](src-hugginggpt-2023.md) (later-work) HuggingGPT: A later paper that sets itself beside this work.
+- [src-memgpt-2023](src-memgpt-2023.md) (later-work) MemGPT: A later paper that takes something from this work into its own.
 - [src-metagpt-2023](src-metagpt-2023.md) (later-work) MetaGPT: A later paper that mentions this work.
 - [src-toolgen-2024](src-toolgen-2024.md) (later-work) ToolGen: A later paper that sets itself beside this work.
 

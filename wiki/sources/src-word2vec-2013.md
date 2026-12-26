@@ -3,7 +3,7 @@ title: "Efficient estimation of word representations in vector space (Word2Vec)"
 type: source
 tags: [NLP, CBOW, skip-gram, embeddings, word-vectors, distributed-representations, hierarchical-softmax, log-linear, analogy]
 created: 2026-08-01
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [mikolov2013word2vec]
 audit_scope: facts-and-teaching
@@ -19,7 +19,7 @@ architecture_family: other   # taxonomy bucket by elimination, and a positive fi
 paradigm: self-supervised   # vault bucket, not the paper's word: the training signal is the corpus's own tokens (predict the middle word from its context, or the context from the middle word) with no human labels. "Self-supervised" appears nowhere in this paper; the bucket matches how this vault classifies the same objective class on src-bert-2018.
 task: word-representation-learning
 key_innovation: "Two shallow log-linear architectures — CBOW and continuous Skip-gram — that learn distributed word vectors by removing the non-linear hidden layer whose N × D × H term dominates neural-network-language-model cost, trading per-example representational power for the ability to train on far more data; introduced together with the Semantic-Syntactic Word Relationship test set that scores the resulting vectors by offset arithmetic plus a cosine nearest-neighbour lookup."
-lineage: [bengio2003nplm, mikolov2007czech, mikolov2009inflective]
+lineage: [bengio2003nplm, mikolov2007czech, mikolov2009inflective, mikolov2013regularities]
 ---
 > **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. It passed its last audit on 2026-08-02, under the wiki's earlier rule, which let a page pass with up to two major problems outstanding; minor problems and claims the checkers could not confirm may also remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
@@ -279,10 +279,7 @@ The paper does not oversell this table — it grades it: "accuracy is quite good
 - Bengio, 2003, A neural probabilistic language model (feedforward NNLM) (`bengio2003nplm`; method; no page here). For: CBOW. Kept: a network that projects the context words through a shared matrix onto continuous vectors and predicts a word from them. Changed: the non-linear hidden layer is removed, all words share one projection (their vectors are averaged), and words from the future are used too. “The probabilistic feedforward neural network language model has been proposed in \[1\].” (PDF p. 3)
 - Mikolov, 2007, Language modeling for speech recognition in Czech (Masters thesis) (`mikolov2007czech`; method; no page here). For: CBOW and Skip-gram. Kept: learning the word vectors first, by a simple network, separately from the full language model. Changed: only this first step is kept, and the simple network becomes two new models without a non-linear hidden layer. “In this work, we directly extend this architecture, and focus just on the ﬁrst step where the word vectors are learned using a simple model.” (PDF p. 2)
 - Mikolov, 2009, Neural network based language models for higly inflective languages (`mikolov2009inflective`; method; no page here). For: CBOW and Skip-gram. Kept: learning the word vectors first, by a simple network, separately from the full language model. Changed: only this first step is kept, and the simple network becomes two new models without a non-linear hidden layer. “Another interesting architecture of NNLM was presented in \[13, 14\], where the word vectors are ﬁrst learned using neural network with a single hidden layer.” (PDF p. 2)
-
-**Undecided**
-
-- Mikolov, 2013, Linguistic regularities in continuous space word representations. For: The paper says that it uses recently proposed techniques for measuring the quality of word vectors, citing this work, and its own test set asks questions about pairs of related words of the kind described there. Against: The paper presents its test set as newly designed, uses the test set of the earlier work separately, and does not say that the new one extends or adapts it.
+- Mikolov, 2013, Linguistic regularities in continuous space word representations (`mikolov2013regularities`; idea; no page here). For: a new comprehensive test set for measuring both syntactic and semantic regularities (Semantic-Syntactic Word Relationship test set). Kept: Word vectors are tested with questions about related pairs of words, which are answered by adding and subtracting the vectors (the word offset). Changed: The authors define a new set of such questions, with five types about meaning and nine about grammar. “Using a word offset technique where simple algebraic operations are performed on the word vectors, it was shown for example that vector('King') - vector('Man') + vector('Woman') results in a vector that is closest to the vector representation of the word Queen \[20\].” (PDF p. 2)
 
 **Source not named**
 
@@ -291,7 +288,7 @@ The paper does not oversell this table — it grades it: "accuracy is quite good
 ## Connections
 
 - [language-model](../concepts/language-model.md) (contrasts-with) Language model: Earlier neural language models learned word vectors together with a statistical model of language. The two models of this paper keep only the learning of the word vectors, with a simple network, and do without the full language model.
-- [embedding-space](../concepts/embedding-space.md) (applies) Embedding space: Both models give every word a place in a space of learned vectors. Similar words tend to lie close together, and simple arithmetic with the vectors can answer questions about how words are related.
+- [embedding-space](../concepts/embedding-space.md) (applies) Embedding space: Both models of the paper (CBOW and Skip-gram) place words in a space of learned vectors. The authors expect similar words to lie close together and use arithmetic on the vectors to answer questions about word relationships.
 - [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: Both models use the text itself to supply the correct answers. One predicts a word from its neighbours, and the other predicts the neighbouring words from the word itself.
 - [src-transformer-2017](src-transformer-2017.md) (related) Transformer: Both turn pieces of text into learned vectors. In this paper the word vectors are the product itself; the Transformer learns such vectors as one part of a larger model, to feed text into its network.
 - [softmax](../concepts/softmax.md) (related) Softmax: Both models use a hierarchical softmax for their output: the vocabulary is arranged as a tree that gives frequent words short codes, so that fewer outputs have to be computed. Without a hidden layer, the models depend heavily on the efficiency of this step.

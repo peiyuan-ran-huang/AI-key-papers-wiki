@@ -3,7 +3,7 @@ title: "A foundation model for human-AI collaboration in medical literature mini
 type: source
 tags: [LLM, NLP, instruction-tuning, literature-mining, systematic-review, human-AI-collaboration]
 created: 2026-11-07
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [wang2025literaturemining]
 audit_scope: facts-and-teaching
@@ -152,10 +152,6 @@ The main idea is to turn existing review–publication–registry links into reu
 
 - Jiang, 2023, Mistral 7B (`jiang2023mistral`; weights; no page here). For: LEADS, a foundation model for medical literature mining. Kept: the trained language model with its architecture and weights. Changed: further trained on instruction data for searching, screening and extracting medical studies. “LEADS was built upon the Mistral-7B-Instruct-v0.3 model \[44\], chosen for its inherently long context window. We fine-tuned this base model on the LEADSInstruct dataset, resulting in the LEADS model.” (PDF p. 12)
 
-**Undecided**
-
-- DeYoung, 2021, MS2: Multi-document summarization of medical studies. For: The paper says that it began with the list of systematic reviews in MS2, which links each review to its included studies, and calls this dataset an ideal foundation for its instruction data on literature search and screening. Against: The paper describes MS2 as the source from which the list of reviews was obtained, and does not say that it extends or rebuilds that dataset or adopts its task of summarising several documents.
-
 **Line of research**
 
 - fine-tuned medical language models as the reason to train a specialised model: BioGPT (Luo 2022), health-system-scale language models (Jiang 2023), ClinicalBench (Chen 2024); given as motive, not as source.
@@ -166,10 +162,10 @@ The main idea is to turn existing review–publication–registry links into reu
 
 ## Connections
 
-- [src-adam-2014](src-adam-2014.md) (uses) Adam: LEADS is fine-tuned on literature-mining tasks with AdamW, a later version of the optimisation method Adam.
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: LEADS uses AdamW to adjust the model during training.
 - [src-flashattention-2022](src-flashattention-2022.md) (uses) FlashAttention: The training of LEADS uses the second version of FlashAttention, together with another technique, to run faster and need less memory.
 - [src-gpt-3-2020](src-gpt-3-2020.md) (uses) GPT-3: The general models with which LEADS is compared in literature search are guided by in-context learning and by a few examples in the prompt. GPT-3 studied this way of working, in which a model gets its task only as text and is not trained further.
-- [src-llama-2023](src-llama-2023.md) (compares-with) LLaMA: Llama 3, a later version of LLaMA, is one of the general language models with which LEADS is compared in extracting data from study reports; LEADS does better.
+- [src-llama-2023](src-llama-2023.md) (compares-with) LLaMA: In extracting data from study reports, LEADS performed better than Meta-Llama-3-8B-Instruct, a later version of LLaMA and one of the general-purpose language models used as a baseline.
 - [src-llm-assisted-sr-llm-clinical-2026](src-llm-assisted-sr-llm-clinical-2026.md) (contrasts-with) LLM-assisted systematic review of LLMs in clinical medicine: LEADS is trained for systematic-review tasks. The later review gives a language model written instructions to screen studies and extract data from abstracts.
 - [in-context-learning](../concepts/in-context-learning.md) (contrasts-with) In-context learning: In-context learning adapts a language model through guidance in the prompt, whereas LEADS is trained further on examples of its tasks. In the literature search test, general models that are given such prompts serve as the comparison.
 - [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: LEADS is a general language model fine-tuned for medical literature work. The authors argue that general models that are only given prompts may fall short of such specially trained ones.

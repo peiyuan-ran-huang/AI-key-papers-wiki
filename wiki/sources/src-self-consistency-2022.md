@@ -174,6 +174,7 @@ Ye & Durrett (2022) showed CoT can sometimes hurt vs standard prompting; self-co
 
 **Led to**
 
+- [Tree of Thoughts](src-tot-2023.md) (idea)
 - [LATS](src-lats-2023.md) (method)
 - [On-premise medical AI agents](src-onpremise-medical-agents-2026.md) (idea)
 
@@ -192,6 +193,7 @@ Ye & Durrett (2022) showed CoT can sometimes hurt vs standard prompting; self-co
 - [llm-agent-lineage](../lineages/llm-agent-lineage.md) (treated-in) Lineage of language-model agents: Shows the descent of this work among related ones.
 - [src-lats-2023](src-lats-2023.md) (led-to) LATS: A later paper whose core contribution grew out of this one.
 - [src-onpremise-medical-agents-2026](src-onpremise-medical-agents-2026.md) (led-to) On-premise medical AI agents: A later paper whose core contribution grew out of this one.
+- [src-tot-2023](src-tot-2023.md) (led-to) Tree of Thoughts: A later paper whose core contribution grew out of this one.
 - [src-deepseek-r1-2025](src-deepseek-r1-2025.md) (later-work) DeepSeek-R1: A later paper that takes something from this work into its own.
 - [src-engram-r-2025](src-engram-r-2025.md) (later-work) ENGRAM-R: A later paper that sets itself beside this work.
 - [src-gpt-4v-2023](src-gpt-4v-2023.md) (later-work) GPT-4V: A later paper that takes something from this work into its own.
@@ -202,7 +204,6 @@ Ye & Durrett (2022) showed CoT can sometimes hurt vs standard prompting; self-co
 - [src-plan-and-solve-2023](src-plan-and-solve-2023.md) (later-work) Plan-and-Solve Prompting: A later paper that takes something from this work into its own.
 - [src-rap-2023](src-rap-2023.md) (later-work) RAP: A later paper that sets itself beside this work.
 - [src-react-2022](src-react-2022.md) (later-work) ReAct: A later paper that takes something from this work into its own.
-- [src-tot-2023](src-tot-2023.md) (later-work) Tree of Thoughts: A later paper that sets itself beside this work.
 
 ## Common confusions
 - **`architecture_family: other`, `paradigm: other`, and `category: agent` — disclosed judgments (this page's classification calls).** Self-consistency introduces **no architecture** of its own and does **no training** — it is an inference-time *decoding strategy* over existing models. This page therefore files it **`architecture_family: other`** and **`paradigm: other`**, following [CoT](src-cot-2022.md), which is itself **`architecture_family: other`** + **`paradigm: other`** as an inference-time prompting method whose contribution is a *procedure*, not a network or a training regime. ([PPO](src-ppo-2017.md) is only a *partial* precedent: it is likewise **`architecture_family: other`**, but its **`paradigm`** is **`reinforcement-learning`** — PPO *is* a training regime — so it supports the architecture-family half here, not the paradigm half.) The considered alternative was **`architecture_family: transformer`**, since all four evaluated models (UL2, GPT-3, LaMDA, PaLM) are transformer LMs. **`category: agent`** (rather than `nlp`) places the page in the vault's reasoning/agent batch alongside its parent [CoT](src-cot-2022.md) — a batch-organisational choice, not a claim that self-consistency is an agentic method. These judgments are recorded here rather than asserted silently.

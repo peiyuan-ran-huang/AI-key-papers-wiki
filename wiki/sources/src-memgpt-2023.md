@@ -3,7 +3,7 @@ title: "MemGPT: Towards LLMs as operating systems"
 type: source
 tags: [memgpt, agent, LLM, memory, context-window, virtual-memory, function-calling, retrieval, operating-systems]
 created: 2026-07-01
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [packer2023memgpt]
 citation_key: packer2023memgpt
@@ -13,7 +13,7 @@ category: agent
 architecture_family: other
 paradigm: other
 key_innovation: "Virtual context management — an OS-inspired hierarchical memory system that wraps a fixed-context, frozen LLM with a two-tier memory (in-context 'main context' vs out-of-context 'external context') plus self-directed function calls that let the LLM page information in and out of its own context window, giving the illusion of an unbounded context while the underlying model's window stays finite."
-lineage: [schick2023toolformer]
+lineage: [patterson1988raid, jiang2023flare]
 task: long-context-memory-management
 venue: "arXiv preprint (2310.08560; in-hand v2, 12 Feb 2024, cs.AI; v1 Oct 2023 per the arXiv id). No formal peer-reviewed venue is stamped on this PDF; the authors release code and data at research.memgpt.ai."
 audit_scope: facts-and-teaching
@@ -106,11 +106,8 @@ Every figure's **result** content is either tabulated (Tables 2–3) or reported
 
 **Grew out of**
 
-- [Toolformer](src-toolformer-2023.md) (`schick2023toolformer`; idea). For: MemGPT (MemoryGPT), a system that manages different storage tiers so that a language model works beyond its limited context window. Kept: The ability of a language model to call functions, that is, to start small programs by itself. Changed: The model uses these calls to manage its own memory: it reads and writes outside storage, changes the text it has in view and decides when to answer the user. “We leverage the recent progress in function calling abilities of LLM agents (Schick et al., 2023; Liu et al., 2023b) to design MemGPT” (PDF p. 1)
-
-**Undecided**
-
-- Patterson, 1988, A case for redundant arrays of inexpensive disks (RAID). For: The paper says that it draws inspiration from the layered memory of traditional operating systems, and cites this work alone where it compares its own memory layers with them. Against: The paper says that its approach borrows the idea of virtual memory paging, for which it cites no work, and names nothing that it takes from this work on disk arrays.
+- Patterson, 1988, A case for redundant arrays of inexpensive disks (RAID) (`patterson1988raid`; idea; no page here). For: MemGPT (MemoryGPT), a system that manages different storage tiers so that a language model works beyond its limited context window. Kept: Memory is arranged in tiers, as in the traditional operating systems for which the paper cites this work: a limited main memory and a large store outside it. Changed: The main memory is the context window of a language model, and the model itself moves information between it and the outside store by function calls. “In MemGPT, we treat context windows as a constrained memory resource, and design a memory hiearchy for LLMs analogous to memory tiers used in traditional OSes (Patterson et al., 1988).” (PDF p. 1)
+- Jiang, 2023, Active retrieval augmented generation (FLARE) (`jiang2023flare`; idea; no page here). For: MemGPT (MemoryGPT), a system that manages different storage tiers so that a language model works beyond its limited context window. Kept: The language model itself decides when to look something up and what to look up. Changed: The model searches its own memory outside the context window, and it also edits and updates that memory by itself, through function calls. “In particular, Jiang et al. (2023) propose FLARE, a ... method that allows the LLM to actively decide when and what to retrieve during the course of generation.” (PDF p. 8)
 
 **Line of research**
 
@@ -124,9 +121,9 @@ Every figure's **result** content is either tabulated (Tables 2–3) or reported
 
 ## Connections
 
-- [src-toolformer-2023](src-toolformer-2023.md) (builds-on) Toolformer: MemGPT draws on progress in letting language models call functions, for which it cites Toolformer, where models teach themselves to use external tools. In MemGPT, such calls let the model read and write external storage and change its own context.
 - [src-gpt-3-2020](src-gpt-3-2020.md) (uses) GPT-3: The authors tested MemGPT with GPT-3.5 to see how the choice of language model affected performance.
-- [src-hnsw-2016](src-hnsw-2016.md) (uses) HNSW: The database in which MemGPT keeps its archive of documents has an HNSW index, a graph structure for approximate search, so that passages similar to a query are found quickly.
+- [src-hnsw-2016](src-hnsw-2016.md) (uses) HNSW: MemGPT uses an HNSW graph index to find approximate matches quickly when searching its archival memory.
+- [src-toolformer-2023](src-toolformer-2023.md) (uses) Toolformer: MemGPT draws on progress in letting language models call functions, for which it cites Toolformer, where models teach themselves to use external tools. In MemGPT, such calls let the model read and write external storage and change its own context.
 - [src-generative-agents-2023](src-generative-agents-2023.md) (compares-with) Generative agents: Generative Agents uses language models with memory to plan the actions of characters in a simulated world. MemGPT’s authors say their focus is giving an agent long-term memory of what users tell it.
 - [src-react-2022](src-react-2022.md) (compares-with) ReAct: MemGPT's authors see a likeness to ReAct, where written reasoning between actions improves planning: in MemGPT, too, the model can plan aloud when it calls functions. They set their own work apart by its focus on long-term memory.
 - [src-memorybank-2023](src-memorybank-2023.md) (contrasts-with) MemoryBank: Both give language models a long-term memory. MemoryBank lets stored memories fade or grow stronger with time, after a psychological theory of forgetting; in MemGPT the model itself moves information between its context window and external storage.

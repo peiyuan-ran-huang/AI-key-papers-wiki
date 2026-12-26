@@ -3,7 +3,7 @@ title: "Lineage of language-model agents: what each of nineteen works grew out o
 type: lineage
 tags: [agent, LLM, reasoning, tool-use, memory, prompting, NLP]
 created: 2026-12-23
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [wei2022chain, wang2023selfconsistency, yao2023tree, hao2023rap, huang2022zeroshot, yao2023react, zhou2024lats, shinn2023reflexion, schick2023toolformer, patil2023gorilla, wang2025toolgen, zeng2026omicos, park2023generative, packer2023memgpt, chhikara2025mem0, patel2025engram, patel2025engramr, shao2024storm, jiang2024costorm]
 root_family: other
@@ -24,7 +24,7 @@ cross_model_verified_on: 2026-12-24
 
 This page takes nineteen works on reasoning, tools, memory and agents built around language models, and asks one question of each: out of which earlier works did its core contribution grow?
 
-- **There are 37 arrows.** Only ten join two of the nineteen works. The other 27 lead to works outside them, some of these far from computer science: studies of human reasoning and memory, and works on writing and note-taking.
+- **There are 39 arrows.** Only ten join two of the nineteen works. The other 29 lead to works outside them, some of these far from computer science: studies of human reasoning and memory, and works on writing and note-taking.
 - **If only descendants among the nineteen works are counted, chain-of-thought prompting has the most.** Self-consistency, Tree of Thoughts and ReAct each grew out of it. LATS joins these three in one method, with a tree search like that of RAP.
 - **The works on tools, on memory and on writing hang together less.** No arrow joins two of the four works on tools. In the memory group one work continues another (ENGRAM-R continues ENGRAM), and in the writing group Co-STORM continues STORM.
 - **Two works have no arrow:** the zero-shot planners and Mem0. Their papers name only parts that they use or join.
@@ -116,6 +116,7 @@ graph LR
   kocsis2006uct["Kocsis and Szepesvári (2006)"]
   coulom2006mcts["Coulom (2006)"]
   huang2022monologue["Inner Monologue (2022)"]
+  jiang2023flare["FLARE (2023)"]
   brooks2022icpi["Brooks et al. (2022)"]
   wang2021gptj["GPT-J (2021)"]
   touvron2023llama["LLaMA (2023)"]
@@ -126,6 +127,7 @@ graph LR
   virshup2024anndata["anndata (2024)"]
   yang2026skillopt["SkillOpt (2026)"]
   park2022simulacra["Social Simulacra (2022)"]
+  patterson1988raid["Patterson et al. (1988)"]
   khattab2023dsp["Khattab et al. (2023)"]
   wu2021books["Wu et al. (2021)"]
   tulving1972episodic["Tulving (1972)"]
@@ -142,6 +144,7 @@ graph LR
   yao2023tree --> wei2022chain
   yao2023tree --> newell1959gps
   yao2023tree --> newell1972problem
+  yao2023tree --> wang2023selfconsistency
   hao2023rap --> kocsis2006uct
   hao2023rap --> coulom2006mcts
   yao2023react --> wei2022chain
@@ -162,7 +165,8 @@ graph LR
   park2023generative --> park2022simulacra
   park2023generative --> khattab2023dsp
   park2023generative --> wu2021books
-  packer2023memgpt --> schick2023toolformer
+  packer2023memgpt --> patterson1988raid
+  packer2023memgpt --> jiang2023flare
   patel2025engram --> tulving1972episodic
   patel2025engram --> cohen1980amnesia
   patel2025engramr --> patel2025engram
@@ -171,12 +175,12 @@ graph LR
   jiang2024costorm --> buzan1974noting
   jiang2024costorm --> shao2024storm
   classDef outside stroke-dasharray: 4 3
-  class nye2021scratchpads,ling2017rationale,cobbe2021verifiers,stanovich2000individual,newell1959gps,newell1972problem,kocsis2006uct,coulom2006mcts,huang2022monologue,brooks2022icpi,wang2021gptj,wang2022selfinstruct,hao2023toolkengpt,bredikhin2022muon,zeng2024omicverse,virshup2024anndata,yang2026skillopt,park2022simulacra,khattab2023dsp,wu2021books,tulving1972episodic,cohen1980amnesia,ram1991questions,rohman1965prewriting,buzan1974noting outside
+  class nye2021scratchpads,ling2017rationale,cobbe2021verifiers,stanovich2000individual,newell1959gps,newell1972problem,kocsis2006uct,coulom2006mcts,huang2022monologue,jiang2023flare,brooks2022icpi,wang2021gptj,wang2022selfinstruct,hao2023toolkengpt,bredikhin2022muon,zeng2024omicverse,virshup2024anndata,yang2026skillopt,park2022simulacra,patterson1988raid,khattab2023dsp,wu2021books,tulving1972episodic,cohen1980amnesia,ram1991questions,rohman1965prewriting,buzan1974noting outside
 ```
 
-The zero-shot planners and Mem0 have no arrow and are drawn alone. For a work without a page here, the year is that of this wiki's list of outside works. It can differ by a year from the one in the citing paper: RAP cites Coulom's work as 2007. Four of these works appeared as preprints before the year shown: MUON and anndata in 2021, Khattab et al. in 2022 and OmicVerse in 2023.
+The zero-shot planners and Mem0 have no arrow and are drawn alone. For a work without a page here, the year is that of this wiki's list of outside works. It can differ by a year from the one in the citing paper: RAP cites Coulom's work as 2007. Four of these works appeared as preprints before the year shown: MUON and anndata in 2021, Khattab et al. in 2022 and OmicVerse in 2023. The work of Patterson et al. appeared as a technical report in 1987.
 
-## The 37 arrows
+## The 39 arrows
 
 | From | To | Kind |
 |---|---|---|
@@ -189,6 +193,7 @@ The zero-shot planners and Mem0 have no arrow and are drawn alone. For a work wi
 | [Tree of Thoughts](../sources/src-tot-2023.md) | [Chain-of-thought prompting](../sources/src-cot-2022.md) | method |
 | [Tree of Thoughts](../sources/src-tot-2023.md) | `newell1959gps` | idea |
 | [Tree of Thoughts](../sources/src-tot-2023.md) | `newell1972problem` | idea |
+| [Tree of Thoughts](../sources/src-tot-2023.md) | [Self-consistency](../sources/src-self-consistency-2022.md) | idea |
 | [RAP](../sources/src-rap-2023.md) | `kocsis2006uct` | method |
 | [RAP](../sources/src-rap-2023.md) | `coulom2006mcts` | method |
 | [ReAct](../sources/src-react-2022.md) | [Chain-of-thought prompting](../sources/src-cot-2022.md) | idea |
@@ -209,7 +214,8 @@ The zero-shot planners and Mem0 have no arrow and are drawn alone. For a work wi
 | [Generative Agents](../sources/src-generative-agents-2023.md) | `park2022simulacra` | idea |
 | [Generative Agents](../sources/src-generative-agents-2023.md) | `khattab2023dsp` | idea |
 | [Generative Agents](../sources/src-generative-agents-2023.md) | `wu2021books` | idea |
-| [MemGPT](../sources/src-memgpt-2023.md) | [Toolformer](../sources/src-toolformer-2023.md) | idea |
+| [MemGPT](../sources/src-memgpt-2023.md) | `patterson1988raid` | idea |
+| [MemGPT](../sources/src-memgpt-2023.md) | `jiang2023flare` | idea |
 | [ENGRAM](../sources/src-engram-2025.md) | `tulving1972episodic` | idea |
 | [ENGRAM](../sources/src-engram-2025.md) | `cohen1980amnesia` | idea |
 | [ENGRAM-R](../sources/src-engram-r-2025.md) | [ENGRAM](../sources/src-engram-2025.md) | method |
@@ -230,6 +236,7 @@ The works without a page here are:
 | `coulom2006mcts` | Rémi Coulom (2006). *Efficient Selectivity and Backup Operators in Monte-Carlo Tree Search* |
 | `hao2023toolkengpt` | Shibo Hao, Tianyang Liu, Zhen Wang et al. (2023). *ToolkenGPT: Augmenting Frozen Language Models with Massive Tools via Tool Embeddings* |
 | `huang2022monologue` | Wenlong Huang, Fei Xia, Ted Xiao et al. (2022). *Inner Monologue: Embodied Reasoning through Planning with Language Models* |
+| `jiang2023flare` | Zhengbao Jiang, Frank F. Xu, Luyu Gao et al. (2023). *Active Retrieval Augmented Generation* |
 | `khattab2023dsp` | Omar Khattab, Keshav Santhanam, Xiang Lisa Li et al. (2023). *Demonstrate-Search-Predict: Composing retrieval and language models for knowledge-intensive NLP* |
 | `kocsis2006uct` | Levente Kocsis, Csaba Szepesvári (2006). *Bandit Based Monte-Carlo Planning* |
 | `ling2017rationale` | Wang Ling, Dani Yogatama, Chris Dyer et al. (2017). *Program Induction by Rationale Generation: Learning to Solve and Explain Algebraic Word Problems* |
@@ -237,6 +244,7 @@ The works without a page here are:
 | `newell1972problem` | Allen Newell, Herbert A. Simon (1972). *Human problem solving* |
 | `nye2021scratchpads` | Maxwell Nye, Anders Johan Andreassen, Guy Gur-Ari et al. (2021). *Show Your Work: Scratchpads for Intermediate Computation with Language Models* |
 | `park2022simulacra` | Joon Sung Park, Lindsay Popowski, Carrie J. Cai et al. (2022). *Social Simulacra: Creating Populated Prototypes for Social Computing Systems* |
+| `patterson1988raid` | David A. Patterson, Garth Gibson, Randy H. Katz (1988). *A case for redundant arrays of inexpensive disks (RAID)* |
 | `ram1991questions` | Ashwin Ram (1991). *A Theory of Questions and Question Asking* |
 | `rohman1965prewriting` | D. Gordon Rohman (1965). *Pre-Writing: The Stage of Discovery in the Writing Process* |
 | `stanovich2000individual` | Keith E. Stanovich, Richard F. West (2000). *Individual differences in reasoning: Implications for the rationality debate?* |
@@ -271,6 +279,7 @@ The works without a page here are:
 ### 2. Searching instead of writing straight on
 
 - **Tree of Thoughts to Newell, Shaw and Simon (1959), and to Newell and Simon (1972).** These early works describe problem solving as a search through a tree of partial solutions, guided by rules of thumb. In Tree of Thoughts the partial solutions are pieces of text, and one language model both proposes and judges them.
+- **Tree of Thoughts to self-consistency.** The language model is asked several times, and a vote among its answers decides. In self-consistency the vote is on the final answers of complete chains. Tree of Thoughts can also take a vote on the way, on which partial solution to pursue. The paper calls this similar in spirit to self-consistency applied step by step, and it names self-consistency among the methods that inspired it.
 - **RAP to Coulom (2006), and to Kocsis and Szepesvári (2006).** Both works stand for *Monte Carlo Tree Search*, a way of planning that grows a tree of possible steps. The second gives the rule that weighs untried paths against paths that already look good. RAP lets a language model propose the next steps, because they cannot all be listed, and lets the same model predict what follows from each.
 - **LATS to RAP.** The planning by Monte Carlo Tree Search with a language model is kept. The paper does not say that it took this from RAP; it says that RAP, too, uses Monte Carlo Tree Search, and names the difference. Where the task has an environment that answers, LATS tries the steps out there, so that the model does not have to predict what would happen. This works only where the search can go back to an earlier state.
 
@@ -299,7 +308,8 @@ The works without a page here are:
 
 - **Generative Agents to Social Simulacra (Park et al., 2022).** There a language model already invented the members of a small society. They had no memory. Generative Agents gives them one, with reflection and plans.
 - **Generative Agents to Khattab et al. (2023), and to Wu et al. (2021).** From the first comes the store of knowledge out of which passages are fetched into the prompt; in Generative Agents it becomes a diary that grows with every experience. From the second comes the condensing of a long text step by step; in Generative Agents memories are drawn together into more general thoughts, which go back into the diary.
-- **MemGPT to Toolformer.** The ability of a model to start small programs by itself is kept. For the progress in this ability the paper cites Toolformer together with a second work, AgentBench. Elsewhere it describes that work as a collection of tests for agents (the passage is kept in the reading record of the paper), and it names nothing that it takes from it, so only Toolformer counts as a source. MemGPT lets the model use it on its own memory: to read and write outside storage, and to change the text that it has in view.
+- **MemGPT to Patterson et al. (1988).** Memory is arranged in tiers, a limited main memory and a large store outside it. The paper describes this as the way of traditional operating systems and cites this work for it, although the title of the work speaks of disk arrays. In MemGPT the main memory is the text that the model has in view, and the model itself moves information between it and the outside store. For the central idea, moving data between the two, the paper credits operating systems and cites no work.
+- **MemGPT to FLARE (Jiang et al., 2023).** The paper says that the design of its outside memory builds on earlier work that gives language models texts from a search, and it cites six works together for this. After them it names this one in a sentence of its own: there the language model itself decides, while it writes, when to look something up, and what. In MemGPT, too, the model decides by itself to search its memory, by function calls, and it also changes what is stored there.
 - **ENGRAM to Tulving (1972), and to Cohen and Squire (1980).** The paper cites these two studies of human memory together for three kinds of it: memory of events, of facts, and of how something is done. ENGRAM makes a separate store of each kind for what is said in a conversation.
 - **ENGRAM-R to ENGRAM.** The sorting, the stores and the search stay as they are. The memories that were found are rewritten as short cards, and the answer has to cite them. The aim is to spare *large reasoning models*, which write long chains of steps before they answer, some of this work.
 
@@ -323,14 +333,12 @@ Each entry names a link that a reader might expect, or that the papers themselve
 
 **Left open**
 
-- **Tree of Thoughts and self-consistency.** The paper says that it was inspired by the methods it sets out, and self-consistency is one of them. It also describes one way of judging as "similar in spirit" to it. But it uses self-consistency as a comparison and calls it a special case of its own method. The two readers did not agree, so there is no arrow.
 - **Tree of Thoughts and Xie et al. (2023).** That work, too, searches a tree of steps that the model judges itself. The paper points out the likeness and one difference, and it does not say that it took anything. One reader saw the same approach with a named difference, the other only a likeness, so there is no arrow.
-- **MemGPT and operating systems.** The central idea, moving data between a small fast memory and a large slow one, is credited to operating systems. The paper cites no work for it. For the layers of memory it cites Patterson et al. (1988), a work on disk arrays, and it stays open whether anything was taken from there.
 
 **Credited to a group of works**
 
 - **Toolformer and Self-Instruct.** The first step of Toolformer takes up the idea of letting a language model write a whole data set. The paper credits this idea to three works together, Self-Instruct among them, so there is no arrow. Gorilla names Self-Instruct by itself, so there is one.
-- **MemGPT and retrieval.** The paper says that the design of its outside memory builds on much earlier work, and it cites six works on retrieval together for it, [RAG](../sources/src-rag-2020.md) among them.
+- **MemGPT and retrieval.** The paper says that the design of its outside memory builds on much earlier work, and it cites six works on retrieval together for it, [RAG](../sources/src-rag-2020.md) among them. These six have no arrow. FLARE, which the paper names after them in a sentence of its own that says what it does, has one.
 - **ToolGen and generative retrieval.** For the use of one token per tool the paper also points to five works together, in which a model writes the identifier of a document instead of searching for it.
 - **Tree of Thoughts and planning with language models.** The paper says that its approach extends existing ways of planning. Just before, it cites seven works together for plans that language models propose, the zero-shot planners and ReAct among them, so none of them gets an arrow for this.
 
@@ -345,6 +353,7 @@ Each entry names a link that a reader might expect, or that the papers themselve
 - **Reflexion** can work with chain-of-thought prompting or with ReAct as the part that acts. Both are used as they are and can be exchanged for one another.
 - **RAP** names Tree of Thoughts as work done at the same time. It uses chain-of-thought prompting as a method to compare itself with.
 - **Toolformer** names TALM, another method for teaching a language model to use tools, as perhaps the work closest to its own. It calls the training goal of TALM similar and names a difference, but it names nothing that it keeps from TALM. Both readers therefore found only a likeness, and a likeness alone does not make an arrow. GPT-3's way of prompting is used as it is, to produce the training data.
+- **MemGPT** lets the model manage its memory by function calls, that is, by starting small programs by itself. For the progress in this ability the paper cites Toolformer together with a second work, AgentBench. What it presents as its own contribution is the memory in layers that is managed with this ability, so there is no arrow.
 - **Gorilla and ToolGen** both describe Toolformer mainly to say how they differ from it.
 - **ToolGen** starts from the trained model Llama 3. There is no arrow, because the paper offers a method, which it shows on several models, and not one new model. It also takes over ReAct's alternation of thoughts and actions and splits each step into three turns, similar to a further work, Agent-Flan (Chen et al., 2024). The paper does not name this format where it says what is new, so there is no arrow for this either.
 - **OmicOS** cites ReAct and Gorilla. Its runtime also works in a loop of model answer, tool call and result, but the paper cites ReAct only for language-model agents in general, together with other works. Nothing is said to be taken from Gorilla.
@@ -354,7 +363,7 @@ Each entry names a link that a reader might expect, or that the papers themselve
 ## Common confusions
 
 - **Used often is not the same as being an ancestor.** Reflexion and LATS both work with ReAct. LATS turns ReAct into something new, a search over many of its runs, so there is an arrow. Reflexion can put ReAct in or leave it out, so there is none.
-- **The same topic does not mean descent.** All four works in the tool group are about models that call outside programs, but no arrow joins two of them. The one work here that grew out of Toolformer is MemGPT, which is about memory.
+- **The same topic does not mean descent.** All four works in the tool group are about models that call outside programs, but no arrow joins two of them. MemGPT, which is about memory, lets its model call programs and cites Toolformer for this ability, but no arrow leads from it to Toolformer.
 - **Not every work here is an agent.** The Tree of Thoughts page calls that work a reasoning framework and not an autonomous agent. The page on chain-of-thought prompting says that the paper has no agent framing. STORM is a borderline case: it fits the working definition above, but its page notes that the paper does not use the word "agent" for it.
 - **The word "expert" changes its meaning** from STORM to Co-STORM. In STORM the expert answers questions that a simulated writer asks from a given perspective. In Co-STORM each expert has a perspective and both asks and answers. In both systems the experts are prompted language models, not people.
 - **The "zero-shot" planners do get an example.** A zero-shot prompt usually gives an instruction and no worked example ([zero-shot](../concepts/zero-shot.md)). In the name of the zero-shot planners the word says only that no model is trained for the task. Their prompt does hold one worked example, which in the terms of the GPT-3 paper is *one-shot* prompting ([few-shot](../concepts/few-shot.md)).
@@ -373,7 +382,7 @@ Each entry names a link that a reader might expect, or that the papers themselve
 
 - [src-cot-2022](../sources/src-cot-2022.md) (grounded-in) Chain-of-thought prompting: From the paper come the prompt whose examples show the steps before the answer, and the four earlier works that this idea goes back to.
 - [src-self-consistency-2022](../sources/src-self-consistency-2022.md) (grounded-in) Self-consistency: From the paper comes the step from one chain of reasoning to many, with the most frequent answer taken, and its root in a study of how people reason.
-- [src-tot-2023](../sources/src-tot-2023.md) (grounded-in) Tree of Thoughts: From the paper come the search through a tree of written partial solutions and its two roots, chain-of-thought prompting and early work on human problem solving.
+- [src-tot-2023](../sources/src-tot-2023.md) (grounded-in) Tree of Thoughts: From the paper come the search through a tree of written partial solutions and its three roots, chain-of-thought prompting, self-consistency and early work on human problem solving.
 - [src-rap-2023](../sources/src-rap-2023.md) (grounded-in) RAP: The paper shows how a known planning method, Monte Carlo Tree Search, is adapted to a language model that also predicts what follows from each step.
 - [src-zero-shot-planners-2022](../sources/src-zero-shot-planners-2022.md) (grounded-in) Language models as zero-shot planners: The paper shows which finished parts the planners use, and that no source is named for the translation of a plan into allowed actions.
 - [src-react-2022](../sources/src-react-2022.md) (grounded-in) ReAct: From the paper comes the stream in which reasoning and actions alternate, with its two roots: written reasoning and the closed loop of an earlier embodied agent.
@@ -384,7 +393,7 @@ Each entry names a link that a reader might expect, or that the papers themselve
 - [src-toolgen-2024](../sources/src-toolgen-2024.md) (grounded-in) ToolGen: From the paper comes the use of one token for each tool, for finding as well as for calling it, and the earlier work that had already given each tool a token of its own.
 - [src-omicos-2026](../sources/src-omicos-2026.md) (grounded-in) OmicOS: The paper shows which software for omics data OmicOS extends, and from which work on agents it takes the loop that improves written instructions.
 - [src-generative-agents-2023](../sources/src-generative-agents-2023.md) (grounded-in) Generative agents: From the paper come the diary, the reflections on it and the plans of simulated characters, and the three works whose ideas are carried further.
-- [src-memgpt-2023](../sources/src-memgpt-2023.md) (grounded-in) MemGPT: From the paper come the use of function calls to manage a memory and the central idea of moving data between a fast and a slow memory. The paper credits this idea to operating systems and cites no work for it.
+- [src-memgpt-2023](../sources/src-memgpt-2023.md) (grounded-in) MemGPT: From the paper come the use of function calls to manage a memory and the central idea of moving data between a main memory and a store outside it. The paper credits this idea to operating systems.
 - [src-mem0-2025](../sources/src-mem0-2025.md) (grounded-in) Mem0: The paper shows that no source is named for the way in which Mem0 keeps its facts up to date, and that only a prompt for the evaluation is adapted from MemGPT.
 - [src-engram-2025](../sources/src-engram-2025.md) (grounded-in) ENGRAM: From the paper come the separate stores for kinds of memory and the two studies of human memory from which this division is taken.
 - [src-engram-r-2025](../sources/src-engram-r-2025.md) (grounded-in) ENGRAM-R: The paper shows what is kept of ENGRAM and what is added: short cards for the memories that were found, and the duty to cite them.

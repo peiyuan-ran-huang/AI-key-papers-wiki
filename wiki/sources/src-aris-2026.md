@@ -3,7 +3,7 @@ title: 'ARIS: Autonomous Research via Adversarial Multi-Agent Collaboration'
 type: source
 tags: [LLM, agent, research-automation, harness, multi-agent, verification, memory]
 created: 2026-10-04
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [yang2026aris]
 citation_key: yang2026aris
@@ -14,7 +14,7 @@ category: agent
 architecture_family: other
 paradigm: other
 key_innovation: A modular research harness connects persistent project memory and inspectable workflow artifacts to separate evidence-integrity, claim-mapping and manuscript-checking stages.
-lineage: [madaan2023selfrefine, shinn2023reflexion, du2024multiagentdebate, liang2024mad, karpathy2026llmwiki, lee2026metaharness]
+lineage: [sainani2019sciwrite, madaan2023selfrefine, shinn2023reflexion, du2024multiagentdebate, liang2024mad, karpathy2026llmwiki, lee2026metaharness]
 audit_scope: facts-and-teaching
 audited_on: 2026-10-19
 audited_by: paper-audit-v0.20.0
@@ -116,16 +116,13 @@ The contribution joins durable project state and composable research workflows t
 
 **Grew out of**
 
+- Sainani, 2019, Writing in the sciences (online course) (`sainani2019sciwrite`; idea; no page here). For: the assurance stack: three-stage evidence check, five-pass scientific editing, proof checks, visual inspection of the PDF. Kept: The principles of good scientific writing that are taught there guide the editing of a draft. Changed: They become five automated passes that an agent runs over the first draft, among them removing filler words and preferring the active voice. “Inspired by the principles of scientific writing pedagogy (Sainani, 2019), the /paper-write skill applies five automated editing passes after initial drafting: (1) Clutter removal : remove filler phrases, redundant words, and unnecessary hedging; (2) Active voice: convert passive constructions to active where appropriate;” (PDF p. 9)
 - [Self-Refine](src-self-refine-2023.md) (`madaan2023selfrefine`; idea). For: cross-model adversarial collaboration: executor and reviewer from different model families. Kept: the loop of producing, criticising and revising until the result is good enough. Changed: the critic is no longer the same model but a reviewer from another model family. “Self-Refine (Madaan et al., 2023) and Reflexion (Shinn et al., 2024) demonstrate iterative self-feedback and verbal reflection.” (PDF p. 14)
 - [Reflexion](src-reflexion-2023.md) (`shinn2023reflexion`; idea). For: cross-model adversarial collaboration: executor and reviewer from different model families. Kept: the loop in which written criticism of an attempt feeds the next attempt. Changed: the criticism comes from a reviewer of another model family instead of the acting model. “Self-Refine (Madaan et al., 2023) and Reflexion (Shinn et al., 2024) demonstrate iterative self-feedback and verbal reflection.” (PDF p. 14)
 - Du, 2024, Improving factuality and reasoning through multiagent debate (`du2024multiagentdebate`; idea; no page here). For: cross-model adversarial collaboration: executor and reviewer from different model families. Kept: several model instances criticise each other instead of one model judging itself. Changed: reduced to two roles, executor and reviewer, from different model families, and built into every stage of a research workflow. “Aris draws on these ideas by embedding cross-model review loops throughout the research workflow.” (PDF p. 14)
 - Liang, 2024, Encouraging divergent thinking through multi-agent debate (`liang2024mad`; idea; no page here). For: cross-model adversarial collaboration: executor and reviewer from different model families. Kept: debate between different models that forces alternative arguments. Changed: reduced to two roles, executor and reviewer, from different model families, and built into every stage of a research workflow. “divergent-debate work (Liang et al., 2024a) highlights both the value of forcing alternative arguments and the complications introduced when heterogeneous LLMs participate in judging or debate. Aris draws on these ideas” (PDF p. 14)
 - Karpathy, 2026, LLM Wiki (`karpathy2026llmwiki`; idea; no page here). For: Aris, an open-source research harness in three layers (skills, research wiki, workflows, assurance). Kept: The idea of a wiki that keeps a project's knowledge from one working session to the next is kept. Changed: The paper fits the wiki to research work: it holds papers, ideas, experiments and claims as structured pages, so that earlier findings can be reused. “Each project maintains a research wiki that stores papers, ideas, experiment records, and tracked claims across sessions, allowing the system to revisit and refine prior work rather than restarting from a stateless prompt each session (Karpathy, 2026).” (PDF p. 6)
 - Lee, 2026, Meta-Harness (`lee2026metaharness`; idea; no page here). For: a prototype self-improvement loop over the harness itself. Kept: an outer loop that improves the harness around the model, not the model. Changed: no automatic search: use is logged, patches to the skills are proposed, a reviewer model scores them and the user decides. “Meta-Harness (Lee et al., 2026) formalizes outer-loop search over harness code; Aris is a hand-engineered research harness with a prototype outer loop as a step in that direction” (PDF p. 15)
-
-**Undecided**
-
-- Sainani, 2019, Writing in the sciences (online course). For: The paper says that its five automated editing passes, which it lists among its contributions, are inspired by the principles of scientific writing pedagogy, and it cites this course for them. Against: The paper does not say which principle of the course went into which editing pass, so what was kept from the course is not named.
 
 **Source not named**
 
@@ -134,7 +131,7 @@ The contribution joins durable project state and composable research workflows t
 
 ## Connections
 
-- [src-reflexion-2023](src-reflexion-2023.md) (builds-on) Reflexion: In Reflexion an agent puts into words what went wrong and uses this text in its next attempt. Aris draws on this idea, but the feedback comes from a reviewer of another model family, as a list of points to fix.
+- [src-reflexion-2023](src-reflexion-2023.md) (builds-on) Reflexion: Reflexion agents put their reflections on task feedback into words and use them in later attempts. Aris draws on this idea by having a reviewer, by default from another model family, return a list of points to fix.
 - [src-self-refine-2023](src-self-refine-2023.md) (builds-on) Self-Refine: In Self-Refine one model criticises and improves its own output in rounds. Aris draws on this loop but gives the criticism to a model from another family, because a model that checks itself can miss its own errors.
 - [src-ai-co-scientist-2026](src-ai-co-scientist-2026.md) (compares-with) Co-Scientist: Aris says that earlier research systems differ in scope and that the AI co-scientist concentrates on generating hypotheses. Its own workflows run from finding an idea through experiments and paper writing to the reply to reviewers.
 - [src-ai-research-automation-2026](src-ai-research-automation-2026.md) (compares-with) The AI Scientist: The AI Scientist automates research from the idea to the drafted paper. Aris sets itself apart by having another model family review the work and by keeping a research memory for each project across sessions.

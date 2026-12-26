@@ -3,7 +3,7 @@ title: "A multi-agent system for automating scientific discovery"
 type: source
 tags: [AI, agent, health-bio, drug-discovery, scientific-discovery]
 created: 2026-10-19
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [ghareeb2026robin]
 citation_key: ghareeb2026robin
@@ -100,7 +100,7 @@ Robin joins literature-grounded suggestions with autonomous analysis of new expe
 
 **Undecided**
 
-- Mitchener, 2025, BixBench: a comprehensive benchmark for LLM-based agents in computational biology. For: The paper cites this work where it introduces Finch, the agent for data analysis that is one of the named parts of Robin. Against: The title of the cited work names a benchmark, the paper uses it as a set of test questions for Finch, and it says that Finch was designed with a different framework, Aviary.
+- Mitchener, 2025, BixBench: a comprehensive benchmark for LLM-based agents in computational biology. For: The paper cites this work where it introduces Finch, the agent for data analysis that is one of the named parts of Robin. Against: The title of the cited work names a benchmark, and the paper uses it as a set of test questions for Finch. It calls Finch its own in-house agent and says that Finch was designed with a different framework, Aviary.
 
 **Line of research**
 
