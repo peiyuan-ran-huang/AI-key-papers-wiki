@@ -19,7 +19,7 @@ category: health-bio  # a benchmark of LLM agents set inside an electronic healt
 architecture_family: other  # the paper builds a benchmark and an environment, not a model; the evaluated LLMs are third-party models
 paradigm: other  # an evaluation suite; no model is trained
 key_innovation: "A FHIR-compliant interactive virtual electronic health record (100 deidentified, time-jittered Stanford patient profiles holding 785,207 records) paired with 300 physician-written, verifiable tasks in 10 categories, so that LLM agents are scored by single-attempt (pass@1) task success at reading and writing patient records through standard EHR APIs rather than by answering exam-style questions."
-lineage: []
+lineage: [liu2023agentbench]
 task: medical-LLM-agent-benchmark-in-an-EHR-environment
 venue: "NEJM AI 2025;2(9), section Datasets, Benchmarks, and Protocols (PDF header, p. 1); received 12 February 2025, revised 27 May 2025, accepted 15 June 2025, published 14 August 2025 (p. 1). The PDF read for this page is the journal version; an earlier preprint is arXiv 2501.14654, registered in this vault under the title 'MedAgentBench: A Realistic Virtual EHR Environment to Benchmark Medical LLM Agents'. The Supplementary Appendix PDF (an unnumbered cover page followed by printed pp. 1–3) was also read."
 ---
@@ -125,11 +125,9 @@ The paper moves medical LLM evaluation from answering questions to acting in a r
 
 ## Lineage
 
-**No parent**: Every possible source is undecided and named below.
+**Grew out of**
 
-**Undecided**
-
-- Liu, 2023, AgentBench: evaluating LLMs as agents. For: The paper says that it built the program code of its benchmark, code that the abstract lists among what the paper offers, with the framework proposed by AgentBench, an earlier benchmark (a standard test) for language models that act as agents, that is, that plan and use tools to carry out a task. It added several language models as agents, and its tasks are clinical ones. Against: The paper does not say what it takes over from that framework. It states that it added language models as agents, but not that it adapted the framework itself.
+- Liu, 2023, AgentBench: evaluating LLMs as agents (`liu2023agentbench`; method; no page here). For: MedAgentBench, a broad evaluation suite of 300 clinical tasks for LLM agents, with codebase. Kept: the framework of AgentBench for evaluating language models as agents, on which the codebase is built. Changed: moved from general applications to medical records, with new clinical tasks, a FHIR-compliant environment and several more language models added as agents. “We built the codebase for MedAgentBench using the framework proposed by AgentBench.10” (PDF p. 5)
 
 **Source not named**
 
@@ -138,9 +136,9 @@ The paper moves medical LLM evaluation from answering questions to acting in a r
 
 ## Connections
 
-- [src-gemma-2-2024](src-gemma-2-2024.md) (evaluates) Gemma 2: MedAgentBench tests how well Gemma 2 acts as an agent on clinical tasks in a simulated medical record system.
-- [src-llama-2023](src-llama-2023.md) (evaluates) LLaMA: MedAgentBench tests Llama 3.3, a later version of LLaMA, on tasks that require it to act as an agent in a simulated medical record system.
-- [src-gorilla-2023](src-gorilla-2023.md) (uses) Gorilla: The simple agent that sets the baseline performance in MedAgentBench is inspired by the Berkeley Function Calling Leaderboard, a benchmark of what agents can do in general applications. The authors cite the Gorilla paper for this leaderboard.
+- [src-gemma-2-2024](src-gemma-2-2024.md) (evaluates) Gemma 2: MedAgentBench tests Gemma 2 in the role of an agent.
+- [src-llama-2023](src-llama-2023.md) (evaluates) LLaMA: MedAgentBench tests Llama 3.3, a later version of LLaMA, as an agent.
+- [src-gorilla-2023](src-gorilla-2023.md) (uses) Gorilla: MedAgentBench sets its baseline performance with a simple agent orchestrator, the software that runs a model as an agent, inspired by the Berkeley Function Calling Leaderboard, a benchmark of what agents can do in general applications. The authors cite the Gorilla paper for this leaderboard.
 - [src-ehr-r1-2025](src-ehr-r1-2025.md) (contrasts-with) EHR-R1: Both bring a benchmark for language models on electronic health records. The one in EHR-R1, built from the MIMIC-IV database, tests reasoning and prediction; MedAgentBench tests whether a model, acting as an agent, can retrieve and change patient data in an interactive environment.
 - [src-agentclinic-2026](src-agentclinic-2026.md) (cites) AgentClinic: The authors of MedAgentBench cite AgentClinic, a benchmark for clinical agents, for the argument that tests resembling structured examinations for medical students oversimplify how clinicians and patients really interact.
 - [src-llm-vs-clinical-ai-2026](src-llm-vs-clinical-ai-2026.md) (related) General-purpose LLMs and clinical AI tools compared: Both test language models for medicine. The later study compares general models with specialised clinical tools on knowledge questions, on agreement with clinicians and on real queries of physicians; MedAgentBench lets models carry out tasks in a simulated record system.
