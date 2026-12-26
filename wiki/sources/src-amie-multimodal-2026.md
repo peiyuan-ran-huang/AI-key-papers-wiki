@@ -3,7 +3,7 @@ title: "Advancing conversational diagnostic AI with multimodal reasoning (multim
 type: source
 tags: [AMIE, multimodal, LLM, clinical-AI, diagnosis, conversational-agent, health-bio, agent, gemini, OSCE, ECG]
 created: 2026-07-03
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [saab2026amie]
 citation_key: saab2026amie
@@ -137,7 +137,7 @@ Figures are handled **text-first** (consistent with the recent `health-bio` / `a
 - [src-cot-2022](src-cot-2022.md) (cites) Chain-of-thought prompting: The paper cites chain-of-thought prompting for approaches that adapt a model at the time of use instead of training it further. Multimodal AMIE also relies on a strategy at the time of use, but with its own state-aware framework.
 - [in-context-learning](../concepts/in-context-learning.md) (related) In-context learning: The authors give the Gemini model a few examples to guide it when it writes the patient scenarios for the simulated conversations in which multimodal AMIE is evaluated automatically.
 - [clinical-ai-diagnostic-evaluation](../comparisons/clinical-ai-diagnostic-evaluation.md) (treated-in) Clinical-AI diagnostic evaluation: Sets this work beside others on the same question.
-- [src-autonomous-medical-agents-2026](src-autonomous-medical-agents-2026.md) (later-work) Towards autonomous medical AI agents: A later paper that sets itself beside this work.
+- [src-autonomous-medical-agents-2026](src-autonomous-medical-agents-2026.md) (later-work) Towards autonomous medical AI agents: A later paper that mentions this work.
 
 ## Common confusions
 - **Multimodal AMIE vs the original (text-only) AMIE vs AMIE-DDx.** The original **AMIE** (Tu et al., 2025) is a **text-only** conversational diagnostic system; **this paper's multimodal AMIE** adds artifact perception and state-aware reasoning. A separate paper on AMIE for **differential diagnosis** ([AMIE-DDx](src-amie-ddx-2025.md), a full page; this sentence called it a queue registration until 2026-08-27) — do not conflate the three.

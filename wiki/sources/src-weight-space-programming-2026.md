@@ -3,7 +3,7 @@ title: "Sparks of Weight-Space Programming: LLMs can natively read & write neura
 type: source
 tags: [NLP, interpretability, weights, model-editing]
 created: 2026-11-25
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [takehi2026weightspace]
 citation_key: takehi2026weightspace
@@ -131,10 +131,10 @@ A single general-purpose LLM reasons about what target weights compute or ought 
 ## Connections
 
 - [src-ddpm-2020](src-ddpm-2020.md) (uses) DDPM: The authors train diffusion models of the DDPM kind, which learn to turn noise back into images, each on one simple shape. A language model then has to tell from the weights alone which shape each model draws.
-- [src-gemma-2-2024](src-gemma-2-2024.md) (uses) Gemma 2: The study tries its idea on a small Gemma 3 model, a later version of Gemma 2. From the weights alone, a large language model could neither tell which of two retrained copies had learned to agree with the user's suggestions, nor improve the model's mathematics.
+- [src-gemma-2-2024](src-gemma-2-2024.md) (uses) Gemma 2: The study tries reading and editing weights on a small model of Gemma 3, a later version of Gemma 2. From the weights alone, Astra could not tell which of two retrained copies was the overly agreeable one, and it could not improve the model.
 - [src-ppo-2017](src-ppo-2017.md) (uses) PPO: The authors train game-playing networks with PPO, a reinforcement learning method that alternates between collecting experience and updating the network. A language model reads or repairs such networks, and those it writes itself are compared with others trained by PPO.
-- [src-transformer-2017](src-transformer-2017.md) (related) Transformer: The Transformer paper proposes an architecture built around attention. The weight-space study uses small networks of this kind and asks a language model to infer what their attention heads do from their weights.
-- [self-attention](../concepts/self-attention.md) (related) Self-attention: In a weight-reading experiment, a language model identifies the self-attention heads that let a small model copy text from earlier in its input.
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: In one experiment the authors train small language models that contain Transformer blocks. A large language model is given only these blocks and must tell which language each network learned.
+- [self-attention](../concepts/self-attention.md) (related) Self-attention: Astra reads the models’ weights to identify attention heads that let the models repeat text they have seen earlier.
 
 ## Common confusions
 

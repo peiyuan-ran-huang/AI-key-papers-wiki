@@ -3,7 +3,7 @@ title: Development and Validation of a Deep Learning Algorithm for Detection of 
 type: source
 tags: [CNN, CV, diabetic-retinopathy, diagnostic-accuracy, medical-imaging, transfer-learning]
 created: 2026-11-25
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [gulshan2016retinopathy]
 citation_key: gulshan2016retinopathy
@@ -14,7 +14,7 @@ category: health-bio
 architecture_family: cnn
 paradigm: supervised
 key_innovation: "An image-based CNN for referable diabetic retinopathy evaluated at preselected operating points against multi-reader grades on two separate validation sets."
-lineage: []
+lineage: [szegedy2015inceptionv3]
 task: image-classification
 venue: JAMA
 audit_scope: facts-and-teaching
@@ -112,11 +112,9 @@ The contribution is the combination of learned image features, a referral-orient
 
 ## Lineage
 
-**No parent**: Every possible source is undecided and named below.
+**Grew out of**
 
-**Undecided**
-
-- Szegedy, 2015, Rethinking the Inception Architecture (Inception-v3). For: The paper says that its neural network is the Inception-v3 architecture proposed in this work, and that training started from weights of the same network trained on everyday objects in the ImageNet data set. Against: The paper names the architecture only in its methods, reports no change to it, and does not say whether the starting weights came from this work or from a separate training of the same design.
+- Szegedy, 2015, Rethinking the Inception Architecture (Inception-v3) (`szegedy2015inceptionv3`; weights; no page here). For: an algorithm for automated detection of diabetic retinopathy and diabetic macular edema in retinal fundus photographs. Kept: the Inception-v3 network with weights already trained on everyday photographs (ImageNet). Changed: trained further on graded retinal photographs to make several yes-or-no predictions about eye disease; ten such networks are averaged. “neural network used in this work is the Inception-v3 ... proposed by Szegedy et al.8” (PDF p. 3)
 
 **Line of research**
 
@@ -127,7 +125,7 @@ The contribution is the combination of learned image features, a referral-orient
 - [src-alexnet-2012](src-alexnet-2012.md) (uses) AlexNet: The study trains several networks on the same data and averages their predictions, and cites the AlexNet paper for this step; there, averaging the predictions of similar networks lowered the error rate.
 - [src-batchnorm-2015](src-batchnorm-2015.md) (uses) Batch normalization: The study uses batch normalisation to speed up training. The method normalises the inputs to network layers using each small batch of training examples.
 - [src-googlenet-2014](src-googlenet-2014.md) (uses) GoogLeNet: The study uses Inception-v3, a later version of the Inception design introduced in the GoogLeNet paper. Training starts from weights learned by classifying objects in ImageNet images.
-- [convolution](../concepts/convolution.md) (applies) Convolution: The algorithm is a deep convolutional neural network: it combines neighbouring pixels of a retinal photograph into local features, gathers these into global features, and computes from them how severe the eye disease is.
+- [convolution](../concepts/convolution.md) (related) Convolution: The algorithm is a deep convolutional neural network: it combines neighbouring pixels of a retinal photograph into local features, gathers these into global features, and computes from them how severe the eye disease is.
 - [src-high-performance-medicine-2019](src-high-performance-medicine-2019.md) (later-work) High-performance medicine: A later review that describes this work.
 
 ## Common confusions

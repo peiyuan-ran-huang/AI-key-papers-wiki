@@ -3,7 +3,7 @@ title: "MedAgentBench: A Virtual EHR Environment to Benchmark Medical LLM Agents
 type: source
 tags: [LLM, agent, EHR, FHIR, benchmark, health-bio, tool-use, evaluation]
 created: 2026-11-04
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [jiang2025medagentbench]
 audit_scope: facts-and-teaching
@@ -19,7 +19,7 @@ category: health-bio  # a benchmark of LLM agents set inside an electronic healt
 architecture_family: other  # the paper builds a benchmark and an environment, not a model; the evaluated LLMs are third-party models
 paradigm: other  # an evaluation suite; no model is trained
 key_innovation: "A FHIR-compliant interactive virtual electronic health record (100 deidentified, time-jittered Stanford patient profiles holding 785,207 records) paired with 300 physician-written, verifiable tasks in 10 categories, so that LLM agents are scored by single-attempt (pass@1) task success at reading and writing patient records through standard EHR APIs rather than by answering exam-style questions."
-lineage: [liu2023agentbench]
+lineage: []
 task: medical-LLM-agent-benchmark-in-an-EHR-environment
 venue: "NEJM AI 2025;2(9), section Datasets, Benchmarks, and Protocols (PDF header, p. 1); received 12 February 2025, revised 27 May 2025, accepted 15 June 2025, published 14 August 2025 (p. 1). The PDF read for this page is the journal version; an earlier preprint is arXiv 2501.14654, registered in this vault under the title 'MedAgentBench: A Realistic Virtual EHR Environment to Benchmark Medical LLM Agents'. The Supplementary Appendix PDF (an unnumbered cover page followed by printed pp. 1–3) was also read."
 ---
@@ -125,9 +125,11 @@ The paper moves medical LLM evaluation from answering questions to acting in a r
 
 ## Lineage
 
-**Grew out of**
+**No parent**: Every possible source is undecided and named below.
 
-- Liu, 2023, AgentBench: evaluating LLMs as agents (`liu2023agentbench`; method; no page here). For: MedAgentBench, a broad evaluation suite of 300 clinical tasks for LLM agents, with codebase. Kept: The framework for running and scoring language models as agents, on which the codebase is built. Changed: Tasks written by physicians and a medical record environment take the place of the general ones; further language models are added. “We built the codebase for MedAgentBench using the framework proposed by AgentBench. \[10\] We added several LLMs as agents to reflect the current state of the art.” (PDF p. 5)
+**Undecided**
+
+- Liu, 2023, AgentBench: evaluating LLMs as agents. For: B built its codebase, which the abstract names, with what the earlier benchmark AgentBench proposed, and added models to it for clinical tasks. Against: The excerpt leaves the borrowed element unspecified. It establishes that MedAgentBench added agents, while adaptation of AgentBench’s framework remains unshown.
 
 **Source not named**
 
@@ -143,9 +145,9 @@ The paper moves medical LLM evaluation from answering questions to acting in a r
 - [src-agentclinic-2026](src-agentclinic-2026.md) (cites) AgentClinic: The authors of MedAgentBench cite AgentClinic, a benchmark for clinical agents, for the argument that tests resembling structured examinations for medical students oversimplify how clinicians and patients really interact.
 - [src-llm-vs-clinical-ai-2026](src-llm-vs-clinical-ai-2026.md) (related) General-purpose LLMs and clinical AI tools compared: Both test language models for medicine. The later study compares general models with specialised clinical tools on knowledge questions, on agreement with clinicians and on real queries of physicians; MedAgentBench lets models carry out tasks in a simulated record system.
 - [src-mochiagent-2026](src-mochiagent-2026.md) (related) MoChiAgent: Both let a language model work on electronic health records through tools. MoChiAgent is an assistant that forecasts diseases of mothers and infants; MedAgentBench is a test of how well models carry out tasks in a record system.
-- [src-react-2022](src-react-2022.md) (related) ReAct: Both concern language models that act step by step and take in answers from outside. ReAct mixes written reasoning with actions; in MedAgentBench the model can send requests to a medical record system and gets the raw response back.
+- [src-react-2022](src-react-2022.md) (related) ReAct: Both concern language models that act and take in information from outside. ReAct interleaves written reasoning with actions; an agent in MedAgentBench sends requests round by round and gets the raw response back.
 - [src-toolformer-2023](src-toolformer-2023.md) (related) Toolformer: Both concern language models that call outside software through programming interfaces. Toolformer is a model trained to decide when and how to make such calls; MedAgentBench tests whether existing models can do so in a medical record environment.
-- [prompting](../concepts/prompting.md) (related) Prompting: The baseline agent of MedAgentBench is steered by a prompt that lays down the three kinds of answer it may give, lists the functions it may call, and adds the context and the question.
+- [prompting](../concepts/prompting.md) (related) Prompting: In MedAgentBench the model is steered by a written prompt: it prescribes a fixed set of forms for the response, lists the functions that the model can call, and supplies the context and the question.
 - [medical-agent-evaluation](../comparisons/medical-agent-evaluation.md) (treated-in) Medical agent evaluation: Sets this work beside others on the same question.
 - [src-clinical-agent-benchmark-2026](src-clinical-agent-benchmark-2026.md) (later-work) Benchmark of agent systems for clinical decisions: A later paper that mentions this work.
 

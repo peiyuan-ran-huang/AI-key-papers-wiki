@@ -3,7 +3,7 @@ title: "An open benchmark and language models for AI in aging biology"
 type: source
 tags: [LLM, aging, benchmark, multi-omics, fine-tuning, clinical-prediction, agent]
 created: 2026-11-08
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [zhavoronkov2026agingbenchmark]
 audit_scope: facts-and-teaching
@@ -181,14 +181,15 @@ The paper combines a measurement-grounded, cross-domain evaluation suite with a 
 ## Connections
 
 - [src-deepseek-r1-2025](src-deepseek-r1-2025.md) (evaluates) DeepSeek-R1: DeepSeek-R1 was among the frontier models tested on LongevityBench and produced internal reasoning under its default settings.
-- [src-adam-2014](src-adam-2014.md) (uses) Adam: Four of the five language models that the study trains on data about ageing and longevity are trained with AdamW, a later version of the optimisation method Adam.
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: The study uses AdamW, a version of the Adam optimization method, to train models.
+- [src-cot-2022](src-cot-2022.md) (uses) Chain-of-thought prompting: Part of the training material for the paper's own language models consists of written-out chains of thought produced by another model, the teacher; they are meant to keep the trained models from losing their ability to converse.
 - [src-flashattention-2022](src-flashattention-2022.md) (uses) FlashAttention: The authors used FlashAttention-2 to compute self-attention. The FlashAttention method speeds up this calculation by reducing how often it reads from and writes to the graphics processor’s memory.
 - [src-lora-2021](src-lora-2021.md) (uses) LoRA: The largest Longevity-LLM was trained with LoRA, which freezes the weights of an already trained model and learns only added matrices with far fewer parameters. The authors chose it to reduce computing cost.
-- [src-evo2-2026](src-evo2-2026.md) (compares-with) Evo 2: Evo 2 is a foundation model trained on DNA sequences. The authors name it among specialised models that represent one kind of data well but cannot converse as flexibly; they instead fine-tune general language models on several kinds of data.
-- [src-scgpt-2024](src-scgpt-2024.md) (compares-with) scGPT: scGPT is a foundation model for single-cell biology. The authors name it among specialised models that represent one kind of data well but cannot converse as flexibly; they instead fine-tune general language models on several kinds of data.
 - [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: The Longevity-LLMs are general-purpose language models fine-tuned on aging data. The largest was trained through added adapters that were then merged into it; for the four smaller ones all parameters were trained.
-- [language-model](../concepts/language-model.md) (applies) Language model: The paper tests whether language models can interpret aging data: clinical values and molecular profiles are written out as text prompts, which both frontier models and the authors' own fine-tuned models answer.
+- [language-model](../concepts/language-model.md) (applies) Language model: LongevityBench uses text prompts to test language models on aging data, including gene expression profiles. The study also fine-tunes its own language models on aging data.
 - [src-ai-co-scientist-2026](src-ai-co-scientist-2026.md) (cites) Co-Scientist: The paper cites Co-Scientist as an example of a dedicated research application. It describes such applications as typically using several steps and tools, while LongevityBench asks for a biological conclusion in one exchange.
+- [src-evo2-2026](src-evo2-2026.md) (cites) Evo 2: The paper cites Evo 2, a model trained on DNA sequences, as an example of specialization in one kind of biological data. It uses that example to motivate conversational models that can handle several kinds of data.
+- [src-scgpt-2024](src-scgpt-2024.md) (cites) scGPT: The paper cites scGPT, a model for single-cell biology, as an example of specialization in one kind of biological data. It uses that example to motivate conversational models that can handle several kinds of data.
 - [zero-shot](../concepts/zero-shot.md) (related) Zero-shot learning: All models answered the benchmark without worked examples in the prompt, which the authors call zero-shot. The Longevity-LLMs had been fine-tuned on training tasks in the same format, so the kind of question was not new to them.
 
 ## Common confusions

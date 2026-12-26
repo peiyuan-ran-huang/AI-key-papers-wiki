@@ -3,7 +3,7 @@ title: "Generative Modeling by Estimating Gradients of the Data Distribution"
 type: source
 tags: [generative, score-matching, langevin-dynamics, image-generation, inpainting, CNN]
 created: 2026-11-28
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [song2019ncsn]
 citation_key: song2019ncsn
@@ -138,10 +138,6 @@ One noise-conditioned network jointly estimates the scores of all the smoothed d
 - Vincent, 2011, A connection between score matching and denoising autoencoders (denoising score matching) (`vincent2011scorematching`; method; no page here). For: joint estimation of the scores of all noise levels. Kept: disturb the data with noise and learn the score of the disturbed distribution. Changed: one network for many noise levels, their objectives added with weights. “We adopt denoising score matching as it is slightly faster and naturally fits the task of estimating scores of noise-perturbed data distributions.” (PDF p. 6)
 - Song et al., 2019, Sliced score matching: a scalable approach to density and score estimation (`song2019sliced`; idea; no page here). For: score-based generative modelling. Kept: use of score matching to estimate the score directly. Changed: the estimated score is used to generate data, at many noise levels. “Score matching \[24\] is originally designed for learning non-normalized statistical models based on i.i.d. samples from an unknown data distribution. Following \[53\], we repurpose it for score estimation.” (PDF p. 2)
 
-**Undecided**
-
-- Lin et al., 2017, RefineNet. For: The paper says that it uses the architecture of RefineNet for its score network, and replaces all of that network's batch normalisations with its own form of normalisation. Against: The paper describes this architecture only in the supplement as the choice for its experiments, while its abstract and introduction present a method of training and sampling and name no architecture.
-
 **Source not named**
 
 - Langevin dynamics, named in the abstract as the way samples are made: no source; Welling and Teh 2011 is cited only for the conditions under which it is exact.
@@ -154,8 +150,8 @@ One noise-conditioned network jointly estimates the scores of all the smoothed d
 
 - [src-resnet-2015](src-resnet-2015.md) (uses) ResNet: The paper trains a ResNet on CIFAR-10 images with and without a little added noise to see how noise affects its estimates of which changes make images more likely.
 - [src-u-net-2015](src-u-net-2015.md) (uses) U-Net: The network that estimates the gradients combines the design of U-Net with dilated convolutions. In the experiments this is a RefineNet, which the paper calls a modern variant of U-Net.
-- [src-gan-2014](src-gan-2014.md) (compares-with) GAN: The paper reports image samples comparable to those of GANs. Its method learns which changes make an image more likely, while GANs train a generator against a second model that judges its output.
-- [src-vae-2013](src-vae-2013.md) (compares-with) VAE: The paper names variational autoencoders as an example of models trained with a substitute for the true objective, which it counts as a limitation. Its own training objective needs no such substitute.
+- [src-gan-2014](src-gan-2014.md) (compares-with) GAN: The paper reports image samples comparable to those of GANs. A GAN trains a generator together with a second model that judges whether a sample is real; the paper's method needs no such adversarial training, which it says can be unstable.
+- [src-vae-2013](src-vae-2013.md) (compares-with) VAE: Variational autoencoders are trained with a stand-in for how likely the model makes the observed data. This paper's own training goal needs no such stand-in and does not rest on that likelihood.
 - [gan-vs-vae-vs-diffusion](../comparisons/gan-vs-vae-vs-diffusion.md) (treated-in) GAN, VAE and diffusion: Sets this work beside others on the same question.
 - [src-ddpm-2020](src-ddpm-2020.md) (led-to) DDPM: A later paper whose core contribution grew out of this one.
 

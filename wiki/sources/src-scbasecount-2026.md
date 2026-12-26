@@ -3,7 +3,7 @@ title: "scBaseCount: An AI agent-curated, standardized, auto-updated single-cell
 type: source
 tags: [AI, LLM, single-cell, transcriptomics, data-curation, agents, health-bio]
 created: 2026-10-18
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [youngblut2026scbasecount]
 citation_key: youngblut2026scbasecount
@@ -141,6 +141,10 @@ The paper couples agent-driven interpretation of public archive metadata with un
 
 - Frazee, 2011, ReCount: a multi-experiment resource of analysis-ready RNA-seq gene count datasets (`frazee2011recount`; idea; no page here). For: scBaseCount, a database of public single-cell data that uses an AI agent for discovery and metadata and processes all data uniformly. Kept: a public repository in which published sequencing data are reprocessed with one uniform pipeline. Changed: moved from bulk to single-cell RNA sequencing, spanning many species, with an AI agent that finds and annotates the datasets. “Inspired by the ReCount initiative, which demonstrated the value of uniformly processed bulk RNA-seq data” (PDF p. 11)
 
+**Undecided**
+
+- Yao, 2022, ReAct: Synergizing reasoning and acting in language models. For: scBaseCount’s discovery agent replaces a single ReAct agent with a supervisor-worker hierarchy of ReAct agents. Against: ReAct agents serve unchanged as units inside a hierarchy that makes the database; the contribution text says only "an AI agent" and never names ReAct.
+
 **Source not named**
 
 - The AI agent that finds and annotates datasets (SRAgent), a hierarchy of a supervisor and worker agents: no source is given for this design; only its parts are named (ReAct agents, LangGraph).
@@ -149,7 +153,8 @@ The paper couples agent-driven interpretation of public archive metadata with un
 
 - [src-esmfold-2023](src-esmfold-2023.md) (uses) ESMFold: A model in this work takes a numerical description of each gene as input. The authors compute these descriptions with ESM-2, the family of protein language models presented in the ESMFold paper.
 - [src-react-2022](src-react-2022.md) (uses) ReAct: SRAgent, the AI agent behind scBaseCount, is a hierarchy of ReAct agents, which interleave reasoning with actions. The task was too complicated for a single such agent, so the authors split it into sub-tasks shared between supervisor and worker agents.
-- [src-sentence-bert-2019](src-sentence-bert-2019.md) (uses) Sentence-BERT: To match the tissue names found by its AI agent with those of reference atlases, the study uses sentence transformers, the software published with Sentence-BERT, which finds the label closest in meaning.
+- [src-sentence-bert-2019](src-sentence-bert-2019.md) (uses) Sentence-BERT: The study uses Sentence-BERT’s software to represent tissue names as numbers, then matches each name found by its agent to the nearest one in the reference atlas.
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: To test scBaseCount as training data, the authors trained a model that uses a Transformer to turn gene activity measurements into a compact description of a cell.
 - [embedding-space](../concepts/embedding-space.md) (related) Embedding space: To test what their data are worth, the authors train a model that turns the gene activity of a cell into an embedding, a compact representation, and check what simple classifiers can read from it. Embeddings also serve to label cell types.
 - [prompting](../concepts/prompting.md) (related) Prompting: The authors tune a prompt for a model that classifies confidence in disease labels and ask another model to give clusters short names based on what they contain.
 - [src-biomni-2026](src-biomni-2026.md) (later-work) Biomni: A later paper that sets itself beside this work.

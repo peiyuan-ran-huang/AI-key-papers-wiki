@@ -3,7 +3,7 @@ title: "Batch normalization: accelerating deep network training by reducing inte
 type: source
 tags: [BN, CNN, CV, normalization, regularization, optimization, internal-covariate-shift]
 created: 2026-06-07
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-06-22
@@ -20,7 +20,7 @@ paradigm: supervised
 task: image-classification
 venue: "arXiv:1502.03167v3 (2 Mar 2015 — this page's source; v1 was 11 Feb 2015). Also published at ICML 2015 (32nd International Conference on Machine Learning) — venue context not stated in the arXiv source file; both the preprint and the venue are 2015, so there is no preprint-vs-venue year divergence (unlike src-vggnet-2014 / src-resnet-2015)."
 key_innovation: "Make feature normalization a built-in, differentiable network layer: standardize each activation using the mean and variance of the current training mini-batch, then apply a learned per-feature scale γ and shift β (so the layer can also represent the identity). This reduces 'internal covariate shift' — the drift in a layer's input distribution as the layers below it update — letting networks train with far higher learning rates and far less sensitivity to initialization, often removing the need for Dropout; applied to an Inception variant it matched the baseline ImageNet accuracy with 14× fewer training steps, and a 6-network ensemble reached 4.9% top-5 validation error (4.82% test)."
-lineage: [lecun1998backprop, wiesler2011loglinear, szegedy2014googlenet]
+lineage: [lecun1998backprop, wiesler2011loglinear]
 ---
 > **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. It passed its last audit on 2026-06-22, under the wiki's earlier rule, which let a page pass with up to two major problems outstanding; minor problems and claims the checkers could not confirm may also remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
@@ -174,7 +174,6 @@ Text findings: "Inception reached the accuracy of 72.2% after $`31\cdot10^{6}`$ 
 
 - LeCun, 1998, Efficient backprop (`lecun1998backprop`; idea; no page here). For: Batch Normalization. Kept: Inputs of a network are given zero mean and unit variance, because training then converges faster. Changed: The normalization is moved from the network input to the inputs of every layer, uses the statistics of each mini-batch, and gets a learned scale and shift. “It has been long known (LeCun et al., 1998b; Wiesler & Ney, 2011) that the network training converges faster if its inputs are whitened” (PDF p. 2)
 - Wiesler, 2011, A convergence analysis of log-linear training (`wiesler2011loglinear`; idea; no page here). For: Batch Normalization. Kept: Training converges faster if the inputs are whitened. Changed: The same whitening is wanted for the inputs of each layer and is then simplified to a normalization per feature and mini-batch. “It has been long known (LeCun et al., 1998b; Wiesler & Ney, 2011) that the network training converges faster if its inputs are whitened” (PDF p. 2)
-- [GoogLeNet](src-googlenet-2014.md) (`szegedy2014googlenet`; method). For: batch-normalized image classification networks (and their ensemble). Kept: The Inception network with its modules is the network that is batch-normalized. Changed: Batch Normalization is put before each nonlinearity, the 5x5 convolutions become two 3x3 convolutions, and dropout and local response normalization are reduced or removed. “We applied Batch Normalization to a new variant of the Inception network (Szegedy et al., 2014), trained on the ImageNet classification task” (PDF p. 6)
 
 **Line of research**
 
@@ -182,7 +181,7 @@ Text findings: "Inception reached the accuracy of 72.2% after $`31\cdot10^{6}`$ 
 
 ## Connections
 
-- [src-googlenet-2014](src-googlenet-2014.md) (builds-on) GoogLeNet: The authors adapt GoogLeNet’s Inception network by replacing a set of convolutional layers with pairs that use smaller filters. In their baseline variant, they add Batch Normalization before each nonlinear step.
+- [src-googlenet-2014](src-googlenet-2014.md) (uses) GoogLeNet: The authors adapt GoogLeNet’s Inception network by replacing a set of convolutional layers with pairs that use smaller filters. In their baseline variant, they add Batch Normalization before each nonlinear step.
 - [src-alexnet-2012](src-alexnet-2012.md) (contrasts-with) AlexNet: AlexNet rescales a filter’s response using other filters’ responses at the same location. Batch Normalization uses each group of training examples, and its authors found they could leave out local response normalization.
 - [dropout](../concepts/dropout.md) (contrasts-with) Dropout: Batch Normalization also counters overfitting, although it was made to speed up training. The authors find that dropout, typically used against overfitting, can then be removed or weakened.
 - internal-covariate-shift (introduces) Internal covariate shift: This paper gives the name and the definition: the inputs of each layer keep changing their distribution during training because the parameters of the layers before it change.

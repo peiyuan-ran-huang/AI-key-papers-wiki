@@ -3,7 +3,7 @@ title: "BERT: Pre-training of deep bidirectional transformers for language under
 type: source
 tags: [BERT, MLM, NSP, NLP, transformer, pretraining, bidirectional, fine-tuning, language-model]
 created: 2026-06-09
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-11-01
@@ -290,7 +290,7 @@ The best feature-based variant — concatenating the top four hidden layers — 
 - [src-llm-ehr-encoders-2026](src-llm-ehr-encoders-2026.md) (later-work) LLMs as electronic health record encoders: A later paper that sets itself beside this work.
 - [src-llm-kg-completion-2023](src-llm-kg-completion-2023.md) (later-work) LLMs for knowledge graph completion: A later paper that sets itself beside this work.
 - [src-llm-kg-mental-health-2025](src-llm-kg-mental-health-2025.md) (later-work) LLM-built knowledge graph for mental health: A later paper that takes something from this work into its own.
-- [src-logos-2026](src-logos-2026.md) (later-work) LOGOS: A later paper that sets itself beside this work.
+- [src-logos-2026](src-logos-2026.md) (later-work) LOGOS: A later paper that mentions this work.
 - [src-lora-2021](src-lora-2021.md) (later-work) LoRA: A later paper that mentions this work.
 - [src-massnet-2026](src-massnet-2026.md) (later-work) MassNet: A later paper that takes something from this work into its own.
 - [src-metagpt-2023](src-metagpt-2023.md) (later-work) MetaGPT: A later paper that sets itself beside this work.

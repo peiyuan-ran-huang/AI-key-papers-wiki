@@ -3,7 +3,7 @@ title: "Programmable design of functional proteins from natural language"
 type: source
 tags: [protein-design, natural-language-conditioning, protein-structure, transformer, generative, health-bio]
 created: 2026-11-22
-last_updated: 2026-12-25
+last_updated: 2026-12-26
 status: cross-verified
 sources: [dai2026proteindesign]
 citation_key: dai2026proteindesign
@@ -112,6 +112,7 @@ The paper makes the structure-conditioned probability of a sequence explicit whi
 
 ## Connections
 
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: The paper trains its models with the AdamW optimizer.
 - [src-alphafold2-2021](src-alphafold2-2021.md) (uses) AlphaFold 2: All protein structures in Pinal’s training data came from the AlphaFold database, and the authors compared two training subsets using AlphaFold 2’s average confidence in the predicted structures.
 - [src-alphafold3-2024](src-alphafold3-2024.md) (uses) AlphaFold 3: Pinal uses confidence scores from AlphaFold 3's structure predictions to screen generated protein sequences.
 - [src-bert-2018](src-bert-2018.md) (uses) BERT: Pinal uses PubMedBERT, a BERT model pretrained on biomedical text, to encode the written prompt.

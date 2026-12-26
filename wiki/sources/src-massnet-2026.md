@@ -3,7 +3,7 @@ title: "MassNet: billion-scale AI-ready mass spectral corpus empowering scalable
 type: source
 tags: [MS, proteomics, corpus, transformer, curriculum-learning, de-novo-sequencing]
 created: 2026-11-09
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [a2026massnet]
 citation_key: a2026massnet
@@ -129,12 +129,8 @@ The central data contribution is a spectrum-level representation that joins spec
 
 **Grew out of**
 
-- Bengio, 2009, Curriculum learning (`bengio2009curriculum`; method; no page here). For: XuanjiNovo. Kept: training that starts with an easy form of the task and raises the difficulty step by step. Changed: difficulty is set by how much of the correct peptide is revealed along a chosen CTC path, and follows the model's progress. “Here we introduce a curriculum learning paradigm \[32\] to address training challenges on complex or imbalanced datasets.” (PDF p. 10)
+- Bengio, 2009, Curriculum learning (`bengio2009curriculum`; method; no page here). For: The progressive curriculum learning method for training such models: training starts with most of the correct peptide revealed and becomes harder as the model improves. Kept: training that starts with an easy form of the task and raises the difficulty step by step. Changed: difficulty is set by how much of the correct peptide is revealed along a chosen CTC path, and follows the model's progress. “This curriculum learn- ... ing32 strategy substantially reduces early stage learning difficulty and ... prevents training collapse” (PDF p. 2)
 - Zhang, 2025, pi-PrimeNovo: a non-autoregressive deep learning model for de novo peptide sequencing (`zhang2025piprimenovo`; method; no page here). For: XuanjiNovo. Kept: a transformer encoder for the spectrum and a decoder that predicts the whole peptide at once, trained with the CTC loss. Changed: training in stages of growing difficulty with partly revealed answers, and repeated refinement of the predicted peptide. “XuanjiNovo was developed by extending the π-PrimeNovo \[10\] framework with a NAT architecture and progressive curriculum learning.” (PDF p. 5)
-
-**Undecided**
-
-- Apache Parquet file format, no author or year given (named in this paper of 2026). For: The paper says that its new data format MSDT is a structured, columnar representation based on Apache Parquet, with fields laid out for mass spectra. Against: The paper chose Parquet as the storage format after comparing seven existing formats, and names no change to Parquet itself.
 
 **Line of research**
 
@@ -148,8 +144,8 @@ The central data contribution is a spectrum-level representation that joins spec
 ## Connections
 
 - [src-bert-2018](src-bert-2018.md) (uses) BERT: To test the corpus, the authors train a model that scores matches between spectra and peptides anew. It has the design of DDA-BERT, which the paper describes as based on the BERT architecture.
-- [src-ai-proteomics-2026](src-ai-proteomics-2026.md) (cites) AI proteomics: MassNet cites this perspective for what holds back AI in proteomics: mixed formats, incomplete descriptions of the data and uneven quality. MassNet is meant to fill the lack of a large collection that is ready for AI.
-- [src-transformer-2017](src-transformer-2017.md) (related) Transformer: XuanjiNovo, the model developed on the MassNet corpus, is a transformer, the kind of attention-based network that the Transformer paper proposed. It predicts all positions of its output at once, while the original writes one symbol after another.
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: XuanjiNovo, the paper's model for reading peptide sequences from mass spectra, is built as a Transformer. It uses a variant that predicts all positions of the sequence at once instead of one after the other.
+- [src-ai-proteomics-2026](src-ai-proteomics-2026.md) (cites) AI proteomics: MassNet cites this paper on AI in proteomics for what still limits pooling and reusing proteomics data and making discoveries with AI: differing formats, incomplete descriptions of the data, varying quality and uneven biological coverage.
 - [fine-tuning](../concepts/fine-tuning.md) (related) Fine-tuning: The authors further trained XuanjiNovo on matches between peptides and spectra from MassIVE-KB. The resulting model performed better than the base model across the species tested.
 
 ## Common confusions

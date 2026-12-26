@@ -158,6 +158,7 @@ Two things follow from this. Constraints such as hydrogen-bond roles and burial 
 ## Connections
 
 - [src-alphafold3-2024](src-alphafold3-2024.md) (builds-on) AlphaFold 3: AlphaFold 3 uses diffusion over individual atoms to predict structures. RFdiffusion3 uses a similar network layout to design biomolecules and omits costly calculations to make generation more efficient.
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: The paper uses AdamW as its optimizer.
 - [src-alphafold2-2021](src-alphafold2-2021.md) (uses) AlphaFold 2: The authors added protein structures predicted by AlphaFold 2 to the data used to train RFdiffusion3.
 - [src-u-net-2015](src-u-net-2015.md) (uses) U-Net: The network that turns noise into atoms is built in the U-Net shape: one part draws the fine atomic picture together, a middle part works on the coarser one, and a third part spreads it back out to say how each atom should move.
 - [diffusion-process](../concepts/diffusion-process.md) (applies) Diffusion process: RFdiffusion3 uses diffusion to satisfy constraints on individual atoms. During training it learns to predict atom positions from protein and nucleic acid structures with noise added.

@@ -3,7 +3,7 @@ title: "Chain-of-thought prompting elicits reasoning in large language models (C
 type: source
 tags: [CoT, chain-of-thought, LLM, NLP, prompting, reasoning, in-context-learning, few-shot, emergent-abilities, arithmetic-reasoning, commonsense-reasoning, symbolic-reasoning]
 created: 2026-06-26
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-11-03
@@ -205,6 +205,7 @@ Evaluation-set sizes (N): **GSM8K 1,319; SVAMP 1,000; ASDiv 2,096; AQuA 254;** M
 - [src-self-consistency-2022](src-self-consistency-2022.md) (led-to) Self-consistency: A later paper whose core contribution grew out of this one.
 - [src-tot-2023](src-tot-2023.md) (led-to) Tree of Thoughts: A later paper whose core contribution grew out of this one.
 - [src-agentclinic-2026](src-agentclinic-2026.md) (later-work) AgentClinic: A later paper that takes something from this work into its own.
+- [src-aging-biology-benchmark-2026](src-aging-biology-benchmark-2026.md) (later-work) Open benchmark for AI in aging biology: A later paper that takes something from this work into its own.
 - [src-ai-co-scientist-2026](src-ai-co-scientist-2026.md) (later-work) Co-Scientist: A later paper that mentions this work.
 - [src-amie-multimodal-2026](src-amie-multimodal-2026.md) (later-work) Multimodal AMIE: A later paper that mentions this work.
 - [src-autonomous-medical-agents-2026](src-autonomous-medical-agents-2026.md) (later-work) Towards autonomous medical AI agents: A later paper that takes something from this work into its own.

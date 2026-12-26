@@ -3,7 +3,7 @@ title: 'Speaking the language of science: toward a general-purpose generative fo
 type: source
 tags: [logos, health-bio, generative, transformer, autoregressive, foundation-model, protein, antibody, small-molecule, materials, retrosynthesis, drug-design, LLM, AI4S]
 created: 2026-07-07
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [li2026logos]
 citation_key: li2026logos
@@ -168,9 +168,9 @@ The **unified "scientific grammar"**: a single discrete-token vocabulary that le
 
 ## Connections
 
-- [src-llama-2023](src-llama-2023.md) (uses) LLaMA: In supplementary experiments, LOGOS starts from Llama 3.2’s trained weights and vocabulary, adds markers for its scientific grammar, and continues training on scientific sequences.
-- [src-bert-2018](src-bert-2018.md) (compares-with) BERT: The authors name BERT as a typical example of general training followed by adaptation to a task. They argue that the goals of the two steps often fit together poorly; in LOGOS both consist of predicting the next item in a sequence.
-- [src-transformer-2017](src-transformer-2017.md) (related) Transformer: The language models from which LOGOS is trained have a Transformer as their backbone, the type of network that the Transformer paper proposed. The LOGOS paper finds that this backbone carries most of the benefit of starting from trained weights.
+- [src-llama-2023](src-llama-2023.md) (uses) LLaMA: In supplementary experiments, LOGOS starts from Llama 3.2’s trained weights and vocabulary and adds markers for its scientific grammar.
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: LOGOS takes over the trained main part of existing language models, which is a Transformer. The authors find that the benefit of this start lies mainly in the Transformer's layers.
+- [src-bert-2018](src-bert-2018.md) (cites) BERT: The authors name BERT as a typical example of training a general model first and adapting it to a task afterwards. They argue that goals of general training, such as restoring hidden parts of the input, often fit the real tasks poorly.
 - [src-s1-omni-2026](src-s1-omni-2026.md) (later-work) S1-Omni: A later paper that sets itself beside this work.
 
 ## Common confusions

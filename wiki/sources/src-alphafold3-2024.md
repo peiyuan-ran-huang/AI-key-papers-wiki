@@ -3,7 +3,7 @@ title: Accurate structure prediction of biomolecular interactions with AlphaFold
 type: source
 tags: [diffusion, protein-structure, structural-biology, RNA, DNA, MSA]
 created: 2026-11-29
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [abramson2024alphafold3]
 citation_key: abramson2024alphafold3
@@ -105,7 +105,7 @@ A joint structure can be learned at two levels of detail. The trunk reasons abou
 
 - [src-alphafold2-2021](src-alphafold2-2021.md) (builds-on) AlphaFold 2: AlphaFold 3 is a further development of AlphaFold 2: it keeps the large trunk that works out how all parts relate in pairs, but simplifies its main block, produces the atom positions by a diffusion process, and covers more kinds of molecules than proteins.
 - [src-dit-2023](src-dit-2023.md) (uses) DiT: In the network that removes the noise, AlphaFold 3 uses a variant of the adaptive layer normalisation that it credits to DiT: what the trunk has worked out about the molecules is fed in by adjusting how the layers scale and shift their values.
-- [src-ddpm-2020](src-ddpm-2020.md) (related) DDPM: Both are about diffusion models, which learn to remove noise step by step and so build a result out of pure noise. The DDPM paper does this for images, AlphaFold 3 for the positions of the atoms of a molecular complex.
+- [src-ddpm-2020](src-ddpm-2020.md) (related) DDPM: The shared subject is making something new by removing noise step by step: AlphaFold 3 learns to recover true atom positions from noised ones, then turns random noise into a finished molecular structure by denoising it repeatedly.
 - [attention](../concepts/attention.md) (related) Attention: AlphaFold 3 uses information about how pairs of parts relate to steer the flow of information through attention.
 - [src-rfdiffusion3-2026](src-rfdiffusion3-2026.md) (led-to) RFdiffusion3: A later paper whose core contribution grew out of this one.
 - [src-ai-drug-discovery-2026](src-ai-drug-discovery-2026.md) (later-work) Artificial intelligence in drug discovery: A later review that describes this work.

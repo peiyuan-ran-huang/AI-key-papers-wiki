@@ -3,7 +3,7 @@ title: 'Towards accurate differential diagnosis with large language models (AMIE
 type: source
 tags: [AMIE, health-bio, clinical-AI, LLM, differential-diagnosis, diagnostic-reasoning, reader-study, fine-tuning, PaLM-2, evaluation]
 created: 2026-07-03
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [mcduff2025amie]
 citation_key: mcduff2025amie
@@ -106,11 +106,11 @@ Figures described in text (text-first health-bio convention — no figure-extrac
 
 ## Connections
 
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: AMIE has the Transformer as its underlying design: it starts from PaLM 2, a large language model with this architecture, and was then trained further on medical data.
 - [src-amie-multimodal-2026](src-amie-multimodal-2026.md) (same-family) Multimodal AMIE: Both systems carry the name AMIE. The one introduced here is a language model tuned for working out diagnoses; the later, multimodal one can also request and interpret skin images, ECGs and clinical documents during a diagnostic conversation.
-- [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: AMIE is the result of fine-tuning: the existing language model PaLM 2 was trained further on medical question answering, medical conversations and summaries of health records, to make it better at diagnostic reasoning.
+- [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: AMIE adapts PaLM 2 for diagnostic reasoning by training it further to answer medical questions, generate medical dialogue and summarise health record notes.
 - [language-model](../concepts/language-model.md) (applies) Language model: AMIE is a large language model for medicine: it reads the text of a patient case and writes a list of possible diagnoses, on its own or in a chat with a physician.
 - [src-gpt-4v-2023](src-gpt-4v-2023.md) (related) GPT-4V: The study compares AMIE with GPT-4, giving AMIE only the text of the cases. The GPT-4V paper explores the version of that model that also takes images, medical ones included.
-- [src-transformer-2017](src-transformer-2017.md) (related) Transformer: AMIE was made by further training of the language model PaLM 2, which this paper describes as a transformer, the kind of network that the Transformer paper proposed. The paper names the design only in general terms.
 - [prompting](../concepts/prompting.md) (related) Prompting: In the evaluation AMIE receives each case with a fixed written instruction to list the most likely diagnoses. Physicians start from a suggested question and may then ask their own.
 - [clinical-ai-diagnostic-evaluation](../comparisons/clinical-ai-diagnostic-evaluation.md) (treated-in) Clinical-AI diagnostic evaluation: Sets this work beside others on the same question.
 - [src-agentclinic-2026](src-agentclinic-2026.md) (later-work) AgentClinic: A later paper that sets itself beside this work.

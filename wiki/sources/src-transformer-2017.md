@@ -3,7 +3,7 @@ title: "Attention is all you need (the Transformer)"
 type: source
 tags: [attention, self-attention, transformer, NLP, machine-translation, seq2seq]
 created: 2026-06-06
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-11-01
@@ -292,6 +292,7 @@ Sequence transduction performed with **attention alone** — specifically multi-
 - [src-ai-virtual-cell-2024](src-ai-virtual-cell-2024.md) (later-work) AI virtual cell: A later review that describes this work.
 - [src-almanac-copilot-2024](src-almanac-copilot-2024.md) (later-work) Almanac Copilot: A later paper that takes something from this work into its own.
 - [src-alphafold2-2021](src-alphafold2-2021.md) (later-work) AlphaFold 2: A later paper that takes something from this work into its own.
+- [src-amie-ddx-2025](src-amie-ddx-2025.md) (later-work) AMIE: A later paper that takes something from this work into its own.
 - [src-blip-2022](src-blip-2022.md) (later-work) BLIP: A later paper that takes something from this work into its own.
 - [src-chinchilla-2022](src-chinchilla-2022.md) (later-work) Chinchilla: A later paper that takes something from this work into its own.
 - [src-clip-2021](src-clip-2021.md) (later-work) CLIP: A later paper that takes something from this work into its own.
@@ -316,22 +317,29 @@ Sequence transduction performed with **attention alone** — specifically multi-
 - [src-ijepa-2023](src-ijepa-2023.md) (later-work) I-JEPA: A later paper that takes something from this work into its own.
 - [src-kimi-k3-2026](src-kimi-k3-2026.md) (later-work) Kimi K3: A later paper that takes something from this work into its own.
 - [src-llama-2023](src-llama-2023.md) (later-work) LLaMA: A later paper that takes something from this work into its own.
+- [src-llm-ehr-encoders-2026](src-llm-ehr-encoders-2026.md) (later-work) LLMs as electronic health record encoders: A later paper that takes something from this work into its own.
 - [src-llm-memory-survey-2026](src-llm-memory-survey-2026.md) (later-work) Survey of memory for large language models: A later review that describes this work.
+- [src-logos-2026](src-logos-2026.md) (later-work) LOGOS: A later paper that takes something from this work into its own.
 - [src-lora-2021](src-lora-2021.md) (later-work) LoRA: A later paper that takes something from this work into its own.
 - [src-mae-2021](src-mae-2021.md) (later-work) MAE: A later paper that takes something from this work into its own.
+- [src-massnet-2026](src-massnet-2026.md) (later-work) MassNet: A later paper that takes something from this work into its own.
 - [src-mochiagent-2026](src-mochiagent-2026.md) (later-work) MoChiAgent: A later paper that takes something from this work into its own.
 - [src-mteb-2022](src-mteb-2022.md) (later-work) MTEB: A later paper that mentions this work.
 - [src-panda-2023](src-panda-2023.md) (later-work) PANDA: A later paper that takes something from this work into its own.
+- [src-platonic-representation-jepa-2026](src-platonic-representation-jepa-2026.md) (later-work) Platonic Representation Hypothesis with JEPAs: A later paper that takes something from this work into its own.
 - [src-prism2-2026](src-prism2-2026.md) (later-work) PRISM2: A later paper that takes something from this work into its own.
 - [src-programmable-protein-design-2026](src-programmable-protein-design-2026.md) (later-work) Programmable design of functional proteins: A later paper that takes something from this work into its own.
 - [src-radar-2026](src-radar-2026.md) (later-work) RADAR: A later paper that takes something from this work into its own.
 - [src-rag-2020](src-rag-2020.md) (later-work) RAG: A later paper that takes something from this work into its own.
 - [src-roberta-2019](src-roberta-2019.md) (later-work) RoBERTa: A later paper that takes something from this work into its own.
 - [src-scaling-laws-2020](src-scaling-laws-2020.md) (later-work) Scaling laws for neural language models: A later paper that takes something from this work into its own.
+- [src-scbasecount-2026](src-scbasecount-2026.md) (later-work) scBaseCount: A later paper that takes something from this work into its own.
+- [src-self-consistency-2022](src-self-consistency-2022.md) (later-work) Self-consistency: A later paper that takes something from this work into its own.
 - [src-sentence-bert-2019](src-sentence-bert-2019.md) (later-work) Sentence-BERT: A later paper that takes something from this work into its own.
 - [src-tabpfn-2023](src-tabpfn-2023.md) (later-work) TabPFN: A later paper that takes something from this work into its own.
 - [src-uce-2026](src-uce-2026.md) (later-work) UCE: A later paper that takes something from this work into its own.
 - [src-virtues-2026](src-virtues-2026.md) (later-work) VirTues: A later paper that takes something from this work into its own.
+- [src-weight-space-programming-2026](src-weight-space-programming-2026.md) (later-work) Weight-space programming: A later paper that takes something from this work into its own.
 
 ## Common confusions
 - **"Transformer" the architecture vs "transformers" the library.** This paper defines the architecture; the popular Hugging Face *transformers* library is a later, separately authored software package that implements many such models. *(Post-2017 context, not a claim of this paper.)*

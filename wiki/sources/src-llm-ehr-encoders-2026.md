@@ -3,7 +3,7 @@ title: "Large language models are powerful electronic health record encoders"
 type: source
 tags: [EHR, health-bio, LLM, text-embedding, transformer, EHRSHOT, UKB, few-shot, logistic-regression, fine-tuning, serialization, foundation-model]
 created: 2026-11-03
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [hegselmann2026ehrencoders]
 citation_key: hegselmann2026ehrencoders
@@ -194,18 +194,20 @@ The paper's contribution is an evaluation, not a new architecture (by its own st
 
 ## Connections
 
-- [src-llama-2023](src-llama-2023.md) (evaluates) LLaMA: One of the embedding models that the study tests is built on Llama 3.1, a later version of LLaMA. It was converted so that it turns the text of patient records into numerical representations, from which clinical outcomes are predicted.
-- [src-adam-2014](src-adam-2014.md) (uses) Adam: The models that the study fine-tunes on patient records are trained with AdamW, a later version of the optimisation method Adam.
-- [src-fhir-ehr-prediction-2018](src-fhir-ehr-prediction-2018.md) (uses) Deep learning with electronic health records (FHIR): For the baseline that counts the entries in a patient record, the study also takes in numerical values, sorted into ranges, and text values; it cites the earlier work of Rajkomar and co-authors on prediction from patient records for both.
+- [src-llama-2023](src-llama-2023.md) (evaluates) LLaMA: The study evaluates Llama3.1-LLM2Vec-8B, an embedding model made by adapting Llama 3.1 with the LLM2Vec method.
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: The study fine-tunes both model families with AdamW, a version of the Adam optimization method.
+- [src-e5-2022](src-e5-2022.md) (uses) E5: The fine-tuning described in the study uses curated examples from the public E5 data set.
+- [src-fhir-ehr-prediction-2018](src-fhir-ehr-prediction-2018.md) (uses) Deep learning with electronic health records (FHIR): The study extends its record-counting baseline with numerical values grouped into ranges and with text values. It credits the earlier study on prediction from health records for both.
 - [src-lora-2021](src-lora-2021.md) (uses) LoRA: The study uses LoRA to fine-tune an embedding model and a text-generating model. Neither tuned model outperformed the unchanged embedding model under the training budgets tested.
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: The study uses Qwen3 embedding models that are built as Transformers. BERT, an established text model included for comparison, also uses this architecture.
 - [src-bert-2018](src-bert-2018.md) (compares-with) BERT: The study runs BERT as one of several established text encoders beside the newer language model embeddings. Because these encoders accept only short texts, each patient record is cut into pieces for them.
-- [src-ehrformer-lifeclock-2025](src-ehrformer-lifeclock-2025.md) (contrasts-with) LifeClock: Two ways to turn patient records into representations for prediction: this study writes records as plain text and gives them to general-purpose language models, whereas EHRFormer is a model trained on patient data itself.
+- [src-ehrformer-lifeclock-2025](src-ehrformer-lifeclock-2025.md) (contrasts-with) LifeClock: Both approaches extract information from patient records, but this study turns medical codes into plain text for a general-purpose language model. EHRFormer learns to extract features by training on patient data.
 - [in-context-learning](../concepts/in-context-learning.md) (contrasts-with) In-context learning: The study's main approach lets an unchanged language model turn a health record into a vector and trains a simple classifier on these vectors. In-context learning, tested for comparison, trains nothing: labelled examples stand in the prompt, and a language model itself answers yes or no.
 - [embedding-space](../concepts/embedding-space.md) (applies) Embedding space: The study turns the record of each patient into an embedding, a long row of numbers that stands for the patient, and trains a simple classifier on these numbers for each clinical question.
 - [few-shot](../concepts/few-shot.md) (applies) Few-shot learning: To test generalization, the study trains classifiers on small, balanced sets of labelled examples. It separately tests giving examples to a language model in its prompt.
 - [src-gpt-2-2019](src-gpt-2-2019.md) (cites) GPT-2: The paper cites GPT-2 for training a model to predict the next word of a text, and says that some models of patient records work in the same way when they predict the next medical code.
 - [src-gpt-3-2020](src-gpt-3-2020.md) (cites) GPT-3: The paper names GPT-3 as an example of modern language models that learn from left to right. It says that such training is not meant for producing representations, which is why it tests models adapted for that purpose.
-- [src-llm-vs-clinical-ai-2026](src-llm-vs-clinical-ai-2026.md) (related) General-purpose LLMs and clinical AI tools compared: Both studies set general-purpose language models beside tools made for medicine: this one a model trained on patient records, in tasks of clinical prediction; the other clinical AI tools, on medical questions and queries from physicians.
+- [src-llm-vs-clinical-ai-2026](src-llm-vs-clinical-ai-2026.md) (related) General-purpose LLMs and clinical AI tools compared: Both studies compare general-purpose language models with specialized medical AI. One uses prediction tasks based on health records, the other medical knowledge questions and queries from physicians.
 - [contrastive-learning](../concepts/contrastive-learning.md) (related) Contrastive learning: The study uses language models that had been adapted by contrastive learning to produce embeddings. The authors name this as one of the ways in which their study differs from earlier work.
 - [fine-tuning](../concepts/fine-tuning.md) (related) Fine-tuning: The study fine-tunes an embedding model and a text-generating model by training small added components. Neither outperformed the unchanged embedding model within the training budgets tested.
 - [self-attention](../concepts/self-attention.md) (related) Self-attention: The tested models differ in how attention runs over the text: some keep the left-to-right attention of language models, while others were changed so that attention runs in both directions.

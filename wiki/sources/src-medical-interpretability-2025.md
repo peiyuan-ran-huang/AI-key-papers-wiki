@@ -3,7 +3,7 @@ title: 'Medical interpretability and knowledge maps of large language models'
 type: source
 tags: [interpretability, health-bio, LLM, mechanistic-interpretability, medical, knowledge-maps, activation-patching, UMAP, transformer]
 created: 2026-07-07
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [marinescu2026medinterp]
 citation_key: marinescu2026medinterp
@@ -124,7 +124,7 @@ The paper's contribution is **methodological triangulation applied to medical kn
 
 - [src-gemma-2-2024](src-gemma-2-2024.md) (evaluates) Gemma 2: The study examines Gemma 3-27B, a later model in the Gemma family. In the study’s plots, its internal signals bunch together in some middle layers and spread out again in later layers.
 - [src-llama-2023](src-llama-2023.md) (evaluates) LLaMA: The study maps medical knowledge in Llama 3.3-70B, a later LLaMA model. Its map places most of that knowledge in the first half of the model’s layers.
-- [src-open-medical-vlm-2026](src-open-medical-vlm-2026.md) (evaluates) MedGemma: The paper examines MedGemma as one of five language models, to see in which of its layers medical knowledge is stored, and finds that its inner signals bunch together in the middle layers and spread out again later.
+- [src-open-medical-vlm-2026](src-open-medical-vlm-2026.md) (evaluates) MedGemma: The study examines MedGemma to map the layers in which it stores medical knowledge. It finds that the model's internal signals collapse in layers in the middle but recover by the final ones.
 - [language-model](../concepts/language-model.md) (applies) Language model: Large language models are the subject of the study: it looks inside several of them to see how they represent and process medical knowledge.
 - [src-evo2-2026](src-evo2-2026.md) (related) Evo 2: Both studies examine what trained models have learned. The Evo 2 study uses sparse autoencoders to separate features in a DNA model’s internal signals, while the medical study maps where language models store medical knowledge.
 - [src-transformer-2017](src-transformer-2017.md) (related) Transformer: The original Transformer describes stacked layers with attention heads. The medical study removes layers or replaces signals from attention heads to investigate where language models store medical knowledge.

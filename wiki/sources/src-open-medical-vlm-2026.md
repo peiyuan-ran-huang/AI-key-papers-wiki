@@ -3,7 +3,7 @@ title: "An open vision-language model for diverse medical applications"
 type: source
 tags: [VLM, EHR, CV, multimodal, medical-imaging, foundation-model, fine-tuning, distillation, reinforcement-learning]
 created: 2026-11-07
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [sellergren2026openmedvlm]
 citation_key: sellergren2026openmedvlm
@@ -173,12 +173,13 @@ The paper combines **medical encoder adaptation**, **language-model readaptation
 
 - [src-agentclinic-2026](src-agentclinic-2026.md) (uses) AgentClinic: AgentClinic is the benchmark on which MedGemma is tested as an acting physician: in simulated consultations it takes the patient's history, interprets examinations and has to reach a diagnosis.
 - [src-gemma-2-2024](src-gemma-2-2024.md) (uses) Gemma 2: MedGemma starts from Gemma 3, a later version of Gemma 2, and adapts it to medical images and texts. The result is measured against the unchanged Gemma 3.
+- [src-knowledge-distillation-2015](src-knowledge-distillation-2015.md) (uses) Knowledge distillation (the 2015 paper): MedGemma was trained in part by distillation: it learned from the answers and raw output scores that a large, already trained model, called the teacher, gave to medical questions.
 - [src-lora-2021](src-lora-2021.md) (uses) LoRA: The study uses low-rank adaptation to fine-tune MedGemma and Gemma 3. This keeps the original weights fixed and trains small added matrices.
-- [src-deepseek-r1-2025](src-deepseek-r1-2025.md) (compares-with) DeepSeek-R1: DeepSeek-R1 is a comparison model on the medical text benchmarks: a much larger open model, and the only open one that scored higher than MedGemma on MedQA when MedGemma was released.
+- [src-deepseek-r1-2025](src-deepseek-r1-2025.md) (compares-with) DeepSeek-R1: The study compares MedGemma with DeepSeek-R1 on text benchmarks. It reports that DeepSeek-R1 was the only open model ahead of MedGemma on MedQA at MedGemma’s release.
 - [src-flamingo-2022](src-flamingo-2022.md) (compares-with) Flamingo: Flamingo-CXR, a version of Flamingo for chest X-rays, is one of the models beside which MedGemma is set in writing reports on chest X-rays.
-- [src-llama-2023](src-llama-2023.md) (compares-with) LLaMA: In tests with medical questions MedGemma is set beside JSL-MedLlama 3 and OpenBioLLM, which carry the name of Llama 3, a later version of LLaMA. On one test the paper calls the result of MedGemma substantially higher than that of the largest OpenBioLLM.
-- [src-llava-2023](src-llava-2023.md) (compares-with) LLaVA: LLaVA-Med, a version of LLaVA for medicine, stands beside MedGemma in the results on questions about medical images. The paper points out that LLaVA-Med had been trained further for these very tasks and data sets.
-- [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: The medical image encoder is made by fine-tuning an existing general one on medical images, and MedGemma itself is offered as a starting point that others fine-tune for their own medical task.
+- [src-llama-2023](src-llama-2023.md) (compares-with) LLaMA: On the medical test MedQA, the paper compares its result with that of OpenBioLLM, a model that carries the name of Llama 3, a later version of LLaMA.
+- [src-llava-2023](src-llava-2023.md) (compares-with) LLaVA: The study compares MedGemma with reported results for LLaVA-Med, a medical version of LLaVA that had been fine-tuned for the specific tasks.
+- [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: The authors fine-tune the image encoder in Gemma 3. They also report that fine-tuning MedGemma can work better than fine-tuning the base Gemma 3 model.
 - [vision-language-pretraining](../concepts/vision-language-pretraining.md) (applies) Vision-language pretraining: MedGemma continues the pre-training of the existing Gemma model on text and on medical images paired with text. This also adapts the language model to the new image encoder, which was itself trained further on such pairs.
 - [zero-shot](../concepts/zero-shot.md) (applies) Zero-shot learning: MedSigLIP, the image model offered with MedGemma, can sort medical images zero-shot: each possible finding is only described in words, without additional training for the task. MedGemma, too, was tested zero-shot, for example on chest X-rays.
 - [embedding-space](../concepts/embedding-space.md) (related) Embedding space: The study measures similarity between MedSigLIP’s numerical representations of images and text. It also trains a simple classifier using the image representations alone.

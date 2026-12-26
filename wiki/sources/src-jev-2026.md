@@ -3,7 +3,7 @@ title: "Jev: TypeSafe AI documentation, cookbooks, and reference"
 type: source
 tags: [NLP, RL, classification, calibration, uncertainty, structured-decisions, SDK]
 created: 2026-10-06
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [typesafe2026jev]
 citation_key: typesafe2026jev
@@ -13,7 +13,7 @@ category: nlp
 architecture_family: other
 paradigm: reinforcement-learning
 key_innovation: "A shared-state API for atomic, typed semantic decisions, exposing outcome probabilities so application code can combine answers and route uncertainty."
-lineage: []
+lineage: [kahneman2011thinking]
 task: semantic-classification-and-scoring
 venue: "TypeSafe AI official technical documentation"
 publisher: "TypeSafe AI"
@@ -146,11 +146,9 @@ The source's central design is a typed judgment interface that exposes the outco
 
 ## Lineage
 
-**No parent**: Every possible source is undecided and named below.
+**Grew out of**
 
-**Undecided**
-
-- Kahneman, 2011, Thinking, fast and slow. For: The documentation presents Jev as the first "System One model" and says that this name comes from the concept of fast, intuitive thinking that Kahneman popularised in his book. Against: The documentation credits the book only with the name and the emphasis on fast judgments, and does not say that anything in the design or training of Jev was taken from it.
+- Kahneman, 2011, Thinking, fast and slow (`kahneman2011thinking`; idea; no page here). For: Jev, the first System One model. Kept: the idea of a fast, intuitive kind of judgment, set apart from slow, deliberate thinking. Changed: a kind of human thinking becomes a class of AI models that return typed answers with calibrated probabilities to software. “The System One name comes from the concept Daniel Kahneman popularized in his book \*Thinking, Fast and Slow\*. System 1 thinking is fast and intuitive. System 2 is slower and more deliberate. Here, the emphasis is on fast, focused judgments.” (place not located)
 
 **Source not named**
 
@@ -160,10 +158,10 @@ The source's central design is a typed judgment interface that exposes the outco
 
 ## Connections
 
-- [src-rag-2020](src-rag-2020.md) (uses) RAG: A worked example in the Jev documentation builds on retrieval-augmented generation, in which passages are first searched and then handed to a language model that writes the answer. Between the two steps, Jev checks which passages are usable.
-- [src-instructgpt-2022](src-instructgpt-2022.md) (compares-with) InstructGPT: The documentation sets Jev's training beside learning from human feedback, the method used for InstructGPT. That method teaches a model to give answers that people prefer; Jev is trained to return decisions with probabilities that match how often they are correct.
+- [src-rag-2020](src-rag-2020.md) (uses) RAG: The Jev documentation describes adding a passage check to retrieval-augmented generation, after the search and before the language model produces an answer.
+- [src-instructgpt-2022](src-instructgpt-2022.md) (compares-with) InstructGPT: The human-feedback method used for InstructGPT trains models to give responses people prefer. Jev’s training aims for higher probabilities to indicate a greater chance that a decision is correct.
 - [src-lora-2021](src-lora-2021.md) (compares-with) LoRA: LoRA adapts a trained model by adding small trainable matrices while its weights stay frozen. Jev is not adapted to customers in this way: the same weights serve all of them, and the content of the request shapes the answers.
-- [embedding-space](../concepts/embedding-space.md) (contrasts-with) Embedding space: An embedding turns a text into a few hundred numbers with no question attached, whereas Jev answers the questions that the user sends along with the text. The documentation suggests Jev as a replacement for, or an addition to, embeddings when searching for relevant passages.
+- [embedding-space](../concepts/embedding-space.md) (contrasts-with) Embedding space: An embedding turns a text into a row of numbers with no question attached, whereas Jev answers questions that are sent along with the text. The documentation suggests such answers to replace or supplement embeddings when passages are searched and ranked.
 - [fine-tuning](../concepts/fine-tuning.md) (contrasts-with) Fine-tuning: Jev is not fine-tuned with a customer's data. The same trained model serves every account, and users adapt its answers through what they write in the request.
 - [language-model](../concepts/language-model.md) (contrasts-with) Language model: Like a language model, Jev understands text written in natural language. It does not generate text, however: it answers questions with typed decisions and probabilities that software can use directly.
 - [prompting](../concepts/prompting.md) (contrasts-with) Prompting: Jev offers an alternative to prompting a language model for a fixed format. Users send material and questions with instructions, add criteria for Choice or Score, and get answers their software can use directly.

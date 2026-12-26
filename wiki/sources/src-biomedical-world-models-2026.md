@@ -3,7 +3,7 @@ title: "World models for biomedicine"
 type: source
 tags: [world-model, biomedical, simulation, causal-inference, multimodal, experimental-design]
 created: 2026-10-17
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [noori2026worldmodels]
 citation_key: noori2026worldmodels
@@ -130,7 +130,6 @@ The central contribution is to carry a capability-based definition of world mode
 - [src-ai-virtual-cell-2024](src-ai-virtual-cell-2024.md) (cites) AI virtual cell: The perspective cites the paper on the AI virtual cell to define virtual cells as computer models of human cells. It considers them candidates for world models when a predicted state can serve as the starting point for another round of simulation.
 - [embedding-space](../concepts/embedding-space.md) (related) Embedding space: The perspective names a learned latent space as one way to hold the state of a biological system, with an encoder leading into it and a decoder leading back to measurements, but its definition of a world model does not require one.
 - [fine-tuning](../concepts/fine-tuning.md) (related) Fine-tuning: The perspective suggests starting a world model from encoders of pretrained foundation models and then adapting them to predict biological dynamics, instead of learning them from the limited data that contain interventions.
-- [src-healthflux-2026](src-healthflux-2026.md) (later-work) HealthFlux: A later paper that mentions this work.
 
 ## Common confusions
 

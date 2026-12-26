@@ -3,7 +3,7 @@ title: "Distilling the Knowledge in a Neural Network"
 type: source
 tags: [CV, ASR, knowledge-distillation, model-compression, soft-targets, ensembles]
 created: 2026-11-28
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [hinton2015distilling]
 citation_key: hinton2015distilling
@@ -141,6 +141,7 @@ Distillation, as the paper names its method, treats the teacher's distribution o
 - [src-computable-patient-journeys-2026](src-computable-patient-journeys-2026.md) (later-work) Computable patient journeys: A later paper that takes something from this work into its own.
 - [src-e5-2022](src-e5-2022.md) (later-work) E5: A later paper that takes something from this work into its own.
 - [src-mobilenet-2017](src-mobilenet-2017.md) (later-work) MobileNets: A later paper that takes something from this work into its own.
+- [src-open-medical-vlm-2026](src-open-medical-vlm-2026.md) (later-work) MedGemma: A later paper that takes something from this work into its own.
 
 ## Common confusions
 

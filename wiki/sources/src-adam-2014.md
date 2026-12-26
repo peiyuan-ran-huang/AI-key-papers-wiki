@@ -3,7 +3,7 @@ title: "Adam: A method for stochastic optimization"
 type: source
 tags: [optimization, gradients, momentum, learning-rate, CNN]
 created: 2026-11-26
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [kingma2015adam]
 citation_key: kingma2015adam
@@ -146,8 +146,10 @@ The update combines a smoothed **gradient mean** (the first moment, which keeps 
 - [src-platonic-representation-jepa-2026](src-platonic-representation-jepa-2026.md) (later-work) Platonic Representation Hypothesis with JEPAs: A later paper that takes something from this work into its own.
 - [src-ppo-2017](src-ppo-2017.md) (later-work) PPO: A later paper that takes something from this work into its own.
 - [src-prism2-2026](src-prism2-2026.md) (later-work) PRISM2: A later paper that takes something from this work into its own.
+- [src-programmable-protein-design-2026](src-programmable-protein-design-2026.md) (later-work) Programmable design of functional proteins: A later paper that takes something from this work into its own.
 - [src-radar-2026](src-radar-2026.md) (later-work) RADAR: A later paper that takes something from this work into its own.
 - [src-rag-2020](src-rag-2020.md) (later-work) RAG: A later paper that takes something from this work into its own.
+- [src-rfdiffusion3-2026](src-rfdiffusion3-2026.md) (later-work) RFdiffusion3: A later paper that takes something from this work into its own.
 - [src-roberta-2019](src-roberta-2019.md) (later-work) RoBERTa: A later paper that takes something from this work into its own.
 - [src-scaling-laws-2020](src-scaling-laws-2020.md) (later-work) Scaling laws for neural language models: A later paper that takes something from this work into its own.
 - [src-scgpt-2024](src-scgpt-2024.md) (later-work) scGPT: A later paper that takes something from this work into its own.

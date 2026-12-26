@@ -3,7 +3,7 @@ title: "Mamba: Linear-time sequence modeling with selective state spaces"
 type: source
 tags: [NLP, SSM, state-space-model, selective-scan, sequence-modeling, long-context, attention-free, hardware-aware]
 created: 2026-08-03
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [gu2023mamba]
 citation_key: gu2023mamba
@@ -149,11 +149,6 @@ Letting the state-space parameters depend on the input, and then paying the engi
 - Dao, 2023, Hungry Hungry Hippos (H3) (`dao2023h3`; method; no page here). For: Mamba, a simplified architecture. Kept: the H3 block, a state space layer inside a gated block with a local convolution. Changed: it is merged with the MLP block into one block that is repeated, the first multiplicative gate is replaced by an activation function, and the inner layer is the selective one. “We simplify prior deep sequence model architectures by combining the design of prior SSM architectures (Dao, Fu, Saab, et al. 2023) with the MLP block of Transformers into a single block” (PDF p. 2)
 - Smith, 2023, Simplified State Space Layers for Sequence Modeling (S5) (`smith2023s5`; idea; no page here). For: A hardware-aware algorithm that computes the selective model recurrently with a scan. Kept: the state space model is computed recurrently with a parallel scan. Changed: unlike S5, the layer keeps the SISO (single-input single-output) dimensions. “S5 (Smith, Warrington, and Linderman 2023) independently discovered the diagonal SSM approximation, and is the first S4 model to be computed recurrently with the parallel scan.” (PDF p. 25)
 
-**Undecided**
-
-- Hochreiter, 1997, Long Short-Term Memory (LSTM). For: The paper says that its selection mechanism is inspired by gating, names the LSTM as an example of the original meaning of that term, and calls the gating of traditional recurrent networks the closest relative of its mechanism. Against: The paper speaks of the gating of recurrent networks in general, which it shows to be a special case of its own mechanism, and names nothing that it takes from the LSTM itself.
-- Chung, 2014, Empirical Evaluation of Gated Recurrent Neural Networks (GRU). For: The paper says that its selection mechanism is inspired by gating (a network's control over what it lets into its memory), and names the GRU as one of two examples of the original meaning of that term. Against: The paper names the GRU only as an example of gating in general, says that it regards selection as a distinct concept, and names nothing that it takes from the GRU itself.
-
 **Line of research**
 
 - Parallel scan for linear recurrences (computing many steps of a running update at the same time): Blelloch 1990, Martin and Cundy 2018, Smith et al. 2023 (S5); S5 is also named on its own, as the first model of the S4 family that is computed in this way.
@@ -165,14 +160,14 @@ Letting the state-space parameters depend on the input, and then paying the engi
 
 ## Connections
 
-- [src-transformer-2017](src-transformer-2017.md) (builds-on) Transformer: Mamba takes one building block of the Transformer, the MLP block, and merges it with the design of earlier state space models into a single block. The resulting network works without attention, the core of the Transformer, and is compared with a standard Transformer.
+- [src-transformer-2017](src-transformer-2017.md) (builds-on) Transformer: Mamba combines the Transformer’s MLP block with the design of earlier state space models to make a single block. The paper compares the resulting attention-free architecture with a standard Transformer.
 - [src-chinchilla-2022](src-chinchilla-2022.md) (uses) Chinchilla: When comparing models of different sizes, the paper follows the Chinchilla protocol by increasing the amount of training text roughly in proportion to model size.
-- [src-llama-2023](src-llama-2023.md) (uses) LLaMA: Mamba is trained with an improved recipe inspired by PaLM and LLaMA; among its changes is a simpler way of normalising values inside the network. The strongest Transformer baseline in the paper also follows these two models.
+- [src-llama-2023](src-llama-2023.md) (uses) LLaMA: Mamba uses a recipe inspired by PaLM and LLaMA that changes how the network normalises values. The paper also compares Mamba with Transformer baselines trained using recipes based on LLaMA.
 - [src-u-net-2015](src-u-net-2015.md) (uses) U-Net: For sound, Mamba takes over the design of an earlier model, SaShiMi, which has a U-Net frame that condenses the signal in stages, and puts its own building blocks into it.
-- [src-flashattention-2022](src-flashattention-2022.md) (compares-with) FlashAttention: Mamba measures its hardware-aware scan against FlashAttention: the later version FlashAttention-2 is the yardstick for speed, where the scan is faster on long sequences, and memory needs are reported as equal to a Transformer with FlashAttention.
-- [src-gpt-3-2020](src-gpt-3-2020.md) (compares-with) GPT-3: A Transformer built like GPT-3 is one of the baselines for Mamba in language modelling. Mamba also takes over the model sizes and the training recipe of GPT-3 for this comparison.
+- [src-flashattention-2022](src-flashattention-2022.md) (compares-with) FlashAttention: Mamba’s scan runs faster than FlashAttention-2 on long sequences. The paper reports that the scan uses as much memory as an optimised Transformer with FlashAttention.
+- [src-gpt-3-2020](src-gpt-3-2020.md) (compares-with) GPT-3: The paper compares Mamba with a Transformer built like GPT-3. It also takes the model sizes for its scaling experiments from the GPT-3 specification.
 - [src-evo2-2026](src-evo2-2026.md) (contrasts-with) Evo 2: Both model long stretches of DNA with networks other than a plain Transformer. Evo 2 mixes convolutions with attention, while Mamba works without attention and tries DNA as one of several fields.
-- [self-attention](../concepts/self-attention.md) (contrasts-with) Self-attention: Self-attention keeps the whole context stored, which is effective but costly. Mamba does without it: a smaller state carries the context, and a selection mechanism decides which inputs are remembered or ignored.
+- [self-attention](../concepts/self-attention.md) (contrasts-with) Self-attention: Self-attention stores the whole context when generating a sequence one step at a time. Mamba uses a smaller state and selects which information to remember or discard.
 - [language-model](../concepts/language-model.md) (applies) Language model: The paper trains Mamba as a language model that predicts text one token after another, and shows with it that a model without attention can match Transformers.
 - [src-bahdanau-attention-2014](src-bahdanau-attention-2014.md) (cites) Bahdanau attention: Mamba cites the work of Bahdanau and co-authors for the attention layer, the core of the Transformer, which Mamba itself does without.
 - [src-lstm-1997](src-lstm-1997.md) (cites) LSTM: Mamba names the LSTM as an example of the original gating in recurrent networks, which controls whether an input enters the memory. Its own selection mechanism is inspired by and closely related to such gating.

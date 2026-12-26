@@ -3,7 +3,7 @@ title: "Going deeper with convolutions (GoogLeNet / Inception)"
 type: source
 tags: [CNN, CV, image-classification, object-detection, inception, multi-scale, efficiency]
 created: 2026-06-06
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-11-10
@@ -162,7 +162,6 @@ Single-model detection (Table 5): Trimps-Soushen 31.6%, Berkeley Vision 34.5%, U
 
 **Led to**
 
-- [Batch normalization](src-batchnorm-2015.md) (method)
 - [YOLO](src-yolo-2016.md) (method)
 
 ## Connections
@@ -173,8 +172,8 @@ Single-model detection (Table 5): Trimps-Soushen 31.6%, Berkeley Vision 34.5%, U
 - ensemble (related) Ensemble: The authors averaged predictions from several independently trained versions of GoogLeNet for the challenge. The combined predictions had a lower error rate than those from a single network.
 - pooling (related) Pooling: GoogLeNet uses pooling alongside filters inside Inception modules, to reduce resolution between modules, and to average outputs before final classification.
 - [image-network-designs](../comparisons/image-network-designs.md) (treated-in) Image network designs: Sets this work beside others on the same question.
-- [src-batchnorm-2015](src-batchnorm-2015.md) (led-to) Batch normalization: A later paper whose core contribution grew out of this one.
 - [src-yolo-2016](src-yolo-2016.md) (led-to) YOLO: A later paper whose core contribution grew out of this one.
+- [src-batchnorm-2015](src-batchnorm-2015.md) (later-work) Batch normalization: A later paper that takes something from this work into its own.
 - [src-clip-2021](src-clip-2021.md) (later-work) CLIP: A later paper that sets itself beside this work.
 - [src-diabetic-retinopathy-2016](src-diabetic-retinopathy-2016.md) (later-work) Deep learning for diabetic retinopathy: A later paper that takes something from this work into its own.
 - [src-efficientnet-2019](src-efficientnet-2019.md) (later-work) EfficientNet: A later paper that sets itself beside this work.

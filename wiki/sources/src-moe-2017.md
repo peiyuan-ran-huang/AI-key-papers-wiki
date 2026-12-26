@@ -3,7 +3,7 @@ title: "Outrageously large neural networks: the sparsely-gated mixture-of-expert
 type: source
 tags: [MoE, LSTM, NLP, conditional-computation, sparsity, gating, scaling, machine-translation, language-modeling]
 created: 2026-08-03
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified   # Gate 1 `passed` at audit #11 (0 Critical / 0 Major / 8 Minor deduped, seven fresh-spawn Opus theme-rounds); Gate 2 discharged by an independent model family (83 atoms, 77 source-verified, 6 excluded by construction, 0 genuine mismatches); Gate 3 `passed` (0 Critical / 0 Major / 1 Minor). Eleven Gate-1 audits and ten fix passes reached this. The carried Minors are all accuracy-neutral and are recorded in `wiki/log.md`; Minors do not block promotion.
 audit_scope: facts-and-teaching
 audited_on: 2026-08-19
@@ -270,7 +270,7 @@ A **sparsely-gated** mixture-of-experts layer used as a *general-purpose compone
 - Jordan, 1994, Hierarchical mixtures of experts and the EM algorithm (`jordan1994hierarchical`; method; no page here). For: the Sparsely-Gated Mixture-of-Experts layer (MoE). Kept: a trainable gating network with a softmax that weighs the experts. Changed: noise is added and only the few highest values are kept, so that most experts need not be computed. “Softmax Gating: A simple choice of non-sparse gating function (Jordan & Jacobs, 1994) is to multiply the input by a trainable weight matrix Wg and then apply the Softmax function.” (PDF p. 4)
 - [LSTM](src-lstm-1997.md) (`hochreiter1997lstm`; method). For: model architectures in which such a layer sits between stacked LSTM layers. Kept: Stacked LSTM layers, a type of neural network layer for sequences such as text. Changed: A mixture-of-experts layer is placed between the LSTM layers; for each position in the text it selects a combination of specialised sub-networks (experts). “we apply a MoE convolutionally between stacked LSTM layers (Hochreiter & Schmidhuber, 1997), as in Figure 1.” (PDF p. 3)
 - Eigen, 2013, Learning factored representations in a deep mixture of experts (`eigen2013factored`; method; no page here). For: the Sparsely-Gated Mixture-of-Experts layer (MoE). Kept: a mixture of experts with its own gating network used as a component inside a deep network, not as the whole model. Changed: only a few experts are active for each input, the choice is made anew at each position in the text, and the number of experts is raised to thousands. “Eigen et al. (2013) introduce the idea of using multiple MoEs with their own gating networks as parts of a deep model.” (PDF p. 3)
-- Wu, 2016, Google's neural machine translation system (GNMT) (`wu2016gnmt`; method; no page here). For: model architectures in which such a layer sits between stacked LSTM layers. Kept: the translation model GNMT: an encoder and a decoder made of LSTM layers, with attention between them, sub-word units for rare words and the same beam search. Changed: fewer LSTM layers in encoder and decoder to reduce computation, Mixture-of-Experts layers inserted in both, and a slightly different attention function for performance reasons. “Our model was a modified version of the GNMT model described in (Wu et al., 2016).” (PDF p. 8)
+- Wu, 2016, Google's neural machine translation system (GNMT) (`wu2016gnmt`; method; no page here). For: model architectures in which such a layer sits between stacked LSTM layers. Kept: the translation model with its encoder and decoder of stacked LSTM layers, attention between them, word pieces and beam search. Changed: fewer LSTM layers, MoE layers inserted in encoder and decoder, and a slightly different attention function. “We present model architectures in which a MoE with up to 137 billion parameters is applied convolutionally between stacked LSTM layers.” (PDF p. 1)
 
 **Line of research**
 
@@ -280,12 +280,13 @@ A **sparsely-gated** mixture-of-experts layer used as a *general-purpose compone
 
 - [src-lstm-1997](src-lstm-1997.md) (builds-on) LSTM: The paper's language models place the new mixture-of-experts layer between two Long Short-Term Memory layers.
 - [src-resnet-2015](src-resnet-2015.md) (uses) ResNet: The models of this paper take the residual connection from ResNet: the input of a layer is added to its output, here around the LSTM and expert layers, so that the training signal passes through more easily.
-- [language-model](../concepts/language-model.md) (applies) Language model: The paper builds language models with an expert layer between recurrent layers, to show that far more parameters improve the prediction of words without a matching rise in computation.
-- [mixture-of-experts](../concepts/mixture-of-experts.md) (applies) Mixture of experts: The paper turns the older idea of a mixture of experts into a layer inside a network: a gating network picks only a few of many small networks for each input, so the model can grow without computing everything.
+- [language-model](../concepts/language-model.md) (applies) Language model: The paper tests its expert layer in language models, placing it between recurrent layers and comparing how well models of different sizes predict words at similar computing cost.
+- [mixture-of-experts](../concepts/mixture-of-experts.md) (applies) Mixture of experts: The paper adapts the older mixture-of-experts idea into a layer that saves computation by selecting only a few experts for each input.
 - [attention](../concepts/attention.md) (related) Attention: The translation model uses attention to link the part that reads the source sentence with the part that writes the translation. A modified formula lets it compute attention for several positions in both sentences at once.
 - [softmax](../concepts/softmax.md) (related) Softmax: The network that chooses the experts uses a softmax to turn its scores into weights; in the version the paper proposes, noise is added and all but the highest scores are removed before the softmax is applied.
 - [src-attnres-2026](src-attnres-2026.md) (later-work) Attention Residuals: A later paper that takes something from this work into its own.
 - [src-gpt-3-2020](src-gpt-3-2020.md) (later-work) GPT-3: A later paper that sets itself beside this work.
+- [src-kimi-k3-2026](src-kimi-k3-2026.md) (later-work) Kimi K3: A later paper that takes something from this work into its own.
 - [src-transformer-2017](src-transformer-2017.md) (later-work) Transformer: A later paper that sets itself beside this work.
 
 ## Common confusions

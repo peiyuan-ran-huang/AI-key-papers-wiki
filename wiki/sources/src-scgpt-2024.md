@@ -3,7 +3,7 @@ title: "scGPT: toward building a foundation model for single-cell multi-omics us
 type: source
 tags: [transformer, self-supervised, single-cell, transcriptomics, multi-omics, transfer-learning]
 created: 2026-11-29
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [cui2024scgpt]
 citation_key: cui2024scgpt
@@ -111,7 +111,7 @@ The model keeps a gene's identity visible while predicting its expression. A mas
 - [src-flashattention-2022](src-flashattention-2022.md) (uses) FlashAttention: scGPT uses the accelerated implementation of self-attention from FlashAttention, because a cell can bring far more genes as input than the texts for which transformers are commonly used.
 - [src-geneformer-2023](src-geneformer-2023.md) (compares-with) Geneformer: scGPT names Geneformer as earlier work in the same direction, trained on genes ranked by expression level. It sets itself apart by a pretraining made for data without an order and by covering perturbation response and multi-omic integration, which Geneformer did not show.
 - [self-attention](../concepts/self-attention.md) (applies) Self-attention: scGPT uses self-attention to capture how the genes of one cell interact. Its specially designed attention mask lets a gene whose value is to be predicted attend only to what is already known of the cell and to itself.
-- [src-aging-biology-benchmark-2026](src-aging-biology-benchmark-2026.md) (later-work) Open benchmark for AI in aging biology: A later paper that sets itself beside this work.
+- [src-aging-biology-benchmark-2026](src-aging-biology-benchmark-2026.md) (later-work) Open benchmark for AI in aging biology: A later paper that mentions this work.
 - [src-biomedical-world-models-2026](src-biomedical-world-models-2026.md) (later-work) World models for biomedicine: A later review that describes this work.
 - [src-multimodal-ai-virtual-cells-2026](src-multimodal-ai-virtual-cells-2026.md) (later-work) Multimodal AI for virtual cells: A later review that describes this work.
 - [src-omicos-2026](src-omicos-2026.md) (later-work) OmicOS: A later paper that takes something from this work into its own.

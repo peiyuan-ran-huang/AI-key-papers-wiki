@@ -3,7 +3,7 @@ title: "Towards autonomous medical artificial intelligence agents"
 type: source
 tags: [LLM, agent, health-bio, EHR, FHIR, tool-use, clinical-decision-support, evaluation]
 created: 2026-11-04
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [ferber2026autonomousagents]
 audit_scope: facts-and-teaching
@@ -18,7 +18,7 @@ category: health-bio  # a clinical agent working inside a simulated EHR, evaluat
 architecture_family: other  # an agent framework around existing LLMs (GPT-4o, with o1-preview for planning); no model architecture is proposed or trained
 paradigm: other  # no model is trained; the contribution is an agent framework, its tools and its evaluation
 key_innovation: "MIRA, an autonomous LLM agent that works a full emergency-department case inside a sandboxed, FHIR-based electronic health record, talking to a patient agent grounded in real MIMIC-IV histories and using 11 tools with more than 85,000 options to order and read tests, diagnose, prescribe, schedule procedures and admit, and that matched or exceeded two physician cohorts on diagnosis and guideline-concordant treatment under identical simulated conditions."
-lineage: [zakka2024almanaccopilot]
+lineage: [hager2024limitations, zakka2024almanaccopilot]
 task: autonomous-clinical-agent-in-a-simulated-ehr
 venue: "Nature 655, 1282–1291 (30 July 2026); received 29 April 2025, accepted 18 May 2026, published online 17 June 2026; open access (p. 1). The PDF read for this page is the journal article (30 PDF pages: main text and references on pp. 1–10, Methods, references and declarations on pp. 11–17, Extended Data Figs 1–10 captions on pp. 18–27; pp. 28–30 have no text layer and were not read), with the 65-page Supplementary Information PDF."
 ---
@@ -161,11 +161,8 @@ Attribution for all figures below: Source: Ferber et al. (2026), *Towards autono
 
 **Grew out of**
 
+- Hager, 2024, Evaluation and mitigation of the limitations of large language models in clinical decision-making (`hager2024limitations`; method; no page here). For: Benchmark of full emergency department care workflows on MIMIC-IV cases. Kept: the way patient cases are prepared from MIMIC-IV for testing language models on whole clinical workflows, and parts of the evaluation (guidelines, scoring only correctly diagnosed cases). Changed: further diagnoses added (internal medicine emergencies and pancreatic cancer), FHIR and medical coding systems, a simulated patient to talk to, pre-admission medication and admission decisions. “Our data preparation was adapted from a prior publication18 to ... ensure methodological consistency and enhance comparability across” (PDF p. 11)
 - [Almanac Copilot](src-almanac-copilot-2024.md) (`zakka2024almanaccopilot`; idea). For: MIRA, an autonomous AI agent operating in a sandboxed EHR environment. Kept: an agent that carries out tasks inside a FHIR-compatible record environment. Changed: single tasks become an end-to-end emergency department workflow with patient dialogue, diagnosis, treatment and admission. “In this way, MIRA extends earlier work \[12\] by adding an end-to-end emergency department workflow” (PDF p. 9)
-
-**Undecided**
-
-- Hager, 2024, Evaluation and mitigation of the limitations of large language models in clinical decision-making. For: The paper says that its data preparation was adapted from this earlier study and that its code for generating the dataset is partly adapted from and heavily inspired by it. Against: What the paper says it adapted is the preparation of the data and the code, not the design of the evaluation, and it stresses that the earlier design lacked direct patient communication and medical coding systems.
 
 **Source not named**
 
@@ -182,13 +179,13 @@ Attribution for all figures below: Source: Ferber et al. (2026), *Towards autono
 - [src-agentclinic-2026](src-agentclinic-2026.md) (uses) AgentClinic: Inspired by AgentClinic, the MIRA study changes the instructions for simulated patients, for example to make a patient very anxious. It also follows AgentClinic in calling the simulated patient an agent.
 - [src-cot-2022](src-cot-2022.md) (uses) Chain-of-thought prompting: The study lets a language model grade whether a diagnosis is correct. This grader works with a few examples and with chain-of-thought reasoning, that is, reasoning written out in steps.
 - [src-rag-2020](src-rag-2020.md) (uses) RAG: MIRA’s search for available procedures borrows the idea of retrieval-augmented generation (RAG): descriptions of procedures are stored in a searchable index from which the agent looks up valid options. The RAG paper combined a language model with such a searchable store.
-- [src-amie-ddx-2025](src-amie-ddx-2025.md) (compares-with) AMIE: The paper sets MIRA beside the AMIE series, one model of which was tested as an aid to clinicians in listing possible diagnoses. AMIE supports physicians through dialogue, whereas MIRA also acts inside the health record.
-- [src-amie-multimodal-2026](src-amie-multimodal-2026.md) (compares-with) Multimodal AMIE: The paper names this version of AMIE, which also interprets medical images during the conversation, as a step forward for diagnostic dialogue. MIRA instead acts inside the health record, and so far works only with tables and written reports.
-- [src-sequential-diagnosis-2026](src-sequential-diagnosis-2026.md) (compares-with) Sequential diagnosis with language models: MIRA is tested on clinical actions, which according to the paper earlier systems such as MAI-DxO were not. The authors suggest that a future version could track costs in the way MAI-DxO does.
-- [language-model](../concepts/language-model.md) (applies) Language model: MIRA is an agent built on a large language model. The model leads the conversation with the simulated patient and decides at each step whether to answer or to call a tool of the health record.
+- [src-amie-ddx-2025](src-amie-ddx-2025.md) (compares-with) AMIE: The paper compares AMIE’s dialogue-based support for listing possible diagnoses with MIRA’s ability to act within clinical systems.
+- [src-sequential-diagnosis-2026](src-sequential-diagnosis-2026.md) (compares-with) Sequential diagnosis with language models: MAI-DxO was tested on diagnosing complex written cases. The MIRA study tested whether AI could carry out clinical actions.
+- [language-model](../concepts/language-model.md) (applies) Language model: MIRA uses a large language model to respond to the patient and decide when outside resources are needed.
+- [src-amie-multimodal-2026](src-amie-multimodal-2026.md) (cites) Multimodal AMIE: The MIRA paper cites multimodal AMIE as evidence that adding medical image analysis can improve conversational diagnosis.
 - [src-react-2022](src-react-2022.md) (related) ReAct: Both concern language models that act step by step. ReAct lets a model alternate written reasoning with actions that fetch information; MIRA can call clinical tools at every turn of the conversation and has a separate tool for planning.
-- [few-shot](../concepts/few-shot.md) (related) Few-shot learning: The planning tool of MIRA, and the language models that grade its answers, are given a few examples in their instructions.
-- [prompting](../concepts/prompting.md) (related) Prompting: Written instructions tell MIRA and the simulated patient how to behave. The patient, for example, is told to keep to the details of the case and to say that he or she does not know when asked about anything else.
+- [few-shot](../concepts/few-shot.md) (related) Few-shot learning: Some language models in this study are given a few examples together with their instructions. The examples show the desired form of the output, and models that serve as standardizers and evaluators are prompted with examples too.
+- [prompting](../concepts/prompting.md) (related) Prompting: Written prompts tell the simulated patient to stick to the case details and to say when they do not know.
 - [medical-agent-evaluation](../comparisons/medical-agent-evaluation.md) (treated-in) Medical agent evaluation: Sets this work beside others on the same question.
 - [src-onpremise-medical-agents-2026](src-onpremise-medical-agents-2026.md) (led-to) On-premise medical AI agents: A later paper whose core contribution grew out of this one.
 

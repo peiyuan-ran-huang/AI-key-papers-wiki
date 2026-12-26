@@ -3,7 +3,7 @@ title: "Self-consistency improves chain of thought reasoning in language models"
 type: source
 tags: [self-consistency, LLM, NLP, prompting, reasoning, chain-of-thought, in-context-learning, few-shot, decoding, sampling, arithmetic-reasoning, commonsense-reasoning]
 created: 2026-06-26
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [wang2023selfconsistency]
 citation_key: wang2023selfconsistency
@@ -182,9 +182,10 @@ Ye & Durrett (2022) showed CoT can sometimes hurt vs standard prompting; self-co
 - [src-cot-2022](src-cot-2022.md) (builds-on) Chain-of-thought prompting: Self-consistency keeps the worked examples that prompt the model to explain its reasoning. It replaces generation of a single reasoning path with sampling several paths and choosing the most frequent final answer.
 - [src-gpt-2-2019](src-gpt-2-2019.md) (uses) GPT-2: To draw varied reasoning paths from a language model, the paper follows settings for random sampling similar to those suggested in the GPT-2 paper and in one other work.
 - [src-gpt-3-2020](src-gpt-3-2020.md) (uses) GPT-3: The paper tries self-consistency on GPT-3 using the public Codex engines code-davinci-001 and code-davinci-002.
-- [src-bert-2018](src-bert-2018.md) (compares-with) BERT: The best earlier result on one of the tests of commonsense reasoning came from a system with DeBERTaV3, a later version of BERT. The paper sets the results of self-consistency beside it.
-- [fine-tuning](../concepts/fine-tuning.md) (contrasts-with) Fine-tuning: Fine-tuning trains an existing model further. Self-consistency keeps the trained model as it is and selects an answer by combining several responses it generates.
-- [language-model](../concepts/language-model.md) (applies) Language model: Self-consistency is a way of getting better answers out of a trained language model: it draws several reasoning paths from the same model and keeps the answer on which most of them agree.
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: All the language models on which the authors try self-consistency are based on the Transformer. The method works on such finished models as they are, without training them further.
+- [src-bert-2018](src-bert-2018.md) (compares-with) BERT: The paper compares self-consistency with a previous best result from a system that used DeBERTaV3-large, a later BERT variant.
+- [fine-tuning](../concepts/fine-tuning.md) (contrasts-with) Fine-tuning: Fine-tuning updates a model through further training. Self-consistency aims to improve answers while keeping the pretrained model as it is.
+- [language-model](../concepts/language-model.md) (applies) Language model: Self-consistency samples several lines of reasoning from a single trained language model and returns the final answer that appears most often.
 - [prompting](../concepts/prompting.md) (applies) Prompting: Self-consistency starts from a prompt that makes the model write out its reasoning. The prompt stays as it is; what changes is how answers are drawn from the model and combined.
 - [few-shot](../concepts/few-shot.md) (related) Few-shot learning: In the few-shot tests, self-consistency and the chain-of-thought baseline use the same worked examples. The paper also reports that self-consistency works with prompts that ask for reasoning without giving examples.
 - [in-context-learning](../concepts/in-context-learning.md) (related) In-context learning: The models are used as they are, with a few worked examples in the prompt and no training. The paper also shows that self-consistency helps on common language tasks where adding reasoning to such examples had hurt performance.

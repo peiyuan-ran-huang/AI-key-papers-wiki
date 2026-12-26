@@ -3,7 +3,7 @@ title: "Foundation artificial intelligence models for health recognition by use 
 type: source
 tags: [CV, ViT, self-supervised-learning, foundation-model, ageing, survival, oncology]
 created: 2026-11-07
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [haugg2026fahrface]
 audit_scope: facts-and-teaching
@@ -117,10 +117,6 @@ The contribution is a reusable facial representation adapted to two differently 
 
 - [MAE](src-mae-2021.md) (`he2021mae`; method and weights). For: FAHR-Face, a foundation model trained on facial photographs. Kept: the trained base-sized model and its training task: most image patches are hidden and their pixels reconstructed. Changed: smaller input images with interpolated position embeddings; training continued on face photographs. “The fine-tuning process leverages transfer learning from the pre-trained weights of the 'facebook/vit-mae-base' \[3\] model” (supplement, PDF p. 2)
 
-**Undecided**
-
-- Bontempi et al., 2025, FaceAge. For: The paper says that the authors developed FaceAge in their previous study to estimate biological age from facial photographs, and its new FAHR-FaceAge has nearly the same name and the same task. Against: The paper uses FaceAge as the earlier model against which the new one is compared, and it names no design, training method or weights that were taken over from it.
-
 **Source not named**
 
 - the two-stage, age-balanced fine-tuning of FAHR-FaceAge: no source given.
@@ -128,10 +124,10 @@ The contribution is a reusable facial representation adapted to two differently 
 
 ## Connections
 
-- [src-mae-2021](src-mae-2021.md) (builds-on) MAE: FAHR-Face starts from the released masked-autoencoder model and continues its training on face photographs with the same task: most patches of an image are hidden and their pixels reconstructed. It is then fine-tuned for age and for survival.
+- [src-mae-2021](src-mae-2021.md) (builds-on) MAE: FAHR-Face starts with pretrained masked autoencoder weights and learns by hiding patches of an image and reconstructing their pixels.
 - [src-tripod-ai-2024](src-tripod-ai-2024.md) (uses) TRIPOD+AI: The FAHR-Face study follows TRIPOD+AI guidance for reporting clinical prediction models that use regression or machine learning.
 - [src-vit-2020](src-vit-2020.md) (uses) ViT: The FAHR-Face models use the Vision Transformer as their network: it treats a photograph as a sequence of small patches. The same network with random starting weights is the baseline that shows what the pretraining contributes.
-- [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: FAHR-Face learns from unlabelled face photographs by reconstructing hidden patches. It is then fine-tuned with labels in two separate models, one for estimating age from a face and one for predicting survival.
+- [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: FAHR-Face learns from unlabelled face photographs by reconstructing hidden patches. The resulting foundation model is then fine-tuned with labels.
 - [attention](../concepts/attention.md) (related) Attention: From the trained FAHR-Face models the authors generate attention maps, which show the regions of the face that contribute most to a prediction. The age model and the survival model turn out to rely on distinct regions.
 
 ## Common confusions

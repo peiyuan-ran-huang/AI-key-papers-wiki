@@ -3,7 +3,7 @@ title: "Neural machine translation by jointly learning to align and translate (B
 type: source
 tags: [NLP, RNN, attention, alignment, encoder-decoder, machine-translation, softmax]
 created: 2026-07-29
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [bahdanau2015neural]
 audit_scope: facts-and-teaching
@@ -162,7 +162,6 @@ A **per-target-word context vector** produced by a **jointly-trained, differenti
 **Led to**
 
 - [GAT](src-gat-2017.md) (method)
-- [Attention Residuals](src-attnres-2026.md) (idea)
 
 ## Connections
 
@@ -171,8 +170,8 @@ A **per-target-word context vector** produced by a **jointly-trained, differenti
 - [attention](../concepts/attention.md) (introduces) Attention: The paper gives the part that writes the translation what it calls a mechanism of attention: for each word, the model decides which parts of the source sentence to pay attention to, and it learns this together with translating.
 - [cross-attention](../concepts/cross-attention.md) (introduces) Cross-attention: The paper adds a way to link the translation to the source sentence. For each new word, the model uses what it has translated so far to decide which parts of the source sentence matter most.
 - [softmax](../concepts/softmax.md) (related) Softmax: The paper uses softmax to give each possible next word a probability in the translation.
-- [src-attnres-2026](src-attnres-2026.md) (led-to) Attention Residuals: A later paper whose core contribution grew out of this one.
 - [src-gat-2017](src-gat-2017.md) (led-to) GAT: A later paper whose core contribution grew out of this one.
+- [src-attnres-2026](src-attnres-2026.md) (later-work) Attention Residuals: A later paper that takes something from this work into its own.
 - [src-fhir-ehr-prediction-2018](src-fhir-ehr-prediction-2018.md) (later-work) Deep learning with electronic health records (FHIR): A later paper that takes something from this work into its own.
 - [src-mamba-2023](src-mamba-2023.md) (later-work) Mamba: A later paper that mentions this work.
 - [src-transformer-2017](src-transformer-2017.md) (later-work) Transformer: A later paper that takes something from this work into its own.

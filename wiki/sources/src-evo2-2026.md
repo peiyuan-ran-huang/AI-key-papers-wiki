@@ -3,7 +3,7 @@ title: 'Genome modelling and design across all domains of life with Evo 2'
 type: source
 tags: [evo2, health-bio, genomics, DNA, foundation-model, self-supervised, generative, variant-effect-prediction, long-context, mechanistic-interpretability, BRCA1, stripedhyena]
 created: 2026-07-07
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [brixi2026evo2]
 citation_key: brixi2026evo2
@@ -141,7 +141,7 @@ Two intertwined ideas define Evo 2. **(1) A single genome-scale, all-domains-of-
 - [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: Evo 2 learns from DNA sequences without explicit biological labels or annotations. Models of this kind learn how likely a sequence is, and so pick up conserved patterns that often reflect importance for function.
 - [zero-shot](../concepts/zero-shot.md) (applies) Zero-shot learning: Evo 2 predicts whether a mutation is harmful without further training for that task: it compares the likelihood of the sequence before and after the mutation, and a lower likelihood counts as a sign of harm.
 - [src-ehrformer-lifeclock-2025](src-ehrformer-lifeclock-2025.md) (related) LifeClock: Both are foundation models in biomedicine that learn from large amounts of data without labels made for the purpose. EHRFormer learns from health records of patients over time, Evo 2 from DNA sequences.
-- [src-aging-biology-benchmark-2026](src-aging-biology-benchmark-2026.md) (later-work) Open benchmark for AI in aging biology: A later paper that sets itself beside this work.
+- [src-aging-biology-benchmark-2026](src-aging-biology-benchmark-2026.md) (later-work) Open benchmark for AI in aging biology: A later paper that mentions this work.
 - [src-native-biological-lm-2026](src-native-biological-lm-2026.md) (later-work) Native biological language models: A later paper that mentions this work.
 - [src-proto-2026](src-proto-2026.md) (later-work) Proto: A later paper that takes something from this work into its own.
 

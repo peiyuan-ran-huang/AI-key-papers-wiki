@@ -3,7 +3,7 @@ title: 'Performance of a large language model on the reasoning tasks of a physic
 type: source
 tags: [o1, health-bio, clinical-AI, LLM, clinical-reasoning, differential-diagnosis, evaluation, reader-study, reasoning-model, R-IDEA]
 created: 2026-07-03
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-10-22
@@ -18,7 +18,7 @@ category: health-bio
 architecture_family: transformer
 paradigm: generative
 key_innovation: "A comprehensive head-to-head evaluation in which the authors report that OpenAI's o1 reasoning series outperformed physician baselines (drawn from hundreds of physicians) across six diverse clinical-reasoning experiments, although not every comparison was statistically robust (landmark cases: comparable, all CIs crossing zero; cannot-miss diagnoses: not significantly higher), while matching or exceeding prior models (GPT-4; GPT-4o in the emergency-room experiment only) — o1-preview in five of them and the plain o1 model in the emergency-room experiment — from NEJM clinicopathological-conference differential diagnosis (correct diagnosis in the differential in 78.3% of cases) and near-perfect documented reasoning on NEJM Healer cases (perfect R-IDEA scores in 78/80 cases vs 28/80 for attending physicians) to a blinded, real-world emergency-department second-opinion study on 76 unstructured EHR cases, where o1 exceeded two attending physicians and, as the authors report, most at the initial ER-triage touchpoint (least information, most urgency)."
-lineage: [cabral2024reasoning, goh2025management]
+lineage: [morgan2021probability, goh2025management]
 task: clinical-reasoning-evaluation
 venue: "Science, Vol 392, Issue 6797, 30 April 2026, pp. 524–527 (submitted 2 June 2025; accepted 23 February 2026). DOI 10.1126/science.adz4433. Peter G. Brodeur (Beth Israel Deaconess Medical Center, Boston) and Thomas A. Buckley (Harvard Medical School) are marked as having contributed equally (†); Jonathan Chen (Stanford), Arjun K. Manrai (Dept of Biomedical Informatics, Harvard Medical School) and Adam Rodman (BIDMC) are likewise marked as having contributed equally (‡); corresponding authors Manrai ((contact address given in the paper)) and Rodman ((contact address given in the paper)). Includes Eric Horvitz (Microsoft). A multi-institution collaboration (Harvard/BIDMC, Stanford, and others). Editor's summary by Yevgeniya Nusinovich."
 ---
@@ -109,13 +109,8 @@ Figures described in text (text-first health-bio convention — no figure-extrac
 
 **Grew out of**
 
-- Cabral, 2024, clinical reasoning of GPT-4 compared with physicians (JAMA Intern. Med.) (`cabral2024reasoning`; method; no page here). For: Physician evaluation of an LLM on clinical reasoning tasks, with physician baselines (five experiments). Kept: the 20 clinical reasoning cases from the NEJM Healer curriculum, on which the earlier study had evaluated GPT-4. Changed: the system tested on these cases is o1-preview. “We used 20 clinical reasoning cases from the NEJM Healer curriculum (15) that were also evaluated in a prior study using GPT-4 (16).” (PDF p. 1)
+- Morgan, 2021, practitioners' estimates of the probability of diagnosis (JAMA Intern. Med.) (`morgan2021probability`; method; no page here). For: Physician evaluation of an LLM on clinical reasoning tasks, with physician baselines (five experiments). Kept: the five cases, the practitioners' estimates as comparison and the expert reference probabilities as yardstick. Changed: language models estimate the probabilities, and the test becomes one of several experiments. “We used five cases on primary care topics given to a nationally ... representative sample of 553 medical practitioners (290 resi- ... pretest and posttest probabilities compared with scientific ... reference probabilities, which were derived from an expert” (PDF p. 2)
 - Goh, 2025, GPT-4 assistance and physicians' management reasoning (Nat. Med.) (`goh2025management`; method; no page here). For: Physician evaluation of an LLM on clinical reasoning tasks, with physician baselines (five experiments). Kept: the five Grey Matters management cases, the consensus scoring and the answers of physicians and GPT-4 as comparison. Changed: the system tested is o1-preview instead of GPT-4, alone and without a physician using it. “We used five clinical vignettes based on real cases from a previous study developed and scored with consensus methods from 25 physician experts (18).” (PDF p. 2)
-
-**Undecided**
-
-- Morgan, 2021, practitioners' estimates of the probability of diagnosis (JAMA Intern. Med.). For: The paper uses five cases that had been given to 553 medical practitioners, sets the model's estimates beside those of clinicians, and takes the reference probabilities as detailed in this study. Against: The paper cites the study for the reference probabilities and the published cases, but does not say outright that the practitioners' answers or the way of comparing them come from it.
-- Goh, 2024, GPT-4 and physicians' diagnostic reasoning (JAMA Netw. Open). For: The paper uses six case descriptions from this study and compares the new model with the study's results for GPT-4 and for physicians as historical controls. Against: The paper says that two physicians scored the new model's answers, but not that they used the scoring procedure of the earlier study.
 
 **Source not named**
 
