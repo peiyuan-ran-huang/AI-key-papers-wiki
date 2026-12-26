@@ -3,7 +3,7 @@ title: "Why specialist models still matter: a heterogeneous multi-agent paradigm
 type: source
 tags: [agent, multimodal, clinical-decision-support, uncertainty, cardiovascular]
 created: 2026-10-17
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [wang2026specialist]
 citation_key: wang2026specialist
@@ -150,7 +150,7 @@ The contribution is the integration of **trained modality specialists, a general
 - [src-llama-2023](src-llama-2023.md) (uses) LLaMA: HetMedAgent needs a general language model as one of its parts. The authors also try Llama 3.3, a later version of LLaMA, in this place; it comes close to GPT-4o, which does best.
 - [src-lstm-1997](src-lstm-1997.md) (uses) LSTM: One specialist model of HetMedAgent, which reads reports of heart ultrasound examinations, contains a long short-term memory cell. This network part, made to store information over long stretches, keeps the context from one sequence to the next.
 - [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: HetMedAgent uses the Transformer, a network design based on attention, in specialist models that interpret heart ultrasound reports and analyse ECG images.
-- [src-agentclinic-2026](src-agentclinic-2026.md) (compares-with) AgentClinic: HetMedAgent is compared with AgentClinic, where copies of GPT-4 play different medical specialists and discuss a case. HetMedAgent adds dedicated specialist models and clinician involvement.
+- [src-agentclinic-2026](src-agentclinic-2026.md) (compares-with) AgentClinic: The HetMedAgent team compares its system with its own implementation of AgentClinic, where several instances of GPT-4 play medical specialists and discuss cases to reach agreement. HetMedAgent also brings in dedicated specialist models and clinicians.
 - [src-autogen-2023](src-autogen-2023.md) (compares-with) AutoGen: HetMedAgent is compared with a version of AutoGen adapted to medical decisions, in which several language models with different roles talk to each other. HetMedAgent combines language models with trained specialist models and clinicians.
 - [src-bert-2018](src-bert-2018.md) (compares-with) BERT: HetMedAgent compares its approach with a baseline that uses BERT to read accompanying text and combines that information with an image representation. The baseline runs without cooperating agents.
 - [src-efficientnet-2019](src-efficientnet-2019.md) (compares-with) EfficientNet: HetMedAgent compares its specialist models with an EfficientNet-based model on ECG image classification.

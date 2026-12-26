@@ -18,7 +18,7 @@ category: health-bio
 architecture_family: other
 paradigm: other
 key_innovation: "An interactive clinical benchmark in which a doctor LLM must gather information through dialogue with simulated patients, can request measurements or images, and can be equipped with reasoning, retrieval, or memory tools before giving an open-ended diagnosis."
-lineage: [jin2021medqa]
+lineage: [jin2021medqa, schmidgall2024biasmedqa]
 task: interactive-clinical-diagnosis-benchmark
 venue: "npj Digital Medicine 9, 499 (2026)"
 source_version: "Journal article, printed pp. 1–12; received 19 April 2025 and accepted 14 April 2026. The earlier AgentClinic preprint has a different title and author list; its results are not substituted for the journal article."
@@ -132,10 +132,7 @@ AgentClinic makes missing information and actions part of a medical LLM benchmar
 **Grew out of**
 
 - Jin, 2021, What disease does this patient have? (MedQA) (`jin2021medqa`; method; no page here). For: AgentClinic, a multimodal agent benchmark: simulated clinical environments in which a doctor agent must reach a diagnosis by dialogue with a patient agent and by ordering tests from a measurement agent. Kept: A sample of the medical questions of MedQA, which supplies the case studies for one part of the benchmark. Changed: Each selected question is rewritten as a structured case, and the doctor agent has to gather the information step by step through interactions. “we first select from a sample of questions from the MedQA and MIMIC-IV dataset respectively and then populate a structured JSON formatted file containing information about the case study” (PDF p. 3)
-
-**Undecided**
-
-- Li, 2024, Agent Hospital: a simulacrum of hospital with evolvable medical agents. For: The paper says that learning from past cases was previously explored in Agent Hospital through an experience retrieval system, and it gives its own doctor agent a notebook that persists across patients for the same purpose. Against: The paper names Agent Hospital as an earlier exploration of this kind of learning and does not say that it took anything from it; the notebook is also only one of six tools.
+- Schmidgall, 2024, Evaluation and mitigation of cognitive biases in medical language models (BiasMedQA) (`schmidgall2024biasmedqa`; method; no page here). For: Seeding of 23 cognitive and implicit biases into the prompts of doctor and patient agents, with patient-centred ratings. Kept: Sentences that suggest a biased way of thinking are put into a model's prompt, to see whether its diagnoses get worse. Changed: The bias is no longer a short snippet at the beginning of each exam question. It stands in the system prompts of the doctor and patient agents, so that it can show itself in their conversation. “In this work, we introduce cognitive bias prompts in the LLM system prompt for both the patient and doctor agents.” (PDF p. 10)
 
 **Source not named**
 
@@ -149,6 +146,7 @@ AgentClinic makes missing information and actions part of a medical LLM benchmar
 - [src-cot-2022](src-cot-2022.md) (uses) Chain-of-thought prompting: AgentClinic tests chain-of-thought prompting as a tool that lets its simulated doctor explain its reasoning step by step. It cites the chain-of-thought paper for the version that gives the model one example.
 - [src-rag-2020](src-rag-2020.md) (uses) RAG: AgentClinic's simulated doctor can look things up in medical textbooks and on the internet by an adaptive form of retrieval-augmented generation: the model itself decides when to search and for what. For retrieval-augmented generation in general the paper cites a survey, not the work that introduced it.
 - [src-amie-ddx-2025](src-amie-ddx-2025.md) (compares-with) AMIE: AgentClinic counts AMIE, an AI system that holds diagnostic conversations, among earlier benchmarks and cites another paper on it. These, it says, focus on conversation and leave out images, real-world biases, tool use, several languages and specialist cases.
+- [tool-use](../concepts/tool-use.md) (applies) Tool use: AgentClinic tests how much language models acting as doctors gain from tools, such as looking up medical sources or keeping a notebook across cases. It treats effective tool use as a key point on which models should be judged.
 - [in-context-learning](../concepts/in-context-learning.md) (related) In-context learning: The simulated doctor learns from earlier cases in this way: short takeaways from solved cases are put into its instructions for a new case, while the model itself stays unchanged.
 - [medical-agent-evaluation](../comparisons/medical-agent-evaluation.md) (treated-in) Medical agent evaluation: Sets this work beside others on the same question.
 - [src-autonomous-medical-agents-2026](src-autonomous-medical-agents-2026.md) (later-work) Towards autonomous medical AI agents: A later paper that takes something from this work into its own.
@@ -192,7 +190,7 @@ AgentClinic makes missing information and actions part of a medical LLM benchmar
 
 **The paper behind [HetMedAgent](src-hetmedagent-2026.md) describes AgentClinic as several GPT-4 copies that act as medical specialists; this paper describes one evaluated doctor in a simulated consultation.**
 
-- **The other page says** (in its newcomer section, quoting its paper, §2.3, and in its own words in its Connections): AgentClinic "uses multiple GPT-4 instances as specialists but lacks domain-specific models and clinician integration". That paper also says how its authors built the system that they list as AgentClinic, "Following Schmidgall et al. (2024)": GPT-4 copies play a cardiologist, an imaging specialist and a general practitioner, who talk with one another to reach consensus on clinical decisions (its Appendix G).
+- **The other page says** (in its newcomer section, quoting its paper, §2.3): AgentClinic "uses multiple GPT-4 instances as specialists but lacks domain-specific models and clinician integration". That paper also says how its authors built the system that they list as AgentClinic, "Following Schmidgall et al. (2024)": GPT-4 copies play a cardiologist, an imaging specialist and a general practitioner, who talk with one another to reach consensus on clinical decisions (its Appendix G).
 - **This paper says** (p. 2): four agents are used, "a patient agent, doctor agent, measurement agent, and a moderator". The doctor agent is the model under evaluation, and the other three serve to provide the evaluation.
 - **How to read it (this page's note):** for the question what AgentClinic is, this paper is the primary source. HetMedAgent cites the preprint of 2024, whose first version names the same four agents (arXiv 2405.07960v1, p. 2). The scores listed under "AgentClinic" in the HetMedAgent paper belong to the system that its authors built and ran on their own tasks; they are not results on the benchmark described here. On the words "lacks domain-specific models": among the 11 models that this paper tests as the doctor are four medical language models (MedLlama3-8B, PMC-Llama-7B, Meditron-70B and OpenBioLLM-70B, p. 3). That list names no separate model for one kind of data, such as ECG images, which is what HetMedAgent adds.
 
