@@ -171,6 +171,7 @@ Show that the **convolutional U-Net is not a necessary ingredient of a diffusion
 - [src-alphafold3-2024](src-alphafold3-2024.md) (later-work) AlphaFold 3: A later paper that takes something from this work into its own.
 - [src-drifting-2026](src-drifting-2026.md) (later-work) Generative modeling via drifting: A later paper that takes something from this work into its own.
 - [src-elf-2026](src-elf-2026.md) (later-work) ELF: A later paper that takes something from this work into its own.
+- [src-prompteina-2026](src-prompteina-2026.md) (later-work) Prompteina: A later paper that takes something from this work into its own.
 - [src-s1-omni-2026](src-s1-omni-2026.md) (later-work) S1-Omni: A later paper that takes something from this work into its own.
 
 ## Common confusions

@@ -105,6 +105,8 @@ The reusable computation is learning evolutionary patterns across many sequences
 - [self-attention](../concepts/self-attention.md) (related) Self-attention: Self-attention is a standard component of the language model ESM-2. The paper reads its attention patterns to see which parts of a protein the model expects to be in contact in the folded structure.
 - [src-autonomous-science-agentic-ai-2026](src-autonomous-science-agentic-ai-2026.md) (later-work) Autonomous science with agentic AI: A later review that describes this work.
 - [src-evo2-2026](src-evo2-2026.md) (later-work) Evo 2: A later paper that takes something from this work into its own.
+- [src-programmable-protein-design-2026](src-programmable-protein-design-2026.md) (later-work) Programmable design of functional proteins: A later paper that takes something from this work into its own.
+- [src-prompteina-2026](src-prompteina-2026.md) (later-work) Prompteina: A later paper that takes something from this work into its own.
 - [src-proto-2026](src-proto-2026.md) (later-work) Proto: A later paper that takes something from this work into its own.
 - [src-s1-omni-2026](src-s1-omni-2026.md) (later-work) S1-Omni: A later paper that takes something from this work into its own.
 - [src-scbasecount-2026](src-scbasecount-2026.md) (later-work) scBaseCount: A later paper that takes something from this work into its own.

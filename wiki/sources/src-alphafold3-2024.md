@@ -97,16 +97,23 @@ A joint structure can be learned at two levels of detail. The trunk reasons abou
 
 - The network inside the diffusion module: said to be based on 'a modern transformer' with several modifications, without a reference for the transformer.
 
+**Led to**
+
+- [RFdiffusion3](src-rfdiffusion3-2026.md) (method)
+
 ## Connections
 
 - [src-alphafold2-2021](src-alphafold2-2021.md) (builds-on) AlphaFold 2: AlphaFold 3 is a further development of AlphaFold 2: it keeps the large trunk that works out how all parts relate in pairs, but simplifies its main block, produces the atom positions by a diffusion process, and covers more kinds of molecules than proteins.
 - [src-dit-2023](src-dit-2023.md) (uses) DiT: In the network that removes the noise, AlphaFold 3 uses a variant of the adaptive layer normalisation that it credits to DiT: what the trunk has worked out about the molecules is fed in by adjusting how the layers scale and shift their values.
 - [src-ddpm-2020](src-ddpm-2020.md) (related) DDPM: Both are about diffusion models, which learn to remove noise step by step and so build a result out of pure noise. The DDPM paper does this for images, AlphaFold 3 for the positions of the atoms of a molecular complex.
 - [attention](../concepts/attention.md) (related) Attention: AlphaFold 3 uses information about how pairs of parts relate to steer the flow of information through attention.
+- [src-rfdiffusion3-2026](src-rfdiffusion3-2026.md) (led-to) RFdiffusion3: A later paper whose core contribution grew out of this one.
 - [src-ai-drug-discovery-2026](src-ai-drug-discovery-2026.md) (later-work) Artificial intelligence in drug discovery: A later review that describes this work.
 - [src-autonomous-science-agentic-ai-2026](src-autonomous-science-agentic-ai-2026.md) (later-work) Autonomous science with agentic AI: A later review that describes this work.
 - [src-evo2-2026](src-evo2-2026.md) (later-work) Evo 2: A later paper that takes something from this work into its own.
 - [src-multimodal-ai-virtual-cells-2026](src-multimodal-ai-virtual-cells-2026.md) (later-work) Multimodal AI for virtual cells: A later review that describes this work.
+- [src-programmable-protein-design-2026](src-programmable-protein-design-2026.md) (later-work) Programmable design of functional proteins: A later paper that takes something from this work into its own.
+- [src-prompteina-2026](src-prompteina-2026.md) (later-work) Prompteina: A later paper that takes something from this work into its own.
 - [src-proto-2026](src-proto-2026.md) (later-work) Proto: A later paper that takes something from this work into its own.
 - [src-s1-omni-2026](src-s1-omni-2026.md) (later-work) S1-Omni: A later paper that sets itself beside this work.
 

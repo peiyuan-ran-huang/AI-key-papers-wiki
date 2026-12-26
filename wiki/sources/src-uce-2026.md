@@ -3,7 +3,7 @@ title: "UCE: a universal cell embedding foundation model for cell biology"
 type: source
 tags: [foundation-model, single-cell, transcriptomics, self-supervised, transformer, cross-species, zero-shot, embedding, health-bio]
 created: 2026-07-19
-last_updated: 2026-12-24
+last_updated: 2026-12-25
 status: cross-verified
 sources: [rosen2026uce]
 audit_scope: facts-and-teaching
@@ -98,6 +98,7 @@ Two coupled ideas make a *universal, zero-shot* cell model possible. **(1) Prote
 - [attention](../concepts/attention.md) (related) Attention: Self-attention is a standard part of the network inside UCE. Because its cost grows steeply with the length of the input, only a limited number of genes is sampled from each cell.
 - [src-biomni-2026](src-biomni-2026.md) (later-work) Biomni: A later paper that takes something from this work into its own.
 - [src-omicos-2026](src-omicos-2026.md) (later-work) OmicOS: A later paper that takes something from this work into its own.
+- [src-perturbation-proteomics-vcm-2026](src-perturbation-proteomics-vcm-2026.md) (later-work) Perturbation proteomics-based virtual cell model: A later paper that takes something from this work into its own.
 - [src-transcriptformer-2026](src-transcriptformer-2026.md) (later-work) TranscriptFormer: A later paper that sets itself beside this work.
 - [src-virtues-2026](src-virtues-2026.md) (later-work) VirTues: A later paper that takes something from this work into its own.
 

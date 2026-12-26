@@ -3,7 +3,7 @@ title: "Programmable design of functional proteins from natural language"
 type: source
 tags: [protein-design, natural-language-conditioning, protein-structure, transformer, generative, health-bio]
 created: 2026-11-22
-last_updated: 2026-12-21
+last_updated: 2026-12-25
 status: cross-verified
 sources: [dai2026proteindesign]
 citation_key: dai2026proteindesign
@@ -20,7 +20,7 @@ cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under ADR 0028 and A
 cross_model_verified_on: 2026-12-21
 task: text-conditioned protein design
 key_innovation: "Pinal uses a predicted structural representation to connect a functional text description to candidate amino-acid sequences."
-lineage: []
+lineage: [su2024saprot]
 ---
 > **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
@@ -48,7 +48,7 @@ The local main PDF identifies the article by DOI and byline, with the online pub
 
 ### Structure conditions sequence generation
 
-Let $`t`$ denote the text, $`c`$ the structural representation, and $`s`$ the amino-acid sequence. The authors factor the joint conditional distribution as $`P(s,c\mid t)=P(c\mid t)P(s\mid c,t)`$ (Fig. 1c,d and “The Pinal network”). T2struct, an encoder–decoder Transformer, represents a protein backbone not as continuous three-dimensional coordinates but as a one-dimensional sequence of discrete Foldseek 3Di tokens, each encoding the local tertiary interaction geometry of a residue with its nearest spatial neighbour. This 20-state structural alphabet matches the size of the standard amino-acid vocabulary, which let the authors contrast text-to-structure and direct text-to-sequence generation under an identical architectural framework. SaProt-T predicts amino-acid sequences conditioned on structural tokens and the original text. The model scores sequence–structure pairs using evidence from both stages.
+Let $`t`$ denote the text, $`c`$ the structural representation, and $`s`$ the amino-acid sequence. The authors factor the joint conditional distribution as $`P(s,c\mid t)=P(c\mid t)P(s\mid c,t)`$ (Fig. 1c,d and “The Pinal network”). T2struct, an encoder–decoder Transformer, represents a protein backbone not as continuous three-dimensional coordinates but as a one-dimensional sequence of discrete Foldseek 3Di tokens, each encoding the local tertiary interaction geometry of a residue with its nearest spatial neighbour. This 20-state structural alphabet matches the size of the standard amino-acid vocabulary, which let the authors contrast text-to-structure and direct text-to-sequence generation under an identical architectural framework. SaProt-T predicts amino-acid sequences conditioned on structural tokens and the original text. The authors state that SaProt-T “is initialized from the pretrained SaProt model and therefore provides a strong prior for generating foldable amino acid sequences conditioned on structures” (Supplementary Information, Supplementary Note 1). The model scores sequence–structure pairs using evidence from both stages.
 
 ### Training and evaluation
 
@@ -70,7 +70,7 @@ For experimental evaluation the authors selected candidates after computational 
 
 | Task | Author-reported outcome | Interpretation |
 | --- | --- | --- |
-| Green fluorescent protein (GFP) | The authors identified pinalGFP among **29** prioritized designs. It fluoresced at **460 nm excitation** and **510 nm emission**. Fluorescence was abolished after mutation of the chromophore. Fig. 5a–c and Extended Data Fig. 7. | The fluorescence assay establishes the intended activity for this candidate. Fig. 5c measured synthetic variants and avGFP at different concentrations. Analytical gel filtration revealed a more complex oligomeric state for pinalGFP than the primarily dimeric avGFP (Extended Data Fig. 7d), which the authors describe as highlighting an avenue for future structural optimization. |
+| Green fluorescent protein (GFP) | The authors identified pinalGFP among **29** prioritized designs. It fluoresced at **460 nm excitation** and **510 nm emission**. Fluorescence was abolished after mutation of the chromophore. Fig. 5a–c and Extended Data Fig. 7. | The fluorescence assay establishes the intended activity for this candidate. Fig. 5c measured synthetic variants and avGFP at different concentrations. Analytical gel filtration revealed a more complex oligomeric state for pinalGFP than the primarily dimeric avGFP (Extended Data Fig. 7d), which the authors describe as highlighting an avenue for future structural optimization. Fig. 5c also carried esmGFP-b8, the previously reported ESM3-designed variant, included as a reference point for an unoptimized first-pass GFP design and generated, unlike the Pinal designs, with explicit residue-level and structural conditioning. Under the same 24-h assay condition pinalGFP showed detectable green fluorescence whereas esmGFP-b8 showed little or no fluorescence within that assay window, which the authors read as consistent with its reported slow maturation. The comparison concerns that one protein and that assay window. |
 | Polyethylene terephthalate hydrolase (PETase) | The authors screened **94** selected candidates and advanced pinalPETase36 to a solid-PET assay. HPLC detected accumulation of TPA and MHET over **7 days**. Fig. 5d–f and Extended Data Fig. 8. | The primary esterase screen measured activity on a small substrate. The solid-PET experiment supplies separate evidence for polymer hydrolysis. |
 | Alcohol dehydrogenase (ADH) | **Eight** candidates were selected. **Five** were expressed and purified, and all five showed detectable ADH activity. The assayed designs spanned short-chain, medium-chain and iron-dependent long-chain ADH subfamilies. Fig. 5g,h and Extended Data Fig. 9. | The activity result applies to the purified subset, with the selected candidates as its upstream denominator. |
 | Metabolic H-protein | **14 of 20** prioritized candidates were soluble (**70%**). The authors reported **five** active designs in the reconstituted assay. pinalH02 gave a final glycine titre of **11.1 mM**, a **1.7-fold** increase relative to native *E. coli* H-protein as reported by the authors. Fig. 5i–k and Extended Data Fig. 10. | The result concerns glycine production in a reconstituted system. Molecular dynamics suggested a possible explanation involving access to the lipoamide arm. The experiment measures pathway output. |
@@ -100,15 +100,29 @@ The paper makes the structure-conditioned probability of a sequence explicit whi
 
 ## Lineage
 
-- **SaProt** (Su et al., ref. 36). The paper says “SaProt-T is adapted from the original SaProt model” in “The Pinal network”, and the Methods say “The second stage of the Pinal network, SaProt-T, is an architectural adaptation of the SaProt model” and that the authors “develop two specialized models, SaProt-T and SaProt-O, based on the SaProt architecture”. The Supplementary Information adds that “SaProt-T is initialized from the pretrained SaProt model”. It is treated here as an ingredient, and no per-work key is emitted.
-- **T5**, **PubMedBERT**, and the **GPT-2-style decoder** are named components of the system. The authors describe the GPT-2-style decoder as trained from scratch. Fig. 1d and “The Pinal network” supply the component attributions.
-- The proposal to use structure as an intermediate is motivated by the authors’ structural conservation rationale and their preliminary experiment. The page records the reported architecture and components with an empty per-work derivation array.
+**Grew out of**
+
+- Su et al., 2024, SaProt: protein language modeling with structure-aware vocabulary (`su2024saprot`; method and weights; no page here). For: Pinal, a 16-billion-parameter foundation model that designs candidate proteins from natural-language descriptions of desired function. Kept: The trained SaProt model itself: the half of Pinal that writes the amino acid sequence starts from SaProt's weights and keeps its way of working, reading a protein shape as one structure code per position and filling in the amino acid that belongs at each of them. Changed: Pinal adds the written request to it: the description is encoded by a second text model, turned into one vector and placed in front of the structure codes, so the sequence is written to fit the request as well as the shape. The paper trains and tests this text-reading version, SaProt-T, as a step of its own, and in its own ablation (Extended Data Fig. 2a) it scores better than the original SaProt on textual alignment and predicted foldability, at 760M parameters against SaProt's 650M. “SaProt-T is adapted from the ... original SaProt36 model and incorporates a mechanism to ensure that ... the generated sequence satisfies the functional constraints specified ... in the text.” (PDF p. 3)
+
+**Line of research**
+
+- The emerging design paradigm that Pinal joins, and whose bottleneck it sets out to remove, is credited to lines of research and not to single works: models that learn from protein sequences (refs 17-19), from structures (refs 3, 20-26) and from functional annotations (refs 27, 28).
+- The scalability of standard Transformer architectures is credited to three works together (refs 36-38, SaProt, ProstT5 and ESM3), so none of them is the source of it.
+- Progress in generating amino acid sequences directly from text is credited to three recent studies together, ProLLaMA, ProtDAT and ProDVa (refs 56-58).
 
 ## Connections
 
-- **Architecture** — [Transformer](src-transformer-2017.md) and [cross-attention](../concepts/cross-attention.md) explain the encoder–decoder family and the conditioning mechanism used in T2struct.
-- **Comparison** — [Prompteina](src-prompteina-2026.md) is a related draft on language-conditioned protein structure generation. Both ask how to express biological intent in text. Pinal’s results include sequence-level candidates and task-specific functional assays.
-- **Evaluation baseline** — The ESM3 result concerns the open checkpoint on the named InterPro benchmark. The esmGFP-b8 comparison concerns a particular protein and assay window.
+- [src-alphafold2-2021](src-alphafold2-2021.md) (uses) AlphaFold 2: All protein structures in Pinal’s training data came from the AlphaFold database, and the authors compared two training subsets using AlphaFold 2’s average confidence in the predicted structures.
+- [src-alphafold3-2024](src-alphafold3-2024.md) (uses) AlphaFold 3: Pinal uses confidence scores from AlphaFold 3's structure predictions to screen generated protein sequences.
+- [src-bert-2018](src-bert-2018.md) (uses) BERT: Pinal uses PubMedBERT, a BERT model pretrained on biomedical text, to encode the written prompt.
+- [src-esmfold-2023](src-esmfold-2023.md) (uses) ESMFold: Pinal uses ESMFold to predict the structures of designed proteins and uses confidence scores from those predictions to screen candidates.
+- [src-gpt-2-2019](src-gpt-2-2019.md) (uses) GPT-2: Pinal trains a module based on GPT-2’s design to predict a protein’s structural code one piece at a time. The module starts from scratch and adds a way to draw on separate input.
+- [src-t5-2019](src-t5-2019.md) (uses) T5: Pinal starts one of its modules for interpreting biological text with the trained weights of T5’s encoder.
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: Pinal uses an encoder–decoder Transformer to turn written design descriptions into a sequence of symbols representing protein structure.
+- [src-scaling-laws-2020](src-scaling-laws-2020.md) (cites) Scaling laws for neural language models: Pinal cites this work as background on scaling in AI and reports that its own performance improves with larger models and more training data.
+- [cross-attention](../concepts/cross-attention.md) (related) Cross-attention: Pinal uses cross-attention to let the encoded prompt guide the generation of protein structure tokens.
+- [scaling-laws](../concepts/scaling-laws.md) (related) Scaling laws: Pinal reports better performance with larger models and more training data, the kind of pattern that scaling laws describe.
+- [src-prompteina-2026](src-prompteina-2026.md) (later-work) Prompteina: A later paper that sets itself beside this work.
 
 ## Common confusions
 

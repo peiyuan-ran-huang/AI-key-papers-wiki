@@ -3,7 +3,7 @@ title: "A high-level programming language for generative biology with Proto"
 type: source
 tags: [generative, multimodal, agent, health-bio, protein-design, energy-based-model, MCMC, bioinformatics]
 created: 2026-07-07
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 sources: [merchant2026proto]
 citation_key: merchant2026proto
@@ -164,12 +164,14 @@ The paper also emphasises the **engineering** contribution: standardised open in
 ## Connections
 
 - [src-alphafold2-2021](src-alphafold2-2021.md) (uses) AlphaFold 2: In one of the examples, the design of antibodies, Proto scores each candidate by AlphaFold 2’s confidence in the predicted structure and by the shape of the antibody together with its target, among other measures.
-- [src-alphafold3-2024](src-alphafold3-2024.md) (uses) AlphaFold 3: Proto uses AlphaFold 3 to help select repressors predicted to bind an intended DNA site. It also uses the model’s confidence scores to choose among candidate protein complexes.
+- [src-alphafold3-2024](src-alphafold3-2024.md) (uses) AlphaFold 3: Proto uses AlphaFold 3 to help select repressors based on predicted binding and to choose among candidate protein complexes based on its confidence scores.
 - [src-esmfold-2023](src-esmfold-2023.md) (uses) ESMFold: Proto uses ESMFold to predict the structure of candidate proteins. It scores those designs using ESMFold’s confidence in its predictions alongside measures of the predicted structures’ shape and symmetry.
 - [src-evo2-2026](src-evo2-2026.md) (uses) Evo 2: Proto uses Evo 2 to propose DNA sequences. It also revisits an Evo 2 design task that aims to match predicted regions of DNA accessibility to a target pattern, such as a Morse code message.
+- [src-rfdiffusion3-2026](src-rfdiffusion3-2026.md) (uses) RFdiffusion3: In one example program, Proto uses RFdiffusion3 to generate the backbones of a small protein meant to bind a receptor on tumour cells, while ProteinMPNN supplies the sequences. RFdiffusion3 is also included in Proto’s library of tools, as a model for designing structures.
 - [src-marrvel-mcp-2026](src-marrvel-mcp-2026.md) (related) MARRVEL-MCP: Both connect language models to specialised biological tools through ordinary language. MARRVEL-MCP helps interpret genetic variants in inherited disease, while Proto helps write programs to design biological sequences.
 - [src-omicos-2026](src-omicos-2026.md) (related) OmicOS: OmicOS and Proto both use the Model Context Protocol to connect AI agents to biological software. OmicOS exposes an omics software ecosystem, while Proto helps agents turn written descriptions into biological design programs.
-- [language-model](../concepts/language-model.md) (related) Language model: Language models have two roles in Proto. Models trained on biological sequences can serve as generators, which propose new DNA or protein sequences; coding agents built on large language models turn instructions in everyday language into Proto programs.
+- [src-react-2022](src-react-2022.md) (related) ReAct: ReAct explores how language models can combine reasoning with action. Proto describes coding agents that pair a reasoning language model with software tools it can run.
+- [language-model](../concepts/language-model.md) (related) Language model: In Proto, language models can propose candidate sequences. Coding agents also pair a reasoning language model with software tools.
 
 ## Common confusions
 

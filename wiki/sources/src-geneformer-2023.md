@@ -3,7 +3,7 @@ title: Transfer learning enables predictions in network biology
 type: source
 tags: [transformer, self-supervised, transfer-learning, single-cell, transcriptomics, cardiomyopathy]
 created: 2026-11-29
-last_updated: 2026-12-24
+last_updated: 2026-12-25
 status: cross-verified
 sources: [theodoris2023geneformer]
 citation_key: theodoris2023geneformer
@@ -98,6 +98,7 @@ Geneformer uses a large unlabelled corpus twice. First it supplies a gene-specif
 - [src-ai-proteomics-2026](src-ai-proteomics-2026.md) (later-work) AI proteomics: A later review that describes this work.
 - [src-multimodal-ai-virtual-cells-2026](src-multimodal-ai-virtual-cells-2026.md) (later-work) Multimodal AI for virtual cells: A later review that describes this work.
 - [src-omicos-2026](src-omicos-2026.md) (later-work) OmicOS: A later paper that takes something from this work into its own.
+- [src-perturbation-proteomics-vcm-2026](src-perturbation-proteomics-vcm-2026.md) (later-work) Perturbation proteomics-based virtual cell model: A later paper that takes something from this work into its own.
 - [src-scgpt-2024](src-scgpt-2024.md) (later-work) scGPT: A later paper that sets itself beside this work.
 - [src-transcriptformer-2026](src-transcriptformer-2026.md) (later-work) TranscriptFormer: A later paper that sets itself beside this work.
 - [src-uce-2026](src-uce-2026.md) (later-work) UCE: A later paper that sets itself beside this work.

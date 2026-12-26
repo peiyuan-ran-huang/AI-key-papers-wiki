@@ -323,6 +323,7 @@ Sequence transduction performed with **attention alone** — specifically multi-
 - [src-mteb-2022](src-mteb-2022.md) (later-work) MTEB: A later paper that mentions this work.
 - [src-panda-2023](src-panda-2023.md) (later-work) PANDA: A later paper that takes something from this work into its own.
 - [src-prism2-2026](src-prism2-2026.md) (later-work) PRISM2: A later paper that takes something from this work into its own.
+- [src-programmable-protein-design-2026](src-programmable-protein-design-2026.md) (later-work) Programmable design of functional proteins: A later paper that takes something from this work into its own.
 - [src-radar-2026](src-radar-2026.md) (later-work) RADAR: A later paper that takes something from this work into its own.
 - [src-rag-2020](src-rag-2020.md) (later-work) RAG: A later paper that takes something from this work into its own.
 - [src-roberta-2019](src-roberta-2019.md) (later-work) RoBERTa: A later paper that takes something from this work into its own.

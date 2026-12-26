@@ -3,7 +3,7 @@ title: Highly accurate protein structure prediction with AlphaFold
 type: source
 tags: [attention, protein-structure, structural-biology, equivariance, MSA]
 created: 2026-08-03
-last_updated: 2026-12-24
+last_updated: 2026-12-25
 status: cross-verified
 sources: [jumper2021alphafold]
 citation_key: jumper2021alphafold
@@ -223,7 +223,10 @@ The paper's own enumeration of its contributions: "a new architecture to jointly
 - [src-biomni-2026](src-biomni-2026.md) (later-work) Biomni: A later paper that takes something from this work into its own.
 - [src-multimodal-ai-virtual-cells-2026](src-multimodal-ai-virtual-cells-2026.md) (later-work) Multimodal AI for virtual cells: A later review that describes this work.
 - [src-native-biological-lm-2026](src-native-biological-lm-2026.md) (later-work) Native biological language models: A later review that describes this work.
+- [src-programmable-protein-design-2026](src-programmable-protein-design-2026.md) (later-work) Programmable design of functional proteins: A later paper that takes something from this work into its own.
+- [src-prompteina-2026](src-prompteina-2026.md) (later-work) Prompteina: A later paper that takes something from this work into its own.
 - [src-proto-2026](src-proto-2026.md) (later-work) Proto: A later paper that takes something from this work into its own.
+- [src-rfdiffusion3-2026](src-rfdiffusion3-2026.md) (later-work) RFdiffusion3: A later paper that takes something from this work into its own.
 - [src-s1-omni-2026](src-s1-omni-2026.md) (later-work) S1-Omni: A later paper that mentions this work.
 
 ## Common confusions

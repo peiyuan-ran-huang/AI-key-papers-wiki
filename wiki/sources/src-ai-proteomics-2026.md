@@ -3,7 +3,7 @@ title: "AI proteomics: from protein identification to virtual cells"
 type: source
 tags: [AI, proteomics, mass-spectrometry, virtual-cell, multi-omics]
 created: 2026-09-28
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-10-13
@@ -77,6 +77,7 @@ The contribution is the **integration of a field survey with a forward-looking a
 - [src-bert-2018](src-bert-2018.md) (reviews) BERT: The review describes DIA-BERT, a version of BERT for proteomics, as an example of a model trained with synthetic data. It improves how pieces of proteins are identified and measured from mass spectrometry data.
 - [src-geneformer-2023](src-geneformer-2023.md) (reviews) Geneformer: The perspective discusses Geneformer as an RNA-based foundation model on the way to virtual cells: it counts it among the studies that laid the groundwork, but says that it lacks the resolution in space and time needed to capture how cells really change.
 - [src-massnet-2026](src-massnet-2026.md) (reviews) MassNet: The perspective presents MassNet as a large repository of proteomics data prepared for AI, and as an example of how such collections make better models for identifying peptides and proteins possible.
+- [src-perturbation-proteomics-vcm-2026](src-perturbation-proteomics-vcm-2026.md) (reviews) Perturbation proteomics-based virtual cell model: The perspective describes ProteinTalks as a foundation model trained on measurements of proteins in perturbed breast cancer cells, which predicts how well drugs work, alone and together. It counts it among the studies that laid the groundwork for AI virtual cells.
 - [src-ai-ready-biological-data-2026](src-ai-ready-biological-data-2026.md) (related) Four questions for AI-ready biological data: Both discuss what makes biological data ready for AI. The proteomics perspective asks for well-annotated data in AI-ready formats, while the Comment argues that readiness lies in how data, models and the evolving scientific record fit together.
 - [src-uce-2026](src-uce-2026.md) (related) UCE: Both are about AI models of the cell, from different kinds of measurement: UCE is a foundation model of gene activity in single cells, while the perspective argues that models of the cell also need detailed measurements of proteins.
 - [attention](../concepts/attention.md) (related) Attention: For combining molecular data, the perspective proposes attention mechanisms that account for chemical modifications to proteins and link changing protein states with features of their local environment.

@@ -3,7 +3,7 @@ title: "Designing protein structures from natural language (Prompteina)"
 type: source
 tags: [protein-design, natural-language-conditioning, flow-matching, transformer, multimodal, agent, health-bio]
 created: 2026-11-11
-last_updated: 2026-12-21
+last_updated: 2026-12-24
 status: cross-verified
 sources: [lee2026prompteina]
 citation_key: lee2026prompteina
@@ -16,7 +16,7 @@ paradigm: generative
 task: text-conditioned-protein-structure-generation
 venue: "arXiv preprint, v2 (13 October 2026)"
 key_innovation: "Prompteina adapts a pretrained all-atom protein generator to natural-language conditioning through global and residue-level text pathways and supervised text-residue alignment."
-lineage: []
+lineage: [wang2024tokencompose, didi2026complexa]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-21
 audited_by: "paper-audit-v0.27.0; claude-opus-5"
@@ -150,21 +150,28 @@ The contribution is a common language interface for global and residue-level pro
 
 ## Lineage
 
-**Builds on — no keys emitted after the role test (`lineage: []`).** This does not mean that no predecessors are named. The paper says its model "builds on the pretrained Complexa model" (§2.2), that Prompteina "adds text conditioning to Complexa while retaining its partially latent flow-matching representation" (App. C), and that "We initialize Prompteina from a Complexa checkpoint trained first on AFDB monomers and then on PDB and Teddymer complexes" (App. C.1). Those sentences name Complexa's representation and checkpoint as things this model is made of and obtained by using, which is the constituent reading of `_meta/decisions/0024` Q1, so no key is emitted for it.
+**Grew out of**
 
-The text-conditioning discussion of App. A (physical p21) attributes components to cited image-generation work: frozen pretrained text encoders (Saharia et al., 2022), combined encoders (Podell et al., 2023; Esser et al., 2024), denoiser cross-attention (Rombach et al., 2022), adaptive layer normalization (Peebles & Xie, 2023) and classifier-free guidance (Ho & Salimans, 2022). In each of those sentences the mechanism or the cited system is the subject and this paper's own work is not, and the one sentence whose subject is the paper, "Prompteina adapts these components to protein structure generation", takes a collective object that names no work individually; so none of them is a derivation claim of this work on a named work. Two loci differ and are grounded separately. App. C.6 says "We follow the staged adaptation used by PixArt-α (Chen et al., 2023)": the paper is the subject and an individually named work the object, and what it follows is a training procedure this paper's own training instantiates, so PixArt-α is an ingredient and emits no key. In §2.2 the alignment head follows "work using segmentation masks for token-level supervision in text-to-image diffusion (Wang et al., 2024)", whose object is a class of work rather than a named work, so no key is emitted on that sentence (`_meta/decisions/0020`). Table 10 is a sequential alignment comparison, not a shared-parent ablation. Frozen Qwen encoders, datasets, baselines and evaluation tools stay in method/comparison prose. This withholding is based on their reported roles, not on whether they have vault pages.
+- Wang et al., 2024, TokenCompose (Text-to-Image Diffusion with Token-level Supervision) (`wang2024tokencompose`; idea; no page here). For: Prompteina, a text-conditioned all-atom protein structure generation model. Kept: the idea of training a generative model not only to produce the right thing, but also to answer, for each word of the description and each part of what it makes, whether those two belong together: a table of yes-or-no answers. Changed: the parts are now the residues of a protein, not regions of a picture; the yes-or-no answers come from the residue positions recorded in the paper's own annotations rather than from outlines drawn on images; a new head reads the answers off the route by which text already reaches the network; the table is learned in a stage of its own, after the model has already been trained to generate; because matching pairs are rare, each matching pair counts for more during training; and the head is dropped once the model is in use. “We train an auxiliary alignment head on these annotations, following work using segmentation masks for token-level supervision in text-to-image diffusion (Wang et al., 2024).” (PDF p. 4)
+- Didi et al., 2026, Complexa (Scaling Atomistic Protein Binder Design with Generative Pretraining and Test-Time Compute) (`didi2026complexa`; weights and method; no page here). For: Prompteina, a text-conditioned all-atom protein structure generation model. Kept: the trained Complexa model itself; the network that turns noise step by step into a protein backbone plus one compressed description of each residue's side chain; the frozen decoder that expands those two into every atom and an amino-acid sequence; the same equation Complexa uses to run that generation at inference; the noise schedule for the side-chain half; and the synthetic Teddymer protein pairs Complexa supplies for binder training. Changed: two new routes are added by which a written description reaches the network: one vector summarising the whole caption, handed to every residue at once, and a second route in which each residue looks over the caption word by word. A further training signal is added that teaches the model which residues a phrase refers to. During training the backbone's noise level is now drawn evenly instead of being concentrated near finished structures, rare folds are shown more often than they occur, and the whole model is then trained further on paired text and structures and fine-tuned on the alignment signal. “Our model, Prompteina, builds on the pretrained Complexa model (Didi et al., 2026) (App. C.1),” (PDF p. 3)
 
-**Led to.** No later descendant is established by this source snapshot; no forward derivation edge is asserted.
+**Line of research**
+
+- Early diffusion and flow-matching backbone generators and the newer all-atom models that generate structure and sequence together are credited as a line of research, with three or more works behind one sentence (Yim et al., 2023; Watson et al., 2023; Geffner et al., 2025; Geffner et al., 2026; Didi et al., 2026; Butcher et al., 2025; Rector-Brooks et al., 2026; Stark et al., 2026).
+- Protein–text alignment and captioning models are credited as a line of research (Xu et al., 2023b; Su et al., 2025; Xu et al., 2023a; Liu et al., 2024; Fei et al., 2025; Abdine et al., 2024).
+- Text-guided models that write amino-acid sequences rather than structures are credited as a line of research (Liu et al., 2025; Dai et al., 2025; Song et al., 2026; Zhuang et al., 2025; Pei et al., 2026).
 
 ## Connections
 
-- [cross-attention](../concepts/cross-attention.md) (uses) — protein residue queries read text-token keys and values.
-- [fine-tuning](../concepts/fine-tuning.md) (uses) — conditioning warmup, continual pretraining and alignment fine-tuning have distinct trainable/frozen components.
-- [src-dit-2023](src-dit-2023.md) (relates-to) — the paper attributes pooled conditioning through adaptive layer normalization to DiT; this is a component connection, not an emitted lineage key.
-- [src-stable-diffusion-2022](src-stable-diffusion-2022.md) (relates-to) — Appendix A attributes denoiser cross-attention for text conditioning to this image-generation work.
-- [src-esmfold-2023](src-esmfold-2023.md) (relates-to) — background on single-sequence ESMFold structure prediction, the family whose names this paper uses for different jobs: plain ESMFold for refolding, ESMFold2-Fast for binder-interface scoring, and ESMFold2 in the Appendix G.4 calibration.
-- [src-alphafold3-2024](src-alphafold3-2024.md) (relates-to) — the paper re-scores the **self** condition of the binder comparison under AlphaFold3 and reports that Prompteina's lead persists (Table 23); that page describes AlphaFold3's own chain-pair interface confidence score, ipTM.
-- [src-alphafold2-2021](src-alphafold2-2021.md) (relates-to) — structure prediction provides background for understanding predicted structures and confidence; the predicted-structure database is a training source, distinct from prospective binding evidence.
+- [src-alphafold2-2021](src-alphafold2-2021.md) (uses) AlphaFold 2: The authors use AlphaFold2 to predict structures for published protein designs with measured binding outcomes. Each prediction starts from the design’s own coordinates.
+- [src-alphafold3-2024](src-alphafold3-2024.md) (uses) AlphaFold 3: The Prompteina study uses AlphaFold3 to predict structures from protein sequences for evaluation.
+- [src-dit-2023](src-dit-2023.md) (uses) DiT: Prompteina uses adaptive layer normalization from DiT to adjust its layers using a summary of the prompt. This gives every amino-acid position the same signal about properties of the whole protein.
+- [src-esmfold-2023](src-esmfold-2023.md) (uses) ESMFold: The Prompteina study uses ESMFold to predict structures from protein sequences produced by ProteinMPNN and Pinal.
+- [src-stable-diffusion-2022](src-stable-diffusion-2022.md) (uses) Latent diffusion (Stable Diffusion): Prompteina adapts cross-attention from latent diffusion so that each protein residue can draw information from the text prompt as the model removes noise.
+- [src-programmable-protein-design-2026](src-programmable-protein-design-2026.md) (compares-with) Programmable design of functional proteins: The authors compare Prompteina with Pinal, which generates a protein sequence from a description of the desired function. They fold Pinal’s sequence to obtain a structure for the comparison.
+- [src-rfdiffusion3-2026](src-rfdiffusion3-2026.md) (compares-with) RFdiffusion3: The authors compare Prompteina with RFdiffusion3 on a benchmark for designing proteins that bind to specific targets.
+- [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: After further training with text, the authors fine-tune Prompteina with direct supervision while keeping the part that removes noise fixed.
+- [cross-attention](../concepts/cross-attention.md) (related) Cross-attention: Cross-attention lets each amino-acid position draw information from the prompt. Prompteina also uses these updates to score which parts of the prompt correspond to each position.
 
 ## Common confusions
 
@@ -174,7 +181,7 @@ The text-conditioning discussion of App. A (physical p21) attributes components 
 - **Interface confidence versus affinity.** ipSAEmin is computational; apparent KD is fitted from binding assays. Higher interface confidence is not a measured improvement in affinity (§§3.2-3.3).
 - **A functional description versus demonstrated function.** Similarity to a functional prompt is weaker evidence than a functional assay; the experimental demonstration here is binding to GM2A (App. F; §3.3).
 - **Top-k confidence versus hit rate.** The expected top-k statistic aggregates ranked scores; 6.7% uses six sub-micromolar binders among 89 assayed designs. These quantities have different denominators and meanings.
-- **Flow matching versus denoising diffusion.** Prompteina inherits Complexa's partially latent flow-matching objective, which interpolates linearly between data and noise and predicts a velocity field (App. C.1, Eq. 5). The paper nevertheless calls the network a denoiser throughout and draws its text-conditioning components from text-to-image diffusion work (App. A), so the diffusion papers this page links relate to the conditioning machinery rather than to the training objective.
+- **Flow matching versus denoising diffusion.** Prompteina inherits Complexa's partially latent flow-matching objective, which interpolates linearly between data and noise and predicts a velocity field (App. C.1, Eq. 5). The paper nevertheless calls the network a denoiser throughout and draws its text-conditioning components from text-to-image diffusion work (App. A), so the image-generation diffusion papers this page links for those components, DiT and latent diffusion, relate to the conditioning machinery rather than to the training objective.
 - **Text-conditioned generation versus an LLM writing amino acids.** The language encoders supply conditioning to a separate structure generator; the research agent writes specifications (§§2.2, 3.2.2).
 
 ## Glossary terms

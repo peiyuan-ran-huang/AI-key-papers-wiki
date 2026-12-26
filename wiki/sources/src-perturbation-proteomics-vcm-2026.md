@@ -3,7 +3,7 @@ title: "An operational perturbation proteomics-based virtual cell model"
 type: source
 tags: [virtual-cell, proteomics, neural-ODE, drug-response, transfer-learning, cancer]
 created: 2026-11-08
-last_updated: 2026-12-21
+last_updated: 2026-12-26
 status: cross-verified
 sources: [sun2026perturbationvcm]
 citation_key: sun2026perturbationvcm
@@ -14,7 +14,7 @@ category: health-bio
 architecture_family: hybrid
 paradigm: supervised
 key_innovation: "Jointly learn perturbation-conditioned proteomic trajectories and drug-response predictions from time-resolved protein measurements, then transfer the learned model to additional compounds and patient-derived settings."
-lineage: []
+lineage: [e2017dynamical, chen2018neuralode]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-21
 audited_by: paper-audit-v0.27.0; claude-opus-5
@@ -108,13 +108,28 @@ The cross-drug table supports a narrower conclusion than superiority on every me
 The method couples temporal proteome reconstruction to a functional response objective, so the dynamics and learned representations are trained together. The accompanying perturbation dataset supplies that temporal supervision; the model is then evaluated under several distinct transfer designs. The paper's own discussion treats this as a complementary proteomics route toward virtual cells, with further biological modalities and contexts still needed (Discussion).
 
 ## Lineage
-No per-work derivation key is emitted. The paper uses the neural-ODE framework, drug-descriptor tools and SHAP, cites virtual-cell agendas and earlier omics models, and evaluates comparator implementations; these are framework/tool uses, contextual references and baselines under the vault's lineage criterion. Its description of integrating with CellForge is a proposed future extension, not a claim that the present model derives from CellForge (Introduction; Methods; Discussion). These relationships remain in prose and Connections.
+
+**Grew out of**
+
+- Weinan E, 2017, A proposal on machine learning via dynamical systems (ref. 23) (`e2017dynamical`; idea; no page here). For: ProteinTalks, a virtual cell model. Kept: the idea that a model can be built as something which changes continuously in time, so that what it holds about the thing it describes is carried by that change and not by a fixed chain of computing steps. Changed: what changes in time is made the course of a cell's proteins after a drug; which proteins that drug targets is given to the model as an input, so that the course is the course for that drug; and it is fitted to protein amounts actually measured at 6 h, 24 h and 48 h, alongside the response label, drug efficacy for a single agent and synergy for a pair. “a virtual cell model that jointly learns a latent representation together with perturbation-conditioned dynamics through a neural ordinary differential equation (ODE)22,23 framework” (PDF p. 2)
+- Chen, Rubanova, Bettencourt & Duvenaud, 2018, Neural ordinary differential equations (ref. 22) (`chen2018neuralode`; method; no page here). For: ProteinTalks, a virtual cell model. Kept: the neural ODE itself. The model carries a state along, its own working description of what it has been given. To arrive at that state at a later time it does not pass it through a fixed chain of steps; it learns a rule for how fast the state is changing at any moment, and a solver follows that rule forward to whichever point in time is asked for, so time runs continuously rather than in fixed stages. Changed: the rule is also given a drug-target descriptor: it carries one value at each protein position, and it can reflect zero, one or several targets. The course the state takes is therefore the course for the drug given, and the state itself becomes a set of numbers for each of 5,585 measured proteins. The rule is fitted to two things at once: how closely the predicted protein amounts match those measured at 6 h, 24 h and 48 h, and the response label, which is drug efficacy for a single agent and synergy for a pair. The paper's own words for the result: the dynamics themselves shape the learned representation. “with perturbation-conditioned dynamics through a neural ordinary differential equation (ODE)22,23 framework” (PDF p. 2)
+
+**Line of research**
+
+- STATE, STACK, x-Cell and CellOT: models trained on readings of gene activity in single cells after a planned intervention, named together in one sentence of the introduction as the work that carries this approach over to predicting how cells respond.
+- PRESCIENT, TrajectoryNet and DeepRUOT: methods that model the path a cell takes from one state to another over time, named together in the introduction as examples of the existing work on cellular dynamics.
+- Geneformer, scFoundation and UCE: foundation models that learn a general-purpose description of a cell from one snapshot of its gene activity, named together in one sentence of the introduction.
+- The Connectivity Map, the L1000 platform and a proteome-wide atlas of drug mechanism of action (refs 25, 26 and 50): the large-scale screening studies named together as the precedent for giving a single drug at a standard concentration of 10 micromolar.
 
 ## Connections
-- [src-ai-virtual-cell-2024](src-ai-virtual-cell-2024.md) (relates-to) — the broader virtual-cell agenda cited in the Introduction; this paper provides a particular implemented proteomic response model and experiments.
-- [src-ai-proteomics-2026](src-ai-proteomics-2026.md) (relates-to) — a Perspective mapping proteomics opportunities, including perturbation data and virtual cells; distinguish its field survey from the present original model study.
-- [src-uce-2026](src-uce-2026.md) (compares-with) — one of the transcriptomic-model baselines as instantiated in this paper; the current results do not replace UCE's own tasks or establish an unrestricted model-family ranking.
-- [embedding-space](../concepts/embedding-space.md) (relates-to), [fine-tuning](../concepts/fine-tuning.md) (relates-to) — representation and adaptation concepts useful for reading the two-module/transfer design.
+
+- [src-geneformer-2023](src-geneformer-2023.md) (uses) Geneformer: ProteinTalks tested replacing measured protein levels at its input with information from Geneformer, whose trained settings stayed fixed. The paper reports no meaningful gain from using RNA-based inputs under the tested conditions.
+- [src-uce-2026](src-uce-2026.md) (uses) UCE: ProteinTalks tested replacing measured protein levels at its input with information from UCE, whose trained settings stayed fixed. The paper reports no meaningful gain from using RNA-based inputs under the tested conditions.
+- [single-cell-foundation-model](../concepts/single-cell-foundation-model.md) (contrasts-with) Single-cell foundation model: ProteinTalks uses protein measurements taken over time from perturbed cell lines, while the transcriptome-based foundation models it discusses use gene activity data.
+- [transfer-learning](../concepts/transfer-learning.md) (applies) Transfer learning: The authors test whether ProteinTalks can reuse what it learns across cancer types and transfer models trained on protein measurements to gene activity data.
+- [embedding-space](../concepts/embedding-space.md) (related) Embedding space: ProteinTalks starts from a point in an embedding space that represents the initial protein measurements and the perturbation together.
+- [fine-tuning](../concepts/fine-tuning.md) (related) Fine-tuning: To assess clinical applicability, the authors fine-tuned ProteinTalks by training it further on gene activity data from patient-derived breast tumour cell models.
+- [src-ai-proteomics-2026](src-ai-proteomics-2026.md) (later-work) AI proteomics: A later review that describes this work.
 
 ## Common confusions
 - **Continuous-time model versus densely observed biology:** solving a learned ODE between observations does not add measured time points or demonstrate complete mechanistic identification (Methods; SI, temporal rationale).
@@ -125,6 +140,7 @@ No per-work derivation key is emitted. The paper uses the neural-ODE framework, 
 - **Attribution versus mechanism:** dynamical SHAP describes the fitted model under specified backgrounds. Specific knockdown experiments are additional evidence, not proof of every attributed regulatory edge (Methods, SHAP; Fig. 4).
 - **Prognosis versus treatment benefit:** survival separation in treated observational patients and drug activity in PDO assays do not establish individualized treatment effects or the benefit of using the model in care (Methods, clinical/PDO analyses).
 - **Drug pairs versus treatment sequences:** the current model uses two drug-feature slots and does not explicitly model dose-dependent or sequence-dependent treatment effects. Larger clinical regimens are handled by a separate biomarker-panel analysis (Discussion; Methods).
+- **Proposed integration versus implemented system:** the Discussion says ProteinTalks “could be naturally integrated into broader agent-based architectures, such as those exemplified by CellForge”, a multi-agent framework that designs neural network architectures for predicting single-cell perturbation responses. That is a proposed future extension, not an integration carried out or evaluated here, and not a work the present model builds on (Discussion).
 
 ## Glossary terms
 - **Perturbation proteomics:** protein-abundance profiling after the specified drug interventions across cell lines and times (PTDS design).

@@ -210,6 +210,7 @@ Take pixel-space diffusion ([DDPM](src-ddpm-2020.md)/ADM), which is faithful but
 - [src-sora-2024](src-sora-2024.md) (led-to) Sora: A later paper whose core contribution grew out of this one.
 - [src-drifting-2026](src-drifting-2026.md) (later-work) Generative modeling via drifting: A later paper that takes something from this work into its own.
 - [src-gpt-4v-2023](src-gpt-4v-2023.md) (later-work) GPT-4V: A later paper that takes something from this work into its own.
+- [src-prompteina-2026](src-prompteina-2026.md) (later-work) Prompteina: A later paper that takes something from this work into its own.
 
 ## Common confusions
 

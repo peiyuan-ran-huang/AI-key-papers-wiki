@@ -207,6 +207,7 @@ The second is the **prescription**. By combining `L(N, S_min)` with the critical
 - [src-attnres-2026](src-attnres-2026.md) (later-work) Attention Residuals: A later paper that takes something from this work into its own.
 - [src-autonomous-science-agentic-ai-2026](src-autonomous-science-agentic-ai-2026.md) (later-work) Autonomous science with agentic AI: A later review that describes this work.
 - [src-gpt-3-2020](src-gpt-3-2020.md) (later-work) GPT-3: A later paper that takes something from this work into its own.
+- [src-programmable-protein-design-2026](src-programmable-protein-design-2026.md) (later-work) Programmable design of functional proteins: A later paper that mentions this work.
 
 ## Common confusions
 

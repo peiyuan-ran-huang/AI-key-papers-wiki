@@ -1,4 +1,4 @@
-> **Public reader edition**, a snapshot of the wiki on 2026-12-24. AI models wrote these pages, and AI models carry out the checks the README describes; drafts have not passed them, and no human expert has reviewed any page. What each page status means: [About page status](../README.md#page-status).
+> **Public reader edition**, a snapshot of the wiki on 2026-12-26. AI models wrote these pages, and AI models carry out the checks the README describes; drafts have not passed them, and no human expert has reviewed any page. What each page status means: [About page status](../README.md#page-status).
 
 # AI Key Papers: overview
 

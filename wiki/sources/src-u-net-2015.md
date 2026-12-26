@@ -176,6 +176,7 @@ The paper applies U-Net to three segmentation tasks (§4).
 - [src-ncsn-2019](src-ncsn-2019.md) (later-work) NCSN: A later paper that takes something from this work into its own.
 - [src-panda-2023](src-panda-2023.md) (later-work) PANDA: A later paper that takes something from this work into its own.
 - [src-radar-2026](src-radar-2026.md) (later-work) RADAR: A later paper that takes something from this work into its own.
+- [src-rfdiffusion3-2026](src-rfdiffusion3-2026.md) (later-work) RFdiffusion3: A later paper that takes something from this work into its own.
 - [src-s1-omni-2026](src-s1-omni-2026.md) (later-work) S1-Omni: A later paper that sets itself beside this work.
 - [src-stable-diffusion-2022](src-stable-diffusion-2022.md) (later-work) Latent diffusion (Stable Diffusion): A later paper that takes something from this work into its own.
 - [src-swin-2021](src-swin-2021.md) (later-work) Swin Transformer: A later paper that mentions this work.
