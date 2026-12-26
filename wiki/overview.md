@@ -2,7 +2,7 @@
 
 # AI Key Papers: overview
 
-> A map of the wiki for a reader who is not a computer scientist. The full list of pages is in `wiki/index.md`. Counts are of 2026-12-23.
+> A map of the wiki for a reader who is not a computer scientist. The full list of pages is in `wiki/index.md`. Counts are of 2026-12-26.
 
 ## What the wiki holds
 
@@ -13,16 +13,20 @@ The wiki explains papers of modern AI, from 2012 on and one from 1997, and their
 
 All pages have passed the wiki's own checks (status `cross-verified`). These checks are made by AI models, not by people, and minor problems may remain. For an important claim, go back to the paper.
 
-| Topic | Source pages |
-|---|---|
-| Health and biology | 93 |
-| Language | 45 |
-| Agents: language models that act in several steps | 38 |
-| Images | 19 |
-| Images without labels, and transformers for images | 12 |
-| Making images and other data | 11 |
-| Images and text together | 9 |
-| Learning by trial and error (reinforcement learning) | 8 |
+Each paper is counted once, under its main subject. The three largest topics are divided into groups, named in the last column.
+
+| Topic | Source pages | What is in it |
+|---|---|---|
+| Health and biology | 93 | In groups: clinical decisions and advice; patient and cohort data; simulated interventions (models that predict how a cell or a person responds to a drug, a gene change or a change of behaviour); standards and governance; cells and omics (what can be measured in cells and tissues); proteins and molecules; medical images; automated research (AI that does biomedical research); evidence and knowledge (AI that finds and sums up what is already published); genomes and variants; drug discovery |
+| Language | 38 | In groups: language models themselves; embeddings and retrieval (texts turned into lists of numbers, and finding texts by meaning); tuning and alignment (what is done to a model after its first training, for example so that it follows instructions) |
+| Agents: language models that act in several steps | 37 | In groups: agents for research (in other fields than biomedicine, or in general); several agents together; reasoning and planning; memory (how an agent keeps and finds what it has seen); tools (how an agent uses other programs); self-improvement |
+| Images | 17 | Recognising and finding things in images, and marking their outline |
+| Images without labels, and transformers for images | 12 | Learning from pictures that nobody has labelled, and ViT, a transformer for images that learns from labels. Two later ones of that kind, DeiT and Swin, are counted under Images |
+| Making images and other data | 11 | Models that produce new pictures or other data |
+| General methods of machine learning | 10 | Methods not tied to text or images: how a model is trained (Adam), how a small model learns from a large one (distillation), training across several centres without pooling the data (federated learning), a layer that uses only a few of its many parts for each input (mixture of experts), learning from tables, and learning from networks of linked items |
+| Images and text together | 8 | Models that link pictures and words |
+| Learning by trial and error (reinforcement learning) | 8 | Learning from rewards: playing games, models that imagine the result of an action, and a language model trained to reason |
+| People and society | 1 | So far one page: can a language model predict the results of social science experiments? Papers on what AI does to people and their work are registered, but have no page yet |
 
 ## A reading path through the 36 starting papers
 
@@ -114,210 +118,303 @@ Each page is listed once, with the question it answers.
 
 ## The full list of pages
 
-Every content page of this edition, listed by a script from the pages' own details: the source pages by topic (health and biomedicine first), the starting papers once more in a suggested reading order, and the concept, comparison and lineage pages. Each link gives the page's status; [what each status means](../README.md#page-status).
+Every content page of this edition, listed by a script: the source pages by topic (health and biomedicine first), the starting papers once more in a suggested reading order, and the concept, comparison and lineage pages. Each link gives the page's status; [what each status means](../README.md#page-status).
 
 ### Source pages by topic
+
+Category and sub-class say what a paper is mainly about. They come from the wiki's list of all papers, not from the pages themselves. On these pages (13) the block at the top still names another category, given here in brackets; it is looked at again when the page is next checked: [OmicOS: a comprehensive omics ecosystem infrastructure and agent system for the AI era](sources/src-omicos-2026.md) (`agent`); [Kimi K3: Open Frontier Intelligence](sources/src-kimi-k3-2026.md) (`multimodal`); [Adam: A method for stochastic optimization](sources/src-adam-2014.md) (`cv`); [Distilling the Knowledge in a Neural Network](sources/src-knowledge-distillation-2015.md) (`cv`); [Communication-efficient learning of deep networks from decentralized data (FedAvg)](sources/src-fedavg-2016.md) (`nlp`); [Outrageously large neural networks: the sparsely-gated mixture-of-experts layer (MoE)](sources/src-moe-2017.md) (`nlp`); [Semi-Supervised Classification with Graph Convolutional Networks](sources/src-gcn-2016.md) (`nlp`); [Graph Attention Networks](sources/src-gat-2017.md) (`nlp`); [Federated learning: challenges, methods, and future directions](sources/src-fl-challenges-2019.md) (`nlp`); [A field guide to federated optimization](sources/src-fl-field-guide-2021.md) (`nlp`); [Advances and open problems in federated learning](sources/src-fl-open-problems-2019.md) (`nlp`); [TabPFN: A transformer that solves small tabular classification problems in a second](sources/src-tabpfn-2023.md) (`health-bio`); [Large language models can predict the results of social science experiments](sources/src-llm-social-science-2026.md) (`nlp`).
 
 #### Health and biomedicine (`health-bio`)
 
 93 pages: 93 cross-verified.
 
-- [Development and Validation of a Deep Learning Algorithm for Detection of Diabetic Retinopathy in Retinal Fundus Photographs](sources/src-diabetic-retinopathy-2016.md) (2016, cross-verified)
-- [Dermatologist-level classification of skin cancer with deep neural networks](sources/src-skin-cancer-classification-2017.md) (2017, cross-verified)
+##### Clinical decisions and advice (`clinical-decision`)
+
+Language models and agents that handle the case of one person as a clinician or health adviser would, and tests of how well they do it. 17 pages: 17 cross-verified.
+
+- [Almanac Copilot: Towards Autonomous Electronic Health Record Navigation](sources/src-almanac-copilot-2024.md) (2024, cross-verified)
+- [EHR-R1: A Reasoning-Enhanced Foundational Language Model for Electronic Health Record Analysis](sources/src-ehr-r1-2025.md) (2025, cross-verified)
+- [MedAgentBench: A Virtual EHR Environment to Benchmark Medical LLM Agents](sources/src-medagentbench-2025.md) (2025, cross-verified)
+- [Towards accurate differential diagnosis with large language models (AMIE)](sources/src-amie-ddx-2025.md) (2025, cross-verified)
+- [Advancing conversational diagnostic AI with multimodal reasoning (multimodal AMIE)](sources/src-amie-multimodal-2026.md) (2026, cross-verified)
+- [AgentClinic: a multimodal benchmark for tool-using clinical AI agents](sources/src-agentclinic-2026.md) (2026, cross-verified)
+- [Benchmarking large language model-based agent systems for clinical decision tasks](sources/src-clinical-agent-benchmark-2026.md) (2026, cross-verified)
+- [General-purpose large language models outperform specialized clinical AI tools on medical benchmarks](sources/src-llm-vs-clinical-ai-2026.md) (2026, cross-verified)
+- [LLM-assisted systematic review of large language models in clinical medicine](sources/src-llm-assisted-sr-llm-clinical-2026.md) (2026, cross-verified)
+- [Medical interpretability and knowledge maps of large language models](sources/src-medical-interpretability-2025.md) (2026, cross-verified)
+- [MedRSI: Recursive Self-Improvement for Medical Agents via Clinically Aligned Self-Evolution](sources/src-medrsi-2026.md) (2026, cross-verified)
+- [On-premise medical AI agents for reliable clinical decision-making](sources/src-onpremise-medical-agents-2026.md) (2026, cross-verified)
+- [Performance of a large language model on the reasoning tasks of a physician](sources/src-llm-physician-reasoning-2026.md) (2026, cross-verified)
+- [Sequential diagnosis with language models](sources/src-sequential-diagnosis-2026.md) (2026, cross-verified)
+- [The anatomy of a personal health agent](sources/src-personal-health-agent-2026.md) (2026, cross-verified)
+- [Towards autonomous medical artificial intelligence agents](sources/src-autonomous-medical-agents-2026.md) (2026, cross-verified)
+- [Why specialist models still matter: a heterogeneous multi-agent paradigm for medical artificial intelligence (HetMedAgent)](sources/src-hetmedagent-2026.md) (2026, cross-verified)
+
+##### Patient and cohort data (`patient-cohort-data`)
+
+Learning from the records, cohorts, samples or body signals of many people, to describe, group or predict health. 10 pages: 10 cross-verified.
+
 - [Scalable and accurate deep learning with electronic health records](sources/src-fhir-ehr-prediction-2018.md) (2018, cross-verified)
+- [A full life cycle biological clock based on routine clinical data and its impact in health and diseases (LifeClock)](sources/src-ehrformer-lifeclock-2025.md) (2025, cross-verified)
+- [Learning the natural history of human disease with generative transformers (Delphi-2M)](sources/src-delphi-2m-2025.md) (2025, cross-verified)
+- [A Bayesian framework for longitudinal EHR and genetic discovery (ALADYNOULLI)](sources/src-aladynoulli-2026.md) (2026, cross-verified)
+- [Advancing cancer detection and treatment using longitudinal routine clinical data](sources/src-oncoformer-2026.md) (2026, cross-verified)
+- [An open benchmark and language models for AI in aging biology](sources/src-aging-biology-benchmark-2026.md) (2026, cross-verified)
+- [Computable longitudinal patient journeys from structured and unstructured EHR data](sources/src-computable-patient-journeys-2026.md) (2026, cross-verified)
+- [Large language models are powerful electronic health record encoders](sources/src-llm-ehr-encoders-2026.md) (2026, cross-verified)
+- [Prediction of maternal and infant outcomes from longitudinal electronic health records with a mother–child AI agent](sources/src-mochiagent-2026.md) (2026, cross-verified)
+- [Subtyping Alzheimer’s disease and Parkinson’s disease using longitudinal electronic health records](sources/src-ad-pd-ehr-subtyping-2026.md) (2026, cross-verified)
+
+Also on this subject, but listed under another heading: [EHR-R1: A Reasoning-Enhanced Foundational Language Model for Electronic Health Record Analysis](sources/src-ehr-r1-2025.md) (2025, cross-verified)
+
+##### Simulated interventions (`intervention-simulation`)
+
+Models of how a cell, a person or a population responds to a chosen action, such as a drug or a change of behaviour. 7 pages: 7 cross-verified.
+
+- [How to build the virtual cell with artificial intelligence: Priorities and opportunities](sources/src-ai-virtual-cell-2024.md) (2024, cross-verified)
+- [A world model simulates the latent dynamics of human health (HealthFlux)](sources/src-healthflux-2026.md) (2026, cross-verified)
+- [An operational perturbation proteomics-based virtual cell model](sources/src-perturbation-proteomics-vcm-2026.md) (2026, cross-verified)
+- [How to build an AI-driven digital organism](sources/src-aido-2026.md) (2026, cross-verified)
+- [Medical world models: representing medical states, modelling clinical dynamics and guiding intervention policies](sources/src-medical-world-models-2026.md) (2026, cross-verified)
+- [Multimodal artificial intelligence for predictive and programmable virtual cells](sources/src-multimodal-ai-virtual-cells-2026.md) (2026, cross-verified)
+- [World models for biomedicine](sources/src-biomedical-world-models-2026.md) (2026, cross-verified)
+
+##### Standards and governance (`standards-governance`)
+
+General questions of AI in health: reporting guidelines, validation, safety, regulation, data sharing. 13 pages: 13 cross-verified.
+
 - [High-performance medicine: the convergence of human and artificial intelligence](sources/src-high-performance-medicine-2019.md) (2019, cross-verified)
 - [Guidelines for clinical trial protocols for interventions involving artificial intelligence: the SPIRIT-AI extension](sources/src-spirit-ai-2020.md) (2020, cross-verified)
 - [Reporting guidelines for clinical trial reports for interventions involving artificial intelligence: the CONSORT-AI extension](sources/src-consort-ai-2020.md) (2020, cross-verified)
 - [The future of digital health with federated learning](sources/src-fl-digital-health-2020.md) (2020, cross-verified)
-- [Highly accurate protein structure prediction with AlphaFold](sources/src-alphafold2-2021.md) (2021, cross-verified)
 - [Reporting guideline for the early stage clinical evaluation of decision support systems driven by artificial intelligence: DECIDE-AI](sources/src-decide-ai-2022.md) (2022, cross-verified)
-- [Evolutionary-scale prediction of atomic-level protein structure with a language model](sources/src-esmfold-2023.md) (2023, cross-verified)
-- [Large-scale pancreatic cancer detection via non-contrast CT and deep learning](sources/src-panda-2023.md) (2023, cross-verified)
-- [TabPFN: A transformer that solves small tabular classification problems in a second](sources/src-tabpfn-2023.md) (2023, cross-verified)
-- [Transfer learning enables predictions in network biology](sources/src-geneformer-2023.md) (2023, cross-verified)
-- [Accurate structure prediction of biomolecular interactions with AlphaFold 3](sources/src-alphafold3-2024.md) (2024, cross-verified)
-- [Almanac Copilot: Towards Autonomous Electronic Health Record Navigation](sources/src-almanac-copilot-2024.md) (2024, cross-verified)
-- [How to build the virtual cell with artificial intelligence: Priorities and opportunities](sources/src-ai-virtual-cell-2024.md) (2024, cross-verified)
-- [scGPT: toward building a foundation model for single-cell multi-omics using generative AI](sources/src-scgpt-2024.md) (2024, cross-verified)
 - [TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods](sources/src-tripod-ai-2024.md) (2024, cross-verified)
-- [A foundation model for human-AI collaboration in medical literature mining](sources/src-medical-literature-mining-fm-2025.md) (2025, cross-verified)
-- [A full life cycle biological clock based on routine clinical data and its impact in health and diseases (LifeClock)](sources/src-ehrformer-lifeclock-2025.md) (2025, cross-verified)
 - [A scoping review of the governance of federated learning in healthcare](sources/src-fl-governance-2025.md) (2025, cross-verified)
 - [AI, health, and health care today and tomorrow: the JAMA Summit report on artificial intelligence](sources/src-jama-summit-ai-2025.md) (2025, cross-verified)
-- [AI-based large-scale screening of gastric cancer from noncontrast CT imaging](sources/src-grape-2025.md) (2025, cross-verified)
-- [EHR-R1: A Reasoning-Enhanced Foundational Language Model for Electronic Health Record Analysis](sources/src-ehr-r1-2025.md) (2025, cross-verified)
-- [Large language model powered knowledge graph construction for mental health exploration](sources/src-llm-kg-mental-health-2025.md) (2025, cross-verified)
-- [Learning the natural history of human disease with generative transformers (Delphi-2M)](sources/src-delphi-2m-2025.md) (2025, cross-verified)
-- [MedAgentBench: A Virtual EHR Environment to Benchmark Medical LLM Agents](sources/src-medagentbench-2025.md) (2025, cross-verified)
 - [The TRIPOD-LLM reporting guideline for studies using large language models](sources/src-tripod-llm-2025.md) (2025, cross-verified)
-- [Towards accurate differential diagnosis with large language models (AMIE)](sources/src-amie-ddx-2025.md) (2025, cross-verified)
-- [A Bayesian framework for longitudinal EHR and genetic discovery (ALADYNOULLI)](sources/src-aladynoulli-2026.md) (2026, cross-verified)
 - [A Classification of Safety Risks in Medical AI](sources/src-medical-ai-safety-risks-2026.md) (2026, cross-verified)
-- [A high-level programming language for generative biology with Proto](sources/src-proto-2026.md) (2026, cross-verified)
-- [A multi-agent system for automating scientific discovery](sources/src-robin-2025.md) (2026, cross-verified)
-- [A world model simulates the latent dynamics of human health (HealthFlux)](sources/src-healthflux-2026.md) (2026, cross-verified)
-- [Accelerating scientific discovery with Co-Scientist](sources/src-ai-co-scientist-2026.md) (2026, cross-verified)
-- [Advancing AI for multi-omics and clinical data integration in basic and translational cancer research](sources/src-ai-multiomics-cancer-2026.md) (2026, cross-verified)
-- [Advancing cancer detection and treatment using longitudinal routine clinical data](sources/src-oncoformer-2026.md) (2026, cross-verified)
-- [Advancing conversational diagnostic AI with multimodal reasoning (multimodal AMIE)](sources/src-amie-multimodal-2026.md) (2026, cross-verified)
-- [AgentClinic: a multimodal benchmark for tool-using clinical AI agents](sources/src-agentclinic-2026.md) (2026, cross-verified)
-- [AI proteomics: from protein identification to virtual cells](sources/src-ai-proteomics-2026.md) (2026, cross-verified)
-- [AlphaGenome Atlas: in silico mutagenesis of the entire human genome improves prioritization and interpretation of non-coding variants](sources/src-alphagenome-atlas-2026.md) (2026, cross-verified)
-- [An expert-level generalist AI for abdominal CT diagnosis](sources/src-radar-2026.md) (2026, cross-verified)
-- [An open benchmark and language models for AI in aging biology](sources/src-aging-biology-benchmark-2026.md) (2026, cross-verified)
-- [An open vision-language model for diverse medical applications](sources/src-open-medical-vlm-2026.md) (2026, cross-verified)
-- [An operational perturbation proteomics-based virtual cell model](sources/src-perturbation-proteomics-vcm-2026.md) (2026, cross-verified)
-- [Artificial intelligence in drug discovery — what it is, where we stand and the path forward](sources/src-ai-drug-discovery-2026.md) (2026, cross-verified)
-- [Atomic functional site scaffolding in biopolymers with RFdiffusion3](sources/src-rfdiffusion3-2026.md) (2026, cross-verified)
-- [Autonomous biomedical research with an artificial intelligence agent](sources/src-biomni-2026.md) (2026, cross-verified)
-- [Benchmarking large language model-based agent systems for clinical decision tasks](sources/src-clinical-agent-benchmark-2026.md) (2026, cross-verified)
-- [Computable longitudinal patient journeys from structured and unstructured EHR data](sources/src-computable-patient-journeys-2026.md) (2026, cross-verified)
-- [Designing protein structures from natural language (Prompteina)](sources/src-prompteina-2026.md) (2026, cross-verified)
-- [DrugTargetWorld: A Synthetic Biobank for Training and Benchmarking AI Scientists](sources/src-drugtargetworld-2026.md) (2026, cross-verified)
-- [Empowering biomedical evidence exploration and synthesis with deep knowledge graph research](sources/src-deepevidence-2026.md) (2026, cross-verified)
-- [End-to-end multimodal pathology foundation model with clinical dialogue](sources/src-prism2-2026.md) (2026, cross-verified)
-- [Ensemble learning of pathology foundation models for precision oncology](sources/src-pathology-fm-ensemble-2026.md) (2026, cross-verified)
-- [Foundation artificial intelligence models for health recognition by use of face photographs (FAHR-Face): a model development and validation study](sources/src-fahr-face-2026.md) (2026, cross-verified)
 - [Four questions for AI-ready biological data](sources/src-ai-ready-biological-data-2026.md) (2026, cross-verified)
-- [General-purpose large language models outperform specialized clinical AI tools on medical benchmarks](sources/src-llm-vs-clinical-ai-2026.md) (2026, cross-verified)
-- [Genome modelling and design across all domains of life with Evo 2](sources/src-evo2-2026.md) (2026, cross-verified)
-- [Guideline Machines](sources/src-guideline-machines-2026.md) (2026, cross-verified)
-- [How to build an AI-driven digital organism](sources/src-aido-2026.md) (2026, cross-verified)
-- [Introducing Quine: An AI research system designed for the complexity of biology](sources/src-quine-2026.md) (2026, cross-verified)
-- [Language model-guided anticipation and discovery of mammalian metabolites](sources/src-metabolite-anticipation-2026.md) (2026, cross-verified)
-- [Large language models are powerful electronic health record encoders](sources/src-llm-ehr-encoders-2026.md) (2026, cross-verified)
-- [Large-scale esophageal cancer screening through noncontrast computed tomography and artificial intelligence](sources/src-eagle-2026.md) (2026, cross-verified)
-- [LLM-assisted systematic review of large language models in clinical medicine](sources/src-llm-assisted-sr-llm-clinical-2026.md) (2026, cross-verified)
-- [MARRVEL-MCP: an agentic interface for Mendelian disease discovery via tool-augmented context engineering](sources/src-marrvel-mcp-2026.md) (2026, cross-verified)
-- [MassNet: billion-scale AI-ready mass spectral corpus empowering scalable deep learning in proteomics](sources/src-massnet-2026.md) (2026, cross-verified)
-- [Medical interpretability and knowledge maps of large language models](sources/src-medical-interpretability-2025.md) (2026, cross-verified)
 - [Medical superintelligence: foundations and aspirations](sources/src-medical-superintelligence-2026.md) (2026, cross-verified)
-- [Medical world models: representing medical states, modelling clinical dynamics and guiding intervention policies](sources/src-medical-world-models-2026.md) (2026, cross-verified)
-- [MedRSI: Recursive Self-Improvement for Medical Agents via Clinically Aligned Self-Evolution](sources/src-medrsi-2026.md) (2026, cross-verified)
-- [Multimodal artificial intelligence for predictive and programmable virtual cells](sources/src-multimodal-ai-virtual-cells-2026.md) (2026, cross-verified)
-- [On-premise medical AI agents for reliable clinical decision-making](sources/src-onpremise-medical-agents-2026.md) (2026, cross-verified)
-- [Performance of a large language model on the reasoning tasks of a physician](sources/src-llm-physician-reasoning-2026.md) (2026, cross-verified)
-- [Prediction of maternal and infant outcomes from longitudinal electronic health records with a mother–child AI agent](sources/src-mochiagent-2026.md) (2026, cross-verified)
-- [Programmable design of functional proteins from natural language](sources/src-programmable-protein-design-2026.md) (2026, cross-verified)
-- [PubMind: literature-based genetic variant extraction and functional annotation using large language models](sources/src-pubmind-2026.md) (2026, cross-verified)
+- [Will Autonomous AI Exceed AI-Aided Physicians as the Best Medical Care?](sources/src-autonomous-ai-vs-physicians-2026.md) (2026, cross-verified)
+
+##### Cells and omics (`cells-omics`)
+
+The measured state of cells and tissues: single-cell, spatial and multi-omics data, cell atlases, large general models trained on cell data. 8 pages: 8 cross-verified.
+
+- [Transfer learning enables predictions in network biology](sources/src-geneformer-2023.md) (2023, cross-verified)
+- [scGPT: toward building a foundation model for single-cell multi-omics using generative AI](sources/src-scgpt-2024.md) (2024, cross-verified)
+- [Advancing AI for multi-omics and clinical data integration in basic and translational cancer research](sources/src-ai-multiomics-cancer-2026.md) (2026, cross-verified)
 - [scBaseCount: An AI agent-curated, standardized, auto-updated single-cell data repository](sources/src-scbasecount-2026.md) (2026, cross-verified)
-- [Sequential diagnosis with language models](sources/src-sequential-diagnosis-2026.md) (2026, cross-verified)
-- [Speaking the language of science: toward a general-purpose generative foundation model for the natural sciences (LOGOS)](sources/src-logos-2026.md) (2026, cross-verified)
-- [Subtyping Alzheimer’s disease and Parkinson’s disease using longitudinal electronic health records](sources/src-ad-pd-ehr-subtyping-2026.md) (2026, cross-verified)
-- [The anatomy of a personal health agent](sources/src-personal-health-agent-2026.md) (2026, cross-verified)
 - [The Virtual Tissues foundation model resolves spatial proteomics across scales](sources/src-virtues-2026.md) (2026, cross-verified)
-- [Toward autonomous science with agentic artificial intelligence](sources/src-autonomous-science-agentic-ai-2026.md) (2026, cross-verified)
-- [Towards autonomous medical artificial intelligence agents](sources/src-autonomous-medical-agents-2026.md) (2026, cross-verified)
 - [TranscriptFormer: a generative cell atlas across 1.5 billion years of evolution](sources/src-transcriptformer-2026.md) (2026, cross-verified)
 - [UCE: a universal cell embedding foundation model for cell biology](sources/src-uce-2026.md) (2026, cross-verified)
 - [Why machines don't speak biology: Toward native biological language models](sources/src-native-biological-lm-2026.md) (2026, cross-verified)
-- [Why specialist models still matter: a heterogeneous multi-agent paradigm for medical artificial intelligence (HetMedAgent)](sources/src-hetmedagent-2026.md) (2026, cross-verified)
-- [Will Autonomous AI Exceed AI-Aided Physicians as the Best Medical Care?](sources/src-autonomous-ai-vs-physicians-2026.md) (2026, cross-verified)
-- [World models for biomedicine](sources/src-biomedical-world-models-2026.md) (2026, cross-verified)
+
+##### Proteins and molecules (`proteins-molecules`)
+
+Structure, function, design and measurement of proteins, metabolites and other molecules. 11 pages: 11 cross-verified.
+
+- [Highly accurate protein structure prediction with AlphaFold](sources/src-alphafold2-2021.md) (2021, cross-verified)
+- [Evolutionary-scale prediction of atomic-level protein structure with a language model](sources/src-esmfold-2023.md) (2023, cross-verified)
+- [Accurate structure prediction of biomolecular interactions with AlphaFold 3](sources/src-alphafold3-2024.md) (2024, cross-verified)
+- [A high-level programming language for generative biology with Proto](sources/src-proto-2026.md) (2026, cross-verified)
+- [AI proteomics: from protein identification to virtual cells](sources/src-ai-proteomics-2026.md) (2026, cross-verified)
+- [Atomic functional site scaffolding in biopolymers with RFdiffusion3](sources/src-rfdiffusion3-2026.md) (2026, cross-verified)
+- [Designing protein structures from natural language (Prompteina)](sources/src-prompteina-2026.md) (2026, cross-verified)
+- [Language model-guided anticipation and discovery of mammalian metabolites](sources/src-metabolite-anticipation-2026.md) (2026, cross-verified)
+- [MassNet: billion-scale AI-ready mass spectral corpus empowering scalable deep learning in proteomics](sources/src-massnet-2026.md) (2026, cross-verified)
+- [Programmable design of functional proteins from natural language](sources/src-programmable-protein-design-2026.md) (2026, cross-verified)
+- [Speaking the language of science: toward a general-purpose generative foundation model for the natural sciences (LOGOS)](sources/src-logos-2026.md) (2026, cross-verified)
+
+##### Medical images (`medical-imaging`)
+
+Scans, pathology slides and photographs of patients as the main input, with general medical image-and-text models. 10 pages: 10 cross-verified.
+
+- [Development and Validation of a Deep Learning Algorithm for Detection of Diabetic Retinopathy in Retinal Fundus Photographs](sources/src-diabetic-retinopathy-2016.md) (2016, cross-verified)
+- [Dermatologist-level classification of skin cancer with deep neural networks](sources/src-skin-cancer-classification-2017.md) (2017, cross-verified)
+- [Large-scale pancreatic cancer detection via non-contrast CT and deep learning](sources/src-panda-2023.md) (2023, cross-verified)
+- [AI-based large-scale screening of gastric cancer from noncontrast CT imaging](sources/src-grape-2025.md) (2025, cross-verified)
+- [An expert-level generalist AI for abdominal CT diagnosis](sources/src-radar-2026.md) (2026, cross-verified)
+- [An open vision-language model for diverse medical applications](sources/src-open-medical-vlm-2026.md) (2026, cross-verified)
+- [End-to-end multimodal pathology foundation model with clinical dialogue](sources/src-prism2-2026.md) (2026, cross-verified)
+- [Ensemble learning of pathology foundation models for precision oncology](sources/src-pathology-fm-ensemble-2026.md) (2026, cross-verified)
+- [Foundation artificial intelligence models for health recognition by use of face photographs (FAHR-Face): a model development and validation study](sources/src-fahr-face-2026.md) (2026, cross-verified)
+- [Large-scale esophageal cancer screening through noncontrast computed tomography and artificial intelligence](sources/src-eagle-2026.md) (2026, cross-verified)
+
+##### Automated research (`research-automation`)
+
+AI that does a biomedical researcher's work: forming hypotheses, analysing data, planning and running experiments. 6 pages: 6 cross-verified.
+
+- [A multi-agent system for automating scientific discovery](sources/src-robin-2025.md) (2026, cross-verified)
+- [Accelerating scientific discovery with Co-Scientist](sources/src-ai-co-scientist-2026.md) (2026, cross-verified)
+- [Autonomous biomedical research with an artificial intelligence agent](sources/src-biomni-2026.md) (2026, cross-verified)
+- [Introducing Quine: An AI research system designed for the complexity of biology](sources/src-quine-2026.md) (2026, cross-verified)
+- [OmicOS: a comprehensive omics ecosystem infrastructure and agent system for the AI era](sources/src-omicos-2026.md) (2026, cross-verified)
+- [Toward autonomous science with agentic artificial intelligence](sources/src-autonomous-science-agentic-ai-2026.md) (2026, cross-verified)
+
+Also on this subject, but listed under another heading: [Computable longitudinal patient journeys from structured and unstructured EHR data](sources/src-computable-patient-journeys-2026.md) (2026, cross-verified); [MARRVEL-MCP: an agentic interface for Mendelian disease discovery via tool-augmented context engineering](sources/src-marrvel-mcp-2026.md) (2026, cross-verified)
+
+##### Evidence and knowledge (`evidence-knowledge`)
+
+AI that finds, extracts, links or summarises what is already published or curated. 6 pages: 6 cross-verified.
+
+- [A foundation model for human-AI collaboration in medical literature mining](sources/src-medical-literature-mining-fm-2025.md) (2025, cross-verified)
+- [Large language model powered knowledge graph construction for mental health exploration](sources/src-llm-kg-mental-health-2025.md) (2025, cross-verified)
+- [Empowering biomedical evidence exploration and synthesis with deep knowledge graph research](sources/src-deepevidence-2026.md) (2026, cross-verified)
+- [Guideline Machines](sources/src-guideline-machines-2026.md) (2026, cross-verified)
+- [MARRVEL-MCP: an agentic interface for Mendelian disease discovery via tool-augmented context engineering](sources/src-marrvel-mcp-2026.md) (2026, cross-verified)
+- [PubMind: literature-based genetic variant extraction and functional annotation using large language models](sources/src-pubmind-2026.md) (2026, cross-verified)
+
+##### Genomes and variants (`genomics`)
+
+DNA and RNA sequence, and genetic variation in people and pathogens. 2 pages: 2 cross-verified.
+
+- [AlphaGenome Atlas: in silico mutagenesis of the entire human genome improves prioritization and interpretation of non-coding variants](sources/src-alphagenome-atlas-2026.md) (2026, cross-verified)
+- [Genome modelling and design across all domains of life with Evo 2](sources/src-evo2-2026.md) (2026, cross-verified)
+
+##### Drug discovery and development (`drug-discovery`)
+
+Finding targets, and choosing, designing or testing drugs. 3 pages: 3 cross-verified.
+
+- [Artificial intelligence in drug discovery — what it is, where we stand and the path forward](sources/src-ai-drug-discovery-2026.md) (2026, cross-verified)
+- [DrugTargetWorld: A Synthetic Biobank for Training and Benchmarking AI Scientists](sources/src-drugtargetworld-2026.md) (2026, cross-verified)
 - [XunZi, an AI biologist, reveals disease-modifying targets](sources/src-xunzi-2026.md) (2026, cross-verified)
 
 #### AI agents (`agent`)
 
-38 pages: 38 cross-verified.
+37 pages: 37 cross-verified.
+
+##### Agents for research (`ai-for-research`)
+
+Systems that do research, mathematics, scientific computing or scholarly writing; those shown mainly on biomedicine are under Health and biomedicine. 9 pages: 9 cross-verified.
+
+- [Co-STORM: into the unknown unknowns: engaged human learning through participation in language model agent conversations](sources/src-co-storm-2024.md) (2024, cross-verified)
+- [STORM: assisting in writing Wikipedia-like articles from scratch with large language models](sources/src-storm-2024.md) (2024, cross-verified)
+- [Advancing mathematics research with AI-driven formal proof search](sources/src-formal-proof-search-math-2026.md) (2026, cross-verified)
+- [ARIS: Autonomous Research via Adversarial Multi-Agent Collaboration](sources/src-aris-2026.md) (2026, cross-verified)
+- [AutoResearch AI: Towards AI-Powered Research Automation for Scientific Discovery](sources/src-autoresearch-2026.md) (2026, cross-verified)
+- [LLMs are making formal software verification feasible at a much larger scale](sources/src-llm-formal-verification-2026.md) (2026, cross-verified)
+- [Reimagining research papers as interactive and reliable AI agents](sources/src-paper2agent-2026.md) (2026, cross-verified)
+- [Scientific computing in the age of agentic AI: an exploratory field report](sources/src-agentic-scientific-computing-2026.md) (2026, cross-verified)
+- [Towards end-to-end automation of AI research](sources/src-ai-research-automation-2026.md) (2026, cross-verified)
+
+##### Several agents together (`multi-agent`)
+
+Cooperation, debate and organisation of several agents, or of one model in several roles. 4 pages: 4 cross-verified.
+
+- [AutoGen: Enabling next-gen LLM applications via multi-agent conversation](sources/src-autogen-2023.md) (2023, cross-verified)
+- [CAMEL: Communicative agents for "Mind" exploration of large language model society](sources/src-camel-2023.md) (2023, cross-verified)
+- [MetaGPT: Meta programming for a multi-agent collaborative framework](sources/src-metagpt-2023.md) (2024, cross-verified)
+- [Exploring Super-agent Design: Towards a More Autonomous Agent System](sources/src-dsh-superagent-2026.md) (2026, cross-verified)
+
+##### Reasoning and planning (`reasoning-planning`)
+
+How one language model reasons, plans, searches and corrects itself. 10 pages: 10 cross-verified.
 
 - [Chain-of-thought prompting elicits reasoning in large language models (CoT)](sources/src-cot-2022.md) (2022, cross-verified)
 - [Language models as zero-shot planners: extracting actionable knowledge for embodied agents](sources/src-zero-shot-planners-2022.md) (2022, cross-verified)
-- [AutoGen: Enabling next-gen LLM applications via multi-agent conversation](sources/src-autogen-2023.md) (2023, cross-verified)
-- [CAMEL: Communicative agents for "Mind" exploration of large language model society](sources/src-camel-2023.md) (2023, cross-verified)
-- [Generative agents: Interactive simulacra of human behavior](sources/src-generative-agents-2023.md) (2023, cross-verified)
-- [Gorilla: Large Language Model Connected with Massive APIs](sources/src-gorilla-2023.md) (2023, cross-verified)
-- [HuggingGPT: Solving AI tasks with ChatGPT and its friends in Hugging Face](sources/src-hugginggpt-2023.md) (2023, cross-verified)
-- [MemGPT: Towards LLMs as operating systems](sources/src-memgpt-2023.md) (2023, cross-verified)
-- [MemoryBank: Enhancing large language models with long-term memory](sources/src-memorybank-2023.md) (2023, cross-verified)
 - [Plan-and-Solve Prompting: Improving zero-shot chain-of-thought reasoning by large language models](sources/src-plan-and-solve-2023.md) (2023, cross-verified)
 - [ReAct: Synergizing reasoning and acting in language models](sources/src-react-2022.md) (2023, cross-verified)
 - [Reasoning with language model is planning with world model (RAP)](sources/src-rap-2023.md) (2023, cross-verified)
 - [Reflexion: Language agents with verbal reinforcement learning](sources/src-reflexion-2023.md) (2023, cross-verified)
 - [Self-consistency improves chain of thought reasoning in language models](sources/src-self-consistency-2022.md) (2023, cross-verified)
 - [Self-Refine: Iterative refinement with self-feedback](sources/src-self-refine-2023.md) (2023, cross-verified)
-- [Toolformer: Language models can teach themselves to use tools](sources/src-toolformer-2023.md) (2023, cross-verified)
 - [Tree of thoughts: deliberate problem solving with large language models (ToT)](sources/src-tot-2023.md) (2023, cross-verified)
-- [Co-STORM: into the unknown unknowns: engaged human learning through participation in language model agent conversations](sources/src-co-storm-2024.md) (2024, cross-verified)
 - [Language Agent Tree Search unifies reasoning, acting, and planning in language models](sources/src-lats-2023.md) (2024, cross-verified)
-- [MetaGPT: Meta programming for a multi-agent collaborative framework](sources/src-metagpt-2023.md) (2024, cross-verified)
-- [STORM: assisting in writing Wikipedia-like articles from scratch with large language models](sources/src-storm-2024.md) (2024, cross-verified)
+
+##### Memory (`memory`)
+
+How an agent stores, retrieves and manages what it has seen. 7 pages: 7 cross-verified.
+
+- [Generative agents: Interactive simulacra of human behavior](sources/src-generative-agents-2023.md) (2023, cross-verified)
+- [MemGPT: Towards LLMs as operating systems](sources/src-memgpt-2023.md) (2023, cross-verified)
+- [MemoryBank: Enhancing large language models with long-term memory](sources/src-memorybank-2023.md) (2023, cross-verified)
 - [ENGRAM: Effective, lightweight memory orchestration for conversational agents](sources/src-engram-2025.md) (2025, cross-verified)
 - [Mem0: Building production-ready AI agents with scalable long-term memory](sources/src-mem0-2025.md) (2025, cross-verified)
 - [Reuse, Don't Recompute: Efficient Large Reasoning Model Inference via Memory Orchestration](sources/src-engram-r-2025.md) (2025, cross-verified)
+- [Are we ready for an agent-native memory system?](sources/src-agent-native-memory-2026.md) (2026, cross-verified)
+
+##### Tools and harness (`tools-harness`)
+
+Tools, skills and the software that connects a model to programs and data. 6 pages: 6 cross-verified.
+
+- [Gorilla: Large Language Model Connected with Massive APIs](sources/src-gorilla-2023.md) (2023, cross-verified)
+- [HuggingGPT: Solving AI tasks with ChatGPT and its friends in Hugging Face](sources/src-hugginggpt-2023.md) (2023, cross-verified)
+- [Toolformer: Language models can teach themselves to use tools](sources/src-toolformer-2023.md) (2023, cross-verified)
 - [ToolGen: Unified Tool Retrieval and Calling via Generation](sources/src-toolgen-2024.md) (2025, cross-verified)
 - [A Programming Paradigm for Spatiotemporal Composability](sources/src-cordis-2026.md) (2026, cross-verified)
-- [Advancing mathematics research with AI-driven formal proof search](sources/src-formal-proof-search-math-2026.md) (2026, cross-verified)
 - [Agent skills for large language models: Architecture, acquisition, security, and the path forward](sources/src-agent-skills-2026.md) (2026, cross-verified)
-- [Are we ready for an agent-native memory system?](sources/src-agent-native-memory-2026.md) (2026, cross-verified)
-- [ARIS: Autonomous Research via Adversarial Multi-Agent Collaboration](sources/src-aris-2026.md) (2026, cross-verified)
-- [AutoResearch AI: Towards AI-Powered Research Automation for Scientific Discovery](sources/src-autoresearch-2026.md) (2026, cross-verified)
+
+##### Self-improvement (`self-improvement`)
+
+Systems that improve their own skills, code or data over time. 1 page: 1 cross-verified.
+
 - [Dream-RSI: Recursive Self-Improvement through Evolving Worlds](sources/src-dream-rsi-2026.md) (2026, cross-verified)
-- [Exploring Super-agent Design: Towards a More Autonomous Agent System](sources/src-dsh-superagent-2026.md) (2026, cross-verified)
-- [LLMs are making formal software verification feasible at a much larger scale](sources/src-llm-formal-verification-2026.md) (2026, cross-verified)
-- [OmicOS: a comprehensive omics ecosystem infrastructure and agent system for the AI era](sources/src-omicos-2026.md) (2026, cross-verified)
-- [Reimagining research papers as interactive and reliable AI agents](sources/src-paper2agent-2026.md) (2026, cross-verified)
-- [Scientific computing in the age of agentic AI: an exploratory field report](sources/src-agentic-scientific-computing-2026.md) (2026, cross-verified)
-- [Towards end-to-end automation of AI research](sources/src-ai-research-automation-2026.md) (2026, cross-verified)
 
 #### Natural language processing (`nlp`)
 
-45 pages: 45 cross-verified.
+38 pages: 38 cross-verified.
+
+##### Language models themselves (`language-models`)
+
+How language models are built, first trained, enlarged and made faster, reports on single models, and what they can and cannot do. 20 pages: 20 cross-verified.
 
 - [Long Short-Term Memory](sources/src-lstm-1997.md) (1997, cross-verified)
-- [Efficient estimation of word representations in vector space (Word2Vec)](sources/src-word2vec-2013.md) (2013, cross-verified)
 - [Sequence to sequence learning with neural networks (Seq2Seq)](sources/src-seq2seq-2014.md) (2014, cross-verified)
 - [Neural machine translation by jointly learning to align and translate (Bahdanau attention)](sources/src-bahdanau-attention-2014.md) (2015, cross-verified)
 - [Attention is all you need (the Transformer)](sources/src-transformer-2017.md) (2017, cross-verified)
-- [Communication-efficient learning of deep networks from decentralized data (FedAvg)](sources/src-fedavg-2016.md) (2017, cross-verified)
-- [Outrageously large neural networks: the sparsely-gated mixture-of-experts layer (MoE)](sources/src-moe-2017.md) (2017, cross-verified)
-- [Semi-Supervised Classification with Graph Convolutional Networks](sources/src-gcn-2016.md) (2017, cross-verified)
-- [Graph Attention Networks](sources/src-gat-2017.md) (2018, cross-verified)
 - [Improving language understanding by generative pre-training (GPT-1)](sources/src-gpt-1-2018.md) (2018, cross-verified)
 - [BERT: Pre-training of deep bidirectional transformers for language understanding](sources/src-bert-2018.md) (2019, cross-verified)
 - [Language models are unsupervised multitask learners (GPT-2)](sources/src-gpt-2-2019.md) (2019, cross-verified)
 - [RoBERTa: a robustly optimized BERT pretraining approach](sources/src-roberta-2019.md) (2019, cross-verified)
-- [Sentence-BERT: sentence embeddings using siamese BERT-networks (SBERT)](sources/src-sentence-bert-2019.md) (2019, cross-verified)
-- [Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs](sources/src-hnsw-2016.md) (2020, cross-verified)
 - [Exploring the limits of transfer learning with a unified text-to-text transformer (T5)](sources/src-t5-2019.md) (2020, cross-verified)
-- [Federated learning: challenges, methods, and future directions](sources/src-fl-challenges-2019.md) (2020, cross-verified)
 - [Language models are few-shot learners (GPT-3)](sources/src-gpt-3-2020.md) (2020, cross-verified)
-- [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (RAG)](sources/src-rag-2020.md) (2020, cross-verified)
 - [Scaling laws for neural language models](sources/src-scaling-laws-2020.md) (2020, cross-verified)
-- [A field guide to federated optimization](sources/src-fl-field-guide-2021.md) (2021, cross-verified)
-- [Advances and open problems in federated learning](sources/src-fl-open-problems-2019.md) (2021, cross-verified)
-- [LoRA: Low-rank adaptation of large language models](sources/src-lora-2021.md) (2021, cross-verified)
-- [Constitutional AI: Harmlessness from AI Feedback](sources/src-constitutional-ai-2022.md) (2022, cross-verified)
 - [FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness](sources/src-flashattention-2022.md) (2022, cross-verified)
-- [Text embeddings by weakly-supervised contrastive pre-training (E5)](sources/src-e5-2022.md) (2022, cross-verified)
 - [Training Compute-Optimal Large Language Models (Chinchilla)](sources/src-chinchilla-2022.md) (2022, cross-verified)
-- [Training language models to follow instructions with human feedback (InstructGPT)](sources/src-instructgpt-2022.md) (2022, cross-verified)
-- [C-Pack: packed resources for general Chinese embeddings (C-MTEB, C-MTP, BGE)](sources/src-c-pack-2023.md) (2023, cross-verified)
-- [Direct Preference Optimization: Your Language Model is Secretly a Reward Model](sources/src-dpo-2023.md) (2023, cross-verified)
 - [LLaMA: Open and Efficient Foundation Language Models](sources/src-llama-2023.md) (2023, cross-verified)
 - [Mamba: Linear-time sequence modeling with selective state spaces](sources/src-mamba-2023.md) (2023, cross-verified)
-- [MTEB: Massive text embedding benchmark](sources/src-mteb-2022.md) (2023, cross-verified)
-- [Text embeddings reveal (almost) as much as text](sources/src-embedding-inversion-2023.md) (2023, cross-verified)
-- [Vicuna: an open-source chatbot impressing GPT-4 with 90%\* ChatGPT quality](sources/src-vicuna-2023.md) (2023, cross-verified)
 - [Gemma 2: Improving Open Language Models at a Practical Size](sources/src-gemma-2-2024.md) (2024, cross-verified)
-- [Let's Verify Step by Step](sources/src-lets-verify-step-by-step-2023.md) (2024, cross-verified)
-- [M3-Embedding (BGE-M3): multi-linguality, multi-functionality, multi-granularity text embeddings through self-knowledge distillation](sources/src-bge-m3-2024.md) (2024, cross-verified)
-- [Exploring large language models for knowledge graph completion](sources/src-llm-kg-completion-2023.md) (2025, cross-verified)
 - [Attention Residuals](sources/src-attnres-2026.md) (2026, cross-verified)
-- [Jev: TypeSafe AI documentation, cookbooks, and reference](sources/src-jev-2026.md) (2026, cross-verified)
-- [Large language models can predict the results of social science experiments](sources/src-llm-social-science-2026.md) (2026, cross-verified)
+- [Kimi K3: Open Frontier Intelligence](sources/src-kimi-k3-2026.md) (2026, cross-verified)
 - [Memory for Large Language Models](sources/src-llm-memory-survey-2026.md) (2026, cross-verified)
 - [Sparks of Weight-Space Programming: LLMs can natively read & write neural network weights](sources/src-weight-space-programming-2026.md) (2026, cross-verified)
+
+##### Embeddings and retrieval (`embeddings-retrieval`)
+
+Words and texts as lists of numbers, search by meaning, and answers supported by retrieved texts. 11 pages: 11 cross-verified.
+
+- [Efficient estimation of word representations in vector space (Word2Vec)](sources/src-word2vec-2013.md) (2013, cross-verified)
+- [Sentence-BERT: sentence embeddings using siamese BERT-networks (SBERT)](sources/src-sentence-bert-2019.md) (2019, cross-verified)
+- [Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs](sources/src-hnsw-2016.md) (2020, cross-verified)
+- [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (RAG)](sources/src-rag-2020.md) (2020, cross-verified)
+- [Text embeddings by weakly-supervised contrastive pre-training (E5)](sources/src-e5-2022.md) (2022, cross-verified)
+- [C-Pack: packed resources for general Chinese embeddings (C-MTEB, C-MTP, BGE)](sources/src-c-pack-2023.md) (2023, cross-verified)
+- [MTEB: Massive text embedding benchmark](sources/src-mteb-2022.md) (2023, cross-verified)
+- [Text embeddings reveal (almost) as much as text](sources/src-embedding-inversion-2023.md) (2023, cross-verified)
+- [M3-Embedding (BGE-M3): multi-linguality, multi-functionality, multi-granularity text embeddings through self-knowledge distillation](sources/src-bge-m3-2024.md) (2024, cross-verified)
+- [Exploring large language models for knowledge graph completion](sources/src-llm-kg-completion-2023.md) (2025, cross-verified)
 - [The Faiss library](sources/src-faiss-2024.md) (2026, cross-verified)
+
+##### Tuning and alignment (`lm-tuning-alignment`)
+
+What is done to a language model after pretraining: fine-tuning, learning from preferences, alignment. 7 pages: 7 cross-verified.
+
+- [LoRA: Low-rank adaptation of large language models](sources/src-lora-2021.md) (2021, cross-verified)
+- [Constitutional AI: Harmlessness from AI Feedback](sources/src-constitutional-ai-2022.md) (2022, cross-verified)
+- [Training language models to follow instructions with human feedback (InstructGPT)](sources/src-instructgpt-2022.md) (2022, cross-verified)
+- [Direct Preference Optimization: Your Language Model is Secretly a Reward Model](sources/src-dpo-2023.md) (2023, cross-verified)
+- [Vicuna: an open-source chatbot impressing GPT-4 with 90%\* ChatGPT quality](sources/src-vicuna-2023.md) (2023, cross-verified)
+- [Let's Verify Step by Step](sources/src-lets-verify-step-by-step-2023.md) (2024, cross-verified)
+- [Jev: TypeSafe AI documentation, cookbooks, and reference](sources/src-jev-2026.md) (2026, cross-verified)
 
 #### Computer vision (`cv`)
 
-19 pages: 19 cross-verified.
+17 pages: 17 cross-verified.
 
 - [ImageNet classification with deep convolutional neural networks (AlexNet)](sources/src-alexnet-2012.md) (2012, cross-verified)
 - [Going deeper with convolutions (GoogLeNet / Inception)](sources/src-googlenet-2014.md) (2014, cross-verified)
-- [Adam: A method for stochastic optimization](sources/src-adam-2014.md) (2015, cross-verified)
 - [Batch normalization: accelerating deep network training by reducing internal covariate shift](sources/src-batchnorm-2015.md) (2015, cross-verified)
-- [Distilling the Knowledge in a Neural Network](sources/src-knowledge-distillation-2015.md) (2015, cross-verified)
 - [Faster R-CNN: towards real-time object detection with region proposal networks](sources/src-faster-rcnn-2015.md) (2015, cross-verified)
 - [U-Net: convolutional networks for biomedical image segmentation](sources/src-u-net-2015.md) (2015, cross-verified)
 - [Very deep convolutional networks for large-scale image recognition (VGGNet)](sources/src-vggnet-2014.md) (2015, cross-verified)
@@ -335,7 +432,7 @@ Every content page of this edition, listed by a script from the pages' own detai
 
 #### Multimodal and vision-language (`multimodal`)
 
-9 pages: 9 cross-verified.
+8 pages: 8 cross-verified.
 
 - [Learning transferable visual models from natural language supervision (CLIP)](sources/src-clip-2021.md) (2021, cross-verified)
 - [Zero-shot text-to-image generation (DALL-E)](sources/src-dall-e-2021.md) (2021, cross-verified)
@@ -344,7 +441,6 @@ Every content page of this edition, listed by a script from the pages' own detai
 - [The dawn of LMMs: preliminary explorations with GPT-4V(ision)](sources/src-gpt-4v-2023.md) (2023, cross-verified)
 - [Visual instruction tuning (LLaVA)](sources/src-llava-2023.md) (2023, cross-verified)
 - [EmbeddingGemma 2: Unified and Efficient Multimodal Representations](sources/src-embeddinggemma-2-2026.md) (2026, cross-verified)
-- [Kimi K3: Open Frontier Intelligence](sources/src-kimi-k3-2026.md) (2026, cross-verified)
 - [S1-Omni: A unified multimodal reasoning model for scientific understanding, prediction, and generation](sources/src-s1-omni-2026.md) (2026, cross-verified)
 
 #### Generative models and diffusion (`generative`)
@@ -392,6 +488,27 @@ Every content page of this edition, listed by a script from the pages' own detai
 - [Mastering Atari, Go, chess and shogi by planning with a learned model](sources/src-muzero-2020.md) (2020, cross-verified)
 - [Genie: Generative Interactive Environments](sources/src-genie-2024.md) (2024, cross-verified)
 - [DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning](sources/src-deepseek-r1-2025.md) (2025, cross-verified)
+
+#### General machine-learning methods (`ml-methods`)
+
+10 pages: 10 cross-verified.
+
+- [Adam: A method for stochastic optimization](sources/src-adam-2014.md) (2015, cross-verified)
+- [Distilling the Knowledge in a Neural Network](sources/src-knowledge-distillation-2015.md) (2015, cross-verified)
+- [Communication-efficient learning of deep networks from decentralized data (FedAvg)](sources/src-fedavg-2016.md) (2017, cross-verified)
+- [Outrageously large neural networks: the sparsely-gated mixture-of-experts layer (MoE)](sources/src-moe-2017.md) (2017, cross-verified)
+- [Semi-Supervised Classification with Graph Convolutional Networks](sources/src-gcn-2016.md) (2017, cross-verified)
+- [Graph Attention Networks](sources/src-gat-2017.md) (2018, cross-verified)
+- [Federated learning: challenges, methods, and future directions](sources/src-fl-challenges-2019.md) (2020, cross-verified)
+- [A field guide to federated optimization](sources/src-fl-field-guide-2021.md) (2021, cross-verified)
+- [Advances and open problems in federated learning](sources/src-fl-open-problems-2019.md) (2021, cross-verified)
+- [TabPFN: A transformer that solves small tabular classification problems in a second](sources/src-tabpfn-2023.md) (2023, cross-verified)
+
+#### People and society (`people-society`)
+
+1 page: 1 cross-verified.
+
+- [Large language models can predict the results of social science experiments](sources/src-llm-social-science-2026.md) (2026, cross-verified)
 
 ### A reading path through the classics
 

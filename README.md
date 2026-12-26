@@ -20,13 +20,13 @@ The edition holds 283 content pages, plus an overview and an index:
 <details>
 <summary>What the source pages cover</summary>
 
-The sources are mostly research papers, and a few technical reports, blog posts, a documentation page and a post on X. 36 of them are the wiki's starting list of landmark deep-learning papers, from about 2012 onwards. The others were added later: many are recent (107 source pages are dated 2025 or 2026), and many were chosen for health research (93 pages in the health and biomedicine category) or for AI agents (38). Each source page summarises its source, and its "🎓 For the newcomer" section is meant to give the intuition in plain language, the background you need, an analogy and why the work mattered.
+The sources are mostly research papers, and a few technical reports, blog posts, a documentation page and a post on X. 36 of them are the wiki's starting list of landmark deep-learning papers, from about 2012 onwards. The others were added later: many are recent (107 source pages are dated 2025 or 2026), and many were chosen for health research (93 pages in the health and biomedicine category) or for AI agents (37). Each source page summarises its source, and its "🎓 For the newcomer" section is meant to give the intuition in plain language, the background you need, an analogy and why the work mattered.
 
 </details>
 
 ## How to read it
 
-- Start with [`wiki/overview.md`](wiki/overview.md): what the wiki holds, a reading path through the 36 classic papers, the synthesis pages by theme, and what is not covered yet; below that, every page by topic, health and biomedicine first. [`wiki/index.md`](wiki/index.md) lists the same pages as one table with category, year, type and status.
+- Start with [`wiki/overview.md`](wiki/overview.md): what the wiki holds, a reading path through the 36 classic papers, the synthesis pages by theme, and what is not covered yet; below that, every page by topic, health and biomedicine first. [`wiki/index.md`](wiki/index.md) lists the same pages as one table with category, sub-class, year, type and status.
 - On a source page, read "TL;DR", "🎓 For the newcomer" and "Key innovation" first. The rest (method, results, lineage, figures, quotes) is reference material.
 - [`docs/source-literature-catalog-2026-12-26.xlsx`](docs/source-literature-catalog-2026-12-26.xlsx) is a spreadsheet of the sources: titles, authors, identifiers and links. It was taken at an earlier point on 2026-12-26; if its status column ever differs from a content page's own banner, the banner is right.
 
@@ -108,7 +108,7 @@ No page in this edition is `canonical`: none has been reviewed by a human expert
 ## Known limitations
 
 - **Drafts.** A draft is a page that has not passed the checks, and its banner says so. Number of drafts in this edition: 0.
-- **Re-checks are pending.** At export, 283 of the 283 cross-verified pages had an open entry in the wiki's re-check queue. For 280 of them, the page was last updated after its last cross-model check; most of the other 3 were queued for minor problems that remained when they passed, and the rest because a problem was recorded later or a page they draw on was changed. Some of the recorded problems were rated major. A page keeps its status while its re-check is pending. Each such page's banner says so.
+- **Re-checks are pending.** At export, 280 of the 283 cross-verified pages had an open entry in the wiki's re-check queue. For 278 of them, the page was last updated after its last cross-model check; most of the other 2 were queued for minor problems that remained when they passed, and the rest because a problem was recorded later or a page they draw on was changed. Some of the recorded problems were rated major. A page keeps its status while its re-check is pending. Each such page's banner says so.
 - **AI checking is not human review.** See "How the pages were made" above.
 - **Shared source text.** The writing model and the models that check numbers and attributions mostly work from a machine-made text extract of each source (of the paper's PDF or, for a few sources, of a saved copy of a web page); page images are used to check figures and values the extract may have garbled, and identifiers are checked against outside records. Errors in that extract that no check flags, or mistakes the models share, can go undetected.
 
