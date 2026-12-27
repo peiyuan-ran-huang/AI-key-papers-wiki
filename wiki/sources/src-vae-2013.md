@@ -3,7 +3,7 @@ title: Auto-encoding variational Bayes (the VAE)
 type: source
 tags: [VAE, SGVB, ELBO, generative, variational-inference, reparameterization, autoencoder, unsupervised, latent-variable-models]
 created: 2026-06-16
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [kingma2013vae]
 citation_key: kingma2013vae
@@ -13,7 +13,7 @@ category: generative
 architecture_family: vae
 paradigm: generative
 key_innovation: "The reparameterization trick — writing a latent sample z ~ q(z|x) as the deterministic z = μ + σ⊙ε with fixed noise ε ~ N(0,I) — turns the variational lower bound (ELBO) into a low-variance, differentiable objective trainable end-to-end by ordinary SGD; paired with a neural 'recognition model' (encoder) for fast amortized posterior inference (the AEVB algorithm)."
-lineage: [kavukcuoglu2008psd]
+lineage: [hinton1995wakesleep, gregor2014darn]
 task: generative-modeling
 venue: ICLR 2014
 audit_scope: facts-and-teaching
@@ -179,15 +179,16 @@ Two tightly coupled ideas:
 
 **Grew out of**
 
-- Kavukcuoglu, 2008, Fast inference in sparse coding algorithms (predictive sparse decomposition, PSD) (`kavukcuoglu2008psd`; idea; no page here). For: the variational auto-encoder. Kept: the pairing of an encoder with a decoder; the paper calls PSD such an architecture and speaks of some inspiration, but does not say what exactly it took. Changed: not stated as a change to PSD; in the paper's own model encoder and decoder are probabilistic and are trained jointly on the variational lower bound. “Related are also encoder-decoder architectures such as the predictive sparse decomposition (PSD) \[KRL08\], from which we drew some inspiration.” (PDF p. 6)
+- Hinton, 1995, The wake-sleep algorithm for unsupervised neural networks (`hinton1995wakesleep`; method; no page here). For: Auto-Encoding VB (AEVB) algorithm: learning a recognition model jointly with the generative model. Kept: A second model, the recognition model, learns to guess the hidden causes of an observation while the generative model is trained. Changed: Both models are trained on one common objective, a bound on how probable the data are, instead of on two objectives that do not fit together. “Like our method, the wake-sleep algorithm employs a recognition model that approximates the true posterior. A drawback of the wake-sleep algorithm is that it requires a concurrent optimiza- tion of two objective functions, which together do not correspond to optimization of (a bound of) the marginal likelihood.” (PDF p. 6)
+- Gregor, 2013, Deep autoregressive networks (DARN) (`gregor2014darn`; idea; no page here). For: Auto-Encoding VB (AEVB) algorithm: learning a recognition model jointly with the generative model. Kept: A probabilistic model of how the data arise is learned with the structure of an auto-encoder: one part turns an observation into hidden variables, the other turns these back into data. Changed: The hidden variables may be continuous numbers, where the earlier method applies to hidden variables with only two values. “The recently proposed DARN method \[GMW13\], also learns a directed probabilistic model using an auto-encoding structure, however their method applies to binary latent variables.” (PDF p. 6)
 
 ## Connections
 
 - reparameterization-trick (introduces) Reparameterization trick: The paper presents, as a contribution of its own, a way of rewriting its training objective (reparameterization) that yields an estimate which standard gradient methods can optimize.
-- amortized-inference (applies) Amortized inference: The paper trains one recognition network to estimate the distribution of hidden codes for each data point. Reusing it avoids a separate, costly search for each point.
-- autoencoder (applies) Autoencoder: The paper’s autoencoder uses a neural network to estimate a distribution over hidden codes for each data point. Its generative model uses codes to produce data, allowing it to generate new examples.
-- kl-divergence (applies) KL divergence: The paper uses Kullback–Leibler divergence to compare the distribution inferred for the hidden variables with the model’s assumed distribution before seeing the data. Training encourages these distributions to be close while also rewarding good reconstruction.
-- variational-inference (applies) Variational inference: Variational inference replaces a probability distribution that cannot be computed by an approximation, which is improved until it fits as well as possible. The paper is a method of this kind; it makes the approach work for large data sets with ordinary gradient steps.
+- amortized-inference (applies) Amortized inference: The paper trains a shared model to estimate a distribution for the hidden variables behind each data point. Reusing that model avoids a separate, costly search for each point.
+- autoencoder (applies) Autoencoder: The paper’s autoencoder assigns probabilities to different possible hidden representations of each data point. Its model can also generate new examples that resemble the original data.
+- variational-inference (applies) Variational inference: The paper develops a method for large datasets that improves an approximation to a probability distribution that is too hard to calculate directly.
+- kl-divergence (related) KL divergence: The paper uses Kullback–Leibler divergence to compare the distribution inferred for the hidden variables with the model’s assumed distribution before seeing the data. Training encourages these distributions to be close while also rewarding good reconstruction.
 - [gan-vs-vae-vs-diffusion](../comparisons/gan-vs-vae-vs-diffusion.md) (treated-in) GAN, VAE and diffusion: Sets this work beside others on the same question.
 - [src-adam-2014](src-adam-2014.md) (later-work) Adam: A later paper that takes something from this work into its own.
 - [src-dall-e-2021](src-dall-e-2021.md) (later-work) DALL-E: A later paper that takes something from this work into its own.
@@ -232,7 +233,7 @@ Two tightly coupled ideas:
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - [maintenance] 2026-06-17 — reciprocal lineage backfill: added [src-stable-diffusion-2022](src-stable-diffusion-2022.md) (led-to) to `## Connections`. Reciprocates Stable Diffusion / LDM's already-audited `builds-on` (its first-stage KL-regularized autoencoder is the VAE encode/decode template; SD's `lineage:` lists `kingma2013vae`) — Gate-3 `a6f022d8` Minor (reciprocity gap). Navigational link only; no fact, number, or citation changed; status stays `ai-verified`, the five AI-audit fields preserved. A `stale-reverify` queue entry was appended per the §6 editor-requeue duty (non-cosmetic edit to a trust-terminal page); the resulting `last_updated` > `cross_model_verified_on` staleness soft-warn is expected and benign.
 

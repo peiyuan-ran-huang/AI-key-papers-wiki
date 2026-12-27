@@ -210,7 +210,7 @@ The paper has no numbered figures.
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - [ingest] 2026-06-10 — ingested by Fable 5 (/auto-run ultracode Phase 2, queue p15). Source arXiv:1907.11692v1; citation_key `liu2019roberta` resolved (first author Yinhan Liu, Facebook AI, verified PDF p.1 + arXiv margin); 0 figures (table-only paper) → `## Figures` placeholder, `figures_manifest` omitted; Tables 1–7 + Appendix Table 9 transcribed verbatim. Tier-1 light review 8/8 pass (logged in `wiki/log.md`).
 - [promote] 2026-06-10 — `draft → audit-passed`. Gate 1 (6 fresh-spawn theme-rounds R1–R6 + V-round disconfirmation) verdict **passed** (0 Critical, 1 Major + 2 Minor); Gate 2 cross-model (codex GPT-5) **VERDICT: CLEAN (mismatches=0)** over every number/identifier/attribution. Report: `_meta/audit-reports/2026-06-10-1617-src-roberta-2019.md`. The 1 Major (frontmatter `key_innovation` + the analogy both said dynamic masking re-randomises "every epoch"; the source §4.1 says "every time we feed a sequence to the model" — per-presentation, not per-epoch) and 2 Minor (CC6 "competitive with" scope broadened to the source's "other recently proposed training objectives … such as [XLNet]"; a WordPiece/character-level-BPE cross-page gloss added in §4.4) were all **source-verified and fixed pre-promotion**, so the page is clean at promotion.

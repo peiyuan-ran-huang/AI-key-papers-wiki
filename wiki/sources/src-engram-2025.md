@@ -3,7 +3,7 @@ title: "ENGRAM: Effective, lightweight memory orchestration for conversational a
 type: source
 tags: [agent, memory, retrieval, RAG, LLM, episodic-memory, semantic-memory, procedural-memory, LOCOMO]
 created: 2026-07-07
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [patel2025engram]
 citation_key: patel2025engram
@@ -117,7 +117,7 @@ ENGRAM leads overall and on single-hop, multi-hop, and open-domain; on **tempora
 ## Figures
 `[figure-extract-deferred]` — raster figure extraction is deferred for this ingest. The paper's figures are conceptual/architecture diagrams and a scaling plot whose numeric content is already transcribed in `## Results`; each is described below **from the source text — verbatim figure captions and, where quoted, verbatim in-figure text labels — not from visual interpretation of the diagram images.** No `figures_manifest` is attached; a later backfill may rasterize and embed them.
 
-Collective attribution: *Source: Patel & Patel (2025), "ENGRAM: Effective, Lightweight Memory Orchestration for Conversational Agents," Figures 1–3.*
+Collective attribution (no image reproduced): *Source: Patel & Patel (2025), "ENGRAM: Effective, Lightweight Memory Orchestration for Conversational Agents," Figures 1–3.*
 
 - **Figure 1 (p.2) — System overview of ENGRAM.** Caption (verbatim): "Turns are routed into typed stores, embedded, persisted, and later retrieved with semantic search before being passed as context to an answering model. The diagram highlights both the memory creation stage (routing and extraction) and the retrieval stage (top-k selection, aggregation, and prompt injection). Numbers (1)–(5) mark the main components and are referenced below." In-figure labels (verbatim): a *Memory Creation* column (Conversation → Memory Router (1) → Episodic / Semantic / Procedural **Extractors** → matching **Memory Stores** (2)), and a *Memory Retrieval* column (Query → Database → per-type Episodic/Semantic/Procedural **Top-k** (3) → **Aggregation, Rank + Truncation** (4) → **Prompt Injection** (5) → Output Context).
 - **Figure 2 (p.12, Appendix A.2) — K-value scaling** (two panels; the paper prints no numbered caption line for it, only its (a)/(b) sub-captions, so the number is inferred from the paper's Figure 1 / Figure 3 numbering; it is the K-value study referenced by Appendix A.2). Sub-captions (verbatim): **(a)** "Accuracy increases with K (knee at K≈25)"; **(b)** "Context cost grows steeply beyond K=30." Panel titles (verbatim in-figure labels): "Performance vs K-Value" (axis *LLM-as-a-Judge Score (%)*) and "Memory Tokens vs K-Value" (axis *Average Token Amount*); the plotted values (75.65 → 80.43 J; 767 → 4196 tokens across K = 20–60) are transcribed in `## Results`.

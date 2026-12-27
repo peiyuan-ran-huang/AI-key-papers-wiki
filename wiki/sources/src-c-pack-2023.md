@@ -226,21 +226,24 @@ The E5 rows here differ from the E5 paper's own MTEB averages as the vault's [sr
 > Figure images extracted **2026-09-25** via the vetted Docling sidecar (`paper-ingest/scripts/extract-figures.py`, wrapper `0.4-aikp.2`); manifest: `wiki/source-figures/src-c-pack-2023/manifest.json`. The paper has **four** figures; Docling captured **three** (Figures 1, 2 and 4 — the manifest's file `fig-03-page-5.png` is Figure 4). **Figure 3 is a code listing and was not captured**; it is described below from the rendered PDF page (p.4) viewed at audit resolution, and no image of it is reproduced. Docling additionally detected 5 tables (Tables 1–5); the tables on this page follow the rendered PDF pages, not Docling.
 
 - **Figure 1 — the four resources.** "Figure 1: C-Pack presents 4 critical resources to support general Chinese embedding: C-MTEB (comprehensive evaluation benchmark), C-MTP (massive training data), BGE (powerful pre-trained models), the entire-suite of training recipe."
-  *Figure omitted in the public edition; see Figure 1 in the [original paper](https://arxiv.org/abs/2309.07597).*
+  ![Figure 1 — a box labelled "General Chinese Text Embedding" with lines to five application icons above it (a chart, a magnifying glass over "Facts", speech bubbles, a globe with a search bar, a group of people); below a dashed line, four labelled boxes "C-MTEB", "C-MTP", "BGE" and "Recipe" with icons, an arrow pointing up to the central box, and the label "C-Pack"](../figures/src-c-pack-2023/fig-01-page-1.png)
   *Source: Xiao et al. (2023), "C-Pack: Packed Resources For General Chinese Embeddings", Fig 1.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
   The five application icons carry no caption labels in the figure; which applications they stand for is not stated.
 
 - **Figure 2 — overview.** "Figure 2: Overview of C-Pack. C-MTEB is a benchmark for Chinese text embeddings. C-MTP is a large-scale Chinese embedding training dataset. BGE are state-of-the-art Chinese embedding models. The training recipe is shown at the bottom."
-  *Figure omitted in the public edition; see Figure 2 in the [original paper](https://arxiv.org/abs/2309.07597).*
+  ![Figure 2 — left: "C-MTEB (6 tasks, 35 datasets)" with dashed groups "Classisication (9 datasets)", "Clustering (4 datasets)", "Reranking (4 datasets)", "Retrieval (8 datasets)", "STS (8 datasets)" and "Pair CLF (2 datasets)", each listing dataset names; right: "C-MTP (16 sources, 100M pairs)" listing Wudao Corpora, Science Literature, Community QA (e.g., Zhihu), Wiki-Atomic-Edit, AmazonReviews-Zh "and 11 others", and "BGE (3 models)" listing BGE (large), BGE (base), BGE (small); bottom: a pipeline Web Corpora → Pre-Trained Model → C-MTP (unlabeled) → Intermediate Model → C-MTP (labeled) → Final Model, with stage labels "Pre-Training", "Massive Weakly Supervised Learning" and "Supervised Fine-tuning"](../figures/src-c-pack-2023/fig-02-page-3.png)
   *Source: Xiao et al. (2023), "C-Pack: Packed Resources For General Chinese Embeddings", Fig 2.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
   Read precisely: the in-figure group title is spelled "Classisication" in the source. The in-figure label "16 sources" appears only in the figure; the text lists sources with "etc." and does not give a count. The pipeline labels call the second stage "Massive Weakly Supervised Learning", which §3.4 calls "General purpose fine-tuning".
 
 - **Figure 3 — evaluation pipeline** *(not captured; described from the rendered p.4)*. "Figure 3: The evaluation pipeline of C-MTEB." The figure is an 11-line Python listing. Its in-figure code lines include "from C_MTEB import FlagDRESModel, ChineseTaskList", "model = C_MTEB.FlagDRESModel(model_name_or_path='bge')", "for task in C_MTEB.ChineseTaskList:", "evaluation = MTEB(tasks=[task])" and "evaluation.run(model, output_folder=f"zh_results/")". The quotations are in-figure code text, not caption text.
   *Source: Xiao et al. (2023), "C-Pack: Packed Resources For General Chinese Embeddings", Fig 3.*
 
 - **Figure 4 — creating C-MTP.** "Figure 4: Creation of C-MTP."
-  *Figure omitted in the public edition; see Figure 4 in the [original paper](https://arxiv.org/abs/2309.07597).*
+  ![Figure 4 — a document icon labelled "Extraction" with arrows to four pair types "(Title, Body)", "(Question, Answer)", "(Paraphrase Answer)" and "(Topic, Review)", a brace leading to a funnel labelled "Filtering", and an arrow into a cylinder labelled "C-MTP"](../figures/src-c-pack-2023/fig-03-page-5.png)
   *Source: Xiao et al. (2023), "C-Pack: Packed Resources For General Chinese Embeddings", Fig 4.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
   The figure shows extraction and one filtering step; the text describes two filtering steps (general, then semantic filtering with Text2Vec-Chinese).
 
 ## Key innovation

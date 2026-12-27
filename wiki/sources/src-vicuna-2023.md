@@ -21,7 +21,7 @@ source_captured_on: 2026-10-06
 audit_scope: facts-and-teaching
 audited_on: 2026-10-21
 audited_by: paper-audit-v0.21.0
-cross_model_verified_by: codex(gpt-6.1-sol)   # dual Gate 2 2026-10-21 (mixed route: GPT ingest + Claude Step-6 FIX-1..2): codex(gpt-6.1-sol) + claude(claude-opus-5-5), report _meta/audit-reports/2026-10-21-0724-src-vicuna-2023.md
+cross_model_verified_by: codex(gpt-6.1-sol)
 cross_model_verified_on: 2026-10-21
 ---
 > **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
@@ -117,13 +117,15 @@ The blog has three numbered figures. Figures 2 and 3 below are unchanged publish
 
 Source: Chiang et al. (2023), *Vicuna: An Open-Source Chatbot Impressing GPT-4 with 90%\* ChatGPT Quality*, Fig. 1.
 
-*Figure omitted in the public edition; see Figure 2 in the [original paper](https://www.lmsys.org/blog/2023-03-30-vicuna/).*
+![Figure 2: Vicuna workflow](../figures/src-vicuna-2023/figure-2.png)
+*Source: the blog post that this page summarises. Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 **Figure 2: Workflow Overview.** The viewed image runs from user-shared conversations to supervised instruction fine-tuning on LLaMA, then branches to serving and evaluation. It labels FastChat serving, GPT-4 assessment, and SkyPilot cloud execution. This separates the training stage from the judge.
 
 Source: Chiang et al. (2023), *Vicuna: An Open-Source Chatbot Impressing GPT-4 with 90%\* ChatGPT Quality*, Fig. 2.
 
-*Figure omitted in the public edition; see Figure 3 in the [original paper](https://www.lmsys.org/blog/2023-03-30-vicuna/).*
+![Figure 3: GPT-4 response comparisons](../figures/src-vicuna-2023/figure-3.png)
+*Source: the blog post that this page summarises. Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 **Figure 3: Response Comparison Assessed by GPT-4.** The viewed stacked bars show Vicuna wins, ties, and losses against LLaMA-13B, Alpaca-13B, Bard, and ChatGPT. The labels are outcome counts over questions, not the summed scores in Table 2 or the 92% ratio derived from them. The source's preliminary-evaluation caveat applies to the figure as well.
 

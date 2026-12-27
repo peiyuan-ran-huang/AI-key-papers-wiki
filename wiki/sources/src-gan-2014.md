@@ -3,7 +3,7 @@ title: "Generative adversarial nets (GAN)"
 type: source
 tags: [GAN, generative, adversarial-training, minimax, deep-learning, image-generation]
 created: 2026-06-16
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [goodfellow2014gan]
 citation_key: goodfellow2014gan
@@ -13,13 +13,13 @@ category: generative
 architecture_family: gan
 paradigm: generative
 key_innovation: "Casts generative modelling as a two-player minimax game between a generator G and a discriminator D, so G is trained toward the data distribution (recovered exactly only in the idealised non-parametric limit) from D's gradients alone — no Markov chains, no explicit likelihood, only backpropagation."
-lineage: []
+lineage: [gutmann2010nce]
 task: image-generation
 venue: "NIPS 2014 (the conference now called NeurIPS; also arXiv:1406.2661)"
 audit_scope: facts-and-teaching
 audited_on: 2026-11-02
 audited_by: paper-audit-v0.21.5
-cross_model_verified_by: codex(gpt-6.1-sol)   # dual Gate 2 by owner ruling R1 2026-10-23 (Anthropic dual route): codex(gpt-6.1-sol) + claude(claude-opus-5-5), both CLEAN on 2026-10-23 and again on 2026-11-02, report _meta/audit-reports/2026-11-02-2159-src-gan-2014-reaudit2.md
+cross_model_verified_by: codex(gpt-6.1-sol)
 cross_model_verified_on: 2026-11-02
 ---
 > **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
@@ -110,19 +110,21 @@ On MNIST the reported numbers are the mean test-set log-likelihood with standard
 
 ## Figures
 
-Extracted figures live under `wiki/source-figures/src-gan-2014/` (`raw/` = extractor ground-truth; manifest at `wiki/source-figures/src-gan-2014/manifest.json`). **Coverage: 2 of the paper's 3 figures were captured** by the Docling extractor (Figures 1 and 2). Figure 3 (page 7) was not captured; it is described from the source render below. All three figures and both tables are the authors' own work (Table 1's baseline rows cite [3] and [6]); Figure 2 shows samples on MNIST, TFD and CIFAR-10, Figure 3 on MNIST, and Table 1 reports MNIST and TFD, while Figure 1 is a schematic and Table 2 a conceptual comparison. **Figure 2 does contain third-party dataset imagery**, and this sentence claimed otherwise until 2026-08-26, when a Gate-2 cross-model check caught it: the paper's own caption reads “Rightmost column shows the nearest training example of the neighboring sample, in order to demonstrate that the model has not memorized the training set”, so that column reproduces actual MNIST, TFD and CIFAR-10 images. The arrangement is the authors'; the rightmost-column content is not. **Recorded prominently because a blanket “no third-party imagery” is exactly the assertion a pre-publication figure-IP review would rely on**, and it would have been relied on wrongly.
+**Coverage: 2 of the paper's 3 figures were captured** by the Docling extractor (Figures 1 and 2). Figure 3 (page 7) was not captured; it is described from the source render below. All three figures and both tables are the authors' own work (Table 1's baseline rows cite [3] and [6]); Figure 2 shows samples on MNIST, TFD and CIFAR-10, Figure 3 on MNIST, and Table 1 reports MNIST and TFD, while Figure 1 is a schematic and Table 2 a conceptual comparison. **Figure 2 does contain third-party dataset imagery**, and this sentence claimed otherwise until 2026-08-26, when a Gate-2 cross-model check caught it: the paper's own caption reads “Rightmost column shows the nearest training example of the neighboring sample, in order to demonstrate that the model has not memorized the training set”, so that column reproduces actual MNIST, TFD and CIFAR-10 images. The arrangement is the authors'; the rightmost-column content is not. **Recorded prominently because a blanket “no third-party imagery” would be wrong for this page.**
 
 **Figure 1 — the adversarial-training schematic** (the paper's central pedagogical diagram):
 
-*Figure omitted in the public edition; see Figure 1 in the [original paper](https://arxiv.org/abs/1406.2661).*
+![Figure 1: adversarial-net training dynamics across four panels](../figures/src-gan-2014/fig-01-page-3.png)
 
 *Source: Goodfellow et al. (2014), Generative Adversarial Nets, Fig 1, p.3.* Four panels (a)→(d). Curves: the **data generating distribution** (black, dotted; the caption writes it $`p_x`$ and later $`p_{data}`$), the **generative distribution** $`p_g`$ (green, solid), and the **discriminator** $`D`$ (blue, dashed). The lower horizontal line is the domain of $`z`$ (sampled uniformly); the line above is part of the domain of $`x`$; upward arrows show the mapping $`x = G(z)`$ contracting/expanding density. (a) a pair near convergence — $`p_g`$ roughly tracks $`p_{data}`$, $`D`$ only partially accurate; (b) $`D`$ trained to its optimum $`D^*(x) = p_{data}(x)/(p_{data}(x)+p_g(x))`$; (c) after a $`G`$ update, $`D`$'s gradient pulls $`G(z)`$ toward more-real regions; (d) after several steps of training, if $`G`$ and $`D`$ have enough capacity, they reach $`p_g = p_{data}`$ and $`D`$ flattens to $`\tfrac12`$ everywhere (the blue dashed line becomes horizontal at $`\tfrac12`$).
+*Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 **Figure 2 — samples from the trained generator:**
 
-*Figure omitted in the public edition; see Figure 2 in the [original paper](https://arxiv.org/abs/1406.2661).*
+![Figure 2: sample grids on MNIST, TFD and CIFAR-10](../figures/src-gan-2014/fig-02-page-6.png)
 
 *Source: Goodfellow et al. (2014), Generative Adversarial Nets, Fig 2, p.6.* Four sample grids: **a) MNIST** (handwritten digits), **b) TFD** (grayscale faces), **c) CIFAR-10** (fully-connected model), **d) CIFAR-10** (convolutional discriminator + "deconvolutional" generator). In each grid the **rightmost column (yellow-boxed)** is the nearest training example to its neighbour, shown to demonstrate the samples are not memorised. Samples are fair random draws, not cherry-picked.
+*Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 **Figure 3 (not extracted; described from source p.7):** two separate horizontal strips of MNIST digits obtained by **linearly interpolating between coordinates in $`z`$-space** of the full model — the digits morph smoothly from one class to another (the left strip runs from 1s to 5s, the right from 7s through 9s to 1s). The paper does not interpret the interpolation itself (§5 only groups Figures 2 and 3 as “samples drawn from the generator net after training” that it believes are “at least competitive with the better generative models in the literature”); a common reading is that smooth interpolation suggests the model has not simply memorised training images. *Source: Goodfellow et al. (2014), Generative Adversarial Nets, Fig 3, p.7.*
 
@@ -132,7 +134,9 @@ Extracted figures live under `wiki/source-figures/src-gan-2014/` (`raw/` = extra
 
 ## Lineage
 
-**No parent**: The paper names only parts that it uses or joins.
+**Grew out of**
+
+- Gutmann, 2010, Noise-contrastive estimation (`gutmann2010nce`; idea; no page here). For: adversarial nets, a framework for estimating generative models by an adversarial process. Kept: A model that generates data is fitted by means of a task of telling real data from other data. Changed: A second network of its own does the telling apart, and the two networks learn against each other; before, the generative model itself had to do the telling apart, against samples from a fixed source of noise. “In NCE, as in this work, a discriminative training criterion is employed to fit a generative model. However, rather than fitting a separate discriminative model, the generative model itself is used to discriminate generated data from samples a fixed noise distribution.” (PDF p. 2)
 
 **Source not named**
 
@@ -190,7 +194,7 @@ Extracted figures live under `wiki/source-figures/src-gan-2014/` (`raw/` = extra
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - [maintenance] 2026-06-17 — reciprocal lineage backfill: added [src-stable-diffusion-2022](src-stable-diffusion-2022.md) (led-to) to `## Connections`. Reciprocates Stable Diffusion / LDM's already-audited `builds-on` (its perceptual-compression autoencoder uses a patch-based adversarial/GAN loss; SD's `lineage:` lists `goodfellow2014gan`) — Gate-3 `a6f022d8` Minor (reciprocity gap). Navigational link only; no fact, number, or citation changed; status stays `ai-verified`, the five AI-audit fields preserved. A `stale-reverify` queue entry was appended per the §6 editor-requeue duty (non-cosmetic edit to a trust-terminal page); the resulting `last_updated` > `cross_model_verified_on` staleness soft-warn is expected and benign.
 - 2026-10-15 — **`cross-verified → draft`** under the held-trusted Step-6 `rejected` terminal (ADR 0016), on the owner's ruling A of 2026-10-15 (residual drain session 3, `_meta/audit-simplification-manifests/I5-decisions.md` § Round 10). The recovery sweep's full re-audit of queue row q0230 (Gate 1+2 run `20261015T215211Z-66598934`, audit-id 412aef13) tallied `rejected`: 3 Critical, 5 Major, 23 Minor. The Criticals: L41 calls sampling without an explicit density 'a genuinely new idea in 2014', although the paper's §2 places that idea in earlier work (GSN, AEVB, stochastic backpropagation); L126 calls VAE and DDPM 'likelihood-free', contradicting the trusted VAE and DDPM pages and this page's own Connections; L116 describes Figure 3 as one strip running 1 → 5 → 7, where the figure shows two strips (1 → 5 and 7 → 9 → 1). Independent V-rounds on the rendered PDF confirmed every Critical and Major. The one Step-6 disconfirmation attempt upheld L41 (Critical, wrong attribution) and L126 (Critical), and confirmed L116 as a real error but dissented to Major; `rejected` stands on the wrong-attribution Critical. The five AI-audit fields are stripped. The page is not repaired in this commit; the findings are listed in the report `_meta/audit-reports/2026-10-15-2309-src-gan-2014-reaudit1.md` (git-ignored) and its ledger, for the re-promotion audit. Cascade: one frontmatter citer, `wiki/concepts/dropout.md` (`sources:`), surfaced for re-review in `wiki/log.md`.

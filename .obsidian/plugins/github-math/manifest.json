@@ -1,0 +1,9 @@
+{
+  "id": "github-math",
+  "name": "GitHub math for this wiki",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Shows the formulas of this wiki, which are written in GitHub's form. Changes no file and uses no network.",
+  "author": "AI Key Papers wiki",
+  "isDesktopOnly": false
+}

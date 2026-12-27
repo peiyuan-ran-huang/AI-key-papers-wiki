@@ -9,7 +9,7 @@ sources: [haugg2026fahrface]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-09
 audited_by: paper-audit-v0.22.1
-cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under the _meta/agent-runtime.md writer-family route (mixed authorship: Codex ingest 00a60ddb + Claude Step-6 FIX-1 to FIX-3 and the granted FIX-4): codex(gpt-6.2-sol) + claude(claude-opus-5-5), both CLEAN, report _meta/audit-reports/2026-12-09-0724-src-fahr-face-2026-r5.md
+cross_model_verified_by: codex(gpt-6.2-sol)
 cross_model_verified_on: 2026-12-09
 citation_key: haugg2026fahrface
 doi: 10.1016/j.landig.2026.101056

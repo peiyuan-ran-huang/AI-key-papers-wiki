@@ -110,50 +110,65 @@ so insertion scales like search and, "at least for relatively low dimensional da
 > Figure images extracted **2026-09-25** via the vetted Docling sidecar (`paper-ingest/scripts/extract-figures.py`); manifest: `wiki/source-figures/src-hnsw-2016/manifest.json`. Docling returned 17 images: Figures 1–15 of the paper, plus two unlabelled images on p.13 that are **author photographs** from the biography section, which are not figures and are **not** embedded or described here. Every embedded image below was **visually verified** against its caption at ingest; the manifest's file numbering on p.6 does not follow the figure numbering (file `fig-05` is Figure 6 and file `fig-06` is Figure 5), and the pairing below is by the caption label and the image content. `raw/` files are extractor ground-truth (never hand-edited). Captions are quoted from the source text; the short description after each is the page's own reading of the image, limited to its panel titles, axes and legends. Table 1 (dataset parameters) is not an image and is described in `## Results`.
 
 - **Figure 1 — The layered search.** "Illustration of the Hierarchical NSW idea. The search starts from an element from the top layer (shown red). Red arrows show direction of the greedy algorithm from the entry point to the query (shown green)." The image shows three layers (Layer=2, 1, 0) with an arrow labelled "Decreasing characteristic radius".
-  *Figure omitted in the public edition; see Figure 1 in the [original paper](https://arxiv.org/abs/1603.09320).*
+  ![Figure 1 — three stacked graph layers; a greedy path descends from a red entry point on Layer 2 to a green query on Layer 0](../figures/src-hnsw-2016/fig-01-page-3.png)
   *Source: Malkov and Yashunin (2020), "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs", Fig 1.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 2 — The neighbour-selection heuristic.** "Illustration of the heuristic used to select the graph neighbors for two isolated clusters. A new element is inserted on the boundary of Cluster 1. All of the closest neighbors of the element belong to the Cluster 1, thus missing the edges of Delaunay graph between the clusters. The heuristic, however, selects element e2 from Cluster 2, thus, maintaining the global connectivity in case the inserted element is the closest to e2 compared to any other element from Cluster 1."
-  *Figure omitted in the public edition; see Figure 2 in the [original paper](https://arxiv.org/abs/1603.09320).*
+  ![Figure 2 — an inserted element on the edge of Cluster 1 with an extra link, selected by the heuristic, to element e2 in Cluster 2](../figures/src-hnsw-2016/fig-02-page-3.png)
   *Source: Malkov and Yashunin (2020), "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs", Fig 2.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 3 — Level multiplier, low-dimensional data.** "Plots for query time vs mL parameter for 10M random vectors with d=4. The autoselected value 1/ln(M) for mL is shown by an arrow." Two curves, "Simple neighbors" and "Heuristic".
-  *Figure omitted in the public edition; see Figure 3 in the [original paper](https://arxiv.org/abs/1603.09320).*
+  ![Figure 3 — query time vs mL for 10M d=4 random vectors, simple-neighbour and heuristic curves, with the autoselected mL marked](../figures/src-hnsw-2016/fig-03-page-6.png)
   *Source: Malkov and Yashunin (2020), "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs", Fig 3.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 4 — Level multiplier, high-dimensional data.** "Plots for query time vs mL parameter for 100k random vectors with d=1024. The autoselected value 1/ln(M) for mL is shown by an arrow." Two curves, "Simple neighbors" and "Heuristic".
-  *Figure omitted in the public edition; see Figure 4 in the [original paper](https://arxiv.org/abs/1603.09320).*
+  ![Figure 4 — query time vs mL for 100k d=1024 random vectors, simple-neighbour and heuristic curves](../figures/src-hnsw-2016/fig-04-page-6.png)
   *Source: Malkov and Yashunin (2020), "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs", Fig 4.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 5 — Level multiplier, SIFT.** "Plots for query time vs mL parameter for 5M SIFT learn dataset. The autoselected value 1/ln(M) for mL is shown by an arrow." Two curves, "Simple Neighbors" and "Heuristic".
-  *Figure omitted in the public edition; see Figure 5 in the [original paper](https://arxiv.org/abs/1603.09320).*
+  ![Figure 5 — query time vs mL for 5M SIFT, simple-neighbour and heuristic curves, with the autoselected mL marked](../figures/src-hnsw-2016/fig-06-page-6.png)
   *Source: Malkov and Yashunin (2020), "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs", Fig 5.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 6 — Maximum connections on the ground layer.** "Plots for query time vs Mmax0 parameter for 5M SIFT learn dataset. The autoselected value 2·M for Mmax0 is shown by an arrow." Three curves, for recall 0.4, 0.8 and 0.94.
-  *Figure omitted in the public edition; see Figure 6 in the [original paper](https://arxiv.org/abs/1603.09320).*
+  ![Figure 6 — query time vs Mmax0 for 5M SIFT at three recall levels, with the autoselected Mmax0 marked](../figures/src-hnsw-2016/fig-05-page-6.png)
   *Source: Malkov and Yashunin (2020), "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs", Fig 6.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 7 — Neighbour selection on clustered data.** "Effect of the method of neighbor selections (baseline corresponds to alg. 3, heuristic to alg. 4) on clustered (100 random isolated clusters) and non-clustered d=10 random vector data." Recall vs query time for four settings (baseline or heuristic, with no clusters or 100 clusters).
-  *Figure omitted in the public edition; see Figure 7 in the [original paper](https://arxiv.org/abs/1603.09320).*
+  ![Figure 7 — recall vs query time for baseline and heuristic neighbour selection, on clustered and non-clustered d=10 data](../figures/src-hnsw-2016/fig-07-page-6.png)
   *Source: Malkov and Yashunin (2020), "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs", Fig 7.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 8 — Effect of M.** "Plots for recall error vs query time for different parameters of M for Hierarchical NSW on 5M SIFT learn dataset." Curves for M = 2, 3, 6, 12, 20 and 40.
-  *Figure omitted in the public edition; see Figure 8 in the [original paper](https://arxiv.org/abs/1603.09320).*
+  ![Figure 8 — recall error vs query time on 5M SIFT for six values of M](../figures/src-hnsw-2016/fig-08-page-6.png)
   *Source: Malkov and Yashunin (2020), "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs", Fig 8.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 9 — Parallel construction.** "Construction time for Hierarchical NSW on 10M SIFT dataset for different numbers of threads on two CPUs." Build time in minutes vs thread count, one curve per CPU system.
-  *Figure omitted in the public edition; see Figure 9 in the [original paper](https://arxiv.org/abs/1603.09320).*
+  ![Figure 9 — build time vs thread count on 10M SIFT for two CPU systems](../figures/src-hnsw-2016/fig-09-page-7.png)
   *Source: Malkov and Yashunin (2020), "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs", Fig 9.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 10 — Query time vs build time.** "Plots of the query time vs construction time tradeoff for Hierarchical NSW on 10M SIFT dataset."
-  *Figure omitted in the public edition; see Figure 10 in the [original paper](https://arxiv.org/abs/1603.09320).*
+  ![Figure 10 — query time vs build time on 10M SIFT](../figures/src-hnsw-2016/fig-10-page-7.png)
   *Source: Malkov and Yashunin (2020), "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs", Fig 10.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 11 — Search effort vs dataset size.** "Plots of the ef parameter required to get fixed accuracies vs the dataset size for d=4 random vector data." Curves for recall 0.9, 0.99 and 0.999, with dataset size on a logarithmic axis.
-  *Figure omitted in the public edition; see Figure 11 in the [original paper](https://arxiv.org/abs/1603.09320).*
+  ![Figure 11 — average ef needed to reach target recall vs dataset size, d=4 random vectors, three recall targets](../figures/src-hnsw-2016/fig-11-page-7.png)
   *Source: Malkov and Yashunin (2020), "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs", Fig 11.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 12 — NSW vs Hierarchical NSW.** "Comparison between NSW and Hierarchical NSW: (a) distance calculation number vs accuracy tradeoff for a 10 million 4-dimensional random vectors dataset; (b-c) performance scaling in terms of number of distance calculations (b) and raw query(c) time on a 8-dimensional random vectors dataset."
-  *Figure omitted in the public edition; see Figure 12 in the [original paper](https://arxiv.org/abs/1603.09320).*
+  ![Figure 12 — three panels comparing NSW and Hierarchical NSW: distance computations vs recall error, and distance computations and query time vs dataset size](../figures/src-hnsw-2016/fig-12-page-8.png)
   *Source: Malkov and Yashunin (2020), "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs", Fig 12.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 13 — Comparison with open-source vector-search libraries.** "Results of the comparison of Hierarchical NSW with open source implementations of K-ANNS algorithms on five datasets for 10-NN searches. The time of a brute-force search is denoted as the BF." Recall vs query time; legends name Hierarchical NSW, NSW, Annoy, VP-tree and FLANN (and FALCONN on the GloVe panel). *(Reading note, the page's own observation: the caption says "five datasets", but the image has six panels, titled 1M SIFT, 1.2M GloVe, 2M CoPhIR, 30M random d=4, 60k MNIST and 1M Deep.)*
-  *Figure omitted in the public edition; see Figure 13 in the [original paper](https://arxiv.org/abs/1603.09320).*
+  ![Figure 13 — six recall-vs-query-time panels comparing Hierarchical NSW with NSW, Annoy, VP-tree and FLANN](../figures/src-hnsw-2016/fig-13-page-9.png)
   *Source: Malkov and Yashunin (2020), "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs", Fig 13.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 14 — Comparison with general-space methods.** "Results of the comparison of Hierarchical NSW with general space K-ANNS algorithms from the Non Metric Space Library on five datasets for 10-NN searches. The time of a brute-force search is denoted as the BF." Five panels (4M Wiki-sparse, 2M Wiki-8 (JS-div), 1M DNA (edit dist), 2M Wiki-128 (JS-div), 1M ImageNet); the Wiki-8 panel plots the number of distance computations rather than query time.
-  *Figure omitted in the public edition; see Figure 14 in the [original paper](https://arxiv.org/abs/1603.09320).*
+  ![Figure 14 — five recall panels comparing Hierarchical NSW with NSW, VP-tree, NAPP and other general-space methods](../figures/src-hnsw-2016/fig-14-page-10.png)
   *Source: Malkov and Yashunin (2020), "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs", Fig 14.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 15 — Comparison with Faiss on 200M SIFT.** "Results of comparison with Faiss library on the 200M SIFT dataset from [13]. The inset shows the scaling of the query time vs the dataset size for Hierarchical NSW." Recall vs query time for two Faiss and two HNSW configurations.
-  *Figure omitted in the public edition; see Figure 15 in the [original paper](https://arxiv.org/abs/1603.09320).*
+  ![Figure 15 — recall vs query time for two Faiss and two HNSW configurations on 200M SIFT, with an inset of HNSW query time vs dataset size](../figures/src-hnsw-2016/fig-15-page-10.png)
   *Source: Malkov and Yashunin (2020), "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs", Fig 15.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 ## Key innovation
 **Separating graph links by length scale into randomly assigned layers.** NSW kept long and short links in one graph, and its greedy search "tends to go through the same hubs as the network grows", hubs whose number of connections grows logarithmically with the network size. HNSW puts each element into a random number of nested layers, searches the sparse upper layers first to get close to the query cheaply, and keeps a constant cap on connections per layer, which the paper's analysis ties to logarithmic scaling. The second ingredient is the neighbour-selection heuristic, which keeps links spread in different directions so that greedy search does not get stuck at cluster boundaries. Together they make the method robust across low-dimensional, high-dimensional and clustered data, which the paper stresses as "a strong feature which makes it very attractive for practical applications."

@@ -3,7 +3,7 @@ title: "U-Net: convolutional networks for biomedical image segmentation"
 type: source
 tags: [CNN, CV, image-segmentation, encoder-decoder, skip-connection, data-augmentation, biomedical]
 created: 2026-06-06
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-11-02
@@ -126,20 +126,24 @@ The paper applies U-Net to three segmentation tasks (§4).
 **Speed / cost (abstract, §5).** "Segmentation of a 512x512 image takes less than a second on a recent GPU"; the network "has a very reasonable training time of only 10 hours on a NVidia Titan GPU (6 GB)."
 
 ## Figures
-> Figure images extracted **2026-06-06** via the vetted Docling sidecar (`paper-ingest/scripts/extract-figures.py`, wrapper `0.4-aikp.1`); manifest: `wiki/source-figures/src-u-net-2015/manifest.json`. Every embedded image was **visually verified** against its caption (the source PDF was read page-by-page at ingest). `raw/` files are extractor ground-truth (never hand-edited). Tables 1–2 are transcribed as markdown in `## Results` (not image-extracted).
+> Figure images extracted **2026-06-06** via the vetted Docling sidecar (`paper-ingest/scripts/extract-figures.py`, wrapper `0.4-aikp.1`); manifest: `wiki/source-figures/src-u-net-2015/manifest.json`. Every embedded image was **visually verified** against its caption (the source PDF was read page-by-page at ingest). `raw/` files are extractor ground-truth (never hand-edited). Each caption names its source. Tables 1–2 are transcribed as markdown in `## Results` (not image-extracted).
 
 - **Figure 1 — the U-Net architecture** (example for 32×32 px at the lowest resolution). "Each blue box corresponds to a multi-channel feature map. The number of channels is denoted on top of the box. The x-y-size is provided at the lower left edge of the box. White boxes represent copied feature maps. The arrows denote the different operations." The left contracting path (64→128→256→512→1024 channels, 572² down to 32²), the right expansive path (up-convolutions, copy-and-crop skip connections), and the final 1×1 conv to 2 output classes.
-  *Figure omitted in the public edition; see Figure 1 in the [original paper](https://arxiv.org/abs/1505.04597).*
+  ![Figure 1 — the U-Net architecture](../figures/src-u-net-2015/fig-01-page-2.png)
   *Source: Ronneberger et al. (2015), "U-Net: Convolutional Networks for Biomedical Image Segmentation", Fig 1.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 2 — the overlap-tile strategy** for seamless segmentation of arbitrarily large images. "Prediction of the segmentation in the yellow area, requires image data within the blue area as input. Missing input data is extrapolated by mirroring" *(sic — the source's comma, and no closing full stop)*.
-  *Figure omitted in the public edition; see Figure 2 in the [original paper](https://arxiv.org/abs/1505.04597).*
+  ![Figure 2 — overlap-tile strategy with mirror-extrapolated borders](../figures/src-u-net-2015/fig-02-page-3.png)
   *Source: Ronneberger et al. (2015), "U-Net: Convolutional Networks for Biomedical Image Segmentation", Fig 2.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 3 — HeLa cells (DIC microscopy) and the weighted loss.** (a) raw image; (b) ground-truth overlay (colours = different HeLa-cell instances); (c) generated segmentation mask (white foreground, black background); (d) the pixel-wise loss-weight map that forces the network to learn the border pixels.
-  *Figure omitted in the public edition; see Figure 3 in the [original paper](https://arxiv.org/abs/1505.04597).*
+  ![Figure 3 — HeLa cells, ground truth, mask, and loss-weight map](../figures/src-u-net-2015/fig-03-page-5.png)
   *Source: Ronneberger et al. (2015), "U-Net: Convolutional Networks for Biomedical Image Segmentation", Fig 3.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 4 — results on the ISBI cell tracking challenge.** (a) part of an input image from "PhC-U373"; (b) its segmentation (cyan mask) with manual ground truth (yellow border); (c) input from "DIC-HeLa"; (d) its segmentation (random-coloured masks) with manual ground truth (yellow border).
-  *Figure omitted in the public edition; see Figure 4 in the [original paper](https://arxiv.org/abs/1505.04597).*
+  ![Figure 4 — ISBI cell-tracking segmentation results](../figures/src-u-net-2015/fig-04-page-7.png)
   *Source: Ronneberger et al. (2015), "U-Net: Convolutional Networks for Biomedical Image Segmentation", Fig 4.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 ## Key innovation
 **The symmetric encoder–decoder with concatenative skip connections — "u-shaped" — for end-to-end dense segmentation from tiny datasets.** U-Net extends the fully-convolutional network [9] with what the paper calls "[o]ne important modification": the expansive (decoder) path carries "a large number of feature channels," so it is roughly symmetric to the contracting (encoder) path. In U-Net that combination takes the form of **concatenating, at each resolution level, the high-resolution feature map copied (and cropped) from the matching encoder level** (§2). This lets context (from the deep, coarse layers) and precise localization (from the shallow, high-resolution copies) be combined in one forward pass. Three supporting ideas, each with its own purpose in the paper: the **overlap-tile strategy** with mirror-extrapolated borders (segment arbitrarily large images within fixed GPU memory), the **weighted cross-entropy loss** that upweights the thin borders between touching instances (to separate touching objects of the same class), and **excessive elastic-deformation augmentation**, which the paper credits with training from very few annotated images. The result — 23 conv layers, no fully-connected layers, sub-second inference — won the ISBI 2015 cell-tracking challenge by a large margin on the two most challenging 2D transmitted-light datasets (phase contrast and DIC).
@@ -221,7 +225,7 @@ The paper applies U-Net to three segmentation tasks (§4).
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - [migration] 2026-06-07 — status `canonical` → `ai-verified` (constitution v0.4). The new ladder inserts an `ai-verified` level meaning "all three AI audit gates cleared"; `canonical` now additionally requires human review (`human_reviewed_by` / `human_reviewed_on`), which this page has not had. A re-classification, not a demotion: the four AI-audit fields are preserved, and this page's Gate-3 clearance is the existing `[promote] … → canonical (gate3-id …)` line in `wiki/log.md` (now read as the `ai-verified` clearance).
 - [maintenance] 2026-06-10 — Fable 5 full re-verification (5-dimension fan-out vs raw PDF + extracts; report `_meta/audit-reports/2026-06-10-src-u-net-2015-reverify.md`). All numbers (Tables 1–2 cell-by-cell, hyperparameters, EM/IOU results), quotes, prose, and figures re-verified clean. 2 fidelity fixes applied: (1) `## Method` softmax + Eq 1 + Eq 2 (and the two echoing inline references in the newcomer Analogy and Glossary) — the pixel-position argument restored to **bold** $`\mathbf{x}`$ to match the paper's own vector notation (the constitution's "Preserve the paper's own notation"); confirmed by a blind visual transcription of PDF pp.4–5 (legibility: clear — every occurrence of the position vector is bold roman x). (2) Figure 4 caption — restored the source's "part of an input image" qualifier on panel (a) (the prior caption dropped "part of", implying the full input rather than a crop). The reciprocal AlexNet→U-Net lineage link surfaced here was added on the AlexNet side (its 2026-06-10 maintenance entry). Status stays `ai-verified`; the four AI-audit fields preserved (notation + caption fidelity restoration, no factual/numeric change).

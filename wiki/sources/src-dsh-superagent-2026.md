@@ -3,7 +3,7 @@ title: "Exploring Super-agent Design: Towards a More Autonomous Agent System"
 type: source
 tags: [agent, LLM, event-driven, multi-agent, context-management]
 created: 2026-11-24
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [qiao2026superagent]
 citation_key: qiao2026superagent
@@ -22,7 +22,7 @@ source_extract_sha256: 2fb315362c5ee541e5c0c4eb9264b08caf1a4948eae7fb0ef176eeaeb
 audit_scope: facts-and-teaching
 audited_on: 2026-12-21
 audited_by: paper-audit-v0.26.0
-cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under ADR 0031 § 2026-12-20 audit addendum p187, approval 13 and ADR 0032 (mixed authorship: Codex ingest 586bad7a + Claude pre-audit step FIX-0, FIX-1 and FIX-2): codex(gpt-6.2-sol) + claude(claude-opus-5-5), all two chunks CLEAN, report _meta/audit-reports/2026-12-21-0140-src-dsh-superagent-2026.md
+cross_model_verified_by: codex(gpt-6.2-sol)
 cross_model_verified_on: 2026-12-21
 ---
 > **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
@@ -130,9 +130,9 @@ The architecture makes task isolation a system choice. A Router preserves the sh
 
 **Source not named**
 
-- Two-level architecture (Router and Worker layers): no source named; the article only sets it apart from "a typical Agent Team", a general pattern without a work.
+- Two-level architecture (Router and Worker layers): no source named; the article compares it with "a typical Agent Team", a general pattern without a work: similar in structure, different in focus.
 - Event-driven design: Fast Path / Slow Path, Inline and Spill, locality and speculative execution are credited to computer systems and compiler optimization in general, no work named.
-- Separating compute, state and environments: compute-storage separation is credited to computer systems in general, no work named.
+- Separating compute, state and environments: compute-storage separation is credited to computer systems in general; the one work named for this part is Anthropic's article "Decoupling the brain from the hands", which is said to take the same approach.
 - Watchdog: an independent control loop outside the main system; no source named.
 
 ## Connections

@@ -7,10 +7,10 @@ last_updated: 2026-12-24
 status: cross-verified
 sources: [stelzer2026biology]
 audit_scope: facts-and-teaching
-audited_on: 2026-09-25
-audited_by: paper-audit-v0.14.0
-cross_model_verified_by: codex(gpt-6-sol)
-cross_model_verified_on: 2026-09-25
+audited_on: 2026-12-27
+audited_by: paper-audit-v0.29.0
+cross_model_verified_by: codex(gpt-6.2-sol)
+cross_model_verified_on: 2026-12-26
 citation_key: stelzer2026biology
 doi: "10.1016/j.cell.2026.07.003"
 year: 2026
@@ -22,7 +22,7 @@ lineage: []
 task: biological-modeling-perspective
 venue: "Cell 189(19):5905-5908 (September 2026), doi:10.1016/j.cell.2026.07.003, per Crossref and OpenAlex (both read 2026-09-25). Article type Leading Edge / Perspective, from the PDF's own p.1 header (Crossref records only the type journal-article). The in-hand PDF is Elsevier's CORRECTED PROOF, not the paginated version of record: p.1 carries a banner asking readers to cite the article as in press, the PDF's metadata Subject calls it a corrected proof and gives the same DOI, its pages are numbered 1-4 with a footer that reads Cell 189 and September 17, 2026, and the final pp. 5905-5908 text was not checked against it. Locators on this page are therefore section headings, not page numbers. Dates disagree across sources and are not resolved here: Crossref gives no online date, published-print 2026-09 and a record-creation date of 2026-07-28; OpenAlex gives publication_date 2026-07-28; the proof's footer gives September 17, 2026. No supplemental information is referred to anywhere in the proof (inferred absent; the publisher's own supplementary listing was not read)."
 ---
-> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. It passed its last audit on 2026-09-25, under the wiki's earlier rule, which let a page pass with up to two major problems outstanding; minor problems and claims the checkers could not confirm may also remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # Why Machines Don't Speak Biology: Toward Native Biological Language Models (2026)

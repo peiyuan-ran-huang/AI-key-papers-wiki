@@ -20,7 +20,7 @@ lineage: [duchi2011adagrad, tieleman2012rmsprop]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-14
 audited_by: paper-audit-v0.25.0
-cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under ADR 0028 and ADR 0032 (mixed authorship: Codex ingest 3ac3b840 + Claude FIX-1): codex(gpt-6.2-sol) + claude(claude-opus-5-5), both CLEAN, report _meta/audit-reports/2026-12-14-0603-src-adam-2014.md
+cross_model_verified_by: codex(gpt-6.2-sol)
 cross_model_verified_on: 2026-12-14
 ---
 > **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)

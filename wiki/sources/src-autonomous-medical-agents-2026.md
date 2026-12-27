@@ -3,7 +3,7 @@ title: "Towards autonomous medical artificial intelligence agents"
 type: source
 tags: [LLM, agent, health-bio, EHR, FHIR, tool-use, clinical-decision-support, evaluation]
 created: 2026-11-04
-last_updated: 2026-12-26
+last_updated: 2026-12-27
 status: cross-verified
 sources: [ferber2026autonomousagents]
 audit_scope: facts-and-teaching
@@ -167,7 +167,7 @@ Attribution for all figures below: Source: Ferber et al. (2026), *Towards autono
 **Source not named**
 
 - The patient agent that answers only from the documented history: the paper names no work from which this simulation is taken (AgentClinic is credited only for the term and for the bias conditions).
-- The agent that calls tools step by step and plans with a reasoning tool: described as an emerging paradigm, without a single source.
+- The agent that calls tools step by step and plans with a reasoning tool: described as an emerging paradigm, for which the introduction cites an announcement by Anthropic of 2024; for the idea of the reasoning tool it names no source, only the model behind it (OpenAI o1).
 
 **Led to**
 

@@ -253,7 +253,7 @@ Two intertwined ideas the paper is remembered for:
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - 2026-07-01 — **[ingest]** created as `draft` from `raw/papers/src-camel-2023.pdf`; identifiers verified (arXiv 2303.17760 v2, cs.AI, 2 Nov 2023; v1 Mar 2023; citation_key `li2023camel`; first author Guohao Li, KAUST; NeurIPS 2023, year 2023, no preprint-vs-venue divergence). Text-first figure convention (agent batch); Tables 1–9 + Figs 8–9 render-verified against the PDF images. Tier-1 light review 8/8.
 - 2026-07-01 — **[Gate 1+2]** `draft → audit-passed` (audit-id `79403d7`; report `_meta/audit-reports/2026-07-01-2339-src-camel-2023.md`). Gate 1 = 7 blind fresh-spawn Opus theme-rounds R1–R7 → initial **0 Critical / 3 Major / ~11 Minor** (needs-fix); FIX-1 applied → residual **0C/0M** (the 3 Majors were framing/coverage — a false "figure-deferral loses no number" claim, a donut-vs-bar chart-type error, and the omitted 5th **Misalignment** dataset + the paper's own misuse-risk limitation [V-round confirmed]; **zero source numbers were wrong**). Gate 2 = genuine GPT-5 (`codex exec -m gpt-5.5`, smoke MODEL=GPT-5) → verified=172 / mismatch=0 / extraction-suspect=47 → **CLEAN**; the 47 extraction-suspects (15 math-glyph: calligraphic 𝒫/ℱ/𝒜/𝒰/ℐ/𝒮/ℳ + Eqs 1–4; 20 Table-2 + 12 Table-7 `pdftotext -layout` column displacements) were blind-adjudicated by 3 context-less Opus witnesses against the PDF renders (pp.4–5, 9–10, 67) → **all 47 resolved-in-favour, 0 confirmed-mismatch**. Zero source numbers altered.

@@ -1,0 +1,18 @@
+/* Formulas of this wiki are written for GitHub, with backticks inside the dollar signs.
+   Obsidian shows these backticks as small marks before and after a formula; this hides them. */
+.math mjx-mo[data-latex="`"] {
+  display: none;
+}
+
+/* A folding block: Obsidian puts what it holds beside it, not inside, so that it stays in sight.
+   This hides these parts (up to eight) while the block is closed. It stops at the end of the block. */
+.el-details:has(> details:not([open])) + [class^="el-"],
+.el-details:has(> details:not([open])) + [class^="el-"] + [class^="el-"],
+.el-details:has(> details:not([open])) + [class^="el-"] + [class^="el-"] + [class^="el-"],
+.el-details:has(> details:not([open])) + [class^="el-"] + [class^="el-"] + [class^="el-"] + [class^="el-"],
+.el-details:has(> details:not([open])) + [class^="el-"] + [class^="el-"] + [class^="el-"] + [class^="el-"] + [class^="el-"],
+.el-details:has(> details:not([open])) + [class^="el-"] + [class^="el-"] + [class^="el-"] + [class^="el-"] + [class^="el-"] + [class^="el-"],
+.el-details:has(> details:not([open])) + [class^="el-"] + [class^="el-"] + [class^="el-"] + [class^="el-"] + [class^="el-"] + [class^="el-"] + [class^="el-"],
+.el-details:has(> details:not([open])) + [class^="el-"] + [class^="el-"] + [class^="el-"] + [class^="el-"] + [class^="el-"] + [class^="el-"] + [class^="el-"] + [class^="el-"] {
+  display: none;
+}

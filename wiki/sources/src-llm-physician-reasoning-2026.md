@@ -3,12 +3,12 @@ title: 'Performance of a large language model on the reasoning tasks of a physic
 type: source
 tags: [o1, health-bio, clinical-AI, LLM, clinical-reasoning, differential-diagnosis, evaluation, reader-study, reasoning-model, R-IDEA]
 created: 2026-07-03
-last_updated: 2026-12-26
+last_updated: 2026-12-27
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-10-22
 audited_by: paper-audit-v0.21.3
-cross_model_verified_by: codex(gpt-6.1-sol)   # dual Gate 2 2026-10-22 (owner ruling 2026-10-22, p62 only; writer family unknown): codex(gpt-6.1-sol) + claude(claude-opus-5-5), report _meta/audit-reports/2026-10-22-2326-src-llm-physician-reasoning-2026.md
+cross_model_verified_by: codex(gpt-6.1-sol)
 cross_model_verified_on: 2026-10-22
 sources: [brodeur2026reasoning]
 citation_key: brodeur2026reasoning
@@ -114,7 +114,7 @@ Figures described in text (text-first health-bio convention — no figure-extrac
 
 **Source not named**
 
-- The emergency room study (blinded second opinions at three points of care): no source is given for its design.
+- The emergency room study (blinded second opinions at three points of care): the main article gives no source for its design; its online supplement, which holds the detailed methods, is not among our files.
 
 ## Connections
 
@@ -164,7 +164,7 @@ The paper's own stated limitations and open directions:
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - 2026-07-03 — [paper-audit] Gate 1 (7 fresh-spawn Opus D-rounds R1–R7) + Gate 2 (codex GPT-5, genuine cross-model) → **passed** (post-fix; raw 1 Critical + 1 Major). The Critical — `key_innovation` + `## Key innovation` #2 claimed "the first" blinded ED second-opinion study, a primacy the paper does not assert — and the Major — `## Lineage` mis-dated Morgan et al. (ref 21) as 2025 (correct **2021**; JAMA Intern. Med. 181:747–755) — were V-round-confirmed and fixed. 12 beneficial edits total (1 Critical + 1 Major + 10 Minor/integrity, incl. a spliced-quote correction in `## Quotes`), re-verified by a fresh independent Opus pass (faithful=12 problem=0 uncertain=1 [Fig. 1 bar-height, render-confirmed]; NUMBERS-ALTERED none). Gate 2: `verified=64 mismatch=2 extraction-suspect=3 not-in-source=8` (the 2 mismatches = Morgan year + Horvitz "Microsoft", both corroborating R2 and fixed; the 3 extraction-suspects — byline markers / Fig. 1 labels / figure-distribution — all resolved-in-favour by the R6 PDF render; the 8 not-in-source all benign analogies / external-knowledge classifications / links / metadata). Report `_meta/audit-reports/2026-07-03-2147-src-llm-physician-reasoning-2026.md` (+ gate2 codex transcript sidecar); audit-id `9ca4c50b`.
 - 2026-07-03 — [promote] draft → audit-passed (5 AI-audit fields written; `__ingest_review` removed).

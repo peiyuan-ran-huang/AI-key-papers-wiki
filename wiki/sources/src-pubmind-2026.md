@@ -3,13 +3,13 @@ title: "PubMind: literature-based genetic variant extraction and functional anno
 type: source
 tags: [NLP, LLM, genomics, variant-interpretation, literature-mining, prompting, few-shot]
 created: 2026-11-09
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [wang2026pubmind]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-09
 audited_by: paper-audit-v0.22.1
-cross_model_verified_by: claude(claude-opus-5-5)   # Gate 2 under the _meta/agent-runtime.md writer-family route (GPT-only authorship: Codex ingest 9b597966, page unchanged since): fresh claude -p --model opus arm, modelUsage claude-opus-5-5 only, no genuine in-scope mismatch, report _meta/audit-reports/2026-12-09-1900-src-pubmind-2026.md
+cross_model_verified_by: claude(claude-opus-5-5)
 cross_model_verified_on: 2026-12-09
 citation_key: wang2026pubmind
 doi: "10.1038/s41467-026-76834-4"
@@ -153,7 +153,7 @@ The distinctive contribution is the integration of inexpensive semantic screenin
 **Source not named**
 
 - PubMind: for its overall design (a filter stage, then prompted extraction by a language model, then normalisation) the paper names no earlier work as source.
-- PubMind-DB: no earlier database is named as the model for it; ClinVar and HGMD appear as resources with gaps.
+- PubMind-DB: no earlier database is named as the model for the whole; ClinVar and HGMD appear as resources with gaps, but the confidence tiers are said to be inspired by ClinVar, and the summary of pathogenicity follows a similar approach to ClinVar's.
 
 ## Connections
 

@@ -3,13 +3,13 @@ title: "Reporting guideline for the early stage clinical evaluation of decision 
 type: source
 tags: [AI, reporting-guidelines, clinical-evaluation, human-factors, safety, health-bio]
 created: 2026-11-06
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [vasey2022decideai]
 audit_scope: facts-and-teaching
 audited_on: 2026-11-10
 audited_by: paper-audit-v0.21.5
-cross_model_verified_by: codex(gpt-6.1-sol)   # dual Gate 2 under ADR 0028 and ADR 0032 (mixed/unknown authorship: unestablished ingest runtime + Claude Step-6 FIX-1): codex(gpt-6.1-sol) + claude(claude-opus-5-5), both CLEAN, report _meta/audit-reports/2026-11-10-1815-src-decide-ai-2022-r2.md
+cross_model_verified_by: codex(gpt-6.1-sol)
 cross_model_verified_on: 2026-11-10
 citation_key: vasey2022decideai
 doi: 10.1136/bmj-2022-070904
@@ -178,12 +178,12 @@ Source for all figures described here: Vasey et al. (2022), *Reporting guideline
 
 **Source not named**
 
-- The 17 AI specific items: they are said to come from the Delphi and consensus process; no single earlier guideline is named as their source.
+- The 17 AI specific items: they go back to an initial list drawn up from expert opinion, literature reviews, existing guidance and institutional documents, which was then revised in the Delphi and consensus process; no single earlier guideline is named as their source.
 
 ## Connections
 
 - [src-consort-ai-2020](src-consort-ai-2020.md) (uses) CONSORT-AI: DECIDE-AI asks studies to report which patients and input data qualify, echoing CONSORT-AI’s recommendation on input data. CONSORT-AI covers reports of randomised trials, while DECIDE-AI covers early live evaluation.
-- [src-spirit-ai-2020](src-spirit-ai-2020.md) (compares-with) SPIRIT-AI: DECIDE-AI sets itself beside SPIRIT-AI: SPIRIT-AI is for the protocols of randomised trials of AI systems, whereas DECIDE-AI is tied to a stage, the early live evaluation, and does not prescribe a study design.
+- [src-spirit-ai-2020](src-spirit-ai-2020.md) (compares-with) SPIRIT-AI: DECIDE-AI sets itself beside SPIRIT-AI, which it describes as a guideline for the protocols of randomised trials of AI systems (SPIRIT-AI itself speaks of clinical trial protocols). DECIDE-AI is tied to a stage, the early live evaluation, and does not prescribe a study design.
 - [src-tripod-ai-2024](src-tripod-ai-2024.md) (compares-with) TRIPOD+AI: The paper sets itself beside this guideline, which it calls TRIPOD-AI: that one is specific to a particular study design, while DECIDE-AI is focused on a stage of evaluation, the early clinical use of AI-based decision support systems.
 - human-factors (applies) Human factors: Human factors are one of the main subjects of DECIDE-AI: studies are asked to report which human factors methods and users they included, how usable the system was, and how users' performance changed as they learned to use it.
 - [src-clinical-agent-benchmark-2026](src-clinical-agent-benchmark-2026.md) (related) Benchmark of agent systems for clinical decisions: The benchmark tests AI agents on clinical questions and assesses safety in controlled simulations. DECIDE-AI sets out what to report in early studies of AI decision support in live clinical care.

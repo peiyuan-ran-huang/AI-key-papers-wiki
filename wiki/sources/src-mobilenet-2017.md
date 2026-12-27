@@ -201,23 +201,29 @@ All numbers verbatim from the source (transcribed from the visual PDF renders). 
 > Figure images extracted **2026-06-07** via the vetted Docling sidecar (`paper-ingest/scripts/extract-figures.py`, wrapper `0.4-aikp.1`); manifest: `wiki/source-figures/src-mobilenet-2017/manifest.json`. All 9 PDF pages were read as visual renders at ingest. Two manifest entries used the Tier-3 page-adjacency caption fallback: idx-1 (Figure 2 — image content verified correct at ingest) and idx-5, which the fallback **mislabelled "Table 12"** — the image was verified at ingest to be **Figure 6** (the MobileNet SSD detection example on p. 7); the manifest is extractor ground-truth and is not hand-edited, so the mislabel is documented here instead. Docling additionally detected 16 tables (not copied into the manifest; v0.1 limitation) — all 14 numbered tables are transcribed in `## Method`/`## Results`.
 
 - **Figure 1 — applications.** "MobileNet models can be applied to various recognition tasks for efficient on device intelligence." (Object detection, fine-grain classification, face attributes, landmark recognition around a phone.)
-  *Figure omitted in the public edition; see Figure 1 in the [original paper](https://arxiv.org/abs/1704.04861).*
+  ![Figure 1 — on-device application gallery](../figures/src-mobilenet-2017/fig-01-page-2.png)
   *Source: Howard et al. (2017), "MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications", Fig 1.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 2 — the factorization.** "The standard convolutional filters in (a) are replaced by two layers: depthwise convolution in (b) and pointwise convolution in (c) to build a depthwise separable filter." (Caption adjacency-matched by the extractor; image content verified at ingest.)
-  *Figure omitted in the public edition; see Figure 2 in the [original paper](https://arxiv.org/abs/1704.04861).*
+  ![Figure 2 — standard vs depthwise vs pointwise filter shapes](../figures/src-mobilenet-2017/fig-02-page-3.png)
   *Source: Howard et al. (2017), "MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications", Fig 2.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 3 — layer structure.** "Left: Standard convolutional layer with batchnorm and ReLU. Right: Depthwise Separable convolutions with Depthwise and Pointwise layers followed by batchnorm and ReLU."
-  *Figure omitted in the public edition; see Figure 3 in the [original paper](https://arxiv.org/abs/1704.04861).*
+  ![Figure 3 — standard conv block vs depthwise separable block](../figures/src-mobilenet-2017/fig-03-page-4.png)
   *Source: Howard et al. (2017), "MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications", Fig 3.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 4 — accuracy vs computation.** "This figure shows the trade off between computation (Mult-Adds) and accuracy on the ImageNet benchmark. Note the log linear dependence between accuracy and computation." (16 models: α ∈ {1, 0.75, 0.5, 0.25} × resolution ∈ {224, 192, 160, 128}.)
-  *Figure omitted in the public edition; see Figure 4 in the [original paper](https://arxiv.org/abs/1704.04861).*
+  ![Figure 4 — ImageNet accuracy vs Mult-Adds (log linear)](../figures/src-mobilenet-2017/fig-04-page-6.png)
   *Source: Howard et al. (2017), "MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications", Fig 4.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 5 — accuracy vs parameters.** "This figure shows the trade off between the number of parameters and accuracy on the ImageNet benchmark. The colors encode input resolutions. The number of parameters do not vary based on the input resolution."
-  *Figure omitted in the public edition; see Figure 5 in the [original paper](https://arxiv.org/abs/1704.04861).*
+  ![Figure 5 — ImageNet accuracy vs million parameters, colored by input resolution](../figures/src-mobilenet-2017/fig-05-page-6.png)
   *Source: Howard et al. (2017), "MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications", Fig 5.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 6 — detection example.** "Example objection detection results using MobileNet SSD." *(caption verbatim, including the source's "objection";* the extracted file is named `fig-06-page-7.png` and is mislabelled "Table 12" in the manifest by the Tier-3 adjacency fallback — image content verified to be this figure.)
-  *Figure omitted in the public edition; see Figure 6 in the [original paper](https://arxiv.org/abs/1704.04861).*
+  ![Figure 6 — MobileNet SSD street-scene detections (bus 98%, car 88%, persons)](../figures/src-mobilenet-2017/fig-06-page-7.png)
   *Source: Howard et al. (2017), "MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications", Fig 6.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 ## Key innovation
 
@@ -295,7 +301,7 @@ All numbers verbatim from the source (transcribed from the visual PDF renders). 
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - [migration] 2026-06-07 — status `canonical` → `ai-verified` (constitution v0.4). The new ladder inserts an `ai-verified` level meaning "all three AI audit gates cleared"; `canonical` now additionally requires human review (`human_reviewed_by` / `human_reviewed_on`), which this page has not had. A re-classification, not a demotion: the four AI-audit fields are preserved, and this page's Gate-3 clearance is the existing `[promote] … → canonical (gate3-id …)` line in `wiki/log.md` (now read as the `ai-verified` clearance).
 

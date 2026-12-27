@@ -3,7 +3,7 @@ title: 'ARIS: Autonomous Research via Adversarial Multi-Agent Collaboration'
 type: source
 tags: [LLM, agent, research-automation, harness, multi-agent, verification, memory]
 created: 2026-10-04
-last_updated: 2026-12-26
+last_updated: 2026-12-27
 status: cross-verified
 sources: [yang2026aris]
 citation_key: yang2026aris
@@ -127,7 +127,7 @@ The contribution joins durable project state and composable research workflows t
 **Source not named**
 
 - the reusable Markdown skill files (SKILL.md) and the model integrations via MCP: no source given.
-- the three-stage check of claims against evidence: motivated by reports and own debugging, no earlier method named.
+- the three-stage check of claims against evidence: motivated by community reports, own debugging and a published analysis of failures in AI scientist systems (Luo 2025); no earlier method named.
 
 ## Connections
 

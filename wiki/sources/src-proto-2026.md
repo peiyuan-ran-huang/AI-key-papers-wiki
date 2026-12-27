@@ -3,7 +3,7 @@ title: "A high-level programming language for generative biology with Proto"
 type: source
 tags: [generative, multimodal, agent, health-bio, protein-design, energy-based-model, MCMC, bioinformatics]
 created: 2026-07-07
-last_updated: 2026-12-26
+last_updated: 2026-12-27
 status: cross-verified
 sources: [merchant2026proto]
 citation_key: merchant2026proto
@@ -13,7 +13,7 @@ category: health-bio
 architecture_family: other
 paradigm: generative
 key_innovation: "A high-level, compositional programming language for generative biology that unifies diverse AI models under four primitives (sequences, constraints, generators, optimizers) formalized as a single energy-based model, enabling multi-objective, multi-modal biological design steerable by AI coding agents."
-lineage: [kschischang2001factor, hie2022language]
+lineage: [kschischang2001factor, hie2022language, listgarten2026reengineering]
 task: generative-biological-design
 venue: "bioRxiv preprint (not peer-reviewed)"
 audit_scope: facts-and-teaching
@@ -156,6 +156,7 @@ The paper also emphasises the **engineering** contribution: standardised open in
 
 - Kschischang, 2001, Factor graphs and the sum-product algorithm (`kschischang2001factor`; method; no page here). For: Proto, a high-level programming language for generative biology (four primitives, software infrastructure, user interfaces). Kept: The factor graph, a drawing in which one kind of node stands for variables, another for the factors that act on them, and lines show what depends on what. Changed: The drawing becomes the basis of a user interface for designing biological sequences: the variables are the designed sequences, and the factors are the generators that propose them or the constraints that score them. “The factorized structure of 𝜋 admits a natural graphical representation as a factor graph (Kschischang et al., 2001), a bipartite graphical model” (PDF p. 20)
 - Hie, 2022, A high-level programming language for generative protein design (`hie2022language`; idea; no page here). For: Proto, a high-level programming language for generative biology (four primitives, software infrastructure, user interfaces). Kept: programming with parts that are defined by their function instead of by a literal sequence, while a generative model finds the sequence. Changed: from proteins to DNA, RNA, proteins, ligands and their interactions, and not tied to one model. “A key conceptual contribution of this work is to therefore define modularity and compositionality at a functional or a semantic level, and to leverage generative modeling to bridge the gap between this higher level of abstraction and low-level biological sequences (Figure 1B) (Hie et al., 2022).” (PDF p. 3)
+- Listgarten, 2026, How artificial intelligence is reengineering protein engineering (`listgarten2026reengineering`; idea; no page here). For: Proto, a high-level programming language for generative biology (four primitives, software infrastructure, user interfaces). Kept: The thought that the design of biological molecules comes down to a few general parts. The Proto paper names four: a sequence, a rating of it, a way to propose sequences and a search for better ones. Changed: The four parts become the building blocks of a programming language, each with a fixed form. “application of these tools to biological design converges on a remarkably simple set of shared abstractions (Hie ... et al., 2022; Listgarten and Jiang, 2026).” (place not located)
 
 **Line of research**
 
@@ -167,7 +168,7 @@ The paper also emphasises the **engineering** contribution: standardised open in
 - [src-alphafold3-2024](src-alphafold3-2024.md) (uses) AlphaFold 3: Proto uses AlphaFold 3 to help select repressors based on predicted binding and to choose among candidate protein complexes based on its confidence scores.
 - [src-esmfold-2023](src-esmfold-2023.md) (uses) ESMFold: Proto uses ESMFold to predict the structure of candidate proteins. It scores those designs using ESMFold’s confidence in its predictions alongside measures of the predicted structures’ shape and symmetry.
 - [src-evo2-2026](src-evo2-2026.md) (uses) Evo 2: Proto uses Evo 2 to propose DNA sequences. It also revisits an Evo 2 design task that aims to match predicted regions of DNA accessibility to a target pattern, such as a Morse code message.
-- [src-rfdiffusion3-2026](src-rfdiffusion3-2026.md) (uses) RFdiffusion3: In one example program, Proto uses RFdiffusion3 to generate the backbones of a small protein meant to bind a receptor on tumour cells, while ProteinMPNN supplies the sequences. RFdiffusion3 is also included in Proto’s library of tools, as a model for designing structures.
+- [src-rfdiffusion3-2026](src-rfdiffusion3-2026.md) (uses) RFdiffusion3: Proto includes RFdiffusion3 in its library of tools as a model for designing structures, and uses it to generate the backbones of a small protein meant to bind a receptor on the surface of tumour cells.
 - [src-marrvel-mcp-2026](src-marrvel-mcp-2026.md) (related) MARRVEL-MCP: Both connect language models to specialised biological tools through ordinary language. MARRVEL-MCP helps interpret genetic variants in inherited disease, while Proto helps write programs to design biological sequences.
 - [src-omicos-2026](src-omicos-2026.md) (related) OmicOS: OmicOS and Proto both use the Model Context Protocol to connect AI agents to biological software. OmicOS exposes an omics software ecosystem, while Proto helps agents turn written descriptions into biological design programs.
 - [src-react-2022](src-react-2022.md) (related) ReAct: ReAct explores how language models can combine reasoning with action. Proto describes coding agents that pair a reasoning language model with software tools it can run.

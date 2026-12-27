@@ -9,7 +9,7 @@ sources: [liu2026medicalsuperintelligence]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-09
 audited_by: paper-audit-v0.22.1
-cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under the _meta/agent-runtime.md writer-family route (mixed authorship: Codex ingest 33e6bb3c + Claude Step-6 FIX-1 and FIX-2): codex(gpt-6.2-sol) + claude(claude-opus-5-5), both CLEAN, report _meta/audit-reports/2026-12-09-0047-src-medical-superintelligence-2026-r3.md
+cross_model_verified_by: codex(gpt-6.2-sol)
 cross_model_verified_on: 2026-12-09
 citation_key: liu2026medicalsuperintelligence
 doi: "10.1136/bmjdh-2026-000395"

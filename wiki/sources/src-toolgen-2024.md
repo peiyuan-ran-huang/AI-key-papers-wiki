@@ -3,7 +3,7 @@ title: "ToolGen: Unified Tool Retrieval and Calling via Generation"
 type: source
 tags: [NLP, agent, tool-use, retrieval, LLM, fine-tuning, generative-retrieval]
 created: 2026-07-02
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [wang2025toolgen]
 citation_key: wang2025toolgen
@@ -15,7 +15,7 @@ paradigm: supervised
 task: tool-retrieval-and-calling
 venue: "ICLR 2025 (arXiv:2410.03439; v1 4 Oct 2024, in-hand v3 29 Mar 2025, ICLR camera-ready stamped 'Published as a conference paper at ICLR 2025' on every page; cs.CL). Slug year = 2024 (arXiv v1); citation_key/frontmatter year = 2025 (venue), per the react/lats/bert preprint-vs-venue precedent."
 key_innovation: "Tool-as-token: each of ~47k real-world tools is added to the LLM's vocabulary as one unique 'virtual' token (atomic indexing, embedding initialised as the average embedding of the tool name), so tool retrieval and tool calling both become ordinary next-token generation — no separate retriever, no listing tools in the prompt. A three-stage finetune (tool memorization → retrieval training → end-to-end agent-tuning) on Llama-3-8B, with constrained beam search restricting outputs to the tool-token set, matches or beats dedicated retrievers and agent baselines while driving tool-name hallucination to zero."
-lineage: [hao2023toolkengpt]
+lineage: [hao2023toolkengpt, schick2023toolformer]
 audit_scope: facts-and-teaching
 audited_on: 2026-07-02
 audited_by: paper-audit-v0.7.1
@@ -126,6 +126,7 @@ In-Domain, ToolGen outperforms ToolRetriever by a large margin on every metric a
 **Grew out of**
 
 - Hao, 2023, ToolkenGPT: augmenting frozen language models with massive tools via tool embeddings (`hao2023toolkengpt`; idea; no page here). For: ToolGen, a framework that integrates tool retrieval and execution into the LLM's generative process using virtual tokens. Kept: Tools are represented by tokens of their own, added to the vocabulary of the language model, which calls a tool by producing its token. Changed: All parameters of the model are trained so that it knows each tool, and the token also serves to find the right tool among a very large number. “ToolkenGPT (Hao et al., 2023) introduces tool-specific tokens to trigger tool usage, a concept closest to our approach.” (PDF p. 3)
+- [Toolformer](src-toolformer-2023.md) (`schick2023toolformer`; method). For: ToolGen, a framework that integrates tool retrieval and execution into the LLM's generative process using virtual tokens. Kept: A language model is trained further, so that it calls tools while it writes. Changed: The method is made for a very large collection of tools, and the tools no longer have to be listed in the text given to the model. “Previous work include Toolformer and ToolkenGPT, already employed vocabulary expansion for tool learning. The main difference between our work and the others is: previous studies primarily demonstrate that through SFT (in Toolformer) or adding new tool tokens with pre-computed embeddings (in ToolKenGPT), LLMs can learn to use a very small number of tools.” (PDF p. 16)
 
 **Line of research**
 
@@ -137,15 +138,15 @@ In-Domain, ToolGen outperforms ToolRetriever by a large margin on every metric a
 
 ## Connections
 
-- [src-flashattention-2022](src-flashattention-2022.md) (uses) FlashAttention: ToolGen uses FlashAttention to save memory during training. FlashAttention computes attention exactly while moving less data between parts of the graphics card’s memory.
+- [src-toolformer-2023](src-toolformer-2023.md) (builds-on) Toolformer: Like Toolformer, ToolGen trains a language model further so that it calls tools while it writes. It handles a much larger collection and can choose a tool even when the prompt omits the list of available tools.
+- [src-flashattention-2022](src-flashattention-2022.md) (uses) FlashAttention: ToolGen uses FlashAttention to save memory. FlashAttention computes attention exactly while reducing data movement within the graphics card.
 - [src-llama-2023](src-llama-2023.md) (uses) LLaMA: ToolGen starts from a pretrained Llama 3 model, a later version of LLaMA. The study trains its ToolLlama-3 baseline on ToolBench using the same base model.
-- [src-react-2022](src-react-2022.md) (uses) ReAct: ToolGen's agent takes over ReAct's pattern of alternating reasoning and actions, but splits each step into three turns of a conversation: first the thought, then the token of the tool, then the inputs for that tool.
+- [src-react-2022](src-react-2022.md) (uses) ReAct: ToolGen adapts ReAct’s pattern by giving the thought, the action and the inputs for that action separate turns in the conversation.
 - [src-gorilla-2023](src-gorilla-2023.md) (compares-with) Gorilla: Gorilla stands for the usual way that ToolGen wants to replace: a separate search step first finds fitting tools, then the language model uses them. ToolGen's model names the tool itself by producing its token, without a search step.
-- [src-gpt-3-2020](src-gpt-3-2020.md) (compares-with) GPT-3: An agent built on GPT-3.5, a later version of GPT-3, is one of the baselines in the test of whole tasks; ToolGen gets the higher score.
+- [src-gpt-3-2020](src-gpt-3-2020.md) (compares-with) GPT-3: The paper uses GPT-3.5, a later version of GPT-3, as one of the baselines against which it measures ToolGen; ToolGen reaches the higher average score.
 - [src-reflexion-2023](src-reflexion-2023.md) (compares-with) Reflexion: Agents that improve by reflecting in words on feedback, as Reflexion does, are set apart from ToolGen, which is tested without such feedback. The authors see no conflict: the two could be combined.
-- [src-toolformer-2023](src-toolformer-2023.md) (compares-with) Toolformer: Both train a language model to call tools itself. Toolformer handles a handful of tools and, as this paper describes it, has them listed in its prompt; ToolGen covers a very large collection without naming any tool in the prompt.
 - [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: ToolGen fine-tunes all the parameters of a pretrained language model in three stages. The model learns about the tools, learns to select a tool for a request, and learns to use tools to complete tasks.
-- [src-cot-2022](src-cot-2022.md) (cites) Chain-of-thought prompting: Chain-of-thought reasoning, where a model writes out intermediate steps before its answer, is named as a technique that can be combined with ToolGen, because choosing a tool is there part of ordinary text generation.
+- [src-cot-2022](src-cot-2022.md) (cites) Chain-of-thought prompting: The ToolGen authors suggest combining their method with chain-of-thought reasoning, in which a model writes out intermediate steps before giving its answer.
 - [llm-agent-lineage](../lineages/llm-agent-lineage.md) (treated-in) Lineage of language-model agents: Shows the descent of this work among related ones.
 
 ## Common confusions
@@ -195,7 +196,7 @@ In-Domain, ToolGen outperforms ToolRetriever by a large margin on every metric a
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - 2026-07-02 [ingest] draft created from `raw/papers/src-toolgen-2024.pdf` (arXiv:2410.03439); Tier-1 light review 8/8 pass, 0 blocking.
 - 2026-07-02 [audit gate1+2] `/paper-audit` → needs-fix → passed (audit-id 3293ed80; report `_meta/audit-reports/2026-07-02-0140-src-toolgen-2024.md`). Gate 1: 7 fresh-spawn Opus D-rounds R1–R7 + V-rounds (C1 "DSI = Wang et al. 2022" method-name misattribution CONFIRMED on an independent arXiv/ar5iv bibliography path — the citation is the Neural Corpus Indexer, not DSI; C2 "6.7B GPT-J" candidate DISCONFIRMED — source-grounded via the ai-verified Toolformer page, kept). Gate 2: codex/GPT-5 cross-model CLEAN — 0 genuine mismatch (20 EXTRACTION-SUSPECT = all results-table cells, `-layout`-displaced; 4-witness blind adjudication over PDF pp.7/8/9/10 all resolved-in-favour, reconciliation 20=20). FIX corrected 1 Critical (DSI → Neural Corpus Indexer / DSI++) + 2 Major (mislinked Connections bullet removed; In-/Multi-Domain rewritten as differently-trained checkpoints) + 3 fixable Minor; re-verified 0 Critical / 0 Major; **no number altered**.

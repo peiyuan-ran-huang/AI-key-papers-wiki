@@ -1,0 +1,5 @@
+workspace*.json
+cache/
+plugins/*
+!plugins/github-math/
+plugins/github-math/data.json

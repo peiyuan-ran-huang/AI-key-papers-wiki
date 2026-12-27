@@ -9,7 +9,7 @@ sources: [zhavoronkov2026agingbenchmark]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-09
 audited_by: paper-audit-v0.22.1
-cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under the _meta/agent-runtime.md writer-family route (mixed authorship: Codex ingest 5370bd39 + Claude FIX-1 and FIX-2): codex(gpt-6.2-sol) + claude(claude-opus-5-5), no genuine in-scope mismatch on either arm (the GPT arm's one in-scope MISMATCH was refuted by V-round), report _meta/audit-reports/2026-12-09-1353-src-aging-biology-benchmark-2026.md
+cross_model_verified_by: codex(gpt-6.2-sol)
 cross_model_verified_on: 2026-12-09
 citation_key: zhavoronkov2026agingbenchmark
 doi: "10.1016/j.cell.2026.08.026"

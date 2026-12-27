@@ -9,7 +9,7 @@ sources: [wang2025literaturemining]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-09
 audited_by: paper-audit-v0.22.1
-cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under the _meta/agent-runtime.md writer-family route (mixed authorship: Codex ingest 4abb1048 + Claude Step-6 FIX-1 to FIX-3): codex(gpt-6.2-sol) + claude(claude-opus-5-5), both CLEAN, report _meta/audit-reports/2026-12-09-0902-src-medical-literature-mining-fm-2025-r4.md
+cross_model_verified_by: codex(gpt-6.2-sol)
 cross_model_verified_on: 2026-12-09
 citation_key: wang2025literaturemining
 doi: 10.1038/s41467-025-62058-5

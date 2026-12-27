@@ -3,7 +3,7 @@ title: "Agent memory"
 type: concept
 tags: [LLM, agent, memory, long-term-memory, retrieval, context-window, forgetting, evaluation]
 created: 2026-12-23
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [park2023generative, packer2023memgpt, zhong2023memorybank, chhikara2025mem0, patel2025engram, patel2025engramr, zhou2026agentmemory, zhoubian2026memory]
 audit_scope: facts-and-teaching
@@ -12,12 +12,12 @@ audited_by: paper-audit-v0.27.2; claude-opus-5-6
 cross_model_verified_by: provenance-chain
 cross_model_verified_on: 2026-12-23
 ---
-> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: a check of its claims against the wiki's own cross-verified source pages that it cites; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: a check of its claims against the wiki's own cross-verified source pages that it cites; and a check of its teaching section, its links and its consistency with other cross-verified pages. No separate fact check against the original papers was made for this page; it relies on the checks of the pages it cites. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # Agent memory
 
-> **Status: `cross-verified`.** A `concept` page synthesised from the eight source pages in its `sources:`. The facts come from those pages; a grouping, an example or a comparison marked as this page's own is not a claim of any source. The page cleared the non-source audit path (source-grounding gate + Gate 3). Its cross-model check is inherited from the cited pages (`cross_model_verified_by: provenance-chain`); no independent-model pass was made on this page itself.
+> **Status: `cross-verified`.** A `concept` page synthesised from the eight source pages in its `sources:`. The facts come from those pages; a grouping, an example or a comparison marked as this page's own is not a claim of any source.
 
 ## TL;DR
 
@@ -69,7 +69,7 @@ Zhou et al. divide a memory system into four modules: representation and storage
 - **A diary.** Generative Agents keeps a “memory stream”. Each entry has a description in plain language, the time when it was made and the time when it was last used.
 - **Levels.** MemGPT separates what is in the window, called main context, from what is outside it, called external context. One part of the main context is a small block of key facts. The external context holds all messages (recall storage) and other texts, such as documents (archival storage).
 - **A diary with summaries.** MemoryBank keeps dated conversations. It also keeps summaries of each day, a summary of all days, and a portrait of the user's personality.
-- **Short facts.** Mem0 keeps compact facts instead of the conversation. A variant called Mem0g also stores a graph: people, places and things are the points, and their relations are the lines.
+- **Short facts.** Mem0 answers questions from compact facts that it has taken from the conversation, not from the conversation itself. A variant called Mem0g also stores a graph: people, places and things are the points, and their relations are the lines.
 - **Three stores.** ENGRAM keeps events (episodic memory), stable facts and preferences (semantic memory) and instructions (procedural memory) apart. The names come from research on human memory. ENGRAM takes over the labels and the separation, and does not claim that the system works like a brain.
 
 ### 2. Extraction: what is written down?
@@ -80,7 +80,7 @@ In MemGPT all messages are saved automatically, and the model decides what else 
 
 ### 3. Retrieval: how is the right memory found?
 
-- **Similarity of meaning.** The question, or in MemoryBank the current context of the conversation, is turned into an embedding and compared with the stored embeddings. MemoryBank, Mem0 and ENGRAM work in this way, and so does the search in MemGPT's archival storage. ENGRAM searches each of its three stores by cosine similarity, merges the results and keeps a fixed small number of records (25 in the paper's description).
+- **Similarity of meaning.** The question, or in MemoryBank the current context of the conversation, is turned into an embedding and compared with the stored embeddings. MemoryBank and ENGRAM work in this way, and so does the search in MemGPT's archival storage. Mem0 uses such a search with each new fact, to find similar stored facts before it decides what to change; its paper does not spell out how the basic system searches when a question is asked. ENGRAM searches each of its three stores by cosine similarity, merges the results and keeps a fixed small number of records (25 in the paper's description).
 - **Similarity and two other signals.** Generative Agents gives each memory three scores, brings them to the same scale and adds them up. *Relevance* is the similarity to the present situation. *Recency* falls with the time since the memory was last retrieved. *Importance* is a mark from 1 to 10 that the model gives when the memory is made.
 - **Search by the model itself.** In MemGPT the model calls a search function when it decides that it needs something. It can search several times and turn the pages of the results.
 - **Search in a graph.** Mem0g finds the people and things named in the question and follows their relations. It also compares the question with each stored relation.

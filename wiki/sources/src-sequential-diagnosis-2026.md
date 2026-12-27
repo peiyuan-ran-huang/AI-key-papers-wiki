@@ -3,7 +3,7 @@ title: Sequential diagnosis with language models
 type: source
 tags: [LLM, health-bio, sequential-diagnosis, diagnostic-reasoning, orchestration, evaluation, cost]
 created: 2026-11-06
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [nori2026sequentialdiagnosis]
 audit_scope: facts-and-teaching
@@ -231,7 +231,7 @@ Collective attribution for these deferred figures: **Source: Nori et al. (2026),
 
 ## Connections
 
-- [src-amie-ddx-2025](src-amie-ddx-2025.md) (compares-with) AMIE: Both test AI on published case conferences of the New England Journal of Medicine. The AMIE study gave the model a summary of the whole case and asked for a list of possible diagnoses; here the model starts with little and must ask for information step by step.
+- [src-amie-ddx-2025](src-amie-ddx-2025.md) (compares-with) AMIE: Both test AI on published case conferences of the New England Journal of Medicine. The AMIE study gave the model the written history of the present illness all at once and asked for a list of possible diagnoses; here the model starts with little and must ask for information step by step.
 - [src-agentclinic-2026](src-agentclinic-2026.md) (contrasts-with) AgentClinic: AgentClinic evaluates AI in simulated consultations with patient interactions and several kinds of data, and reports consultation ratings. SDBench presents cases step by step and measures diagnostic accuracy and estimated test cost.
 - [language-model](../concepts/language-model.md) (applies) Language model: The paper studies how language models diagnose cases step by step. The benchmark also uses language models to supply case information on request and score final diagnoses.
 - pareto-frontier (applies) Pareto frontier: The paper uses the Pareto frontier to compare the Diagnostic Orchestrator with participating physicians. The frontier shows which results no evaluated method beats on both accuracy and test cost.

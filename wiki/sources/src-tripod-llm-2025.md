@@ -9,7 +9,7 @@ sources: [gallifant2025tripodllm]
 audit_scope: facts-and-teaching
 audited_on: 2026-11-10
 audited_by: paper-audit-v0.21.5
-cross_model_verified_by: codex(gpt-6.1-sol)   # dual Gate 2 under ADR 0028 and ADR 0032 (mixed authorship: GPT ingest + Claude Step-6 FIX-1..3): codex(gpt-6.1-sol) + claude(claude-opus-5-5), both CLEAN, report _meta/audit-reports/2026-11-10-1701-src-tripod-llm-2025-r4.md
+cross_model_verified_by: codex(gpt-6.1-sol)
 cross_model_verified_on: 2026-11-10
 citation_key: gallifant2025tripodllm
 doi: 10.1038/s41591-024-03425-5

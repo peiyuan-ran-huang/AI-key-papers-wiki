@@ -19,7 +19,7 @@ lineage: []
 audit_scope: facts-and-teaching
 audited_on: 2026-12-13
 audited_by: paper-audit-v0.25.0; claude-opus-5-5 (Claude Code orchestrator)
-cross_model_verified_by: codex(gpt-6.2-sol)   # mixed authorship (Codex ingest 87c63ae1 + Claude FIX-1 and FIX-2): codex(gpt-6.2-sol) + claude(claude-opus-5-5), fresh GPT arm and fresh Claude arm claude(claude-opus-5-5) under the _meta/agent-runtime.md writer-family route
+cross_model_verified_by: codex(gpt-6.2-sol)
 cross_model_verified_on: 2026-12-13
 ---
 > **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)

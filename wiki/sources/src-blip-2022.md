@@ -3,12 +3,12 @@ title: "BLIP: Bootstrapping Language-Image Pre-training for unified vision-langu
 type: source
 tags: [BLIP, VLP, ViT, CV, NLP, multimodal, vision-language, pretraining, contrastive, captioning, VQA]
 created: 2026-06-12
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-11-03
 audited_by: paper-audit-v0.21.5
-cross_model_verified_by: codex(gpt-6.1-sol)   # Gate 2 2026-10-15 (codex primary, held-trusted drain of queue row q0223), report _meta/audit-reports/2026-10-15-2218-src-blip-2022-reaudit1.md. PRIOR label codex(gpt-6-sol), 2026-09-27
+cross_model_verified_by: codex(gpt-6.1-sol)
 cross_model_verified_on: 2026-11-03
 sources: [li2022blip]
 citation_key: li2022blip
@@ -20,7 +20,7 @@ architecture_family: transformer
 paradigm: multimodal
 task: vision-language-understanding-and-generation
 key_innovation: "Unifies vision-language understanding and generation in one pre-trained model — a Multimodal mixture of Encoder-Decoder (MED) jointly trained with contrastive, matching, and language-modeling objectives — and introduces CapFilt, a captioner-plus-filter dataset-bootstrapping method that turns noisy web image-text pairs into a cleaner, more diverse training corpus, yielding state-of-the-art results on image-text retrieval, image captioning, and VQA."
-lineage: [devlin2019bert, li2021albef]
+lineage: [devlin2019bert]
 ---
 > **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
@@ -212,14 +212,17 @@ CapFilt "can further boost performance with a larger dataset and a larger vision
 > Figure images extracted **2026-06-12** via the vetted Docling sidecar (`paper-ingest/scripts/extract-figures.py`, default Docling backend) from the 12-page source PDF. The paper has **6 figures** (Fig 1 p.1, Fig 2 p.2, Fig 3 p.4, Fig 4 p.5, Fig 5 p.7, Fig 6 p.12). The extractor produced **13 captures, every one viewed for this section**: Figures 1, 2, 3, and 5 were captured **complete** (4 of the 6 figures), while Figures 4 and 6 — each a row/grid of example photos annotated with web text $`T_w`$ and synthetic text $`T_s`$ — were captured **only as their inner photographs** (3 captures for Fig 4, 6 for Fig 6, all nine viewed), *without* the $`T_w`$/$`T_s`$ text panels that carry those figures' meaning; the texts are therefore quoted below from the page renders. **Manifest-label caveat** (Tier-3 page-adjacency fallback): six of the photo captures carry wrong labels in `manifest.json` — `fig-05`/`fig-06` are labelled "Table 2"/"Table 3" and `fig-08`/`fig-10`/`fig-11`/`fig-12` are labelled "Table 14"/"Table 15"/"Table 14 (reused)"/"Table 14 (reused)" respectively — all six are actually sample photographs (verified by viewing), and Tables 2/3/14/15 were **not** captured as images. Docling also detected 15 tables (not copied to the manifest; v0.1 limitation). Tables 1–5, 7, 8, 14 and 15 are transcribed in full in `## Method`/`## Results` from the visual page renders, and Tables 6 and 9 in full in prose. Tables 10–13 are **summarised with selected values only**: Table 10 omits the zero-shot ActBERT, SupportSet, MIL-NCE and VideoCLIP rows; Table 11 omits the finetuned HME and HCRN rows; Table 12 gives TR@1 only; Table 13 gives NoCaps CIDEr only.
 
 - **Figure 1 — CapFilt teaser** (p.1). A chocolate-cake photo with the two CapFilt modules in action: the web alt-text "blue sky bakery in sunset park" is rejected by the filter (red ✗), while the captioner's synthetic caption "chocolate cake with cream frosting and chocolate sprinkles on top" is accepted (green ✓). From the caption: "We use a Captioner (Cap) to generate synthetic captions for web images, and a Filter (Filt) to remove noisy captions."
-  *Figure omitted in the public edition; see Figure 1 in the [original paper](https://arxiv.org/abs/2201.12086).*
+  ![Figure 1 — captioner generates, filter rejects noisy web alt-text](../figures/src-blip-2022/fig-01-page-1.png)
   *Source: Li et al. (2022), "BLIP: Bootstrapping Language-Image Pre-training for Unified Vision-Language Understanding and Generation", Fig 1.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 2 — MED pre-training architecture and objectives** (p.2). Four columns: the ViT image encoder (N× self-attention + feed-forward blocks); the unimodal text encoder (bidirectional self-attention; its cross-attention slot drawn dashed/inactive) paired with the image branch through **ITC**; the image-grounded text encoder (bi self-attention + cross-attention + FFN, input "[Encode] + …") trained with **ITM**; and the image-grounded text decoder (**causal** self-attention + cross-attention + FFN, input "[Decode] + …") trained with **LM** — all over the example sentence "a little girl holding a kitten next to a blue fence". Per the caption, blocks with "the same color" share parameters.
-  *Figure omitted in the public edition; see Figure 2 in the [original paper](https://arxiv.org/abs/2201.12086).*
+  ![Figure 2 — MED: unimodal encoder (ITC), image-grounded encoder (ITM), image-grounded decoder (LM)](../figures/src-blip-2022/fig-02-page-2.png)
   *Source: Li et al. (2022), "BLIP: Bootstrapping Language-Image Pre-training for Unified Vision-Language Understanding and Generation", Fig 2.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 3 — CapFilt learning framework** (p.4). Left panel "Model Pretraining": the noisy dataset $`D = \{(I_w, T_w)\} + \{(I_h, T_h)\}`$ pre-trains the MED. Right panel "Dataset Bootstrapping": the filter (image-grounded text encoder, ITC&ITM-finetuned on $`\{(I_h, T_h)\}`$) and the captioner (image-grounded text decoder, LM-finetuned) are derived from the pre-trained model; the captioner turns $`\{I_w\}`$ into $`\{(I_w, T_s)\}`$, the filter screens both web and synthetic texts, and the bootstrapped dataset $`D = \{(I_w, T_w)\} + \{(I_w, T_s)\} + \{(I_h, T_h)\}`$ (filtered) trains a **new** model. A legend defines $`I_w / I_h / T_w / T_s / T_h`$ with red (noisy) vs green (clean) text colors.
-  *Figure omitted in the public edition; see Figure 3 in the [original paper](https://arxiv.org/abs/2201.12086).*
+  ![Figure 3 — pre-train, finetune captioner and filter on COCO, bootstrap the dataset, re-pre-train](../figures/src-blip-2022/fig-03-page-4.png)
   *Source: Li et al. (2022), "BLIP: Bootstrapping Language-Image Pre-training for Unified Vision-Language Understanding and Generation", Fig 3.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 4 — examples of web vs synthetic text** (p.5) — *captured as its three inner photographs only* (each viewed; the $`T_w`$/$`T_s`$ panels quoted here from the p.5 render; green = accepted by the filter, red = rejected):
   - `fig-04-page-5.png` — sunset over a lake with a flock of birds in flight. $`T_w`$ "from bridge near my house" (rejected); $`T_s`$ "a flock of birds flying over a lake at sunset" (accepted).
   - `fig-06-page-5.png` — a potted plant sitting on a pile of white pebbles. $`T_w`$ "in front of a house door in Reichenfels, Austria" (rejected); $`T_s`$ "a potted plant sitting on top of a pile of rocks" (accepted).
@@ -227,8 +230,9 @@ CapFilt "can further boost performance with a larger dataset and a larger vision
 
   *Source: Li et al. (2022), "BLIP: Bootstrapping Language-Image Pre-training for Unified Vision-Language Understanding and Generation", Fig 4.*
 - **Figure 5 — downstream-task architectures** (p.7). Three rewirings of the pre-trained MED: **(a) VQA** — image encoder + question encoder ("[Encode] + Q"), feeding an answer *decoder* ("[Decode]"); **(b) NLVR²** — two image encoders (one per input image) with two cross-attention branches per block fused by a merge layer, "[Encode] + Text" → true/false; **(c) VisDial** — image encoder + caption encoder ("[Encode] + C") feeding a dialog encoder ("[Encode] + QA + Dialog History") → true/false. Caption legend: "Q: question; C: caption; QA: question-answer pair."
-  *Figure omitted in the public edition; see Figure 5 in the [original paper](https://arxiv.org/abs/2201.12086).*
+  ![Figure 5 — (a) VQA answer-decoder, (b) NLVR² dual cross-attention + merge, (c) VisDial dialog encoder](../figures/src-blip-2022/fig-07-page-7.png)
   *Source: Li et al. (2022), "BLIP: Bootstrapping Language-Image Pre-training for Unified Vision-Language Understanding and Generation", Fig 5.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 6 — additional examples of web vs synthetic text** (p.12, appendix B) — *captured as its six inner photographs only* (each viewed; per the p.12 render these are cases "where the web captions are filtered out, and the synthetic captions are kept"): `fig-08-page-12.png` (wooden boardwalk over dune grass), `fig-10-page-12.png` (half-timbered house with parked cars), `fig-11-page-12.png` (the moon against a black night sky), `fig-09-page-12.png` (sun through clouds over the sea), `fig-13-page-12.png` (close-up of a small white flower), `fig-12-page-12.png` (autumn-coloured forest hillside).
   *Source: Li et al. (2022), "BLIP: Bootstrapping Language-Image Pre-training for Unified Vision-Language Understanding and Generation", Fig 6.*
 
@@ -241,7 +245,6 @@ CapFilt "can further boost performance with a larger dataset and a larger vision
 **Grew out of**
 
 - [BERT](src-bert-2018.md) (`devlin2019bert`; method and weights). For: MED, multimodal mixture of encoder-decoder (model architecture with three pre-training objectives). Kept: the BERT text encoder with its [CLS] token, and its trained weights as the starting point. Changed: extra cross-attention layers bring in the image; for generating text the two-way self-attention is replaced by one-way (causal) self-attention; the modes share the other layers. “The text encoder is the same as BERT (Devlin et al., 2019), where a \[CLS\] token is appended to the beginning of the text input to summarize the sentence.” (PDF p. 3)
-- Li, 2021, ALBEF (Align before fuse) (`li2021albef`; method; no page here). For: BLIP, a pre-trained vision-language model and framework for understanding and generation. Kept: the image-text contrastive loss with momentum encoder and soft labels, and the mining of hard negatives for image-text matching. Changed: joined with a language modeling loss for generating captions and computed on the shared text transformer of MED. “We follow the ITC loss by Li et al. (2021a), where a momentum encoder is introduced to produce features, and soft labels are created” (PDF p. 3)
 
 **Source not named**
 
@@ -251,19 +254,19 @@ CapFilt "can further boost performance with a larger dataset and a larger vision
 
 ## Connections
 
-- [src-bert-2018](src-bert-2018.md) (builds-on) BERT: BLIP starts its text model from a trained BERT model and adds layers that let it use image information. When writing a caption, it uses the image and the words it has written so far.
-- [src-adam-2014](src-adam-2014.md) (uses) Adam: BLIP is pretrained and fine-tuned with AdamW, a later version of the optimisation method Adam.
+- [src-bert-2018](src-bert-2018.md) (builds-on) BERT: BLIP starts from a trained BERT text model and adds attention layers that let it use information from images.
+- [src-adam-2014](src-adam-2014.md) (uses) Adam: BLIP uses AdamW, a variant of Adam, to update the model during training.
 - [src-deit-2020](src-deit-2020.md) (uses) DeiT: The image part of BLIP does not start from zero: it begins with the weights of a Vision Transformer already trained on ImageNet, for which the authors cite DeiT together with the original Vision Transformer.
 - [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: BLIP builds its text model from transformer blocks and adapts them: it adds one more attention layer to each block, so that the text model can also take in information from the image.
 - [src-vit-2020](src-vit-2020.md) (uses) ViT: BLIP uses the Vision Transformer, already trained on ImageNet, as the part that reads the image. It cuts the image into patches; the authors prefer it to a separate object detector because it needs less computation.
-- [src-clip-2021](src-clip-2021.md) (compares-with) CLIP: BLIP discusses CLIP as an encoder-based model trained on web image and text pairs. BLIP can also write captions, and it adds and filters captions to improve its training data.
+- [src-clip-2021](src-clip-2021.md) (compares-with) CLIP: BLIP is designed to understand images and text and to generate text. The paper identifies CLIP as an example of an encoder-based model, a design that is harder to adapt directly to text generation.
 - [src-knowledge-distillation-2015](src-knowledge-distillation-2015.md) (compares-with) Knowledge distillation (the 2015 paper): The authors interpret their method for improving web captions as a more effective form of knowledge distillation. In most such methods a student model copies the teacher's class predictions; here knowledge passes through newly written captions and the removal of noisy ones.
 - [src-t5-2019](src-t5-2019.md) (compares-with) T5: VL-T5, a version of T5 for tasks with images and text, is one of the earlier models beside which BLIP is set in answering questions about images.
+- knowledge-distillation (contrasts-with) Knowledge distillation: BLIP's authors interpret their captioning and filtering method as a form of knowledge distillation. Most existing methods make the student model give the same class predictions as its teacher; here the captioner passes on its knowledge through the captions it writes.
 - [contrastive-learning](../concepts/contrastive-learning.md) (applies) Contrastive learning: BLIP uses contrastive learning to make the model represent matching images and text more similarly than pairs that do not match.
-- [cross-attention](../concepts/cross-attention.md) (applies) Cross-attention: BLIP adds cross-attention layers to its text model. Through them the text model can look at the image, both when it judges whether a text fits and when it writes a caption.
-- image-captioning (applies) Image captioning: Image captioning is both a tool and a test for BLIP: a captioner writes new texts for web images that serve as training data, and the finished model is tested on writing captions.
-- knowledge-distillation (applies) Knowledge distillation: BLIP’s authors interpret their captioning and filtering method as knowledge distillation. The captioner passes on what it learned through new training captions, a different route from copying a teacher model’s predictions.
-- [vision-language-pretraining](../concepts/vision-language-pretraining.md) (applies) Vision-language pretraining: BLIP is a method of vision-language pre-training: one model learns from many image-text pairs and is then adapted to tasks such as finding images, writing captions and answering questions about pictures.
+- [cross-attention](../concepts/cross-attention.md) (applies) Cross-attention: BLIP adds cross-attention layers so that its text encoder can use information from the image. Its text decoder shares those layers.
+- image-captioning (applies) Image captioning: BLIP uses a captioner to write captions for web images, and the authors also evaluate BLIP on image-captioning datasets.
+- [vision-language-pretraining](../concepts/vision-language-pretraining.md) (applies) Vision-language pretraining: BLIP uses vision-language pre-training, learning from many image-text pairs so that the model can be adapted to a range of tasks involving images and language.
 - nucleus-sampling (related) Nucleus sampling: BLIP uses nucleus sampling to write new training captions. The authors suggest that it improves performance by producing more varied captions that add information.
 - [vision-language-model-designs](../comparisons/vision-language-model-designs.md) (treated-in) Vision-language model designs: Sets this work beside others on the same question.
 - [src-flamingo-2022](src-flamingo-2022.md) (later-work) Flamingo: A later paper that sets itself beside this work.
@@ -316,7 +319,7 @@ CapFilt "can further boost performance with a larger dataset and a larger vision
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - 2026-06-12 — `draft → audit-passed` (Gate 1+2 passed; audit-id 23f8c7e4; report `_meta/audit-reports/2026-06-12-1238-src-blip-2022.md`). Gate 1: 0 Critical, 2 Major (both V-round confirmed and fixed — Key-innovation primacy wording reworded to the paper's "new/unified" framing; tutor-layer SOTA list rescoped with the NLVR²-ALBEF exception explicit), 7 Minor (4 fixed, 3 declined/dismissed with rationale). Gate 2: direct codex(gpt-5.5), MODEL=GPT-5, 144 verified item-lines over 4 bounded batches, mismatches=0, VERDICT CLEAN; 9 EXTRACTION-SUSPECT items (Table 8 multi-column displacement in the extract — CLASS-EXTENSION-CANDIDATE, first logged instance) all blind-adjudicated resolved-in-favour against the p.7 visual render (reconciliation 9=9). Paper-internal variant documented, not harmonised: UNIMO 5.7M (Table 5) vs 5.6M (Table 8).
 - 2026-06-12 — `audit-passed → ai-verified` (Gate 3 passed; gate3-id 5a1fc8fa; report `_meta/audit-reports/2026-06-12-1250-src-blip-2022-gate3.md`). 0 Critical / 0 Major / 2 Minor carried forward (reciprocal `[[src-blip-2022|led-to]]` backfill owed on src-bert-2018; the future cross-attention concept page must reconcile the term with the Transformer page's "encoder-decoder attention"). Tutor layer accurate (both Gate-1 rewrites verified at tutor level); all 3 epi analogies sound, flagged, and bounded; 28 wikilinks resolve or are queue/concept forward references; lineage mirror exact and acyclic; no contradiction with the 19 trusted pages. Four AI-audit fields preserved. The autonomous loop's ceiling — `canonical` remains an optional later human-review step.

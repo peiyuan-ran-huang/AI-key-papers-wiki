@@ -1,0 +1,326 @@
+{
+ "about": "Settings of this wiki: the closed lists that tools/lint.py checks and the texts that tools/rebuild.py writes. To add a category, a type of link or a status, change it here and in CLAUDE.md.",
+ "edition": true,
+ "folders": {
+  "source": "sources",
+  "concept": "concepts",
+  "comparison": "comparisons",
+  "lineage": "lineages",
+  "glossary": "glossary"
+ },
+ "statuses": {
+  "edition": [
+   "draft",
+   "audit-passed",
+   "cross-verified",
+   "canonical",
+   "archived"
+  ],
+  "reader": [
+   "draft",
+   "reader-audited",
+   "reader-verified"
+  ]
+ },
+ "architecture_family": [
+  "cnn",
+  "transformer",
+  "rnn-lstm",
+  "gan",
+  "vae",
+  "diffusion",
+  "hybrid",
+  "other"
+ ],
+ "paradigm": [
+  "supervised",
+  "self-supervised",
+  "contrastive",
+  "generative",
+  "reinforcement-learning",
+  "multimodal",
+  "other"
+ ],
+ "source_sections": [
+  "TL;DR",
+  "🎓 For the newcomer",
+  "Background",
+  "Method",
+  "Results",
+  "Figures",
+  "Key innovation",
+  "Lineage",
+  "Connections",
+  "Common confusions",
+  "Glossary terms",
+  "Quotes",
+  "Open Questions"
+ ],
+ "optional_sections": [
+  "Personal Notes",
+  "Knowledge Conflict",
+  "Wiki Log"
+ ],
+ "link_types": {
+  "paper_to_paper": [
+   "builds-on",
+   "evaluates",
+   "reviews",
+   "uses",
+   "compares-with",
+   "cites",
+   "same-family",
+   "contrasts-with",
+   "related",
+   "led-to",
+   "later-work"
+  ],
+  "paper_to_other": [
+   "introduces",
+   "applies",
+   "contrasts-with",
+   "treated-in",
+   "related"
+  ],
+  "other_page": [
+   "grounded-in",
+   "treats",
+   "kind-of",
+   "part-of",
+   "includes",
+   "contrasts-with",
+   "related"
+  ]
+ },
+ "health_sentence": "It summarises research for study and is not medical advice or clinical guidance.",
+ "categories": {
+  "health-bio": {
+   "label": "Health and biomedicine",
+   "subclasses": {
+    "clinical-decision": {
+     "label": "Clinical decisions and advice",
+     "holds": "language models and agents that handle the case of one person as a clinician or health adviser would, and tests of how well they do it"
+    },
+    "patient-cohort-data": {
+     "label": "Patient and cohort data",
+     "holds": "learning from the records, cohorts, samples or body signals of many people, to describe, group or predict health"
+    },
+    "intervention-simulation": {
+     "label": "Simulated interventions",
+     "holds": "models of how a cell, a person or a population responds to a chosen action, such as a drug or a change of behaviour"
+    },
+    "standards-governance": {
+     "label": "Standards and governance",
+     "holds": "general questions of AI in health: reporting guidelines, validation, safety, regulation, data sharing"
+    },
+    "cells-omics": {
+     "label": "Cells and omics",
+     "holds": "the measured state of cells and tissues: single-cell, spatial and multi-omics data, cell atlases, large general models trained on cell data"
+    },
+    "proteins-molecules": {
+     "label": "Proteins and molecules",
+     "holds": "structure, function, design and measurement of proteins, metabolites and other molecules"
+    },
+    "medical-imaging": {
+     "label": "Medical images",
+     "holds": "scans, pathology slides and photographs of patients as the main input, with general medical image-and-text models"
+    },
+    "research-automation": {
+     "label": "Automated research",
+     "holds": "AI that does a biomedical researcher's work: forming hypotheses, analysing data, planning and running experiments"
+    },
+    "evidence-knowledge": {
+     "label": "Evidence and knowledge",
+     "holds": "AI that finds, extracts, links or summarises what is already published or curated"
+    },
+    "genomics": {
+     "label": "Genomes and variants",
+     "holds": "DNA and RNA sequence, and genetic variation in people and pathogens"
+    },
+    "drug-discovery": {
+     "label": "Drug discovery and development",
+     "holds": "finding targets, and choosing, designing or testing drugs"
+    }
+   }
+  },
+  "agent": {
+   "label": "AI agents",
+   "subclasses": {
+    "ai-for-research": {
+     "label": "Agents for research",
+     "holds": "systems that do research, mathematics, scientific computing or scholarly writing; those shown mainly on biomedicine are under Health and biomedicine"
+    },
+    "multi-agent": {
+     "label": "Several agents together",
+     "holds": "cooperation, debate and organisation of several agents, or of one model in several roles"
+    },
+    "reasoning-planning": {
+     "label": "Reasoning and planning",
+     "holds": "how one language model reasons, plans, searches and corrects itself"
+    },
+    "memory": {
+     "label": "Memory",
+     "holds": "how an agent stores, retrieves and manages what it has seen"
+    },
+    "tools-harness": {
+     "label": "Tools and harness",
+     "holds": "tools, skills and the software that connects a model to programs and data"
+    },
+    "self-improvement": {
+     "label": "Self-improvement",
+     "holds": "systems that improve their own skills, code or data over time"
+    }
+   }
+  },
+  "nlp": {
+   "label": "Natural language processing",
+   "subclasses": {
+    "language-models": {
+     "label": "Language models themselves",
+     "holds": "how language models are built, first trained, enlarged and made faster, reports on single models, and what they can and cannot do"
+    },
+    "embeddings-retrieval": {
+     "label": "Embeddings and retrieval",
+     "holds": "words and texts as lists of numbers, search by meaning, and answers supported by retrieved texts"
+    },
+    "lm-tuning-alignment": {
+     "label": "Tuning and alignment",
+     "holds": "what is done to a language model after pretraining: fine-tuning, learning from preferences, alignment"
+    }
+   }
+  },
+  "cv": {
+   "label": "Computer vision"
+  },
+  "multimodal": {
+   "label": "Multimodal and vision-language"
+  },
+  "generative": {
+   "label": "Generative models and diffusion"
+  },
+  "vit-ssl": {
+   "label": "Vision transformers and self-supervised learning"
+  },
+  "rl": {
+   "label": "Reinforcement learning"
+  },
+  "ml-methods": {
+   "label": "General machine-learning methods"
+  },
+  "people-society": {
+   "label": "People and society"
+  }
+ },
+ "reading_path": [
+  {
+   "category": "cv",
+   "pages": [
+    "src-alexnet-2012",
+    "src-vggnet-2014",
+    "src-googlenet-2014",
+    "src-resnet-2015",
+    "src-u-net-2015",
+    "src-batchnorm-2015",
+    "src-faster-rcnn-2015",
+    "src-yolo-2016",
+    "src-mobilenet-2017",
+    "src-efficientnet-2019"
+   ]
+  },
+  {
+   "category": "nlp",
+   "pages": [
+    "src-transformer-2017",
+    "src-bert-2018",
+    "src-gpt-1-2018",
+    "src-gpt-2-2019",
+    "src-roberta-2019",
+    "src-t5-2019",
+    "src-gpt-3-2020"
+   ]
+  },
+  {
+   "category": "multimodal",
+   "pages": [
+    "src-clip-2021",
+    "src-dall-e-2021",
+    "src-blip-2022",
+    "src-flamingo-2022",
+    "src-llava-2023",
+    "src-gpt-4v-2023"
+   ]
+  },
+  {
+   "category": "generative",
+   "pages": [
+    "src-vae-2013",
+    "src-gan-2014",
+    "src-stylegan-2019",
+    "src-ddpm-2020",
+    "src-stable-diffusion-2022",
+    "src-dit-2023"
+   ]
+  },
+  {
+   "category": "vit-ssl",
+   "pages": [
+    "src-vit-2020",
+    "src-mae-2021",
+    "src-simclr-2020",
+    "src-moco-2019"
+   ]
+  },
+  {
+   "category": "rl",
+   "pages": [
+    "src-dqn-2013",
+    "src-alphago-2016",
+    "src-ppo-2017"
+   ]
+  }
+ ],
+ "texts": {
+  "filed": "Category and sub-class say what a paper is mainly about. They come from the wiki's list of all papers, not from the pages themselves.",
+  "refiled": "On these pages ({n}) the block at the top still names another category, given here in brackets; it is looked at again when the page is next checked: {pages}.",
+  "list_title": "The full list of pages",
+  "list_intro": "Every content page of this edition, listed by a script: the source pages by topic (health and biomedicine first), the starting papers once more in a suggested reading order, and the concept, comparison and lineage pages. Each link gives the page's status; [what each status means]({readme}#page-status).",
+  "by_topic": "Source pages by topic",
+  "reading_path": "A reading path through the classics",
+  "reading_path_intro": "The wiki began with these papers, grouped by field. Within each field they are listed in a suggested reading order; the order is not a claim that each paper builds on the one before it.",
+  "concepts": "Concept pages",
+  "comparisons": "Comparison pages",
+  "lineages": "Lineage pages",
+  "glossary": "Glossary pages",
+  "also": "Also on this subject, but listed under another heading:"
+ },
+ "makers": {
+  "anthropic": [
+   "claude"
+  ],
+  "openai": [
+   "codex",
+   "gpt",
+   "chatgpt"
+  ],
+  "google": [
+   "gemini"
+  ],
+  "meta": [
+   "llama"
+  ],
+  "mistral": [],
+  "deepseek": [],
+  "alibaba": [
+   "qwen"
+  ],
+  "xai": [
+   "grok"
+  ],
+  "moonshot": [
+   "kimi"
+  ],
+  "zhipu": [
+   "glm"
+  ]
+ }
+}

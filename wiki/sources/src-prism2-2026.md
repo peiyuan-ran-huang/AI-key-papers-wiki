@@ -3,7 +3,7 @@ title: "End-to-end multimodal pathology foundation model with clinical dialogue"
 type: source
 tags: [PRISM2, WSI, VLM, pathology, health-bio]
 created: 2026-09-28
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [vorontsov2026prism2]
 citation_key: vorontsov2026prism2
@@ -102,7 +102,7 @@ The method uses report-derived **clinical dialogue** as additional supervision f
 **Source not named**
 
 - dual-embedding architecture: the paper calls it novel and gives no source for the idea of two embeddings.
-- clinical dialogue supervision: the paper credits only general insights from the literature on large language models (one reference, the Phi-3 report) and says that report text alone is likely insufficient (two works).
+- clinical dialogue supervision: for the idea the paper credits only general insights from the literature on large language models (one reference, the Phi-3 report) and says that report text alone is likely insufficient (two works); for single steps in making the dialogues it names MAIRA-2 (lists of findings) and Goyal 2019 (complementary images against a bias towards yes).
 
 ## Connections
 

@@ -19,7 +19,7 @@ lineage: []
 audit_scope: facts-and-teaching
 audited_on: 2026-10-20
 audited_by: paper-audit-v0.20.0
-cross_model_verified_by: codex(gpt-6.1-sol)   # dual Gate 2 2026-10-20 (mixed route: GPT ingest + Claude FIX-1): codex(gpt-6.1-sol) + claude(claude-opus-5-5), report _meta/audit-reports/2026-10-20-1830-src-fl-digital-health-2020.md
+cross_model_verified_by: codex(gpt-6.1-sol)
 cross_model_verified_on: 2026-10-20
 task: collaborative-healthcare-model-training
 venue: 'npj Digital Medicine 3, Article 119 (14 September 2020); Perspective'

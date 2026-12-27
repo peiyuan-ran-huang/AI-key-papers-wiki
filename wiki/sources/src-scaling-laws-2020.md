@@ -3,7 +3,7 @@ title: "Scaling laws for neural language models"
 type: source
 tags: [NLP, LLM, scaling-laws, power-law, transformer, language-modeling, compute-optimal, overfitting, sample-efficiency]
 created: 2026-08-02
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [kaplan2020scaling]
 audit_scope: facts-and-teaching
@@ -148,7 +148,7 @@ C^* \sim 10^4\ \text{PF-Days},\quad N^* \sim 10^{12}\ \text{parameters},\quad D^
 
 ## Figures
 
-`[figure-extract-deferred]` — no raster extraction was run for this page. The paper contains **24 figures** (Figures 1–15 in the main body, Figures 16–24 in Appendix D) and **6 tables**; the arXiv Comments field reads "19 pages, 15 figures", matching the main body's extent.
+`[figure-extract-deferred]` — no raster extraction was run for this page. The paper contains **24 figures** (Figures 1–15 in the main body, Figures 16–24 in Appendix D) and **6 tables**; the arXiv Comments field reads "19 pages, 15 figures", matching the main body's extent. No image is reproduced here, so a single line names the source of all figures.
 
 *Source for all figures described below: Kaplan, McCandlish, Henighan, Brown, Chess, Child, Gray, Radford, Wu & Amodei (2020), "Scaling Laws for Neural Language Models", arXiv:2001.08361, Figures 1–24.*
 

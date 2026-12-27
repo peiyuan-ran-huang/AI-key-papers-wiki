@@ -3,7 +3,7 @@ title: "A simple framework for contrastive learning of visual representations (S
 type: source
 tags: [SSL, CV, CNN, contrastive, self-supervised, data-augmentation, representation-learning]
 created: 2026-06-21
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [chen2020simclr]
 citation_key: chen2020simclr
@@ -186,74 +186,91 @@ All 17 figures from the paper are embedded — the 9 main-text figures (Figs 1�
 ### Main figures
 
 - **Figure 1 — ImageNet linear-probe accuracy vs model size (teaser).** ImageNet top-1 accuracy of linear classifiers trained on representations from many self-supervised methods, plotted against number of parameters (log-scaled x). SimCLR (bold red stars, joined by a dotted line) reaches 69.3% at ResNet-50 (24M), 74.2% at 2× width, and 76.5% at 4× width, sitting above prior methods (MoCo, CPCv2, PIRL, CMC, AMDIM, BigBiGAN, Rotation, InstDisc — blue dots) at matched parameter counts; the grey cross marks a supervised ResNet-50.
-  *Figure omitted in the public edition; see Figure 1 in the [original paper](https://arxiv.org/abs/2002.05709).*
+  ![Figure 1 — SimCLR teaser: ImageNet top-1 vs number of parameters](../figures/src-simclr-2020/fig-01-page-1.png)
   *Source: Chen et al. (2020), "A Simple Framework for Contrastive Learning of Visual Representations", Fig 1 (p.1).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 2 — The SimCLR framework.** An input image $`x`$ is turned into two correlated views $`\tilde{x}_i,\tilde{x}_j`$ by two stochastic augmentations $`t,t'\sim\mathcal{T}`$; a base encoder $`f(\cdot)`$ maps each to a representation $`h`$; a projection head $`g(\cdot)`$ maps $`h`$ to $`z`$; training **maximizes agreement** between $`z_i`$ and $`z_j`$ via the contrastive loss. The representation kept for downstream use is $`h`$ (before the head), not $`z`$.
-  *Figure omitted in the public edition; see Figure 2 in the [original paper](https://arxiv.org/abs/2002.05709).*
+  ![Figure 2 — the four-component SimCLR framework diagram](../figures/src-simclr-2020/fig-02-page-2.png)
   *Source: Chen et al. (2020), "A Simple Framework for Contrastive Learning of Visual Representations", Fig 2 (p.2).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 3 — How random crops define the prediction tasks.** Two crops (dashed) of one image (solid): (a) **global-to-local** — a large crop B contains a smaller crop A, so predicting A from B is a global→local task; (b) **adjacent views** — two non-overlapping crops C and D give a neighbouring-view prediction. SimCLR's single random-crop augmentation subsumes both.
-  *Figure omitted in the public edition; see Figure 3 in the [original paper](https://arxiv.org/abs/2002.05709).*
+  ![Figure 3 — global/local and adjacent views from random cropping](../figures/src-simclr-2020/fig-03-page-3.png)
   *Source: Chen et al. (2020), "A Simple Framework for Contrastive Learning of Visual Representations", Fig 3 (p.3).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 4 — The studied augmentation operators.** One example image under each augmentation: (a) original, (b) crop+resize, (c) crop+resize (and flip), (d) colour distort (drop, i.e. grayscale), (e) colour distort (jitter), (f) rotate {90°,180°,270°}, (g) cutout, (h) Gaussian noise, (i) Gaussian blur, (j) Sobel filtering.
-  *Figure omitted in the public edition; see Figure 4 in the [original paper](https://arxiv.org/abs/2002.05709).*
+  ![Figure 4 — illustrations of the ten augmentation operators](../figures/src-simclr-2020/fig-04-page-4.png)
   *Source: Chen et al. (2020), "A Simple Framework for Contrastive Learning of Visual Representations", Fig 4 (p.4).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 5 — Augmentation-composition ablation (linear-eval top-1).** A 7×8 heatmap: rows = the first augmentation, columns = the second (the last column is the row average), each cell the top-1 accuracy when that *ordered pair* is applied (asymmetrically, one transform per branch — which lowers absolute numbers but preserves the relative comparison). No single augmentation suffices; composing two raises quality sharply, and **crop + colour** stands out (the Crop×Color cells, 55.8–56.3, are the brightest off-diagonal).
-  *Figure omitted in the public edition; see Figure 5 in the [original paper](https://arxiv.org/abs/2002.05709).*
+  ![Figure 5 — augmentation-pair ablation matrix](../figures/src-simclr-2020/fig-05-page-4.png)
   *Source: Chen et al. (2020), "A Simple Framework for Contrastive Learning of Visual Representations", Fig 5 (p.4).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 6 — The colour-shortcut.** Histograms of pixel intensities for several crops of two images: (a) **without** colour distortion, the crops of one image share nearly identical colour histograms (so colour statistics alone can match them — a shortcut bypassing semantics); (b) **with** colour distortion, the histograms are diversified, forcing the network to use content.
-  *Figure omitted in the public edition; see Figure 6 in the [original paper](https://arxiv.org/abs/2002.05709).*
+  ![Figure 6 — pixel-intensity histograms with and without colour distortion](../figures/src-simclr-2020/fig-06-page-5.png)
   *Source: Chen et al. (2020), "A Simple Framework for Contrastive Learning of Visual Representations", Fig 6 (p.5).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 7 — Linear eval vs depth and width.** Top-1 vs number of parameters for ResNets of varying depth (18–152) and width (1×–4×): **blue dots** = SimCLR trained 100 epochs, **red stars** = SimCLR trained 1000 epochs, **green crosses** = supervised ResNets trained 90 epochs. Accuracy rises with model size, and the self-supervised-vs-supervised gap shrinks as the model grows.
-  *Figure omitted in the public edition; see Figure 7 in the [original paper](https://arxiv.org/abs/2002.05709).*
+  ![Figure 7 — linear evaluation across model depth and width](../figures/src-simclr-2020/fig-07-page-5.png)
   *Source: Chen et al. (2020), "A Simple Framework for Contrastive Learning of Visual Representations", Fig 7 (p.5).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 8 — The projection head.** Linear-eval top-1 for three head types — none/identity (green), linear (blue), nonlinear MLP (orange) — across projection output dimensionality (32–2048). Nonlinear beats linear (+3%) and beats no projection (>10%); output dimension barely matters once a head is present.
-  *Figure omitted in the public edition; see Figure 8 in the [original paper](https://arxiv.org/abs/2002.05709).*
+  ![Figure 8 — linear eval vs projection-head type and output dimension](../figures/src-simclr-2020/fig-08-page-6.png)
   *Source: Chen et al. (2020), "A Simple Framework for Contrastive Learning of Visual Representations", Fig 8 (p.6).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 9 — Batch size and training length (top-1).** Linear-eval top-1 of ResNet-50 across training epochs (100–1000), bars coloured by batch size (256–8192, linear LR scaling). Larger batches and longer training both help; the batch-size advantage is largest at fewer epochs (more negatives per step matters more when training is short).
-  *Figure omitted in the public edition; see Figure 9 in the [original paper](https://arxiv.org/abs/2002.05709).*
+  ![Figure 9 — linear eval vs batch size and training epochs](../figures/src-simclr-2020/fig-09-page-7.png)
   *Source: Chen et al. (2020), "A Simple Framework for Contrastive Learning of Visual Representations", Fig 9 (p.7).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 ### Appendix figures
 
 - **Figure B.1 — Batch/epoch sweep (top-5).** The top-5 counterpart of Fig 9: linear-eval top-5 of ResNet-50 across epochs (100–1000) and batch sizes (256–8192).
-  *Figure omitted in the public edition; see Figure B.1 in the [original paper](https://arxiv.org/abs/2002.05709).*
+  ![Figure B.1 — top-5 linear eval vs batch size and epochs](../figures/src-simclr-2020/fig-B1-page-13.png)
   *Source: Chen et al. (2020), "A Simple Framework for Contrastive Learning of Visual Representations", Fig B.1 (p.13).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure B.2 — Batch/epoch sweep with square-root LR scaling (top-1).** Linear-eval top-1 across longer training (50–3200 epochs) and a wider batch range (256–32768) using a *square-root* (not linear) learning-rate scaling; performance saturates around batch 8192 while longer training keeps helping.
-  *Figure omitted in the public edition; see Figure B.2 in the [original paper](https://arxiv.org/abs/2002.05709).*
+  ![Figure B.2 — top-1 linear eval with square-root LR scaling](../figures/src-simclr-2020/fig-B2-page-13.png)
   *Source: Chen et al. (2020), "A Simple Framework for Contrastive Learning of Visual Representations", Fig B.2 (p.13).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure B.3 — Eigenvalue spectrum of the (linear) projection.** Squared real eigenvalues of the linear projection matrix $`W\in\mathbb{R}^{2048\times2048}`$ (the case $`g(h)=Wh`$), ranked: (a) linear y-scale — a sharp drop to near-zero; (b) log y-scale — a long decaying tail, indicating the projection is effectively low-rank.
-  *Figure omitted in the public edition; see Figure B.3 in the [original paper](https://arxiv.org/abs/2002.05709).*
+  ![Figure B.3 — squared-eigenvalue distribution of the linear projection](../figures/src-simclr-2020/fig-B3-page-15.png)
   *Source: Chen et al. (2020), "A Simple Framework for Contrastive Learning of Visual Representations", Fig B.3 (p.15).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure B.4 — t-SNE of $`h`$ vs $`z`$.** t-SNE of hidden vectors for a randomly selected 10 classes: (left) $`h`$ (before the projection head), (right) $`z=g(h)`$ (after). The class structure differs between the two spaces, consistent with the head discarding augmentation-related information.
-  *Figure omitted in the public edition; see Figure B.4 in the [original paper](https://arxiv.org/abs/2002.05709).*
+  ![Figure B.4 — t-SNE of representations h versus projections z](../figures/src-simclr-2020/fig-B4-page-15.png)
   *Source: Chen et al. (2020), "A Simple Framework for Contrastive Learning of Visual Representations", Fig B.4 (p.15).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure B.5 — Linear-eval vs fine-tuning correlation.** As training epochs vary (from Fig B.2): (left) fine-tuning on 1% labels vs linear-eval accuracy; (right) fine-tuning on 10% vs linear-eval. The two are nearly linearly correlated.
-  *Figure omitted in the public edition; see Figure B.5 in the [original paper](https://arxiv.org/abs/2002.05709).*
+  ![Figure B.5 — fine-tuning vs linear-eval accuracy](../figures/src-simclr-2020/fig-B5-page-16.png)
   *Source: Chen et al. (2020), "A Simple Framework for Contrastive Learning of Visual Representations", Fig B.5 (p.16).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure B.6 — Architecture comparison, linear-eval vs fine-tuning.** Top-1 of different architectures (marker shape = depth 18–152; colour = width 1×–4×): (left) fine-tune 1% vs linear-eval, (right) fine-tune 10% vs linear-eval. Larger/wider models score higher on both axes.
-  *Figure omitted in the public edition; see Figure B.6 in the [original paper](https://arxiv.org/abs/2002.05709).*
+  ![Figure B.6 — architectures under linear eval and fine-tuning](../figures/src-simclr-2020/fig-B6-page-16.png)
   *Source: Chen et al. (2020), "A Simple Framework for Contrastive Learning of Visual Representations", Fig B.6 (p.16).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure B.7 — CIFAR-10 batch/epoch sweep.** Linear-eval top-1 of a stem-adjusted ResNet-50 on CIFAR-10 across epochs (100–1000) and batch sizes (256–4096); each bar averaged over 3 runs (learning rate ∈ {0.5,1.0,1.5}, τ=0.5), error bars = standard deviation. The largest batch (4096) causes a small degradation; CIFAR-10 saturates quickly.
-  *Figure omitted in the public edition; see Figure B.7 in the [original paper](https://arxiv.org/abs/2002.05709).*
+  ![Figure B.7 — CIFAR-10 linear eval vs batch size and epochs](../figures/src-simclr-2020/fig-B7-page-18.png)
   *Source: Chen et al. (2020), "A Simple Framework for Contrastive Learning of Visual Representations", Fig B.7 (p.18).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure B.8 — Optimal temperature on CIFAR-10.** Linear-eval top-1 of ResNet-50 on CIFAR-10 for three temperatures (τ ∈ {0.1,0.5,1.0}) across batch sizes (256–4096): (a) training epochs ≤ 300, (b) > 300. At convergence (>300 epochs) τ=0.5 is best regardless of batch size, while τ=0.1 improves as batch size grows (hinting the optimum shifts toward 0.1 at large batch).
-  *Figure omitted in the public edition; see Figure B.8 in the [original paper](https://arxiv.org/abs/2002.05709).*
+  ![Figure B.8 — CIFAR-10 linear eval across temperatures and batch sizes](../figures/src-simclr-2020/fig-B8-page-19.png)
   *Source: Chen et al. (2020), "A Simple Framework for Contrastive Learning of Visual Representations", Fig B.8 (p.19).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 ## Key innovation
 Not a new architecture or a new loss in isolation — the paper is explicit that "almost all individual components of our framework have appeared in previous work." The contribution is the **simplification and the empirical recipe**: showing that *composition of augmentations* (especially crop + colour) defines the contrastive task, that a *learnable nonlinear projection head* (kept only during pretraining) markedly improves the retained representation, and that a *large-batch NT-Xent* loss with normalized embeddings removes the need for specialized architectures and memory banks — together enough to match supervised ResNet-50. Its design choices became the default template for subsequent contrastive SSL.
@@ -271,7 +288,7 @@ Not a new architecture or a new loss in isolation — the paper is explicit that
 
 **Source not named**
 
-- Composition of several image changes as the way to define the prediction task: the single changes have references, their systematic composition is presented as own work.
+- Composition of several image changes as the way to define the prediction task: most of the single changes have references (Gaussian blur, for example, has none), their systematic composition is presented as own work.
 
 **Led to**
 
@@ -328,7 +345,7 @@ Not a new architecture or a new loss in isolation — the paper is explicit that
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - 2026-06-21 — **Ingested** from `raw/papers/src-simclr-2020.pdf` → `draft` (category `vit-ssl`, architecture `cnn`, paradigm `contrastive`).
 - 2026-06-21 — **`draft → audit-passed`** (Gate 1+2 substantive adversarial + cross-model; audit-id `02c67266`; report `_meta/audit-reports/2026-06-21-1543-src-simclr-2020.md`).

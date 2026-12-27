@@ -3,7 +3,7 @@ title: "XunZi, an AI biologist, reveals disease-modifying targets"
 type: source
 tags: [LLM, GCN, multi-omics, hypothesis-generation, target-discovery, instruction-tuning, health-bio]
 created: 2026-10-18
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [huang2026xunzi]
 citation_key: huang2026xunzi
@@ -19,7 +19,7 @@ venue: "Nature Biomedical Engineering (2026); first author Xinhe Huang. Publishe
 audit_scope: facts-and-teaching
 audited_on: 2026-10-31
 audited_by: paper-audit-v0.21.5
-cross_model_verified_by: codex(gpt-6.1-sol)   # dual Gate 2 under ADR 0028 and ADR 0032 (mixed authorship): codex(gpt-6.1-sol) + claude(claude-opus-5-5), both CLEAN, report _meta/audit-reports/2026-10-31-1733-src-xunzi-2026-r2.md
+cross_model_verified_by: codex(gpt-6.1-sol)
 cross_model_verified_on: 2026-10-31
 ---
 > **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
@@ -172,7 +172,7 @@ The central contribution is coupling a domain-adapted language model's mechanist
 **Source not named**
 
 - XunZi-M: for the graph convolutional network, named in the introduction, the paper cites only a survey (ref. 35), not a work that introduced it.
-- Joining the two modules (the language model's confidence score added to the graph network's last layer): no source is given.
+- The technical way of joining the two modules (the language model's confidence score appended to the output of the graph network's last layer): no source is given; the idea of two modules is said to be inspired by the two halves of the human brain (Sperry 1968, Trevarthen 1981).
 
 ## Connections
 

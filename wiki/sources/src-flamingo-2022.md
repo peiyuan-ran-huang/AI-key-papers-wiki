@@ -114,44 +114,57 @@ All numbers below are verbatim from the paper.
 
 > **Coverage note.** All **13 figures (Fig 1–13)** are captured. The Docling figure sidecar could not process this PDF (its `docling_parse` backend aborts with `std::bad_alloc` on the image-heavy appendix pages 20–46, the `pypdfium2` backend times out on the PDF's pathological recursive-dictionary object structure, and even subsetting failed). Every figure was therefore rendered directly with `pdftoppm` (poppler, 200 DPI) and cropped to the figure region, and **each capture was visually verified against the source render**. Fig 1–4 (main body) were captured at ingest (2026-06-13); Fig 5–13 (appendix) were backfilled 2026-06-14 by the same method (the `pdftoppm` terminal escape now documented in the `docling-bad-alloc-pdf-backend-swap` skill, v1.2.0). Where the `pdftotext` layer dropped a glyph (the Fig 7 masking symbol; the Fig 9 math variables `N`/`T`/`H`/`W`/`C`) or scrambled multi-column caption text (Fig 13's left/middle/right body), the descriptions below use the **visually-verified** form read from the page render, never the corrupted text extract (academic-integrity ABSOLUTE).
 
-*Figure omitted in the public edition; see Figure 1 in the [original paper](https://arxiv.org/abs/2204.14198).*
+![Figure 1 — selected Flamingo-80B input/output examples](../figures/src-flamingo-2022/fig-01-page-2.png)
 *Source: Alayrac et al. (2022), Flamingo: a Visual Language Model for Few-Shot Learning, Fig 1, p.2.* Selected examples of inputs and outputs from Flamingo-80B: few-shot prompting on image/video tasks (top) and out-of-the-box multi-image visual dialogue (bottom).
+*Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
-*Figure omitted in the public edition; see Figure 2 in the [original paper](https://arxiv.org/abs/2204.14198).*
+![Figure 2 — Flamingo results overview](../figures/src-flamingo-2022/fig-02-page-3.png)
 *Source: Alayrac et al. (2022), Flamingo: a Visual Language Model for Few-Shot Learning, Fig 2, p.3.* **Left:** Flamingo-80B (32 shots) relative to the fine-tuned SotA across the benchmarks — six bars exceed the 100% line (the "6 of 16 tasks" beating fine-tuned SotA: OKVQA, MSVDQA, STAR, Flickr30K, iVQA, NextQA). **Right:** aggregated performance rises with model size and number of shots (Flamingo-80B reaching ≈94% at 32 shots).
+*Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
-*Figure omitted in the public edition; see Figure 3 in the [original paper](https://arxiv.org/abs/2204.14198).*
+![Figure 3 — Flamingo architecture overview](../figures/src-flamingo-2022/fig-03-page-4.png)
 *Source: Alayrac et al. (2022), Flamingo: a Visual Language Model for Few-Shot Learning, Fig 3, p.4.* The frozen Vision Encoder → Perceiver Resampler path feeds visual tokens into the frozen LM blocks via interleaved (trained-from-scratch) GATED XATTN-DENSE layers; the model consumes interleaved visual/text data and produces free-form text.
+*Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
-*Figure omitted in the public edition; see Figure 4 in the [original paper](https://arxiv.org/abs/2204.14198).*
+![Figure 4 — GATED XATTN-DENSE layers](../figures/src-flamingo-2022/fig-04-page-5.png)
 *Source: Alayrac et al. (2022), Flamingo: a Visual Language Model for Few-Shot Learning, Fig 4, p.5.* The gated cross-attention dense block (with pseudo-code): the language query `Y` cross-attends to visual keys/values `X`, each new sub-layer's output scaled by `tanh(α)` with `α` initialised to 0 so the block starts as a no-op and the frozen LM "is kept intact at initialization."
+*Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
-*Figure omitted in the public edition; see Figure 5 in the [original paper](https://arxiv.org/abs/2204.14198).*
+![Figure 5 — the Perceiver Resampler module](../figures/src-flamingo-2022/fig-05-page-23.png)
 *Source: Alayrac et al. (2022), Flamingo: a Visual Language Model for Few-Shot Learning, Fig 5, p.23.* The Perceiver Resampler (diagram left, pseudo-code right): a fixed set of **learned latent queries** cross-attends (Attention → FFW, repeated `num_layers` times) to the flattened spatio-temporal visual features `X_f` produced by the Vision Encoder over frames at t=0,1,2,…, mapping a *variable*-size visual grid to a *fixed* number of output tokens (five in the figure). The keys/values are the **concatenation** of the visual features with the learned latents.
+*Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
-*Figure omitted in the public edition; see Figure 6 in the [original paper](https://arxiv.org/abs/2204.14198).*
+![Figure 6 — evolution of the tanh gating by layer](../figures/src-flamingo-2022/fig-06-page-24.png)
 *Source: Alayrac et al. (2022), Flamingo: a Visual Language Model for Few-Shot Learning, Fig 6, p.24.* The absolute value of the `tanh(α)` gating versus training progress (0→100%), one curve per Flamingo-3B LM layer (1–24), for **(a)** the attention and **(b)** the FFW sub-layers of GATED XATTN-DENSE. All gates grow from their 0-initialisation — every frozen LM layer comes to use the visual information — and the absolute values tend to grow with depth, though the paper cautions this may partly reflect the pre-gating activation scale.
+*Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
-*Figure omitted in the public edition; see Figure 7 in the [original paper](https://arxiv.org/abs/2204.14198).*
+![Figure 7 — interleaved visual/text support and per-image masking](../figures/src-flamingo-2022/fig-07-page-24.png)
 *Source: Alayrac et al. (2022), Flamingo: a Visual Language Model for Few-Shot Learning, Fig 7, p.24.* How interleaved image/text is supported: `<image>` tags are inserted at the visual positions plus the `<BOS>` ("beginning of sequence") and `<EOC>` ("end of chunk") special tokens; images are encoded independently. The cross-attention mask (dark blue = visible, light blue = masked) makes each text token attend **only to the visual tokens of the single immediately-preceding image/video** (illustrated on a "Cute pics of my pets!" webpage whose two image captions are "My puppy sitting in the grass." and "My cat looking very dignified."); dependence on earlier images is retained indirectly through the LM's self-attention. *(The caption's symbol for "which image/video a text token can attend" is the Greek letter φ (phi) — "φ indicates which image/video a text token can attend or 0 when no image/video is preceding" — which the PDF text layer drops; the masking is described here from the visual render.)*
+*Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
-*Figure omitted in the public edition; see Figure 8 in the [original paper](https://arxiv.org/abs/2204.14198).*
+![Figure 8 — few-shot interleaved prompt construction](../figures/src-flamingo-2022/fig-08-page-25.png)
 *Source: Alayrac et al. (2022), Flamingo: a Visual Language Model for Few-Shot Learning, Fig 8, p.25.* Building the prompt by interleaving the support `(image, text)` examples and then the query. Two formats: **vision-to-text** tasks prepend `Output:` to the target (e.g. "Output: A cat wearing sunglasses."); **visual question-answering** uses `Question: {question} Answer: {answer}`.
+*Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
-*Figure omitted in the public edition; see Figure 9 in the [original paper](https://arxiv.org/abs/2204.14198).*
+![Figure 9 — the training-dataset mixture](../figures/src-flamingo-2022/fig-09-page-26.png)
 *Source: Alayrac et al. (2022), Flamingo: a Visual Language Model for Few-Shot Learning, Fig 9, p.26.* The three dataset formats in the training mixture: paired **Image-Text** (`N=1, T=1`), paired **Video-Text** (`N=1, T>1`), and interleaved **Multi-Modal MassiveWeb (M3W)** (`N>1, T=1`). `N` = number of visual inputs per example, `T` = number of video frames (`T=1` for an image), and `H/W/C` = height/width/colour channels. (The figure's example thumbnails happen to show 5 video frames and 5 M3W images, but the labels use the general `>1`, not a fixed count.)
+*Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
-*Figure omitted in the public edition; see Figure 10 in the [original paper](https://arxiv.org/abs/2204.14198).*
+![Figure 10 — selected single-image samples](../figures/src-flamingo-2022/fig-10-page-39.png)
 *Source: Alayrac et al. (2022), Flamingo: a Visual Language Model for Few-Shot Learning, Fig 10, p.39.* Qualitative single-image open-ended outputs (gray = user input, pink = Flamingo output): e.g. reading a floppy disk's stated capacity, explaining why an elephant-in-a-truck image is unusual, identifying Canada from a flag, listing a dish's ingredients, and recognising the *Frozen* soundtrack.
+*Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
-*Figure omitted in the public edition; see Figure 11 in the [original paper](https://arxiv.org/abs/2204.14198).*
+![Figure 11 — selected dialogue samples](../figures/src-flamingo-2022/fig-11-page-40.png)
 *Source: Alayrac et al. (2022), Flamingo: a Visual Language Model for Few-Shot Learning, Fig 11, p.40.* Multi-turn visual dialogue (gray = user, pink = Flamingo). The paper notes the dialogue setting uses a hidden hand-written prompt (Appendix B.1.6) with three example images, but the model is **not fine-tuned for dialogue in any other way**.
+*Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
-*Figure omitted in the public edition; see Figure 12 in the [original paper](https://arxiv.org/abs/2204.14198).*
+![Figure 12 — selected video samples](../figures/src-flamingo-2022/fig-12-page-41.png)
 *Source: Alayrac et al. (2022), Flamingo: a Visual Language Model for Few-Shot Learning, Fig 12, p.41.* Video question-answering, with every frame the model sees shown per example — e.g. "What is happening here? Answer: → The dachschund [sic] puppy is being weighed on a scale", and reading the word spelled across the frames ("Flamingo").
+*Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
-*Figure omitted in the public edition; see Figure 13 in the [original paper](https://arxiv.org/abs/2204.14198).*
+![Figure 13 — hallucinations and ungrounded guesses](../figures/src-flamingo-2022/fig-13-page-42.png)
 *Source: Alayrac et al. (2022), Flamingo: a Visual Language Model for Few-Shot Learning, Fig 13, p.42.* Failure cases (gray prompt, pink output): **left**, a hallucination that is plausible from the text alone but wrong given the image; **middle**, a hallucination provoked by an irrelevant/adversarial question; **right**, an ungrounded guess where the answer cannot be determined from the inputs. The paper flags few-shot examples and better prompt design as mitigations and an open research direction.
+*Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 ## Key innovation
 A single **visually-conditioned autoregressive VLM** built by **bridging two frozen pretrained models** rather than training a multimodal model end-to-end. The two trainable bridges are the novelty: (1) the **Perceiver Resampler**, which turns a variable, large set of visual features into a small fixed set (64) of visual tokens; and (2) **GATED XATTN-DENSE**, gated cross-attention layers interleaved into the frozen LM whose **0-initialised tanh gate** makes them a no-op at initialisation (preserving the LM and stabilising training). Combined with **per-image cross-attention masking** over **interleaved image/video-text sequences**, this yields a model that does **few-shot in-context learning for vision** — adapting to new tasks by prompting alone — and is "the first LM that can ingest arbitrarily interleaved images, videos, and text."
@@ -232,7 +245,7 @@ A single **visually-conditioned autoregressive VLM** built by **bridging two fro
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - 2026-06-14 — `draft → audit-passed` (Gate 1+2 passed; audit-id 667caa67; report `_meta/audit-reports/2026-06-14-0016-src-flamingo-2022.md`). Gate 1 = 6 fresh-spawn Opus theme-rounds + 1 V-round: 0 Critical / 0 Major (the R5 `he2016resnet` lineage-removal Major was DISCONFIRMED on an independent evidence path — CLAUDE.md §2 lineage = "builds on" not "directly cites", and the ai-verified CLIP/DALL-E pages carry the same transitive-ResNet ancestry, so NFNet="Normalizer-Free ResNet" stays) / 6 Minor (4 fixed: added Flamingo-vs-BLIP & Perceiver-Resampler-vs-Perceiver confusions, "abstract-level claim"→"§1 introduction text", "Flick30K"→"Flickr30K"; 2 dismissed with rationale: R4-1 subagent mis-read, R2-4 page uses Table-5 authoritative "194M"). Gate 2 = direct codex gpt-5.5 (MODEL=GPT-5, genuine non-Claude) VERDICT CLEAN: verified=98, mismatch=0; 2 EXTRACTION-SUSPECT (Eq 1 p.4 / Eq 2 p.6, math-glyph loss) blind-adjudicated resolved-in-favour; all 8 reference attributions + the six FT-SOTA-beating tasks independently confirmed. Four AI-audit fields written; `__ingest_review` block removed.
 - 2026-06-14 — `audit-passed → ai-verified` (Gate 3 passed; gate3-id ca651355; report `_meta/audit-reports/2026-06-14-0026-src-flamingo-2022-gate3.md`). Teaching/coherence/lineage: 0 Critical / 0 Major / 0 Minor. Tutor layer accurate (no simplification becomes wrong); all 3 epi/biostat analogies sound, flagged, and bounded; all wikilinks resolve or are acceptable forward-references (the concept pages + src-llava-2023 / src-gpt-4v-2023); lineage frontmatter-body mirror exact and acyclic; the reciprocal `[[src-blip-2022|led-to]]` backfill is correctly flagged as owed (later maintenance commit), not asserted; no contradiction with the 20 trusted pages. Four AI-audit fields preserved. p21 reaches the autonomous loop's ceiling — `canonical` remains an optional later human-review step (§4).

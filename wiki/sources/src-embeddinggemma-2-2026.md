@@ -3,7 +3,7 @@ title: "EmbeddingGemma 2: Unified and Efficient Multimodal Representations"
 type: source
 tags: [multimodal, embedding-space, contrastive-learning, distillation, retrieval]
 created: 2026-11-25
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [schechtervera2026embeddinggemma2]
 citation_key: schechtervera2026embeddinggemma2
@@ -19,7 +19,7 @@ lineage: [jacob2018quantization, kim2023embeddistill, gemmateam2025gemma3n, sche
 audit_scope: facts-and-teaching
 audited_on: 2026-12-10
 audited_by: paper-audit-v0.23.0; claude-code (claude-opus-5-5)
-cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under the _meta/agent-runtime.md writer-family route (mixed authorship: Codex ingest bdc04937 + Claude FIX-1 to FIX-4): codex(gpt-6.2-sol) + claude(claude-opus-5-5)
+cross_model_verified_by: codex(gpt-6.2-sol)
 cross_model_verified_on: 2026-12-10
 ---
 > **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
@@ -134,12 +134,12 @@ The same projected input sequence feeds the shared transformer and supplies per-
 **Line of research**
 
 - Fully contextual token representations through bidirectional attention: "[34, 35, 36, 8]" (E5, GTE, Gemini Embedding, Gemini Embedding 2).
-- Turning multimodal large language models into embedding models: "[4, 5, 6, 7]" and "[8, 9, 10, 11, 12]" (E5-V, VLM2Vec, MM-Embed, GME; Gemini Embedding 2, Omni-Embed-Nemotron and others); told as history, without saying that anything was taken from them.
+- Turning multimodal large language models into embedding models: "[4, 5, 6, 7]" and "[8, 9, 10, 11, 12]" (E5-V, VLM2Vec, MM-Embed, GME; Gemini Embedding 2, Omni-Embed-Nemotron and others); told as history in the introduction, without saying that anything was taken from them, except Gemini Embedding 2: it is the teacher from which the model learns, and it is also cited for the switch to bidirectional attention.
 
 **Source not named**
 
 - The contrastive loss (noise-contrastive estimation with in-batch and hard negatives): no source given for its basic form.
-- The step from text to all modalities with a change of objective between the stages: presented as own; only the text stage is credited to the first EmbeddingGemma.
+- The step from text to all modalities with a change of objective between the stages: presented as own; the first EmbeddingGemma is credited for the text stage and, in the multimodal stages, for the text tasks and for the smaller learning rates and batch sizes and the more specific data, not for the step itself.
 
 ## Connections
 

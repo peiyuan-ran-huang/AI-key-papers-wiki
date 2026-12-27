@@ -3,7 +3,7 @@ title: "Masked autoencoders are scalable vision learners (MAE)"
 type: source
 tags: [MAE, ViT, SSL, self-supervised, transformer, autoencoder, CV, pretraining]
 created: 2026-06-21
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [he2021mae]
 citation_key: he2021mae
@@ -108,31 +108,36 @@ Pre-train self-supervised on **ImageNet-1K (IN1K)**, then evaluate by (i) end-to
 
 ## Figures
 
-> **Figures (11 of 11 — all backfilled 2026-06-22 via the poppler `pdftoppm` 200-DPI page-rasterize + Pillow crop fallback).** MAE's figures include the defining architecture schematic, reconstruction examples (ImageNet and COCO), ablation plots (masking ratio, training schedule, mask sampling, partial fine-tuning, model scaling), and appendix grids of uncurated samples. The Docling sidecar fails end-to-end on this figure-dense arXiv PDF (the `docling_parse` backend chokes on such PDFs — the Docling-defeat pattern proven on [Stable Diffusion](src-stable-diffusion-2022.md) / [DDPM](src-ddpm-2020.md) / [MoCo](src-moco-2019.md)), so each figure-bearing page was rendered to a 1700×2200 PNG and each figure cropped to its tight content box (caption text excluded — it is rendered as markdown below). Every crop was **visually verified (Read)** against the full-page render before its description was written; `raw/` files are extractor ground-truth (never hand-edited); the manifest (`wiki/source-figures/src-mae-2021/manifest.json`) records each figure's page and pixel box. The result **tables (Tables 1–7) are not figures** — they are transcribed inline in **## Results** / **## Method** and are deliberately not re-extracted here.
+> **Figures (11 of 11 — all backfilled 2026-06-22 via the poppler `pdftoppm` 200-DPI page-rasterize + Pillow crop fallback).** MAE's figures include the defining architecture schematic, reconstruction examples (ImageNet and COCO), ablation plots (masking ratio, training schedule, mask sampling, partial fine-tuning, model scaling), and appendix grids of uncurated samples. The Docling sidecar fails end-to-end on this figure-dense arXiv PDF (the `docling_parse` backend chokes on such PDFs — the Docling-defeat pattern proven on [Stable Diffusion](src-stable-diffusion-2022.md) / [DDPM](src-ddpm-2020.md) / [MoCo](src-moco-2019.md)), so each figure-bearing page was rendered to a 1700×2200 PNG and each figure cropped to its tight content box (caption text excluded — it is rendered as markdown below). Every crop was **visually verified (Read)** against the full-page render before its description was written; `raw/` files are extractor ground-truth (never hand-edited); the manifest (`wiki/source-figures/src-mae-2021/manifest.json`) records each figure's page and pixel box. The result **tables (Tables 1–7) are not figures** — they are transcribed inline in **## Results** / **## Method** and are deliberately not re-extracted here. *(The eleven figures are taken from the paper and shown here to explain and discuss it. The diagrams, plots and grids are the authors' own; the photographs in them are not all theirs: the examples in Figures 2, 3, 4, 10 and 11 are images from the ImageNet and COCO validation sets, with the model's reconstructions of them. Figures 1 and 6 also contain photographs: the caption of Figure 6 says only that they are "from the validation set", and that of Figure 1 names no origin.)*
 
 - **Figure 1 — the MAE architecture (the defining figure).** The pipeline: an input image is divided into patches, ~75% are **masked** (removed), and only the **visible** patches are fed to the (large) **encoder**; after encoding, **mask tokens** are re-introduced, and the full set is processed by a (small) **decoder** that **reconstructs the original image in pixels**. The vertical bars between encoder and decoder represent the latent token sequences (visible = colored; mask = grey/red); the "..." dots indicate the sequence continues. After pre-training the decoder is discarded and the encoder is applied to uncorrupted images for recognition.
-  *Figure omitted in the public edition; see Figure 1 in the [original paper](https://arxiv.org/abs/2111.06377).*
+  ![Figure 1 — MAE architecture schematic](../figures/src-mae-2021/fig-01-page-1.png)
   *Source: He et al. (2021), "Masked Autoencoders Are Scalable Vision Learners", Fig 1 (p.1).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 2 — example reconstructions on ImageNet validation images.** Two rows of four triplets each: **masked input** (left; masking ratio 80% — only 39 of 196 patches visible), **MAE reconstruction** (middle), **ground-truth** (right). The reconstructions recover plausible structure and texture from very sparse visible patches. (No loss is computed on visible patches, so the model's output there is qualitatively worse; the paper intentionally does not overlay the output with the visible patches, to show the method's behaviour more fully.)
-  *Figure omitted in the public edition; see Figure 2 in the [original paper](https://arxiv.org/abs/2111.06377).*
+  ![Figure 2 — ImageNet val reconstruction examples](../figures/src-mae-2021/fig-02-page-2.png)
   *Source: He et al. (2021), "Masked Autoencoders Are Scalable Vision Learners", Fig 2 (p.2).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 3 — example reconstructions on COCO validation images (ImageNet-trained MAE).** Two rows of four triplets. The same MAE model weights as Figure 2 (trained on ImageNet) are applied to COCO images. The two right-most examples show reconstructions that differ from the ground truth but are **semantically plausible** — demonstrating the model has learned generalizable visual concepts beyond ImageNet.
-  *Figure omitted in the public edition; see Figure 3 in the [original paper](https://arxiv.org/abs/2111.06377).*
+  ![Figure 3 — COCO val reconstruction examples](../figures/src-mae-2021/fig-03-page-2.png)
   *Source: He et al. (2021), "Masked Autoencoders Are Scalable Vision Learners", Fig 3 (p.2).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 4 — reconstructions at higher masking ratios (75%/85%/95%).** Five rows of four columns: **original**, then reconstructions from an MAE pre-trained at 75% masking but **applied** at 75%, 85%, and 95% masking. Even at 95% masking (only ~10 of 196 patches visible), the model produces plausible — though different — reconstructions, showing it has learned holistic scene understanding rather than local texture extrapolation.
-  *Figure omitted in the public edition; see Figure 4 in the [original paper](https://arxiv.org/abs/2111.06377).*
+  ![Figure 4 — reconstructions at higher masking ratios](../figures/src-mae-2021/fig-04-page-3.png)
   *Source: He et al. (2021), "Masked Autoencoders Are Scalable Vision Learners", Fig 4 (p.3).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 5 — masking ratio sweep.** Two stacked plots of ImageNet-1K validation accuracy (%) vs masking ratio (10–90%). **Top (fine-tuning)**: accuracy is relatively flat across 40–80% (84.5–85.0), peaking at 60% (85.0%) with the default 75% essentially tied (84.9%); even 90% masking (83.0%) stays above training from scratch (82.5%). **Bottom (linear probing)**: accuracy rises steadily with masking ratio to a peak at 75% (73.5%) — the paper notes a gap of up to ~20% over the lowest ratios (10% masking = 54.6%). The chosen 75% ratio is much higher than BERT's 15% or prior vision methods' 20–50%.
   ![Figure 5 — masking ratio ablation](../figures/src-mae-2021/fig-05-page-4.png)
   *Source: He et al. (2021), "Masked Autoencoders Are Scalable Vision Learners", Fig 5 (p.4). Image source: [arXiv:2111.06377](https://arxiv.org/abs/2111.06377). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The image was extracted from the paper's PDF by an automated tool (cropped to the figure) and was not otherwise edited.*
 
 - **Figure 6 — mask sampling strategies.** Three panels showing reconstruction outputs from MAEs trained with different masking strategies (2 example images each: ambulance, fox). **Left (random 75%)**: the default — sharp, plausible reconstructions. **Middle (block-wise 50%)**: removes large contiguous blocks; reconstructions are blurrier (harder task, higher training loss). **Right (grid-wise 75%)**: keeps one of every four patches in a regular grid; sharper reconstructions but lower representation quality (easier task). Random sampling achieves the best accuracy (Table 1f).
-  *Figure omitted in the public edition; see Figure 6 in the [original paper](https://arxiv.org/abs/2111.06377).*
+  ![Figure 6 — mask sampling strategies](../figures/src-mae-2021/fig-06-page-6.png)
   *Source: He et al. (2021), "Masked Autoencoders Are Scalable Vision Learners", Fig 6 (p.6).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 7 — training schedule length.** Two stacked plots of ImageNet-1K validation accuracy (%) vs pre-training epochs (100–1600, log-scale). **Top (fine-tuning)**: steady improvement from 82.3% (100 epochs) to 85.1% (1600 epochs). **Bottom (linear probing)**: steeper improvement from 57.3% to 75.1%; no saturation observed even at 1600 epochs. This is unlike contrastive methods (e.g., MoCo v3 saturates at 300 epochs for ViT-L), partly because the MAE encoder sees only 25% of patches per epoch vs 200%+ in contrastive two-crop training.
   ![Figure 7 — training schedule ablation](../figures/src-mae-2021/fig-07-page-6.png)
@@ -147,12 +152,14 @@ Pre-train self-supervised on **ImageNet-1K (IN1K)**, then evaluate by (i) end-to
   *Source: He et al. (2021), "Masked Autoencoders Are Scalable Vision Learners", Fig 9 (p.7). Image source: [arXiv:2111.06377](https://arxiv.org/abs/2111.06377). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The image was extracted from the paper's PDF by an automated tool (cropped to the figure) and was not otherwise edited.*
 
 - **Figure 10 — uncurated random reconstruction samples (ImageNet validation).** A large grid of triplets (masked input | MAE reconstruction | ground-truth) at 75% masking, drawn randomly from ImageNet validation without curation. The diversity of objects, scenes, and textures demonstrates that MAE generalises across the dataset, not just on cherry-picked examples.
-  *Figure omitted in the public edition; see Figure 10 in the [original paper](https://arxiv.org/abs/2111.06377).*
+  ![Figure 10 — uncurated ImageNet val reconstruction grid](../figures/src-mae-2021/fig-10-page-13.png)
   *Source: He et al. (2021), "Masked Autoencoders Are Scalable Vision Learners", Fig 10 (p.13).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 11 — uncurated random reconstruction samples (COCO validation).** Same format as Figure 10 but on COCO validation images, using the same ImageNet-trained MAE. The model reconstructs plausible scenes even for complex multi-object COCO images it was never trained on.
-  *Figure omitted in the public edition; see Figure 11 in the [original paper](https://arxiv.org/abs/2111.06377).*
+  ![Figure 11 — uncurated COCO val reconstruction grid](../figures/src-mae-2021/fig-11-page-14.png)
   *Source: He et al. (2021), "Masked Autoencoders Are Scalable Vision Learners", Fig 11 (p.14).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 
 ## Key innovation
@@ -241,7 +248,7 @@ Two coupled designs make masked-image modeling both *effective* and *efficient*:
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - 2026-06-22 [figures + re-audit] Backfilled all 11 figures (Figs 1–9 main-body + appendix Figs 10–11) into `## Figures` via the poppler `pdftoppm` 200-DPI rasterize + Pillow crop Docling-defeat fallback; added `figures_manifest`. A dedicated extraction subagent produced the crops + draft descriptions; the orchestrator **independently re-viewed all 11** and corrected 3 slips at commit A (Fig 5 fine-tune peak is 85.0 at 60%, not 75%/84.9; Fig 2 four triplets per row; Fig 3 re-cropped — its lower triplet row had been clipped). Because this is a non-cosmetic edit to an `ai-verified` page (CLAUDE.md §6 editor-requeue duty), a full re-audit followed: **Gate 1** (7 theme-rounds) passed (0 Critical, 0 Major, 2 Minor — plus **1 Major surfaced & fixed**: the Results "75% optimal for *both*" over-claim → the paper's "works well for both" with the precise 60%/75% peak noted; also removed a now-stale figure-backfill TODO from Open Questions and aligned the Fig 5 linear-probe gap to the paper's "~20%"; the `[mask]`-vs-paper-`[M]` notation left as a teaching-clarity choice). **Gate 2** cross-model (codex / GPT-5, `gpt-5.5`) PASS (19/19 verified, 0 mismatch, 0 EXTRACTION-SUSPECT). **Gate 3** teaching/coherence/lineage passed (1 non-actionable Minor — the Fig 9 "2.6% gap" is the paper's own verbatim text value). Stays `ai-verified`; `audited_on` + `cross_model_verified_on` refreshed to 2026-06-22. Reports: `_meta/audit-reports/2026-06-22-0650-src-mae-2021-reaudit.md` (audit-id `c5ad1eff`) + `_meta/audit-reports/2026-06-22-0651-src-mae-2021-gate3-reaudit.md` (gate3-id `d8fc289b`).
 

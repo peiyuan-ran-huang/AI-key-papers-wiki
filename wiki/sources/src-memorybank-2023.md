@@ -170,7 +170,7 @@ All quantitative content is in Table 2 (transcribed above); Figs. 2–4 and Tabl
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - 2026-07-01 — **[ingest]** created as `draft` from `raw/papers/src-memorybank-2023.pdf`; identifiers verified (arXiv 2305.10250v3, cs.CL; citation_key `zhong2023memorybank`; first author Wanjun Zhong, Sun Yat-Sen University; corr. Yanlin Wang; later published AAAI 2024, first-party-verified via DBLP `conf/aaai/ZhongGGYW24` + AAAI OJS 29946 → Proc. AAAI 38(17):19724–19731); Table 2 English/Chinese grouping render-verified against PDF p.9 (`pdftotext -layout` displaces the Language column). Tier-1 light review 8/8.
 - 2026-07-01 — **[Gate 1+2]** `draft → audit-passed` (audit-id `ca60c68`; report `_meta/audit-reports/2026-07-01-2215-src-memorybank-2023.md`). Gate 1 = 7 blind fresh-spawn Opus theme-rounds R1–R7 → **0 Critical / 0 Major / 13 Minor** (clean paper; no V-round); FIX-1 applied (9 prose Minors A–I, zero source numbers). Gate 2 = genuine GPT-5 (`codex exec -m gpt-5.5`, smoke MODEL=GPT-5) → verified=116 / mismatch=0 / extraction-suspect=27 → **CLEAN**; the 27 extraction-suspects blind-adjudicated by a context-less Opus witness (26 resolved-in-favour + 1 confirmed-mismatch FIXED — FIX-2: storage-set notation `h^m_0` → `h_m^0`, m subscript / index superscript, source-verified PDF p.4). Zero source numbers altered.

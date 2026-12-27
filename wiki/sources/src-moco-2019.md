@@ -3,7 +3,7 @@ title: "Momentum contrast for unsupervised visual representation learning (MoCo)
 type: source
 tags: [CV, SSL, contrastive, pretraining, representation-learning, CNN]
 created: 2026-06-21
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [he2020moco]
 citation_key: he2020moco
@@ -119,23 +119,27 @@ The paper notes (Sec. 4.1) that **"MoCo v2"** [8] — a later extension with sma
 
 ## Figures
 
-> **Figures (4 of 4 — all backfilled 2026-06-22 via the poppler `pdftoppm` 200-DPI page-rasterize + Pillow crop fallback).** MoCo's figures are schematic diagrams and line plots. The Docling sidecar fails end-to-end on this figure-dense CVPR/arXiv PDF (the `docling_parse` backend chokes on such PDFs — the Docling-defeat pattern proven on [Stable Diffusion](src-stable-diffusion-2022.md) / [DDPM](src-ddpm-2020.md)), so each figure-bearing page was rendered to a 1700×2200 PNG and each figure cropped to its tight content box (caption text excluded — it is rendered as markdown below). Every crop was **visually verified (Read)** against the full-page render before its description was written; `raw/` files are extractor ground-truth (never hand-edited); the manifest (`wiki/source-figures/src-moco-2019/manifest.json`) records each figure's page and pixel box. The result **tables (Tables 1–6, A.1) are not figures** — they are transcribed inline in **## Results** / **## Method** from the visual renders (the PDF text layer scrambles the multi-column tables) and are deliberately not re-extracted here.
+> **Figures (4 of 4 — all backfilled 2026-06-22 via the poppler `pdftoppm` 200-DPI page-rasterize + Pillow crop fallback).** MoCo's figures are schematic diagrams and line plots. The Docling sidecar fails end-to-end on this figure-dense CVPR/arXiv PDF (the `docling_parse` backend chokes on such PDFs — the Docling-defeat pattern proven on [Stable Diffusion](src-stable-diffusion-2022.md) / [DDPM](src-ddpm-2020.md)), so each figure-bearing page was rendered to a 1700×2200 PNG and each figure cropped to its tight content box (caption text excluded — it is rendered as markdown below). Every crop was **visually verified (Read)** against the full-page render before its description was written; `raw/` files are extractor ground-truth (never hand-edited); the manifest (`wiki/source-figures/src-moco-2019/manifest.json`) records each figure's page and pixel box. The result **tables (Tables 1–6, A.1) are not figures** — they are transcribed inline in **## Results** / **## Method** from the visual renders (the PDF text layer scrambles the multi-column tables) and are deliberately not re-extracted here. *(The four figures are the authors' own diagrams/plots, taken from the paper and shown here to explain and discuss it.)*
 
 - **Figure 1 — MoCo as dictionary look-up (queue + momentum encoder).** The core schematic: a query $`q`$ — encoded from $`x^{\text{query}}`$ by the (green) **encoder** — is compared by **similarity** against a set of keys $`k_0, k_1, k_2, \dots`$ encoded from $`x^{\text{key}}_0, x^{\text{key}}_1, \dots`$ by the (blue) **momentum encoder** and held in a **queue**; the query–key similarities drive the **contrastive loss**. The asymmetry — a fast, back-propagated query encoder vs a slowly momentum-updated key encoder feeding a queued dictionary — is MoCo's defining design.
-  *Figure omitted in the public edition; see Figure 1 in the [original paper](https://arxiv.org/abs/1911.05722).*
+  ![Figure 1 — MoCo dictionary-lookup schematic](../figures/src-moco-2019/fig-01-page-1.png)
   *Source: He et al. (2020), "Momentum Contrast for Unsupervised Visual Representation Learning", Fig 1 (p.1).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 2 — three contrastive mechanisms compared.** Three panels, each forming a contrastive loss from a query–key product $`q\cdot k`$. **(a) end-to-end**: both $`q`$ and $`k`$ come from back-propagated encoders ("encoder q" / "encoder k"), so keys are consistent but the dictionary is coupled to the mini-batch (gradient flows to both sides). **(b) memory bank**: $`q`$ from an encoder, $`k`$ **sampled** from a non-encoded **memory bank** (no key-side gradient) — large but inconsistent. **(c) MoCo**: $`q`$ from an encoder, $`k`$ from a **momentum encoder** (gradient flows only to the query encoder); the queue is *not drawn in this panel* (it appears in Figure 1). The figure isolates "one pair of query and key" to contrast how each mechanism maintains its keys.
-  *Figure omitted in the public edition; see Figure 2 in the [original paper](https://arxiv.org/abs/1911.05722).*
+  ![Figure 2 — end-to-end vs memory bank vs MoCo](../figures/src-moco-2019/fig-02-page-3.png)
   *Source: He et al. (2020), "Momentum Contrast for Unsupervised Visual Representation Learning", Fig 2 (p.3).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 3 — linear-probe accuracy vs dictionary size $`K`$.** ImageNet linear-classification top-1 (%) against dictionary size $`K`$ (log-scale, 256–65 536) for the three mechanisms (ResNet-50). **MoCo** (orange triangles) is highest and keeps rising with $`K`$ (54.7 → 60.6); the **memory bank** (blue circles) trails throughout (50.0 → 58.0); **end-to-end** (black ×) matches MoCo at small $`K`$ but is **capped at $`K=1024`$** — the largest mini-batch 8× Volta-32GB GPUs can afford. The empirical case for "large dictionaries help". (Caption: the number of negatives is $`K`$ in memory bank and MoCo, and $`K-1`$ in end-to-end.)
-  *Figure omitted in the public edition; see Figure 3 in the [original paper](https://arxiv.org/abs/1911.05722).*
+  ![Figure 3 — accuracy vs dictionary size K](../figures/src-moco-2019/fig-03-page-5.png)
   *Source: He et al. (2020), "Momentum Contrast for Unsupervised Visual Representation Learning", Fig 3 (p.5).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure A.1 (appendix) — ablation of Shuffling BN.** Accuracy vs training epochs (first 80). **Dashed** curves are pretext-task training accuracy ($`(K{+}1)`$-way dictionary-lookup) — both rise steeply early, but the curve **without** shuffling BN (orange) overfits to >99.9% while the one **with** it (blue) plateaus a few points lower; the **solid** curves are a kNN-based validation monitor, where **with** shuffling BN (blue) sits markedly higher than **without** it (orange). Removing shuffling BN lets the model exploit per-GPU batch-norm statistics as a "signature" to cheat the pretext task (high training accuracy, poor validation) — shuffling BN removes that shortcut.
-  *Figure omitted in the public edition; see Figure A.1 in the [original paper](https://arxiv.org/abs/1911.05722).*
+  ![Figure A.1 — Shuffling-BN ablation curves](../figures/src-moco-2019/fig-A1-page-10.png)
   *Source: He et al. (2020), "Momentum Contrast for Unsupervised Visual Representation Learning", Fig A.1 (p.10).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 
 
@@ -215,7 +219,7 @@ A **dynamic dictionary that is simultaneously large and consistent**, achieved b
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - 2026-06-22 [figures + re-audit] Backfilled all 4 figures (Figs 1, 2, 3 main-body + appendix Fig A.1) into `## Figures` via the poppler `pdftoppm` 200-DPI rasterize + Pillow crop Docling-defeat fallback; added `figures_manifest`. Because this is a non-cosmetic edit to an `ai-verified` page (CLAUDE.md §6 editor-requeue duty), a full re-audit drain followed: **Gate 1** (7 theme-rounds) passed (0 Critical, 0 Major; 3 Minor fixed on the new figure content — the Fig A.1 dashed-curve description corrected, and Figs 3 & A.1 re-cropped to include their full x-axis titles — 6 advisory Minors left as-is), **Gate 2** cross-model (codex / GPT-5 Codex, `gpt-5.5`) PASS (15/15 verified), **Gate 3** teaching/coherence/lineage passed. Stays `ai-verified`; `audited_on` + `cross_model_verified_on` refreshed to 2026-06-22. Reports: `_meta/audit-reports/2026-06-22-0533-src-moco-2019-reaudit.md` (audit-id `67cd6f76`) + `…-0534-src-moco-2019-gate3-reaudit.md` (gate3-id `26c65bf5`).
 

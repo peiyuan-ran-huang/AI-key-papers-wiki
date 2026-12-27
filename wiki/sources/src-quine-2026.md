@@ -3,7 +3,7 @@ title: "Introducing Quine: An AI research system designed for the complexity of 
 type: source
 tags: [biology, world-model, multimodal, agent, experimental-design, PDAC]
 created: 2026-10-06
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [fusi2026quine]
 citation_key: fusi2026quine
@@ -19,7 +19,7 @@ venue: Microsoft Research official announcement and project website
 audit_scope: facts-and-teaching
 audited_on: 2026-10-21
 audited_by: paper-audit-v0.21.0
-cross_model_verified_by: codex(gpt-6.1-sol)   # dual Gate 2 2026-10-21 (mixed route: GPT ingest + Claude Step-6 FIX-1..2; run 4 after a halted run 3): codex(gpt-6.1-sol) + claude(claude-opus-5-5), report _meta/audit-reports/2026-10-21-0846-src-quine-2026.md
+cross_model_verified_by: codex(gpt-6.1-sol)
 cross_model_verified_on: 2026-10-21
 ---
 > **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
@@ -97,9 +97,10 @@ The archived research-map data (`papers.json`) contains **46** records, 42 of th
 
 **Unnumbered lead schematic (viewed original; unchanged copy).** The image visibly separates the world-model foundation from the harness (labelled Orchestration and reasoning) and shows the Knowledge and Tools blocks. Its labels were read visually; the displayed image does not itself show the entire scientist–wet-lab loop described in the alternative text.
 
-*Figure omitted in the public edition; see the figure "Quine foundation and harness schematic" in the [original paper](https://www.microsoft.com/en-us/research/blog/introducing-quine-an-ai-research-system-designed-for-the-complexity-of-biology/).*
+![Quine foundation and harness schematic](../figures/src-quine-2026/lead-schematic.jpg)
 
 Source: Fusi and Carlson (2026), *Introducing Quine: An AI research system designed for the complexity of biology*, unnumbered lead image. Publisher HTML.
+*Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 **[figure-extract-deferred] Animated Figures 1–3.** All three original MP4s are archived. Visual playback and frame extraction are deferred; the following descriptions paraphrase the original HTML **figure-caption text**, not unseen in-video labels, plots or animations. No numerical value is transcribed from the videos. Each figure's video element also declares a still poster frame, and all three posters are archived as images (Figure 1 `original/assets/ea8d6697101e.png`, Figure 2 `0e08bea7c383.png`, Figure 3 `28711502085c.png`); they are not used for the descriptions below.
 
@@ -123,7 +124,7 @@ The proposed contribution is an integrated research process: jointly learned bio
 
 **Source not named**
 
-- The world model: neither its architecture nor its training objective is described, and no source is named.
+- The world model: neither its architecture nor its training objective is described, and no source is named for it in particular; the group's own earlier works are named for the system as a whole.
 - The term "world model" is defined without a source.
 - The harness that connects the model to orchestration and reasoning models: no source named.
 

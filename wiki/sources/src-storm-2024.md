@@ -213,36 +213,43 @@ The editors' feedback, as the paper reports it:
 > Figure images extracted **2026-09-25** via the vetted Docling sidecar (`paper-ingest/scripts/extract-figures.py`, wrapper `0.4-aikp.2`); manifest: `wiki/source-figures/src-storm-2024/manifest.json`. The first run failed on p.27 with a memory error (`std::bad_alloc`), so the figures come from a second run with the script's documented `--pdf-backend pypdfium2` option (recorded in the manifest). The paper has **seven** figures and Docling captured all seven, each with its caption matched directly; each capture was viewed and matches the rendered PDF page. Docling also detected 10 tables; the tables on this page follow the rendered PDF pages, not Docling.
 
 - **Figure 1 — why pre-writing needs better questions.** "Figure 1: We explore writing Wikipedia-like articles from scratch, which demands a pre-writing stage before producing the article. In this stage, simpler approaches like Direct Prompting have limited planning capacity. In contrast, STORM researches the topic via perspective-guided question asking in simulated conversations."
-  *Figure omitted in the public edition; see Figure 1 in the [original paper](https://arxiv.org/abs/2402.14207).*
+  ![Figure 1 — top: "Prewriting" (a "Topic", here "2022 Winter Olympics Opening Ceremony", leads to "References" and "Outline", labelled "Research via Question Asking") then "Writing" (a "Full-length Article"); below, three panels: "(A) Direct Prompting" ("Prompt: Ask 30 questions about the given topic." with When/Where/How many questions), "(B) Perspective-Guided Question Asking" ("Prompt: You are an event planner who focuses on the preparation of the opening ceremony. …" with questions about transportation arrangements and the budget), and "(C) Conversational Question Asking" (LLM-Role1 asks for the participating countries, LLM-Role2 answers, and LLM-Role1 follows up on how the order of countries is determined)](../figures/src-storm-2024/fig-01-page-1.png)
   *Source: Shao et al. (2024), "Assisting in Writing Wikipedia-like Articles From Scratch with Large Language Models", Fig 1.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 2 — the STORM pipeline.** "Figure 2: The overview of STORM that automates the pre-writing stage. Starting with a given topic, STORM identifies various perspectives on covering the topic by surveying related Wikipedia articles (1 - 2). It then simulates conversations between a Wikipedia writer who asks questions guided by the given perspective and an expert grounded on trustworthy online sources (3 - 6). The final outline is curated based on the LLM's intrinsic knowledge and the gathered conversations from different perspectives (7 - 8)."
-  *Figure omitted in the public edition; see Figure 2 in the [original paper](https://arxiv.org/abs/2402.14207).*
+  ![Figure 2 — "Topic t" feeds "① Survey" of "Related Articles" and "② Identify Perspectives" (a set of robots labelled P); "Add Specific Perspective" goes to the "Wikipedia Writer", which asks "Question q" of the "Expert" ("③ Read & Ask"); the Expert runs "④ Split Queries", "⑤ Search & Sift" and "⑥ Synthesize", returns "Answer a", and passes "Add Trusted Sources" to "References R"; the conversations are gathered as "Conversations {C0, …, CN}"; separately "⑦ Direct Generate" produces "Draft Outline OD", and "⑧ Refine" combines it with the conversations into "Outline O"](../figures/src-storm-2024/fig-02-page-4.png)
   *Source: Shao et al. (2024), "Assisting in Writing Wikipedia-like Articles From Scratch with Large Language Models", Fig 2.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
   The caption's step numbers are printed as circled digits (①–⑧) in the PDF.
 
 - **Figure 3 — editors' perceived usefulness.** "Figure 3: Survey results of the perceived usefulness of STORM (n = 10)."
-  *Figure omitted in the public edition; see Figure 3 in the [original paper](https://arxiv.org/abs/2402.14207).*
+  ![Figure 3 — stacked bars on a five-point agreement scale for three statements: "I think it can be specifically helpful for my pre-writing stage." Somewhat Agree 70%, Strongly Agree 30%; "I think it will help me edit a Wikipedia article for a new topic." Neutral 20%, Somewhat Agree 50%, Strongly Agree 30%; "I think it can be a potentially useful tool for the Wikipedia community." Somewhat Disagree 10%, Neutral 20%, Somewhat Agree 60%, Strongly Agree 10%](../figures/src-storm-2024/fig-03-page-8.png)
   *Source: Shao et al. (2024), "Assisting in Writing Wikipedia-like Articles From Scratch with Large Language Models", Fig 3.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
   These are the basis of §6's "unanimous" (100% agree on the first statement), "80%" (50% + 30%) and "70% ... with only 10% disagreeing".
 
 - **Figure 4 — references accumulate over editing.** "Figure 4: Evolution of reference count in the Wikipedia article editing process."
-  *Figure omitted in the public edition; see Figure 4 in the [original paper](https://arxiv.org/abs/2402.14207).*
+  ![Figure 4 — line plot of "Number of references" (y axis, 0 to about 140) against "Edit progress (% of total edits)" (x axis, 0 to 100), with a line labelled "Average" rising from near 0 to about 88 and a widening shaded band around it](../figures/src-storm-2024/fig-04-page-14.png)
   *Source: Shao et al. (2024), "Assisting in Writing Wikipedia-like Articles From Scratch with Large Language Models", Fig 4.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
   The figure does not say what the shaded band represents. App. A uses it to show that "human-authored articles have a large number of references but they require numerous edits to achieve this".
 
 - **Figure 5 — how often the sampled articles were edited.** "Figure 5: Distribution of edit counts for Wikipedia articles in our experiments (n = 100)."
-  *Figure omitted in the public edition; see Figure 5 in the [original paper](https://arxiv.org/abs/2402.14207).*
+  ![Figure 5 — histogram of "Percentage of articles (n=100)" against "Number of edits" (0 to about 5300), with a fitted curve; the tallest bar, near 30%, is in the bin just above 500 edits, and a long right tail runs past 4000 edits](../figures/src-storm-2024/fig-05-page-14.png)
   *Source: Shao et al. (2024), "Assisting in Writing Wikipedia-like Articles From Scratch with Large Language Models", Fig 5.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 6 — why sentences were unsupported by citations.** "Figure 6: Error analysis of unsupported sentences in 10 sampled articles."
-  *Figure omitted in the public edition; see Figure 6 in the [original paper](https://arxiv.org/abs/2402.14207).*
+  ![Figure 6 — pie chart: Lack Citation 47%, False Negative 15%, Improper Inferential Linking 14%, Incorrectly Split 12%, Inaccurate Paraphrasing 7%, Irrelevant Source 4%, Others 1%](../figures/src-storm-2024/fig-06-page-17.png)
   *Source: Shao et al. (2024), "Assisting in Writing Wikipedia-like Articles From Scratch with Large Language Models", Fig 6.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
   The seven slices sum to 100%. See Common confusion 7 for how the paper's "three main error categories" relate to these slices.
 
 - **Figure 7 — the evaluation interface.** "Figure 7: Screenshot of the web application for evaluating the grounded article."
-  *Figure omitted in the public edition; see Figure 7 in the [original paper](https://arxiv.org/abs/2402.14207).*
+  ![Figure 7 — a web page with a left panel showing a selected citation ("Selected Key: 8", "Title: Taylor Hawkins - marshall.com", a snippet of text and its URL) and a main panel showing the generated article "Taylor Hawkins" with numbered citations, beginning with the lead section and "Early Life and Background"](../figures/src-storm-2024/fig-07-page-22.png)
   *Source: Shao et al. (2024), "Assisting in Writing Wikipedia-like Articles From Scratch with Large Language Models", Fig 7.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
   The article shown is the one reproduced in full in Table 12.
 
 ## Key innovation

@@ -3,7 +3,7 @@ title: Towards end-to-end automation of AI research
 type: source
 tags: [LLM, agents, research-automation, peer-review, tree-search]
 created: 2026-11-23
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [lu2026researchautomation]
 citation_key: lu2026researchautomation
@@ -19,7 +19,7 @@ lineage: [lu2024aiscientist, chan2025mlebench, jiang2025aide]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-10
 audited_by: paper-audit-v0.23.0; claude-code (claude-opus-5-5)
-cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under the _meta/agent-runtime.md writer-family route (mixed authorship: Codex ingest 767e8fa5 + Claude FIX-1 to FIX-3): codex(gpt-6.2-sol) + claude(claude-opus-5-5)
+cross_model_verified_by: codex(gpt-6.2-sol)
 cross_model_verified_on: 2026-12-10
 ---
 > **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
@@ -104,8 +104,8 @@ The system links research outputs across stages. The experimental journal and se
 
 **Source not named**
 
-- The Automated Reviewer: no source is given for the idea of letting a language model review papers; only its guidelines, data and model are named.
-- The AI Scientist, writing of the manuscript: only the tools are named, no source for the procedure.
+- The Automated Reviewer: no source is given for the idea of letting a language model review papers; its guidelines, data and model are named, and one work (self-consistency, Wang 2022) at the step that joins five reviews into one.
+- The AI Scientist, writing of the manuscript: the tools are named, and for the revision step of the template-free version the Reflexion technique (Shinn 2023); for the template-based version the supplement points to the authors' own earlier paper (Lu 2024); no outside source is named for the procedure as a whole.
 - The AI Scientist, the four experimental stages with a progress manager: presented as the paper's own, without a source.
 
 ## Connections

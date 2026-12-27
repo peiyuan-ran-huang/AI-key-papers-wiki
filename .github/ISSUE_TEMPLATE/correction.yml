@@ -31,9 +31,9 @@ body:
     id: evidence
     attributes:
       label: Evidence from the original source
-      description: Where the original source says otherwise (section, table, figure or page), with its DOI or arXiv number.
+      description: For a factual error or an overstated claim, where the original source says otherwise (section, table, figure or page), with its DOI or arXiv number.
     validations:
-      required: true
+      required: false
   - type: dropdown
     id: kind
     attributes:

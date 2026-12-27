@@ -19,7 +19,7 @@ lineage: []
 audit_scope: facts-and-teaching
 audited_on: 2026-10-20
 audited_by: paper-audit-v0.20.0
-cross_model_verified_by: codex(gpt-6.1-sol)   # dual Gate 2 2026-10-20 (mixed route: GPT ingest + Claude FIX-1 to FIX-4): codex(gpt-6.1-sol) + claude(claude-opus-5-5), report _meta/audit-reports/2026-10-20-1747-src-fl-challenges-2019.md
+cross_model_verified_by: codex(gpt-6.1-sol)
 cross_model_verified_on: 2026-10-20
 task: distributed-model-training
 venue: 'IEEE Signal Processing Magazine 37(3), 50–60, May 2020'

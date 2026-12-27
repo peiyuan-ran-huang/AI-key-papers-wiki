@@ -16,7 +16,7 @@ paradigm: generative
 audit_scope: facts-and-teaching
 audited_on: 2026-12-21
 audited_by: "paper-audit-v0.27.0; claude-opus-5"
-cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under ADR 0028 and ADR 0032 (mixed authorship: Codex ingest 5ff21773 + Claude FIX-0 to FIX-2): codex(gpt-6.2-sol) + claude(claude-opus-5), both arms passed with 0 genuine mismatches and 131 of 133 rows verified, every chunk VERDICT CLEAN and nine of ten COVERAGE 133 of 133 per its release entry and the correction of 2026-12-22, Opus 5 route ADR 0039, report _meta/audit-reports/2026-12-21-1911-src-programmable-protein-design-2026.md
+cross_model_verified_by: codex(gpt-6.2-sol)
 cross_model_verified_on: 2026-12-21
 task: text-conditioned protein design
 key_innovation: "Pinal uses a predicted structural representation to connect a functional text description to candidate amino-acid sequences."

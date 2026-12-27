@@ -3,7 +3,7 @@ title: "Tree of thoughts: deliberate problem solving with large language models 
 type: source
 tags: [tree-of-thoughts, LLM, NLP, prompting, reasoning, search, planning, chain-of-thought, in-context-learning, deliberate-reasoning, problem-solving, BFS, DFS]
 created: 2026-06-26
-last_updated: 2026-12-26
+last_updated: 2026-12-27
 status: cross-verified
 sources: [yao2023tree]
 citation_key: yao2023tree
@@ -144,10 +144,6 @@ Two linked ideas ToT is remembered for:
 - [Self-consistency](src-self-consistency-2022.md) (`wang2023selfconsistency`; idea). For: Tree of Thoughts (ToT), a framework for language model inference that searches over a tree of intermediate thoughts. Kept: The language model is asked several times, and a vote among its answers decides. Changed: In one of its two ways of judging partial solutions, the vote is taken at each step, on which of them to pursue, and no longer only on the final answers of complete chains of thought. “This is similar in spirit to a 'step-wise' self-consistency strategy, i.e. cast 'which state to explore' as a multi-choice QA, and use LM samples to vote for it.” (PDF p. 4)
 - [Chain-of-thought prompting](src-cot-2022.md) (`wei2022chain`; method). For: Tree of Thoughts (ToT), a framework for language model inference that searches over a tree of intermediate thoughts. Kept: Intermediate steps written in language (thoughts) between the question and the answer. Changed: One chain becomes a tree: the steps are cut up explicitly, several candidates are produced for each step, judged by the model, and searched with lookahead and backtracking. “which generalizes over the popular 'Chain of Thought' approach to prompting language models, and enables exploration over coherent units of text ('thoughts')” (PDF p. 1)
 
-**Undecided**
-
-- Xie, 2023, Decomposition enhances reasoning via self-evaluation guided decoding. For: The paper calls this work very relevant and says that, similar to its own method, it searches a tree of steps that the language model itself evaluates; it names the difference that thoughts are represented as code there. Against: The paper only compares the two methods, naming a likeness and a difference, calls the other work recent, does not say that it took anything from it, and describes guiding a search by the model's own evaluation as novel.
-
 **Line of research**
 
 - Planning with language models: the approach 'extends existing planning formulations', said after seven works cited together (Huang 2022 zero-shot planners, Zhang 2023, Wang 2023 describe-explain-plan-select, Huang 2022 inner monologue, Wang 2023 plan-and-solve, Yao 2022 ReAct, Yang 2023).
@@ -221,7 +217,7 @@ Two linked ideas ToT is remembered for:
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - 2026-06-26 — **Ingested** from `raw/papers/src-tot-2023.pdf` → `draft` (category `agent`, architecture `other`, paradigm `other`). The third `agent`-batch (batch 2) page, immediate successor to [Self-Consistency](src-self-consistency-2022.md) and a generalization of [CoT](src-cot-2022.md); `citation_key` `yao2023tree` (first author Shunyu Yao, Princeton; `arxiv_id` 2305.10601 verified from the PDF margin + arXiv abs title-match); `year` `2023` with no preprint-vs-venue divergence (arXiv v1 May 2023 and the NeurIPS 2023 camera-ready are both 2023). Figures deferred (text-first) — every result number lives in the verbatim-transcribed Tables 1–8. Tier-1 light review 8/8 pass (Table 3 `-layout` row-label displacement reconstructed and **visually confirmed** against the PDF p.7 render; the Table-8 "Game of 24" caption-typo whose content is Creative Writing flagged).
 - 2026-06-26 — **`draft → audit-passed`** (Gate 1+2 substantive adversarial + genuine cross-model; audit-id `a2a70cff`; report `_meta/audit-reports/2026-06-26-1134-src-tot-2023.md`). Gate 1 = 7 fresh-spawn Opus theme-rounds R1–R7 + V-round → 0 Critical / 1 Major / ~13 Minor → **passed** at first pass (§6 calculus). The **Major**: `## Connections` described the Game-of-24 propose prompt as "few-shot"; the paper uses a **one-shot** propose prompt (§4.1 "only has one example"; Appendix B.2 "1-shot proposal prompt"), V-round-confirmed. Per the "foolproof" [translated from Chinese] mandate **FIX-1** applied 13 prose-only edits (the Major + 12 Minors: the general "sure/likely/impossible" §3 vs Game-of-24 "sure/maybe/impossible" §4.1 scoping; truncated/paraphrased quotes restored to verbatim; the paper's "can be seen as" hedge; the Appendix-B caveats; a new breadth-$`b`$-vs-size-$`k`$ Common-confusions bullet), and a blind edit-integrity re-verification returned **13/13 faithful**. A supplementary "foolproof" [translated from Chinese] deep-check then caught **2 further Minors that both Gate 1 and that re-verify had missed** (hidden by spaced slashes) → **FIX-2**: a general-context "sure / maybe / impossible" → "sure / likely / impossible" inconsistency (Intuition), and a paraphrase-presented-as-quote misquote ("promote good states … keep the rest as maybe" de-quoted to match the paper's actual §4.1 wording). Gate 2 = genuine cross-model GPT-5 (`codex exec -m gpt-5.5`, smoke `MODEL=GPT-5 Codex`) over a bounded 54-item checklist → **`verified=54 mismatch=0 extraction-suspect=0` → CLEAN** (the `-layout`-displaced Table 3 confirmed by internal consistency; no adjudication needed).

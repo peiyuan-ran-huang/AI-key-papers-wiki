@@ -3,7 +3,7 @@ title: "LLaMA: Open and Efficient Foundation Language Models"
 type: source
 tags: [NLP, LLM, transformer, pretraining, scaling-laws]
 created: 2026-09-28
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-10-13
@@ -91,8 +91,8 @@ The paper changes the optimization target from training compute alone to the com
 
 **Source not named**
 
-- Training objective of LLaMA: the paper never states it for its own models; section 7 only describes next token prediction as the usual task of language models.
-- Training on publicly available data only: offered as LLaMA's own trait, set apart from other models; no source is credited.
+- Training objective of LLaMA: the paper does not state it outright for its own models; section 2.4 mentions only in passing "the causal nature of the language modeling task", and section 7 describes next token prediction as the usual task of language models.
+- Training on publicly available data only: set apart from most other models; the paper names exceptions that did the same (OPT, GPT-NeoX, BLOOM, GLM), but credits none of them as a source.
 
 **Led to**
 

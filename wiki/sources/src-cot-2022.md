@@ -3,7 +3,7 @@ title: "Chain-of-thought prompting elicits reasoning in large language models (C
 type: source
 tags: [CoT, chain-of-thought, LLM, NLP, prompting, reasoning, in-context-learning, few-shot, emergent-abilities, arithmetic-reasoning, commonsense-reasoning, symbolic-reasoning]
 created: 2026-06-26
-last_updated: 2026-12-26
+last_updated: 2026-12-27
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-11-03
@@ -204,7 +204,7 @@ Evaluation-set sizes (N): **GSM8K 1,319; SVAMP 1,000; ASDiv 2,096; AQuA 254;** M
 - [src-react-2022](src-react-2022.md) (led-to) ReAct: A later paper whose core contribution grew out of this one.
 - [src-self-consistency-2022](src-self-consistency-2022.md) (led-to) Self-consistency: A later paper whose core contribution grew out of this one.
 - [src-tot-2023](src-tot-2023.md) (led-to) Tree of Thoughts: A later paper whose core contribution grew out of this one.
-- [src-agentclinic-2026](src-agentclinic-2026.md) (later-work) AgentClinic: A later paper that takes something from this work into its own.
+- [src-agentclinic-2026](src-agentclinic-2026.md) (later-work) AgentClinic: A later paper that studies or tests this work.
 - [src-aging-biology-benchmark-2026](src-aging-biology-benchmark-2026.md) (later-work) Open benchmark for AI in aging biology: A later paper that takes something from this work into its own.
 - [src-ai-co-scientist-2026](src-ai-co-scientist-2026.md) (later-work) Co-Scientist: A later paper that mentions this work.
 - [src-amie-multimodal-2026](src-amie-multimodal-2026.md) (later-work) Multimodal AMIE: A later paper that mentions this work.
@@ -271,7 +271,7 @@ Evaluation-set sizes (N): **GSM8K 1,319; SVAMP 1,000; ASDiv 2,096; AQuA 254;** M
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - 2026-06-26 — **Ingested** from `raw/papers/src-cot-2022.pdf` → `draft` (category `agent`, architecture `other`, paradigm `other`). The vault's first `agent`-batch (batch 2) page.
 - 2026-06-26 — **`draft → audit-passed`** (Gate 1+2 substantive adversarial + genuine cross-model; audit-id `2e69113b`; report `_meta/audit-reports/2026-06-26-0342-src-cot-2022.md`). Gate 1 = 7 fresh-spawn Opus theme-rounds R1–R7 + V-round → 0 Critical / 0 Major / 13 Minor → verdict passed. Gate 2 codex(gpt-5.5)/MODEL=GPT-5 returned **CLEAN** on both the initial run (`verified=70 mismatch=0`) and the post-FIX-1 re-run (`verified=75 mismatch=0`); the 8 EXTRACTION-SUSPECT items (all Table-6 ablation/robustness rows + the coin-flip annotator robustness — the `-layout` row-displacement artifact) were **blind-adjudicated** by 2 fresh-spawn Opus render-transcribers + a reconciler → **all 8 `resolved-in-favour`** (reconciliation invariant 8 = 8; the page transcribed Tables 6/7 from the visual render, matching exactly; never edited toward the corrupt extract). **FIX-1** applied 12 of the 13 Minors (incl. `architecture_family` `transformer → other` per the PPO method-over-model precedent; a quotation de-quote; correcting + expanding the source-internal-discrepancy callout; the TL;DR `<100B`/`<10B` scope split; the in-context-learning terminology reconciliation; dropping an over-attributed "and data"; `finetuning → fine-tuning` in own prose); **Mn9** (concept-wikilink path-qualified form) was **declined** as it matches the verified PPO/AlphaGo sibling precedent. A post-FIX-1 re-verification then caught a quote-fidelity defect the `finetuning → fine-tuning` normalization had leaked across a quote boundary, which **FIX-2** repaired (direct quotes now preserve the source's `finetun` spelling; own prose uses the vault `fine-tun` standard).

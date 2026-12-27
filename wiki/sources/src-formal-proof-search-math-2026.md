@@ -3,7 +3,7 @@ title: "Advancing mathematics research with AI-driven formal proof search"
 type: source
 tags: [LLM, agent, formal-proof-search, theorem-proving, lean, evolutionary-search]
 created: 2026-11-24
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [tsoukalas2026formalproof]
 citation_key: tsoukalas2026formalproof
@@ -15,11 +15,11 @@ architecture_family: other
 paradigm: other
 task: formal-theorem-proving
 key_innovation: "AlphaProof Nexus makes compiler feedback part of LLM proof search and optionally coordinates incomplete proof sketches through an evolutionary population."
-lineage: [novikov2025alphaevolve]
+lineage: [novikov2025alphaevolve, hubert2026alphaproof]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-20
 audited_by: paper-audit-v0.25.0
-cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under ADR 0028 and ADR 0032 (mixed authorship: Codex ingest 860fdb74 + Claude FIX-1, FIX-2, FIX-3 and FIX-4 (and one further edit of the Lineage section)): codex(gpt-6.2-sol) + claude(claude-opus-5-5), all four chunks CLEAN, report _meta/audit-reports/2026-12-20-1933-src-formal-proof-search-math-2026.md
+cross_model_verified_by: codex(gpt-6.2-sol)
 cross_model_verified_on: 2026-12-20
 ---
 > **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
@@ -90,6 +90,7 @@ The system keeps incomplete formal proofs useful during search. Lean gives feedb
 **Grew out of**
 
 - Novikov, 2025, AlphaEvolve (`novikov2025alphaevolve`; method; no page here). For: full-featured agent. Kept: evolution guided by a language model over a shared population of earlier attempts, with several components of AlphaEvolve. Changed: the search looks for a proof that passes a yes-or-no formal check; the missing graded score is replaced by Elo ratings from rating agents. “Separately, we developed an evolutionary agent (C), inspired by AlphaEvolve (7), in which prover subagents sample from and contribute to a shared population database of sketches.” (PDF p. 1)
+- Hubert, 2026, AlphaProof (Olympiad-level formal mathematical reasoning with reinforcement learning) (`hubert2026alphaproof`; method; no page here). For: the full-featured agent, with evolutionary coordination and AlphaProof as a tool. Kept: AlphaProof, a system that finds proofs which a computer program can check. Changed: It becomes a tool that a larger agent, led by a language model, may call for single gaps in a proof. “Finally, we combined the AlphaProof and evolution capabilities into ... a 'full- featured' agent (D; see Fig. 2)” (PDF p. 2)
 
 **Source not named**
 

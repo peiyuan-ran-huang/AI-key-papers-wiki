@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "type": "file",
+      "path": "README.md",
+      "title": "Start here"
+    },
+    {
+      "type": "file",
+      "path": "wiki/overview.md",
+      "title": "Overview"
+    },
+    {
+      "type": "file",
+      "path": "wiki/index.md",
+      "title": "Index of all pages"
+    },
+    {
+      "type": "file",
+      "path": "wiki/concepts/attention.md",
+      "title": "A first concept page: attention"
+    },
+    {
+      "type": "file",
+      "path": "wiki/sources/src-transformer-2017.md",
+      "title": "A first source page: the Transformer"
+    }
+  ]
+}

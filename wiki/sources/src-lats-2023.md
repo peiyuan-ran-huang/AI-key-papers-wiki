@@ -3,7 +3,7 @@ title: "Language Agent Tree Search unifies reasoning, acting, and planning in la
 type: source
 tags: [LATS, LLM, agent, MCTS, tree-search, planning, reasoning, search, self-reflection, tool-use, decision-making, in-context-learning, RL, NLP]
 created: 2026-07-01
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [zhou2024lats]
 citation_key: zhou2024lats
@@ -15,7 +15,7 @@ paradigm: other
 key_innovation: "Adapts Monte Carlo Tree Search (MCTS) to language-model agents by repurposing one frozen LM as agent, value function, and reflection generator, so that reasoning + acting steps become a deliberate tree search — the first framework to unify reasoning, acting, and planning, adding lookahead search and external environment feedback (and self-reflection memory) on top of ReAct, all with no training."
 task: reasoning-acting-and-planning
 venue: "ICML 2024 (arXiv:2310.04406; in-hand v3, 6 Jun 2024; PMLR 235; cs.AI)"
-lineage: [wang2023selfconsistency, yao2023react, hao2023rap, yao2023tree]
+lineage: [wang2023selfconsistency, yao2023react, hao2023rap, shinn2023reflexion, yao2023tree]
 audit_scope: facts-and-teaching
 audited_on: 2026-07-01
 audited_by: paper-audit-v0.7.1
@@ -122,18 +122,19 @@ Adapting **Monte Carlo Tree Search to language-model agents** by using a *single
 - [Self-consistency](src-self-consistency-2022.md) (`wang2023selfconsistency`; method). For: a novel value function that guides the search. Kept: what is sampled several times is more likely to be right. Changed: applied to actions sampled at one state, and turned into one of two terms of a score for that state, in place of a vote over final answers. “we introduce an additional heuristic based on self-consistency (Wang et al., 2022), in which actions sampled multiple times at the same state tend to be more accurate” (PDF p. 5)
 - [ReAct](src-react-2022.md) (`yao2023react`; method). For: LATS. Kept: the joint space of reasoning traces and actions, with observations coming back from an environment. Changed: the single line of thoughts and actions becomes a search over many possible ones, held in a tree. “LATS synergizes LM reasoning, acting, and planning strategies by expanding ReAct (Yao et al., 2023b) into a search over a combinatorial space of possible reasoning and acting steps” (PDF p. 2)
 - [RAP](src-rap-2023.md) (`hao2023rap`; method). For: Language Agent Tree Search (LATS), a unified framework for reasoning, acting and planning with language models. Kept: Planning with a language model by Monte Carlo Tree Search (MCTS), a method that tries out many possible sequences of steps and follows the promising ones. Changed: The steps are tried out in the real task environment, so that the language model no longer has to act as a "world model" that predicts what would happen. “While RAP also adopts MCTS, it is constrained to tasks where the LM can become a world model and accurately predict states.” (PDF p. 4)
+- [Reflexion](src-reflexion-2023.md) (`shinn2023reflexion`; method). For: Language Agent Tree Search (LATS), a unified framework for reasoning, acting and planning with language models. Kept: After a failed attempt the language model writes down what went wrong, and later attempts read this note. Changed: The notes also inform the part of the system that rates the branches of the search, not only the next attempt. “we leverage self-reflection to further refine the decision-making process (Shinn et al., 2023; Madaan et al., 2023)” (place not located)
 - [Tree of Thoughts](src-tot-2023.md) (`yao2023tree`; idea). For: a novel value function that guides the search. Kept: the language model itself is prompted to reason about a state and to score it. Changed: the score is given after the feedback of the environment has come in, and it is joined with a self-consistency score. “Inspired by ToT, we repurpose pθ into a value function by prompting it to reason about a given state.” (PDF p. 5)
 
 ## Connections
 
 - [src-rap-2023](src-rap-2023.md) (builds-on) RAP: Like RAP, LATS guides a language model with Monte Carlo Tree Search, a method for searching through possible steps. RAP needs the language model to predict states as a world model; LATS interacts with an environment instead.
 - [src-react-2022](src-react-2022.md) (builds-on) ReAct: In ReAct a language model follows one path of thoughts and actions and reads what its environment answers. LATS expands this into a search over many possible paths and keeps ReAct's joint space of thoughts and actions.
+- [src-reflexion-2023](src-reflexion-2023.md) (builds-on) Reflexion: LATS takes up self-reflection, for which it cites Reflexion: after a failed attempt the language model writes down its errors and better alternatives. LATS gives these notes to later attempts and also to the function that rates the branches of its search.
 - [src-self-consistency-2022](src-self-consistency-2022.md) (builds-on) Self-consistency: One of the two parts of the score that guides LATS is based on self-consistency, which takes a majority vote over several sampled chains of reasoning. LATS applies the idea to actions: those sampled repeatedly in the same state tend to be more accurate.
 - [src-tot-2023](src-tot-2023.md) (builds-on) Tree of Thoughts: Inspired by Tree of Thoughts, LATS prompts the language model to reason about a given state and to judge it, and uses this judgement to steer the search. Unlike Tree of Thoughts, it asks for the judgement only after the environment has given feedback.
 - [src-cot-2022](src-cot-2022.md) (uses) Chain-of-thought prompting: For tasks without environmental feedback, LATS uses chain-of-thought prompting inside its search. The prompt asks the model to work through intermediate steps before giving an answer.
 - [src-gpt-3-2020](src-gpt-3-2020.md) (uses) GPT-3: LATS lets a language model judge how promising a step is from its prompt alone, an ability for which it cites GPT-3, instead of training a separate model for it. Some of its experiments run on GPT-3.5, a later version of GPT-3.
-- [src-reflexion-2023](src-reflexion-2023.md) (uses) Reflexion: LATS takes up self-reflection, for which it cites Reflexion: after a failed attempt the language model writes down its errors and better alternatives, and later attempts receive this text. Reflexion is also one of the methods against which LATS is tested.
-- [src-self-refine-2023](src-self-refine-2023.md) (uses) Self-Refine: LATS cites Self-Refine, beside Reflexion, for its reflection step, in which the language model sums up its errors and proposes better alternatives. It adds a search, because such methods refine a single line of attempts and do not consider other choices at each step.
+- [src-self-refine-2023](src-self-refine-2023.md) (uses) Self-Refine: LATS draws on Self-Refine for its reflection step, in which the language model describes its errors and proposes better alternatives.
 - [in-context-learning](../concepts/in-context-learning.md) (applies) In-context learning: LATS relies on the ability of language models to learn from the text put before them. Failed attempts and reflections on them are added to this text, so that the acting model and its scoring of states improve without additional training.
 - [prompting](../concepts/prompting.md) (applies) Prompting: In LATS the same language model plays several roles, each called up by a prompt: it proposes the next step, judges a state and reflects on a failed attempt. The paper names the design of these prompts as part of its own work.
 - [src-alphago-2016](src-alphago-2016.md) (cites) AlphaGo: LATS adapts Monte Carlo Tree Search to agents driven by a language model. It names the game of Go, with AlphaGo as the reference, as one example of a decision problem on which this kind of search has proved successful.
@@ -177,7 +178,7 @@ Adapting **Monte Carlo Tree Search to language-model agents** by using a *single
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - 2026-07-01 — [ingest] draft created (paper-ingest). Identifiers verified (arXiv 2310.04406v3, a1 Andy Zhou UIUC+Lapis Labs, ICML 2024/PMLR 235); citation_key zhou2024lats, year 2024 (venue year; slug src-lats-2023 = arXiv v1 Oct 2023 year, per react/vit precedent). 13-section page; every result table `-layout`-displaced in the extract → all numbers visually verified against rendered PDF pp.2/3/5/6/7/8/9. Tier-1 8/8 pass. Figure extraction deferred.
 - 2026-07-01 — [paper-audit gate1+2] **passed (b1bf2c57)** — report `_meta/audit-reports/2026-07-01-1958-src-lats-2023.md`. 7 fresh-spawn opus D-rounds (R1–R7) 0 Critical / 0 Major / 10 Minor; genuine Gate-2 cross-model codex(gpt-5.5)/GPT-5 verified=67, 1 mismatch (generated-test count under-qualification) + 1 extraction-suspect (UCT √ formula, blind-adjudicated resolved-in-favour, reconciliation 1==1). FIX-1 applied (11 edits, all 10 Minor + the mismatch) → blind fresh-spawn opus refuter re-verify **0 refuted / 6 upheld**.

@@ -3,7 +3,7 @@ title: "Large-scale esophageal cancer screening through noncontrast computed tom
 type: source
 tags: [EAGLE, CT, CNN, segmentation, health-bio]
 created: 2026-09-28
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [zhou2026eagle]
 citation_key: zhou2026eagle
@@ -95,7 +95,7 @@ EAGLE combines organ localization, joint lesion segmentation and patient classif
 
 **Source not named**
 
-- The two-stage design (find the esophagus first, then look for lesions in the cut-out region) and the joint network for outlining and classification: no source is named.
+- The two-stage design (find the esophagus first, then look for lesions in the cut-out region) and the idea of one joint network for outlining and classification: no source is named; for the networks themselves the paper names nnU-Net and its ResEnc backbone.
 
 ## Connections
 

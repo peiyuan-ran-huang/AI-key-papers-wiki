@@ -3,7 +3,7 @@ title: "Deformable DETR: Deformable Transformers for End-to-End Object Detection
 type: source
 tags: [CV, attention, object-detection, multi-scale, set-prediction]
 created: 2026-11-27
-last_updated: 2026-12-26
+last_updated: 2026-12-27
 status: cross-verified
 sources: [zhu2021deformabledetr]
 citation_key: zhu2021deformabledetr
@@ -15,11 +15,11 @@ paradigm: supervised
 task: object-detection
 venue: "International Conference on Learning Representations (ICLR 2021)"
 key_innovation: "Each image-facing attention head predicts a small set of sampling locations and weights across feature resolutions for each query."
-lineage: [dai2017deformable, vaswani2017attention, zhu2019deformablev2, carion2020detr, teed2020raft]
+lineage: [dai2017deformable, zhu2019deformablev2, carion2020detr, teed2020raft]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-16
 audited_by: paper-audit-v0.25.0
-cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under ADR 0028 and ADR 0032 (mixed authorship: Codex ingest ecdec5a0 + Claude FIX-1, FIX-2 and FIX-3): codex(gpt-6.2-sol) + claude(claude-opus-5-5), all four chunks CLEAN, report _meta/audit-reports/2026-12-16-2249-src-deformable-detr-2021.md
+cross_model_verified_by: codex(gpt-6.2-sol)
 cross_model_verified_on: 2026-12-16
 ---
 > **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
@@ -137,7 +137,6 @@ The model makes the selection of a small set of image locations part of the lear
 **Grew out of**
 
 - Dai et al., 2017, Deformable convolutional networks (`dai2017deformable`; idea; no page here). For: (multi-scale) deformable attention module. Kept: sparse sampling at a few learned positions around a reference point. Changed: moved from convolution into attention, with several weighted sampling points for each head, predicted from the query, over several scales. “Inspired by deformable convolution (Dai et al., 2017; Zhu et al., 2019b), the deformable attention module only attends to a small set of key sampling points around a reference point” (PDF p. 5)
-- [Transformer](src-transformer-2017.md) (`vaswani2017attention`; method). For: (multi-scale) deformable attention module. Kept: Attention with several heads: each query (the place or object that asks for information) gathers a weighted sum of what stands at other places. Changed: A query no longer looks at all places of the image but only at a few sampled points around a reference point; which points these are, and how much each one counts, is predicted from the query itself. “The proposed (multi-scale) deformable attention module can also be perceived as an efficient variant of Transformer attention, where a pre-filtering mechanism is introduced by the deformable sampling locations.” (PDF p. 6)
 - Zhu et al., 2019, Deformable ConvNets v2: More deformable, better results (`zhu2019deformablev2`; idea; no page here). For: (multi-scale) deformable attention module. Kept: The idea is kept of looking only at a small number of chosen points in an image instead of at every location. Changed: The paper builds this idea into an attention module, which adds the Transformer's ability to relate elements to each other. “Inspired by deformable convolution (Dai et al., 2017; Zhu et al., 2019b), the deformable attention module only attends to a small set of key sampling points around a reference point” (PDF p. 5)
 - [DETR](src-detr-2020.md) (`carion2020detr`; method). For: Deformable DETR, an end-to-end object detector. Kept: the end-to-end detector with encoder, decoder, object queries and the set-based Hungarian loss. Changed: the attention modules that process image feature maps are replaced by deformable attention over several scales. “By replacing Transformer attention modules with deformable attention modules in DETR, we establish an efficient and fast converging detection system, dubbed as Deformable DETR” (PDF p. 7)
 - Teed & Deng, 2020, RAFT: Recurrent all-pairs field transforms for optical flow (`teed2020raft`; idea; no page here). For: iterative bounding box refinement mechanism. Kept: step-by-step refinement of an estimate, with gradients blocked at the previous estimate. Changed: moved from optical flow to bounding boxes; each decoder layer refines the boxes of the layer before. “Iterative Bounding Box Refinement. This is inspired by the iterative refinement developed in optical flow estimation (Teed & Deng, 2020).” (PDF p. 7)
@@ -149,9 +148,9 @@ The model makes the selection of a small set of image locations part of the lear
 ## Connections
 
 - [src-detr-2020](src-detr-2020.md) (builds-on) DETR: Deformable DETR replaces those of DETR’s Transformer attention modules that process image features with deformable attention modules so that the detector learns faster.
-- [src-transformer-2017](src-transformer-2017.md) (builds-on) Transformer: Deformable DETR replaces some of the Transformer's attention modules with its own and leaves others unchanged. The paper describes its module as an efficient variant of Transformer attention that first selects the places to look at.
 - [src-adam-2014](src-adam-2014.md) (uses) Adam: Deformable DETR uses Adam to adjust its model weights during training.
 - [src-resnet-2015](src-resnet-2015.md) (uses) ResNet: Deformable DETR uses a pretrained ResNet-50 in experiments that test its design choices, drawing image features from several ResNet stages.
+- [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: Deformable DETR replaces some of the Transformer's attention modules with its own and leaves others unchanged. The paper describes its module as an efficient variant of Transformer attention that first selects the places to look at.
 - [src-faster-rcnn-2015](src-faster-rcnn-2015.md) (compares-with) Faster R-CNN: Faster R-CNN, combined with a feature pyramid network (FPN), is a baseline of the paper: Deformable DETR needs about the same amount of computation but runs somewhat slower.
 - [src-fpn-2016](src-fpn-2016.md) (compares-with) FPN: FPN combines image features across scales through a top-down path. Deformable DETR exchanges information across scales through deformable attention and leaves out that path.
 

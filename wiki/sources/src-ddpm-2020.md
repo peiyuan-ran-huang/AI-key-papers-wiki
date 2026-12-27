@@ -3,7 +3,7 @@ title: "Denoising diffusion probabilistic models (DDPM)"
 type: source
 tags: [diffusion, generative, score-matching, ELBO, Markov-chain, image-generation, CIFAR10, LSUN]
 created: 2026-06-17
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-11-01
@@ -183,83 +183,102 @@ with $`t`$ uniform between $`1`$ and $`T`$. The paper splits this by $`t`$: the 
 
 ## Figures
 
-> **Figures (Figure 2 embedded 2026-06-17; Figures 1 and 3–19 backfilled 2026-06-20 — all 19 now embedded).** Figure 2 (the directed graphical model) was first extracted via the Docling sidecar from a single-page subset. The other 18 figures — mostly full-page generated-sample grids — defeated Docling (the default `docling_parse` backend throws a native `std::bad_alloc` on this PDF's document-wide recursive-dictionary structure, and the `pypdfium2` backend times out, >460s, on the image-dense pages). They were captured instead with the **poppler `pdftoppm` 200-DPI page-rasterize + Pillow crop** fallback — the same Docling-defeat path proven on [Stable Diffusion](src-stable-diffusion-2022.md): each source page is rendered to a 1700×2200 PNG and each figure cropped to its tight content box. Every crop was **visually verified (Read)** against the full-page render before its description was written; `raw/` files are extractor ground-truth (never hand-edited); the manifest (`wiki/source-figures/src-ddpm-2020/manifest.json`) records each figure's page and pixel box. **Glyph note (corrected 2026-08-28):** this is a property of the *extraction path used at ingest*, not of the document. Re-measured with poppler `pdftotext -layout`, the PDF text layer **carries both**: Table 3's caption yields `×` as byte `0xD7` (present, merely not UTF-8), and the hat extracts as `^` (e.g. Fig 6's caption as "x^0"). The abstract's own "256x256" is a literal ASCII `x` **in the paper**. Captions below give the canonical printed form, verified against the visual render.
+> **Figures (Figure 2 embedded 2026-06-17; Figures 1 and 3–19 backfilled 2026-06-20 — all 19 now embedded).** Figure 2 (the directed graphical model) was first extracted via the Docling sidecar from a single-page subset. The other 18 figures — mostly full-page generated-sample grids — defeated Docling (the default `docling_parse` backend throws a native `std::bad_alloc` on this PDF's document-wide recursive-dictionary structure, and the `pypdfium2` backend times out, >460s, on the image-dense pages). They were captured instead with the **poppler `pdftoppm` 200-DPI page-rasterize + Pillow crop** fallback — the same Docling-defeat path proven on [Stable Diffusion](src-stable-diffusion-2022.md): each source page is rendered to a 1700×2200 PNG and each figure cropped to its tight content box. Every crop was **visually verified (Read)** against the full-page render before its description was written; `raw/` files are extractor ground-truth (never hand-edited); the manifest (`wiki/source-figures/src-ddpm-2020/manifest.json`) records each figure's page and pixel box. **Glyph note (corrected 2026-08-28):** this is a property of the *extraction path used at ingest*, not of the document. Re-measured with poppler `pdftotext -layout`, the PDF text layer **carries both**: Table 3's caption yields `×` as byte `0xD7` (present, merely not UTF-8), and the hat extracts as `^` (e.g. Fig 6's caption as "x^0"). The abstract's own "256x256" is a literal ASCII `x` **in the paper**. Captions below give the canonical printed form, verified against the visual render. *(The images are taken from the paper and shown here to explain and discuss it: the authors' diagram, plots and generated samples, and also images from the data sets, for example the training images in the nearest-neighbour panels of Figures 12 and 15.)*
 
 - **Figure 1 — headline samples.** Generated samples on CelebA-HQ $`256\times256`$ (left: a $`2\times2`$ block of high-fidelity faces) and unconditional CIFAR10 (right: a dense grid of $`32\times32`$ samples). The paper's opening qualitative result — diffusion samples competitive with GANs.
-  *Figure omitted in the public edition; see Figure 1 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  ![Figure 1 — CelebA-HQ and CIFAR10 generated samples](../figures/src-ddpm-2020/fig-01-page-1.png)
   *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 1 (p.1).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 2 — the directed graphical model.** The chain $`x_T\to\cdots\to x_t\to x_{t-1}\to\cdots\to x_0`$ with the learned reverse transition $`p_\theta(x_{t-1}\mid x_t)`$ (solid straight arrow, generative direction) and the fixed forward transition $`q(x_t\mid x_{t-1})`$ (dashed curved arrow, noising direction); the thumbnails below the chain (under $`x_T`$, $`x_{t-1}`$ and $`x_0`$; $`x_t`$ carries none) show the denoising trajectory from noise to a clean face. The single most important schematic — the structure underlying all of **Method**.
-  *Figure omitted in the public edition; see Figure 2 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  ![Figure 2 — the directed graphical model](../figures/src-ddpm-2020/fig-02-page-2.png)
   *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 2 (p.2).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 3 — LSUN Church samples (FID 7.89).** Two rows of generated church / cathedral exteriors. Some samples carry faint residual stock-photo watermark text (at least one is clearly visible in the source render). *Reading, not a source claim:* the natural explanation is that the model reproduces watermarks present in the LSUN training images, but the paper neither notes the watermarks nor accounts for them.
-  *Figure omitted in the public edition; see Figure 3 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  ![Figure 3 — LSUN Church samples](../figures/src-ddpm-2020/fig-03-page-6.png)
   *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 3 (p.6).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 4 — LSUN Bedroom samples (FID 4.90, large model).** Two rows of generated bedroom interiors from the larger LSUN-Bedroom model — at FID 4.90, DDPM's lowest LSUN $`256\times256`$ FID in the paper (Table 3). The paper never sets this beside its CIFAR10 figure, and Appendix B records that the two were computed with different reference implementations — OpenAI/TTUR for CIFAR10, the StyleGAN2 repository for LSUN — so they do not form a ranking.
-  *Figure omitted in the public edition; see Figure 4 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  ![Figure 4 — LSUN Bedroom samples](../figures/src-ddpm-2020/fig-04-page-6.png)
   *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 4 (p.6).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 5 — rate–distortion vs. time.** Three plots for unconditional CIFAR10 (test set): (left) **distortion** (RMSE on a $`[0,255]`$ scale) falls steadily as the number of reverse-process steps $`T-t`$ increases; (middle) **rate** (bits/dim) stays near zero until a sharp rise in the final steps; (right) the **distortion–rate curve** drops steeply in the low-rate region — most bits buy imperceptible detail. The data behind Table 4.
-  *Figure omitted in the public edition; see Figure 5 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  ![Figure 5 — rate-distortion vs time](../figures/src-ddpm-2020/fig-05-page-7.png)
   *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 5 (p.7).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 6 — progressive generation.** Four rows, each showing the predicted $`\hat{x}_0`$ over the course of the reverse process (left = early/noisy, right = final), evolving from a blur into a sharp CIFAR10 image. Large-scale features (object, color) appear first; fine details emerge last.
-  *Figure omitted in the public edition; see Figure 6 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  ![Figure 6 — CIFAR10 progressive generation](../figures/src-ddpm-2020/fig-06-page-7.png)
   *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 6 (p.7).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 7 — shared-latent samples.** When several runs are conditioned on the **same latent** $`x_t`$, the resulting CelebA-HQ $`256\times256`$ samples share high-level attributes. Appendix D qualifies this: split right after the prior draw at $`x_T`$ ($`t=1000`$), "the samples differ significantly"; split "after more steps", they share "gender, hair color, eyewear, saturation, pose and facial expression". Within each labelled group the bottom-right quadrant is the conditioning $`x_t`$; the other quadrants are independent draws from $`p_\theta(x_0\mid x_t)`$, sharing fewer features the larger $`t`$ is.
-  *Figure omitted in the public edition; see Figure 7 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  ![Figure 7 — shared-latent CelebA-HQ samples](../figures/src-ddpm-2020/fig-07-page-7.png)
   *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 7 (p.7).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 8 — interpolation (500 timesteps).** Left: a schematic contrasting **pixel-space** interpolation (off the image manifold) with **denoised latent-space** interpolation (encode each image to its own latent at the same timestep, $`x_t`$ and $`x'_t`$, interpolate the two, then decode). Right: rows of CelebA-HQ interpolations with columns labelled Source, Rec., $`\lambda=0.1\ldots0.9`$, Rec., Source — smoothly morphing pose, skin tone, hairstyle, and background.
-  *Figure omitted in the public edition; see Figure 8 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  ![Figure 8 — CelebA-HQ interpolations](../figures/src-ddpm-2020/fig-08-page-8.png)
   *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 8 (p.8).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 9 — coarse-to-fine interpolations.** A grid whose columns are the interpolation coefficient (Source, Rec., $`\lambda=0.1\ldots0.9`$, Rec., Source) and whose rows are the **number of diffusion steps applied before latent mixing** (1000 steps at top down to 0 steps at bottom). More steps → coarser, more-varied interpolations; 0 steps is plain pixel-space mixing (ghosted blends).
-  *Figure omitted in the public edition; see Figure 9 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  ![Figure 9 — coarse-to-fine interpolations](../figures/src-ddpm-2020/fig-09-page-16.png)
   *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 9 (p.16).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 10 — progressive sampling quality over time.** Two plots for unconditional CIFAR10: (left) **Inception Score** rises and (right) **FID** falls as the reverse process proceeds ($`T-t`$ on the x-axis) — sample quality improves sharply over the middle of the reverse process. **Not monotonically**, though: the FID panel *rises* over the first ~100 steps before turning over. The paper's caption claims only "progressive sampling quality over time". The quantitative companion to Figure 6's qualitative view, and like it, plotted on the $`\hat{x}_0`$ prediction.
-  *Figure omitted in the public edition; see Figure 10 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  ![Figure 10 — progressive sampling quality](../figures/src-ddpm-2020/fig-10-page-16.png)
   *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 10 (p.16).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 11 — CelebA-HQ generated samples.** A full-page grid of uncurated CelebA-HQ $`256\times256`$ samples.
-  *Figure omitted in the public edition; see Figure 11 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  ![Figure 11 — CelebA-HQ generated samples](../figures/src-ddpm-2020/fig-11-page-17.png)
   *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 11 (p.17).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 12 — CelebA-HQ nearest neighbours.** Two panels — (a) **pixel-space** and (b) **Inception-feature-space** nearest neighbours, computed on a $`100\times100`$ crop around the faces. The leftmost column of each row is a generated sample; the remaining columns are its nearest training-set images — evidence the model generalizes rather than memorizes.
-  *Figure omitted in the public edition; see Figure 12 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  ![Figure 12 — CelebA-HQ nearest neighbours](../figures/src-ddpm-2020/fig-12-page-18.png)
   *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 12 (p.18).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 13 — CIFAR10 generated samples.** A full-page dense grid of unconditional CIFAR10 samples.
-  *Figure omitted in the public edition; see Figure 13 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  ![Figure 13 — CIFAR10 generated samples](../figures/src-ddpm-2020/fig-13-page-19.png)
   *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 13 (p.19).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 14 — CIFAR10 progressive generation (extended).** A large grid where each row is a full reverse-process trajectory, progressing left to right to the final sample. As in Figure 6 — of which this is the paper's own "extended samples" version — what is plotted is the **$`\hat{x}_0`$ prediction** at each step, not $`x_t`$ itself; the leftmost columns therefore *look* like noise because the prediction is near-worthless at large $`t`$, not because they are the Gaussian noise the chain starts from.
-  *Figure omitted in the public edition; see Figure 14 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  ![Figure 14 — CIFAR10 progressive generation (extended)](../figures/src-ddpm-2020/fig-14-page-20.png)
   *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 14 (p.20).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 15 — CIFAR10 nearest neighbours.** Two panels — (a) pixel-space and (b) Inception-feature-space nearest neighbours; leftmost column generated, remaining columns the closest training images (the CIFAR10 counterpart to Figure 12).
-  *Figure omitted in the public edition; see Figure 15 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  ![Figure 15 — CIFAR10 nearest neighbours](../figures/src-ddpm-2020/fig-15-page-21.png)
   *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 15 (p.21).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 16 — LSUN Church generated samples (FID 7.89).** A full-page grid of generated church / cathedral exteriors (a few again show faint residual watermark artifacts).
-  *Figure omitted in the public edition; see Figure 16 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  ![Figure 16 — LSUN Church generated samples](../figures/src-ddpm-2020/fig-16-page-22.png)
   *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 16 (p.22).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 17 — LSUN Bedroom generated samples (large model, FID 4.90).** A full-page grid of bedroom interiors from the larger model.
-  *Figure omitted in the public edition; see Figure 17 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  ![Figure 17 — LSUN Bedroom samples (large)](../figures/src-ddpm-2020/fig-17-page-23.png)
   *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 17 (p.23).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 18 — LSUN Bedroom generated samples (small model, FID 6.36).** The same scene category from the smaller model, at FID 6.36 against the larger model's 4.90 (Table 3). The paper does not attribute the gap, and its own appendix supplies a confound running the other way: the two differ in filter count (114M vs ≈256M parameters) **and** in training length, and it is the *smaller* model that trained more than twice as long (2.4M vs 1.15M steps).
-  *Figure omitted in the public edition; see Figure 18 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  ![Figure 18 — LSUN Bedroom samples (small)](../figures/src-ddpm-2020/fig-18-page-24.png)
   *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 18 (p.24).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 19 — LSUN Cat generated samples (FID 19.75).** A full-page grid of generated cats. Its FID is the highest of the three LSUN categories the paper reports for this model. *Reading, not a source claim:* many samples are visibly malformed, which is consistent with that FID — but the paper's caption asserts only the category and the score, and never ranks the categories by difficulty.
-  *Figure omitted in the public edition; see Figure 19 in the [original paper](https://arxiv.org/abs/2006.11239).*
+  ![Figure 19 — LSUN Cat generated samples](../figures/src-ddpm-2020/fig-19-page-25.png)
   *Source: Ho et al. (2020), "Denoising Diffusion Probabilistic Models", Fig 19 (p.25).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 
 ## Key innovation
@@ -277,7 +296,7 @@ Take the diffusion-model framework of Sohl-Dickstein et al. (2015) — a *fixed*
 
 **Source not named**
 
-- Progressive lossy decompression as a generalisation of autoregressive decoding: no source for the scheme; minimal random coding is only assumed as a procedure.
+- Progressive lossy decompression as a generalisation of autoregressive decoding: no work is named as the origin of the scheme, but the paper says that its argument on progressive decoding can be seen in convolutional DRAW (Gregor 2016) and related models (Nichol 2020); minimal random coding is only assumed as a procedure.
 - Fixed forward variances and the discrete decoder: own choices, the latter only called similar to earlier ones.
 
 **Led to**
@@ -345,7 +364,7 @@ Take the diffusion-model framework of Sohl-Dickstein et al. (2015) — a *fixed*
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - [maintenance] 2026-06-20 — figure backfill (continuation of the 2026-06-17 Figure-2 pass): embedded the remaining **18 figures** — Figs 1 and 3–19 — into `## Figures`, bringing coverage to **all 19** of the paper's figures and retiring the manifest's "deferred until a working extraction path exists" caveat. Each crop was captured via the poppler `pdftoppm` (200 DPI) rasterize-then-Pillow-crop fallback (Docling defeated this image-dense PDF at ingest: `docling_parse` `std::bad_alloc`; `pypdfium2` timeout >460s) and **visually verified (Read) against the source page render before its description was written**; `manifest.json` rebuilt to 19 entries with verbatim captions (math glyphs dropped by the PDF text layer — the × sign and the x̂ accent — restored to their canonical printed form, verified against the render; FID values 7.89 / 4.90 / 6.36 / 19.75 cross-checked against Table 3). The original Figure-2 file `fig-01-page-2.png` was renamed `fig-02-page-2.png` for label-based naming consistency. No fact, number, equation, or attribution changed. Non-cosmetic edit to an `ai-verified` page (editor-requeue duty, CLAUDE.md §6): `last_updated` bumped 2026-06-17 → 2026-06-20, the five AI-audit fields preserved, status unchanged (`ai-verified`); a `stale-reverify` entry appended to `_meta/ingest-pipeline/pending-verification-queue.md` (drain via a full re-audit Gate 1+2 + `--gate3`).
 - [reaudit] 2026-06-21 — recovery-sweep full re-audit (this session), draining the 2026-06-20 figure-backfill `stale-reverify` entry. **Gate 1+2 `019ee7ff`**: Gate 1 R1–R7 = 0 Critical / 0 Major / 6 non-blocking Minor (incl. the three stale forward-link caveats below + minor calibration/style nits); **R6 figure/caption fidelity = 19/19 figures visually re-verified** against the source PDF render (every crop, description, FID caption 7.89/4.90/6.36/19.75, and the Fig-2 arrow semantics confirmed). Gate 2 codex(gpt-5.5)/MODEL=GPT-5 Codex **VERDICT CLEAN** (verified=45, 0 mismatch, 0 EXTRACTION-SUSPECT, 6 benign not-in-source) — re-verified every FID/IS/NLL/rate–distortion number, the full config (`T=1000`, β-schedule $`10^{-4}\!\to\!0.02`$, params 35.7M/114M/≈256M, Adam lr $`2\!\times\!10^{-4}`$, EMA 0.9999, dropout 0.1, $`16\times16`$ self-attention), `arxiv_id` 2006.11239, and all attributions (Sohl-Dickstein ref [53]; VAE ref [33]; U-Net ref [48]; NCSN refs [55,56]; Vincent ref [61]; Transformer ref [60]; the "$`\epsilon`$-prediction ↔ denoising-score-matching equivalence = one of our primary contributions" claim). **Gate 3 `aacb3894`**: PASS (0 Critical / 3 Major / 2 Minor) — teaching layer accurate, both epidemiology/biostatistics analogies sound and explicitly flagged as analogies, all 11 wikilinks resolve to `ai-verified` pages, no cross-page contradiction. The 3 Majors are exactly the known **stale forward-link caveats** (the "Why it mattered" tutor bullet, the `## Lineage` Led-to line, and the `## Connections` descendants line), now **fixed** — `src-stable-diffusion-2022` and `src-dit-2023` are both `ai-verified`, so the "may not yet exist / are queued" hedges were removed/corrected. No fact, number, equation, citation, or attribution changed. `audited_on` + `cross_model_verified_on` refreshed → 2026-06-21; `last_updated` → 2026-06-21 (the caveat fixes are content edits); five AI-audit fields preserved; status unchanged (`ai-verified`). The `pending-verification-queue.md` entry marked **resolved**. Reports: `_meta/audit-reports/2026-06-21-0334-src-ddpm-2020-reaudit.md`, `_meta/audit-reports/2026-06-21-0335-src-ddpm-2020-gate3-reaudit.md`.

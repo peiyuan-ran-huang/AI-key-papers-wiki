@@ -18,7 +18,7 @@ lineage: []
 audit_scope: facts-and-teaching
 audited_on: 2026-10-20
 audited_by: paper-audit-v0.20.0
-cross_model_verified_by: codex(gpt-6.1-sol)   # dual Gate 2 2026-10-20 (mixed route: GPT ingest + Claude FIX-1): codex(gpt-6.1-sol) + claude(claude-opus-5-5), report _meta/audit-reports/2026-10-20-2138-src-fl-field-guide-2021.md
+cross_model_verified_by: codex(gpt-6.1-sol)
 cross_model_verified_on: 2026-10-20
 task: federated-optimization
 venue: 'arXiv preprint 2107.06917v1'

@@ -3,7 +3,7 @@ title: "Toolformer: Language models can teach themselves to use tools"
 type: source
 tags: [NLP, agent, tool-use, self-supervised, LLM, API, zero-shot]
 created: 2026-07-01
-last_updated: 2026-12-26
+last_updated: 2026-12-27
 status: cross-verified
 sources: [schick2023toolformer]
 citation_key: schick2023toolformer
@@ -15,7 +15,7 @@ paradigm: self-supervised
 task: tool-use
 venue: "arXiv:2302.04761 (v1, 9 Feb 2023; cs.CL; no publication venue stamped in source)"
 key_innovation: "A self-supervised method in which a language model, given only a handful of human-written demonstrations per API, annotates a plain-text corpus with candidate tool calls, keeps only the calls whose results measurably reduce its own next-token loss, and finetunes on them — so the model itself learns when, which, and how to call external tools (QA, calculator, Wikipedia search, machine translation, calendar) without task-specific supervision."
-lineage: [wang2021gptj]
+lineage: [wang2021gptj, parisi2022talm]
 audit_scope: facts-and-teaching
 audited_on: 2026-07-01
 audited_by: paper-audit-v0.7.1
@@ -207,6 +207,7 @@ The single most important contribution is a **self-supervised recipe for general
 **Grew out of**
 
 - Wang, 2021, GPT-J-6B (`wang2021gptj`; weights; no page here). For: Toolformer, a model trained to decide which APIs to call. Kept: The trained language model GPT-J. Changed: It is trained further on text into which filtered API calls have been inserted. “learning to use tools, Toolformer, which is based on a pretrained GPT-J model (Wang and Komatsuzaki, 2021) with 6.7B parameters” (PDF p. 2)
+- Parisi, 2022, TALM (`parisi2022talm`; method; no page here). For: learning to use tools in a self-supervised way: the LM annotates a dataset with API calls, a loss filters them, and the LM is finetuned on them. Kept: A language model learns to use tools with a similar training goal, without people marking the right calls. Changed: The model learns this in general, while it goes on predicting ordinary text, and not only when it is tuned for one particular task. “Perhaps most closely related to our work ... is TALM (Parisi et al., 2022), an approach that ... uses a similar self-supervised objective for teach- ... ing a model to use a calculator and a search engine,” (PDF p. 10)
 
 **Line of research**
 
@@ -214,23 +215,27 @@ The single most important contribution is a **self-supervised recipe for general
 
 **Source not named**
 
-- Self-supervised loss that keeps only the API calls that help to predict later tokens: no source; TALM's objective is only called similar.
+- Self-supervised loss that keeps only the API calls that help to predict later tokens: no source is named. The paper calls the training goal of TALM similar, but does not say that TALM filters calls in this way.
+
+**Led to**
+
+- [ToolGen](src-toolgen-2024.md) (method)
 
 ## Connections
 
 - [src-gpt-2-2019](src-gpt-2-2019.md) (uses) GPT-2: The approach of Toolformer is also applied to smaller models of the GPT-2 family, to see how the size of a language model affects its ability to gain from tools.
-- [src-gpt-3-2020](src-gpt-3-2020.md) (uses) GPT-3: Toolformer uses in-context learning, for which it cites GPT-3: a language model sees a few examples and then adds possible tool calls to a large collection of text. GPT-3 is also one of the larger models with which Toolformer is compared.
-- [src-react-2022](src-react-2022.md) (compares-with) ReAct: Toolformer groups ReAct with methods that use prompts with examples tailored to a task. Toolformer trains with a few demonstrations per tool and learns to use tools without a task-specific prompt.
+- [src-gpt-3-2020](src-gpt-3-2020.md) (uses) GPT-3: Toolformer credits the GPT-3 paper for in-context learning. It shows a language model a few examples of tool calls so the model can suggest calls to add to the training text.
+- [src-react-2022](src-react-2022.md) (compares-with) ReAct: Toolformer groups ReAct with methods that give the model examples in a task-specific prompt. Toolformer learns when and how to use tools through self-supervised training.
 - [in-context-learning](../concepts/in-context-learning.md) (applies) In-context learning: Toolformer makes its training data by in-context learning: the language model is shown a few examples of tool calls written by people and then adds possible calls to a large collection of text.
-- [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: Toolformer learns to use tools in a self-supervised way: it keeps those tool calls that help the model to predict the text that follows, and so needs no large amounts of labels made by people.
+- [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: Toolformer uses a training score to identify which suggested tool calls help. This lets it learn to use tools without extensive human labelling.
 - [llm-agent-lineage](../lineages/llm-agent-lineage.md) (treated-in) Lineage of language-model agents: Shows the descent of this work among related ones.
+- [src-toolgen-2024](src-toolgen-2024.md) (led-to) ToolGen: A later paper whose core contribution grew out of this one.
 - [src-agent-skills-2026](src-agent-skills-2026.md) (later-work) Agent skills for large language models: A later review that describes this work.
 - [src-ai-research-automation-2026](src-ai-research-automation-2026.md) (later-work) The AI Scientist: A later paper that takes something from this work into its own.
 - [src-gorilla-2023](src-gorilla-2023.md) (later-work) Gorilla: A later paper that sets itself beside this work.
 - [src-hugginggpt-2023](src-hugginggpt-2023.md) (later-work) HuggingGPT: A later paper that sets itself beside this work.
 - [src-memgpt-2023](src-memgpt-2023.md) (later-work) MemGPT: A later paper that takes something from this work into its own.
 - [src-metagpt-2023](src-metagpt-2023.md) (later-work) MetaGPT: A later paper that mentions this work.
-- [src-toolgen-2024](src-toolgen-2024.md) (later-work) ToolGen: A later paper that sets itself beside this work.
 
 ## Common confusions
 
@@ -278,7 +283,7 @@ The single most important contribution is a **self-supervised recipe for general
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - 2026-07-01 — [ingest] draft created (paper-ingest, lane s1). Identifiers verified two independent paths (PDF p.1 byline + arXiv): a1 Timo Schick (Meta AI Research; co-authors Dwivedi-Yu/Dessì/Raileanu/Lomeli/Zettlemoyer/Cancedda/Scialom), arXiv 2302.04761v1 [cs.CL] 9 Feb 2023, title exact-match. citation_key schick2023toolformer, year 2023 (arXiv v1; no venue stamped in source — later NeurIPS-2023 acceptance NOT asserted, faithful-to-source per reflexion2023/mae2021 precedent). 13-section page + tutor layer; every result table `-layout`-displaced in the extract → all numbers visually verified vs rendered PDF pp.5/6/7/8/9 + appendix Table 11 p.17. Tier-1 8/8 pass. Figures: 2 of 4 extracted (Fig 2 pipeline, Fig 4 scaling), both render-verified; Fig 1/3 are text/prompt boxes.
 - 2026-07-01 — [paper-audit gate1+2] **passed (22aa5877)** — report `_meta/audit-reports/2026-07-01-2228-src-toolformer-2023.md`. Gate 1 (7 fresh-spawn opus D-rounds R1–R7): **0 Critical / 3 Major / ~8 Minor → needs-fix**; each Major got a blind Opus V-round on a different evidence path → **all 3 REAL** (R1 DATESET "9,400 templates"→7 templates generating 9,400 date questions, per rendered Table 11 Size-total; R7 omitted 5th §7 limitation [wording-sensitivity of the call/no-call decision] added; R5 GPT-2 param cross-page discrepancy [124/355/775M/1.6B released-checkpoint vs GPT-2-page 117/345/762/1542M Table-2] → reconciliation note, **no number changed**). FIX-1 (11 edits + 1 Lineage/Connections coherence harmonization) → blind fresh-spawn opus refuter **11/11 FAITHFUL, 0 unfaithful, no number altered**. Genuine Gate-2 codex(gpt-5.5)/GPT-5 (`codex exec --sandbox danger-full-access -m gpt-5.5`): **match=27 / 0 genuine mismatch / 0 extraction-suspect** — all result tables T2–T9 independently MATCH (corroborating the visual-render number check); the sole codex flag ID2 was a brief-gloss artifact ("FAIR" appeared only in the verification brief, never on the page; page asserts no affiliation, attributes only "Schick et al., 2023") → adjudicated not-a-page-mismatch vs the title-page render (paper says "Meta AI Research").

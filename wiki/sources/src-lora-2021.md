@@ -3,7 +3,7 @@ title: "LoRA: Low-rank adaptation of large language models"
 type: source
 tags: [NLP, LLM, transformer, fine-tuning, parameter-efficiency, low-rank, adaptation]
 created: 2026-08-03
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [hu2021lora]
 citation_key: hu2021lora
@@ -110,7 +110,7 @@ The paper also notes a non-monotonicity in the *baselines*: "We observe a signif
 
 ## Figures
 
-`[figure-extract-deferred]` — no raster extraction was run, so `figures_manifest` is omitted, since no image is reproduced: *Source: Hu et al. (2021), "LoRA: Low-Rank Adaptation of Large Language Models", arXiv:2106.09685v2, Figures 1–8.*
+`[figure-extract-deferred]` — no raster extraction was run, so `figures_manifest` is omitted and this single line names the source of all figures, since no image is reproduced: *Source: Hu et al. (2021), "LoRA: Low-Rank Adaptation of Large Language Models", arXiv:2106.09685v2, Figures 1–8.*
 
 **Provenance is kept three-way separate**, because the categories carry different evidential weight here: **(a)** verbatim figure-caption text, **(b)** verbatim in-figure label/annotation text, and **(c)** direct visual reading of a rendered page image. Only Figure 1 was read visually; Figures 2–8 are described from caption text and, where quoted, in-figure label text, and are **not** individually render-verified.
 

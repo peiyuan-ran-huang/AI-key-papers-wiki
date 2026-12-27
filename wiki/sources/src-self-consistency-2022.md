@@ -3,7 +3,7 @@ title: "Self-consistency improves chain of thought reasoning in language models"
 type: source
 tags: [self-consistency, LLM, NLP, prompting, reasoning, chain-of-thought, in-context-learning, few-shot, decoding, sampling, arithmetic-reasoning, commonsense-reasoning]
 created: 2026-06-26
-last_updated: 2026-12-26
+last_updated: 2026-12-27
 status: cross-verified
 sources: [wang2023selfconsistency]
 citation_key: wang2023selfconsistency
@@ -170,7 +170,7 @@ Ye & Durrett (2022) showed CoT can sometimes hurt vs standard prompting; self-co
 
 **Source not named**
 
-- Majority vote over the sampled answers: no source; the paper only likens it to a "self-ensemble".
+- Majority vote over the sampled answers: no source; the paper likens it to the human experience that an answer reached in several ways deserves more confidence, and the method as a whole to a "self-ensemble".
 
 **Led to**
 
@@ -249,7 +249,7 @@ Ye & Durrett (2022) showed CoT can sometimes hurt vs standard prompting; self-co
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - 2026-06-26 — **Ingested** from `raw/papers/src-self-consistency-2022.pdf` → `draft` (category `agent`, architecture `other`, paradigm `other`). The second `agent`-batch (batch 2) page, immediate successor to [CoT](src-cot-2022.md); `year` `2023` (ICLR venue) vs slug `2022` (arXiv-v1 preprint) is a deliberate preprint-vs-venue divergence.
 - 2026-06-26 — **`draft → audit-passed`** (Gate 1+2 substantive adversarial + genuine cross-model; audit-id `24cc9019`; report `_meta/audit-reports/2026-06-26-0931-src-self-consistency-2022.md`). Gate 1 = 7 fresh-spawn Opus theme-rounds R1–R7 + V-rounds → 1 Critical / 2 Major / 8 applied + 4 deferred Minor → needs-fix. The **Critical (C1)**: the page mis-cited [PPO](src-ppo-2017.md) as a `paradigm: other` precedent for filing self-consistency `other`/`other`; PPO's paradigm is `reinforcement-learning`, so the cited precedent was corrected to [CoT](src-cot-2022.md) (genuinely `other`/`other`), with PPO retained only as a partial (architecture-family) precedent. The **2 Major**: a "best per-task absolute gains" mislabel of the abstract headline gains (they are the SoTA-achieving-config gains, *not* per-task maxima — GPT-3 `code-davinci-001` +14.7 SVAMP / +10.6 ARC-c and PaLM-540B +12.5 AQuA exceed them); and Tree-of-Thoughts misattributed to "Wang et al." (corrected → Yao et al., 2023). Gate 2 codex(gpt-5.5)/MODEL=GPT-5 returned **CLEAN** on both the initial run (`verified=56 mismatch=0`) and the post-FIX-1 re-run (`verified=120 mismatch=0`); the 3 EXTRACTION-SUSPECT items (the majority-vote equation + Eq. 1 math-glyph loss; the Table-10 `-layout` last-column displacement) were **blind-adjudicated** by a fresh-spawn Opus render-transcriber → **all 3 `resolved-in-favour`** (reconciliation 3 = 3; the page's equations and all 5 Table-10 rows match the visual render exactly; never edited toward the corrupt extract). **FIX-1** applied 11 edits (the Critical + both Major + 8 source-verified Minors, incl. a new "Faithfulness of the reasoning paths" Open Question); 4 completeness-only Minors deferred. A blind post-FIX-1 edit-integrity re-verification returned **all 11 edits faithful + 4 regression checks clean**.

@@ -3,7 +3,7 @@ title: "UCE: a universal cell embedding foundation model for cell biology"
 type: source
 tags: [foundation-model, single-cell, transcriptomics, self-supervised, transformer, cross-species, zero-shot, embedding, health-bio]
 created: 2026-07-19
-last_updated: 2026-12-25
+last_updated: 2026-12-27
 status: cross-verified
 sources: [rosen2026uce]
 audit_scope: facts-and-teaching
@@ -83,7 +83,7 @@ Two coupled ideas make a *universal, zero-shot* cell model possible. **(1) Prote
 **Source not named**
 
 - The training objective (hide a share of the expressed genes and predict whether a gene is expressed) is described without any source.
-- The idea of one universal, zero-shot cell embedding space is presented without a source.
+- The idea of one universal, zero-shot cell embedding space: no earlier work is named as its direct source; the introduction leads up to it with general foundation models such as ChatGPT, PaLM and SAM, which learn universal representations for many tasks.
 
 ## Connections
 

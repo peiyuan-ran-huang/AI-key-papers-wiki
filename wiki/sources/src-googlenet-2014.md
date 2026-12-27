@@ -3,7 +3,7 @@ title: "Going deeper with convolutions (GoogLeNet / Inception)"
 type: source
 tags: [CNN, CV, image-classification, object-detection, inception, multi-scale, efficiency]
 created: 2026-06-06
-last_updated: 2026-12-26
+last_updated: 2026-12-27
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-11-10
@@ -129,21 +129,25 @@ Single-model detection (Table 5): Trimps-Soushen 31.6%, Berkeley Vision 34.5%, U
 
 **Figure 1 — fine-grained classes (p.3).** Two of the 1000 ILSVRC-2014 classes — the paper's illustration of fine-grained categories, for which high-quality training sets can be tricky and expensive to create, "especially if expert human raters are necessary to distinguish between" them.
 
-*Figure omitted in the public edition; see Figure 1(a) in the [original paper](https://arxiv.org/abs/1409.4842).*
+![Figure 1(a): Siberian husky](../figures/src-googlenet-2014/fig-01-page-3.png)
 *Panel (a), Siberian husky. Source: Szegedy et al. (2014), Going Deeper with Convolutions, Fig 1.*
+*Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
-*Figure omitted in the public edition; see Figure 1(b) in the [original paper](https://arxiv.org/abs/1409.4842).*
+![Figure 1(b): Eskimo dog](../figures/src-googlenet-2014/fig-02-page-3.png)
 *Panel (b), Eskimo dog. Source: Szegedy et al. (2014), Going Deeper with Convolutions, Fig 1. (The extractor exported the two panels as separate files under one figure label; panel identities assigned from the page layout — (a) left, (b) right.)*
+*Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 **Figure 2 — the Inception module (p.5).** Left: naïve version (parallel 1×1/3×3/5×5 convolutions + 3×3 max pooling, filter concatenation). Right: the deployed version with 1×1 dimension reductions before the 3×3/5×5 convolutions and a 1×1 projection after the pooling path.
 
-*Figure omitted in the public edition; see Figure 2 in the [original paper](https://arxiv.org/abs/1409.4842).*
+![Figure 2: Inception module, naive (a) and with dimension reductions (b)](../figures/src-googlenet-2014/fig-03-page-5.png)
 *Source: Szegedy et al. (2014), Going Deeper with Convolutions, Fig 2. (The extracted image cuts through the panel sub-captions, which read (a) Inception module, naïve version, and (b) Inception module with dimension reductions.)*
+*Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 **Figure 3 — GoogLeNet "with all the bells and whistles" (p.7).** The full 22-layer schematic: conv/pool stem (including two LocalRespNorm layers, i.e. local response normalization), nine stacked Inception modules (DepthConcat blocks), the two auxiliary softmax branches off Inception (4a) and (4d), and the average-pool → FC → softmax head.
 
-*Figure omitted in the public edition; see Figure 3 in the [original paper](https://arxiv.org/abs/1409.4842).*
+![Figure 3: GoogLeNet network schematic](../figures/src-googlenet-2014/fig-04-page-7.png)
 *Source: Szegedy et al. (2014), Going Deeper with Convolutions, Fig 3.*
+*Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 ## Key innovation
 **The Inception module — sparse in spirit, dense in execution.** Where [VGGNet](src-vggnet-2014.md) asked — in this vault's editorial framing of that paper's philosophy — "how deep can one filter size go?", this paper asks what should a *layer* look like if the optimal network is sparse but the hardware is dense? Its answer — parallel multi-scale convolutions with 1×1 dimension reductions, concatenated — let depth and width grow "while keeping the computational budget constant": 22 layers, "12× fewer parameters" than AlexNet "while being significantly more accurate", a 1.5-billion-multiply-add design budget (for "most of the experiments"), and first place in both ILSVRC-2014 classification and detection. Two supporting innovations travelled with it: **1×1 convolutions repurposed as "dimension reduction modules"** (the paper's term; Network-in-Network had proposed its approach "to increase the representational power of neural networks"), and **auxiliary classifiers**, with which the authors "would expect to … increase the gradient signal that gets propagated back" in very deep training. Equally influential, in hindsight (post-publication framing, not a source claim), was the paper's framing of **efficiency as a design constraint** — power, memory, and mobile/embedded use are named in the introduction "rather than having a sheer fixation on accuracy numbers."
@@ -157,7 +161,7 @@ Single-model detection (Table 5): Trimps-Soushen 31.6%, Berkeley Vision 34.5%, U
 
 **Source not named**
 
-- The Hebbian principle and the intuition of multi-scale processing, both named in the abstract as the basis of the design: no work is cited for either.
+- The Hebbian principle and the intuition of multi-scale processing, both named in the abstract as the basis of the design: no work is cited as the source of either; for several scales the paper names only a similar earlier approach (Serre 2007).
 - The auxiliary classifiers on intermediate layers, part of the training objective of GoogLeNet: no source is given.
 
 **Led to**
@@ -235,7 +239,7 @@ Single-model detection (Table 5): Trimps-Soushen 31.6%, Berkeley Vision 34.5%, U
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - [migration] 2026-06-07 — status `canonical` → `ai-verified` (constitution v0.4). The new ladder inserts an `ai-verified` level meaning "all three AI audit gates cleared"; `canonical` now additionally requires human review (`human_reviewed_by` / `human_reviewed_on`), which this page has not had. A re-classification, not a demotion: the four AI-audit fields are preserved, and this page's Gate-3 clearance is the existing `[promote] … → canonical (gate3-id …)` line in `wiki/log.md` (now read as the `ai-verified` clearance).
 - [maintenance] 2026-06-10 — Fable 5 full re-verification (5-dimension fan-out vs raw PDF + extracts; report `_meta/audit-reports/2026-06-10-src-googlenet-2014-reverify.md`). All numbers (Tables 1–5 cell-by-cell), figures, metadata, and prose re-verified clean. 3 quote-boundary fixes applied in `## Method` — inline quotes extended to the source's full contiguous span (each verified against the pdftotext extract): (1) "…to halve the resolution **of the grid**" (§4); (2) "**it is** mostly convenience…" (§5); (3) "…the use of dropout remained essential **even after removing the fully connected layers**" (§5). These were end/start truncations of otherwise-verbatim spans (style-level, not fidelity errors); extended for the stricter house bar. Status stays `ai-verified`; the four AI-audit fields preserved (no factual change — added words are the source's own).

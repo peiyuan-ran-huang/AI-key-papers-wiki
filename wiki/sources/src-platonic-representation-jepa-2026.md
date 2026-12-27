@@ -3,7 +3,7 @@ title: "Proving and Improving the Platonic Representation Hypothesis with JEPAs"
 type: source
 tags: [SSL, JEPA, ViT, multimodal, alignment, representation-learning]
 created: 2026-11-25
-last_updated: 2026-12-26
+last_updated: 2026-12-27
 status: cross-verified
 sources: [balestriero2026platonic]
 citation_key: balestriero2026platonic
@@ -16,11 +16,11 @@ architecture_family: transformer
 paradigm: self-supervised
 task: cross-modal-representation-alignment
 key_innovation: "Derives sufficient conditions for separately trained JEPAs to agree up to an orthogonal map and tests how the choice of positive views changes cross-modal alignment."
-lineage: [haochen2021spectral, lecun2022path, wang2022chaos, huh2024platonic]
+lineage: [haochen2021spectral, lecun2022path, wang2022chaos, huh2024platonic, balestriero2025lejepa]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-11
 audited_by: paper-audit-v0.25.0; claude-opus-5-5 (Claude Code orchestrator)
-cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under the _meta/agent-runtime.md writer-family route (mixed authorship: Codex ingest f9601c37 + Claude FIX-1 to FIX-3): codex(gpt-6.2-sol) + claude(claude-opus-5-5)
+cross_model_verified_by: codex(gpt-6.2-sol)
 cross_model_verified_on: 2026-12-11
 ---
 > **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
@@ -133,10 +133,7 @@ The paper makes the distribution of positive pairs explicit as the condition gov
 - LeCun 2022, A Path Towards Autonomous Machine Intelligence (`lecun2022path`; idea; no page here). For: Platonic Representation Theorem and its theory of positive views. Kept: the joint-embedding predictive architecture: predict the embedding of one view from that of another, with a term against collapse. Changed: the predictor is taken as the identity, and the class of models becomes the object of a theorem on several modalities. “For the self-supervised objectives used in practice, and in particular for Joint-Embedding Predictive Architectures (JEPAs) \[4, 30\], there is no proof” (PDF p. 2)
 - Wang 2022, Chaos Is a Ladder: A New Theoretical Understanding of Contrastive Learning via Augmentation Overlap (`wang2022chaos`; method; no page here). For: Platonic Representation Theorem and its theory of positive views. Kept: the idea that overlapping augmented views connect the samples of one class. Changed: world states take the place of classes, and a consequence across modalities is added (Theorem 4). “In the augmentation-graph analyses of contrastive learning, such overlaps are what connect samples of one class \[19, 66\]” (PDF p. 5)
 - Huh 2024, Position: The Platonic Representation Hypothesis (`huh2024platonic`; idea; no page here). For: Platonic Representation Theorem and its theory of positive views. Kept: the claim that models trained on different modalities come to represent one shared world in the same way. Changed: from an observed tendency with an idealised argument to a proved statement for JEPAs, with the condition on the positive pairs under which it holds. “The Platonic Representation Hypothesis (PRH) conjectures that they do as they scale, but without a proof it offers neither a guarantee nor a recipe. We turn the hypothesis into a theorem.” (PDF p. 1)
-
-**Undecided**
-
-- Balestriero & LeCun 2025, LeJEPA: Provable and Scalable Self-Supervised Learning Without the Heuristics. For: The paper trains its image and text models with the learning objective (the quantity that training optimises) of LeJEPA, which it cites by name. These models are JEPAs, which learn without labels from pairs of views of the same thing; the paper's own step is to use two observations of one scene as such a pair, for example two captions of one image, mainly for the text models. Against: The objective of LeJEPA is used unchanged. Where the paper states what is new, it names the way of pairing and JEPAs in general.
+- Balestriero & LeCun 2025, LeJEPA: Provable and Scalable Self-Supervised Learning Without the Heuristics (`balestriero2025lejepa`; method; no page here). For: Good-view JEPAs (positives are two observations of one scene), among them the 109M-parameter text JEPA whose results the abstract gives. Kept: The learning objective of LeJEPA: two views of one thing are to get the same description, and a second term keeps the descriptions spread out. Changed: The two views are two observations of one scene, for example two captions of one image, instead of two altered copies of a single observation. “We strive for simplicity and thus adopt a unified recipe: image and text encoders are trained separately, each with the same LeJEPA objective \[4\] (invariance to the mean of two global views, plus SIGReg with λ = 0.02), projector, optimizer and schedule, using stable-pretraining.” (PDF p. 7)
 
 **Line of research**
 
@@ -149,14 +146,14 @@ The paper makes the distribution of positive pairs explicit as the condition gov
 - [src-bert-2018](src-bert-2018.md) (uses) BERT: The study trains text encoders with BERT’s design from scratch, varying how it pairs texts for training. It also uses a causal version of that design that can only look back at earlier text.
 - [src-clip-2021](src-clip-2021.md) (uses) CLIP: The study uses frozen CLIP image encoders to measure how closely text models agree with vision models. Its text JEPA also agrees more closely with DINOv2 than CLIP’s text encoder does.
 - [src-dinov2-2023](src-dinov2-2023.md) (uses) DINOv2: The study mainly measures text encoders against frozen DINOv2 image representations. Its captioning experiments also use DINOv2 and DINOv3, connecting a frozen image encoder to a language model through a learned linear map.
-- [src-ijepa-2023](src-ijepa-2023.md) (uses) I-JEPA: I-JEPA, an image model that learns from blocks of one image, is one of the frozen vision encoders used to check the ranking of the text models. It aligns with them less than DINOv2.
+- [src-ijepa-2023](src-ijepa-2023.md) (uses) I-JEPA: The study checks its ranking of text models against I-JEPA, an image encoder trained on blocks of the same image. I-JEPA aligns less closely with the text models than DINOv2 does.
 - [src-llava-2023](src-llava-2023.md) (uses) LLaVA: For each Recap-DataComp image, the text JEPA learns from the original web description and two captions generated by LLaVA based on LLaMA-3-8B.
 - [src-mae-2021](src-mae-2021.md) (uses) MAE: MAE, an image model trained by reconstructing pixels, is one of the frozen vision encoders used to check whether the ranking of the text models depends on the vision model. It does not.
 - [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: The paper trains a Transformer that writes captions: from text alone it learns to rebuild a caption out of the numerical summary that the paper's own text model made of it.
 - [src-vit-2020](src-vit-2020.md) (uses) ViT: The study trains a Vision Transformer image encoder using different crops of the same image as views that the model learns to match.
 - [src-llama-2023](src-llama-2023.md) (compares-with) LLaMA: The study compares its text JEPA with Llama 3 and reports that the much smaller JEPA performs better in that comparison.
 - [src-sentence-bert-2019](src-sentence-bert-2019.md) (compares-with) Sentence-BERT: The study compares its text model with all-mpnet-base-v2, for which it cites Sentence-BERT. Its model scores higher on one test and equally well on the other.
-- [contrastive-learning](../concepts/contrastive-learning.md) (contrasts-with) Contrastive learning: Spectral contrastive learning is among the objectives that the theory covers. The encoders of this study are instead trained with LeJEPA, which makes views agree and has a second term, against collapse, that pushes the embeddings toward an even, bell-shaped distribution.
+- [contrastive-learning](../concepts/contrastive-learning.md) (contrasts-with) Contrastive learning: Spectral contrastive learning is one of the objectives that fit the study's theory. The study trains its encoders with another one, LeJEPA, which asks views to match the mean of two views and pushes the representations toward a bell-shaped distribution.
 - [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: The paper proves for an idealised setting that JEPAs, networks trained by self-supervision, learn the same representation up to a rotation when trained separately on images and on texts, provided that each learns from pairs of views of one scene, such as two photographs or two captions.
 
 ## Common confusions

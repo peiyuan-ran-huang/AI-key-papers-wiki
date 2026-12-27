@@ -9,7 +9,7 @@ sources: [angus2025jamasummit]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-09
 audited_by: paper-audit-v0.22.1
-cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under the _meta/agent-runtime.md writer-family route (mixed authorship: Codex ingest 0844f313 + Claude Step-6 FIX-1 and FIX-2): codex(gpt-6.2-sol) + claude(claude-opus-5-5), both CLEAN, report _meta/audit-reports/2026-12-09-0314-src-jama-summit-ai-2025-r3.md
+cross_model_verified_by: codex(gpt-6.2-sol)
 cross_model_verified_on: 2026-12-09
 citation_key: angus2025jamasummit
 doi: 10.1001/jama.2025.18490

@@ -3,7 +3,7 @@ title: "Gemma 2: Improving Open Language Models at a Practical Size"
 type: source
 tags: [NLP, transformer, language-modeling, knowledge-distillation, attention, instruction-tuning, RLHF]
 created: 2026-11-25
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [gemmateam2024gemma2]
 citation_key: gemmateam2024gemma2
@@ -16,11 +16,11 @@ architecture_family: transformer
 paradigm: generative
 task: language-modeling
 key_innovation: "Train smaller decoder-only language models on a larger teacher's next-token distributions over long token budgets, and release them with a separately trained larger model."
-lineage: [hinton2015distilling, vaswani2017attention, gemmateam2024gemma]
+lineage: [hinton2015distilling, vaswani2017attention, beltagy2020longformer, ainslie2023gqa, gemmateam2024gemma]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-11
 audited_by: paper-audit-v0.25.0; claude-opus-5-5 (Claude Code orchestrator)
-cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under the _meta/agent-runtime.md writer-family route (mixed authorship: Codex ingest 44cea232 + Claude FIX-1 to FIX-3): codex(gpt-6.2-sol) + claude(claude-opus-5-5)
+cross_model_verified_by: codex(gpt-6.2-sol)
 cross_model_verified_on: 2026-12-11
 ---
 > **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
@@ -105,6 +105,8 @@ The practical advance is the use of long teacher-distilled pre-training runs to 
 
 - [Knowledge distillation (the 2015 paper)](src-knowledge-distillation-2015.md) (`hinton2015distilling`; method). For: Gemma 2, a new addition to the Gemma family of open models. Kept: a small model learns from the probabilities that a large teacher model gives, instead of from the single correct token. Changed: used on very large quantities of tokens, to simulate training beyond the tokens available, not to shorten the training of small models. “We also train the 2B and 9B models with knowledge distillation (Hinton et al., 2015) instead of next token prediction.” (PDF p. 1)
 - [Transformer](src-transformer-2017.md) (`vaswani2017attention`; method). For: Gemma 2, a new addition to the Gemma family of open models. Kept: The transformer, a type of neural network, is kept as the basis of the model, in its decoder-only form. Changed: The paper applies several known technical changes to it, among them a switch between attention to nearby text and attention to the whole text. “Similar to previous Gemma models (Gemma Team, 2024), the Gemma 2 models are based on a decoder-only transformer architecture (Vaswani et al., 2017).” (PDF p. 2)
+- Beltagy, 2020, Longformer: The long-document transformer (`beltagy2020longformer`; method; no page here). For: Gemma 2, a new addition to the Gemma family of open models. Kept: Layers whose attention looks only at nearby text take turns with layers whose attention looks at the whole text. Changed: Nothing that the paper names: it calls this a known modification. “we apply several known technical modifications to the Transformer architecture, such as interleaving local-global attentions (Beltagy et al., 2020a) and group-query attention (Ainslie et al., 2023)” (PDF p. 1)
+- Ainslie, 2023, GQA: Training generalized multi-query transformer models from multi-head checkpoints (`ainslie2023gqa`; method; no page here). For: Gemma 2, a new addition to the Gemma family of open models. Kept: A cheaper form of attention, in which several of the parallel attention units share part of their numbers; this makes the model faster in use. Changed: Nothing that the paper names: it calls this a known modification. “We also leverage several known modifications ... of Transformers, namely the interleaving of global ... and local attention layers from Beltagy et al. ... (2020a), and the Grouped-Query Attention (GQA) ... mechanism of Ainslie et al. (2023).” (PDF p. 1)
 - Gemma Team, 2024, Gemma: Open models based on Gemini research and technology (Gemma 1) (`gemmateam2024gemma`; method; no page here). For: Gemma 2, a new addition to the Gemma family of open models. Kept: the decoder-only design with context length, position embeddings and activation of the first version; tokenizer, data filtering, control tokens and a similar RLHF algorithm. Changed: deeper networks, local and global attention in turn, grouped-query attention, soft-capped logits, extra normalisation; the two small models trained by distillation. “In this new version, we apply several known technical modifications to the Transformer architecture” (PDF p. 1)
 
 ## Connections
@@ -113,7 +115,7 @@ The practical advance is the use of long teacher-distilled pre-training runs to 
 - [src-transformer-2017](src-transformer-2017.md) (builds-on) Transformer: Gemma 2 uses a decoder-only architecture based on the Transformer. It alternates layers that focus on nearby text with layers that can also draw on text farther away.
 - [src-cot-2022](src-cot-2022.md) (uses) Chain-of-thought prompting: Gemma 2 takes one of its tests with chain-of-thought prompting, that is, with a few worked examples in the prompt whose reasoning steps are written out.
 - [src-chinchilla-2022](src-chinchilla-2022.md) (compares-with) Chinchilla: The Chinchilla paper asks how many tokens of text a language model should be trained on under a given compute budget. Gemma 2 sets its own training beside that prediction: its smaller, distilled models are trained on far more tokens than the predicted optimum.
-- [src-llama-2023](src-llama-2023.md) (compares-with) LLaMA: Gemma 2 compares its models with Llama 3, a later version of LLaMA, on standard benchmarks and in human ratings: on the benchmarks its largest model comes close to a Llama 3 model that is much larger.
+- [src-llama-2023](src-llama-2023.md) (compares-with) LLaMA: Gemma 2 scores close to a much larger Llama 3 model in one comparison and ranks above it by Elo rating.
 - [src-bge-m3-2024](src-bge-m3-2024.md) (related) BGE-M3: Both are trained with knowledge distillation, in different ways. Gemma 2 trains smaller models on a larger model’s predictions for each token; BGE-M3 uses the combined score of its own retrieval methods to teach each method.
 - [src-instructgpt-2022](src-instructgpt-2022.md) (related) InstructGPT: Both papers describe fine-tuning a language model and then training it further using rewards based on predicted human preferences.
 - [src-clinical-agent-benchmark-2026](src-clinical-agent-benchmark-2026.md) (later-work) Benchmark of agent systems for clinical decisions: A later paper that sets itself beside this work.

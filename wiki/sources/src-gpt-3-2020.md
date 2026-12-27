@@ -3,7 +3,7 @@ title: "Language models are few-shot learners (GPT-3)"
 type: source
 tags: [NLP, GPT, transformer, language-model, few-shot, in-context-learning, scaling, pretraining, self-supervised]
 created: 2026-06-10
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-06-16
@@ -172,40 +172,51 @@ COPA and ReCoRD are "near-SOTA" (COPA second place on the leaderboard behind a f
 > Figure images extracted **2026-06-10** via the vetted Docling sidecar (`paper-ingest/scripts/extract-figures.py`, wrapper `0.4-aikp.2`) from the **full 75-page source PDF**, run with `--pdf-backend pypdfium2` (the GPT-2-precedent backend; the first attempt with the default pipeline timed out at 900s on this large PDF — the pypdfium2 run completed within a 2700s budget and processed the real PDF in full; the manifest records `pdf_backend: pypdfium2`). **35 figures captured**: all 23 main-body figures (1.1–6.1) carry Docling Tier-1 captions; 12 appendix captures (pp.47–67) lack machine-readable captions and map by page to Figure E.1 (p.47), Figure F.1 (p.49) and the Appendix-H all-results grids (pp.64–67; H.10/H.11 on p.67 were captured as one region). Figures 3.16/3.17 and the Appendix-G task-format boxes are typeset as text, not images, so they are not picture captures — their content is quoted in §Results / the extract. Docling also detected 51 tables (not copied to the manifest; v0.1 limitation) — all decision-relevant tables are transcribed verbatim in `## Method`/`## Results`. The key teaching figures:
 
 - **Figure 1.1 — Language model meta-learning** (p.3). Schematic of the outer loop (unsupervised pre-training over many sequences, each with embedded sub-tasks) and the inner loop ("in-context learning" within a single forward pass). The caption notes the example sequences "are not intended to be representative of the data a model would see during pre-training".
-  *Figure omitted in the public edition; see Figure 1 in the [original paper](https://arxiv.org/abs/2005.14165).*
+  ![Figure 1.1 — meta-learning schematic: outer-loop pre-training, inner-loop in-context learning](../figures/src-gpt-3-2020/fig-01-page-3.png)
   *Source: Brown et al. (2020), "Language Models are Few-Shot Learners", Fig 1.1.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 1.2 — Larger models make increasingly efficient use of in-context information** (p.4). In-context learning curves (accuracy vs number of in-context examples K) on the remove-random-symbols task, with and without a natural-language task description: "The steeper 'in-context learning curves' for large models demonstrate improved ability to learn a task from contextual information."
-  *Figure omitted in the public edition; see Figure 1 in the [original paper](https://arxiv.org/abs/2005.14165).*
+  ![Figure 1.2 — in-context learning curves steepen with model size](../figures/src-gpt-3-2020/fig-02-page-4.png)
   *Source: Brown et al. (2020), "Language Models are Few-Shot Learners", Fig 1.2.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 1.3 — Aggregate performance for all 42 accuracy-denominated benchmarks** (p.5). "While zero-shot performance improves steadily with model size, few-shot performance increases more rapidly" — the visual core of the larger-models-are-better-in-context-learners claim (§1 cautions the aggregate is not "a rigorous or meaningful benchmark in itself").
-  *Figure omitted in the public edition; see Figure 1 in the [original paper](https://arxiv.org/abs/2005.14165).*
+  ![Figure 1.3 — aggregate zero/one/few-shot curves vs model size](../figures/src-gpt-3-2020/fig-03-page-5.png)
   *Source: Brown et al. (2020), "Language Models are Few-Shot Learners", Fig 1.3.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 2.1 — Zero-shot, one-shot and few-shot, contrasted with traditional fine-tuning** (p.7). The four-panel methodology figure (English→French example): fine-tuning updates weights on many examples; the three in-context settings "require the model to perform the task with only forward passes at test time".
-  *Figure omitted in the public edition; see Figure 2 in the [original paper](https://arxiv.org/abs/2005.14165).*
+  ![Figure 2.1 — the four task-specification settings](../figures/src-gpt-3-2020/fig-04-page-7.png)
   *Source: Brown et al. (2020), "Language Models are Few-Shot Learners", Fig 2.1.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 2.2 — Total compute used during training** (p.9). Log-scale petaflop/s-days bar chart (BERT/RoBERTa/T5/GPT-3 families): per the scaling-laws prescription GPT-3 trains "much larger models on many fewer tokens than is typical" — "although GPT-3 3B is almost 10x larger than RoBERTa-Large (355M params), both models took roughly 50 petaflop/s-days of compute during pre-training."
-  *Figure omitted in the public edition; see Figure 2 in the [original paper](https://arxiv.org/abs/2005.14165).*
+  ![Figure 2.2 — training compute by model, log scale](../figures/src-gpt-3-2020/fig-05-page-9.png)
   *Source: Brown et al. (2020), "Language Models are Few-Shot Learners", Fig 2.2.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 3.1 — Smooth scaling of performance with compute** (p.11). Validation cross-entropy loss vs training compute: "The power-law behavior observed in [KMH+20] continues for an additional two orders of magnitude with only small deviations from the predicted curve" (embedding parameters excluded).
-  *Figure omitted in the public edition; see Figure 3 in the [original paper](https://arxiv.org/abs/2005.14165).*
+  ![Figure 3.1 — power-law validation loss vs compute](../figures/src-gpt-3-2020/fig-06-page-11.png)
   *Source: Brown et al. (2020), "Language Models are Few-Shot Learners", Fig 3.1.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 3.2 — LAMBADA accuracy vs model size** (p.12). Zero/one/few-shot curves against the Human and Zero-Shot-SOTA reference lines; "GPT-3 2.7B outperforms the SOTA 17B parameter Turing-NLG [Tur20] in this setting, and GPT-3 175B advances the state of the art by 18%." The few-shot (K=15) curve overtakes between 1.3B and 2.6B.
-  *Figure omitted in the public edition; see Figure 3 in the [original paper](https://arxiv.org/abs/2005.14165).*
+  ![Figure 3.2 — LAMBADA zero/one/few-shot accuracy vs parameters](../figures/src-gpt-3-2020/fig-07-page-12.png)
   *Source: Brown et al. (2020), "Language Models are Few-Shot Learners", Fig 3.2.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 3.8 — SuperGLUE vs model size and vs number of in-context examples K** (p.20). Few-shot SuperGLUE "increases with model size and number of examples in context"; with K=32, GPT-3 needs "less than eight total examples per task to outperform a fine-tuned BERT-Large" (dev-set values; BERT-Large/BERT++ reference lines).
-  *Figure omitted in the public edition; see Figure 3 in the [original paper](https://arxiv.org/abs/2005.14165).*
+  ![Figure 3.8 — SuperGLUE score vs size and K](../figures/src-gpt-3-2020/fig-13-page-20.png)
   *Source: Brown et al. (2020), "Language Models are Few-Shot Learners", Fig 3.8.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 3.10 — All 10 arithmetic tasks, few-shot, vs model size** (p.22). "A significant jump from the second largest model (GPT-3 13B) to the largest model (GPT-3 175[B])" — reliable 2-digit, usually-accurate 3-digit, and a significant fraction of 4–5-digit/2Dx/1DC correct.
-  *Figure omitted in the public edition; see Figure 3 in the [original paper](https://arxiv.org/abs/2005.14165).*
+  ![Figure 3.10 — arithmetic accuracy vs model size, jump at 175B](../figures/src-gpt-3-2020/fig-15-page-22.png)
   *Source: Brown et al. (2020), "Language Models are Few-Shot Learners", Fig 3.10.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 3.13 — Human ability to detect model-generated news articles vs model size** (p.27). Mean detection accuracy (correct/non-neutral assignments) falls along a power-law line of best fit from the control's 86% toward the 50% chance line as parameters grow, with 95% CIs.
-  *Figure omitted in the public edition; see Figure 3 in the [original paper](https://arxiv.org/abs/2005.14165).*
+  ![Figure 3.13 — human detection accuracy declines with model size toward chance](../figures/src-gpt-3-2020/fig-18-page-27.png)
   *Source: Brown et al. (2020), "Language Models are Few-Shot Learners", Fig 3.13.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 4.2 — Benchmark contamination analysis** (p.32). Per-benchmark performance difference on the verified-clean subset vs the conservatively-estimated clean fraction: "Performance on most benchmarks changed negligibly, but some were flagged for further review" (PIQA and Winograd get asterisks).
-  *Figure omitted in the public edition; see Figure 4 in the [original paper](https://arxiv.org/abs/2005.14165).*
+  ![Figure 4.2 — clean-subset performance shift vs clean percentage](../figures/src-gpt-3-2020/fig-22-page-32.png)
   *Source: Brown et al. (2020), "Language Models are Few-Shot Learners", Fig 4.2.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
-**Also captured** (in `wiki/source-figures/src-gpt-3-2020/raw/`, attribution as above): Fig 3.3 TriviaQA scaling (p.14), Fig 3.4 translation scaling (p.15), Fig 3.5 Winogrande scaling (p.16), Fig 3.6 PIQA scaling (p.17), Fig 3.7 CoQA scaling (p.19), Fig 3.9 ANLI R3 (p.21), Fig 3.11 word-scrambling scaling (p.24), Fig 3.12 SAT-analogy scaling (p.25), Figs 3.14/3.15 hardest/easiest-to-detect generated news articles (p.28), Fig 4.1 training curves (p.31), Fig 6.1 racial-sentiment-across-models chart (p.38), and the uncaptioned appendix captures: E.1 time-spent-vs-model-size (p.47), F.1 Wallace-Stevens-style poem samples (p.49), and the Appendix-H all-results grids H.1–H.11 (pp.64–67).
+**Further figures of the paper, which this edition does not show:** Fig 3.3 TriviaQA scaling (p.14), Fig 3.4 translation scaling (p.15), Fig 3.5 Winogrande scaling (p.16), Fig 3.6 PIQA scaling (p.17), Fig 3.7 CoQA scaling (p.19), Fig 3.9 ANLI R3 (p.21), Fig 3.11 word-scrambling scaling (p.24), Fig 3.12 SAT-analogy scaling (p.25), Figs 3.14/3.15 hardest/easiest-to-detect generated news articles (p.28), Fig 4.1 training curves (p.31), Fig 6.1 racial-sentiment-across-models chart (p.38), and the uncaptioned appendix captures: E.1 time-spent-vs-model-size (p.47), F.1 Wallace-Stevens-style poem samples (p.49), and the Appendix-H all-results grids H.1–H.11 (pp.64–67).
 
 ## Key innovation
 **Scale as the unlock for task-agnostic, gradient-free task performance.** GPT-3's contribution is *not* architectural (it is GPT-2's architecture plus alternating dense/locally-banded sparse attention, grown 100×); it is the demonstration, across ~8 sizes × 3 settings × dozens of datasets, that (1) **in-context learning is an emergent-with-scale capability** — the zero/one/few-shot gap widens with model size, so "larger models are more proficient meta-learners"; (2) a single frozen model **prompted with text** can approach, match, or occasionally beat fine-tuned per-task systems; and (3) the **zero-/one-/few-shot evaluation protocol** itself (instruction + K in-context demonstrations, no weight updates) — now simply called *prompting* — is a meaningful, systematic way to measure general ability. The paper also set a precedent of **auditing one's own benchmarks for train-test contamination** at internet scale and devoting substantive sections to misuse, bias, and energy.
@@ -258,7 +269,7 @@ COPA and ReCoRD are "near-SOTA" (COPA second place on the leaderboard behind a f
 - [src-chinchilla-2022](src-chinchilla-2022.md) (later-work) Chinchilla: A later paper that sets itself beside this work.
 - [src-clip-2021](src-clip-2021.md) (later-work) CLIP: A later paper that mentions this work.
 - [src-ehr-r1-2025](src-ehr-r1-2025.md) (later-work) EHR-R1: A later paper that takes something from this work into its own.
-- [src-generative-agents-2023](src-generative-agents-2023.md) (later-work) Generative agents: A later paper that mentions this work.
+- [src-generative-agents-2023](src-generative-agents-2023.md) (later-work) Generative agents: A later paper that takes something from this work into its own.
 - [src-gpt-4v-2023](src-gpt-4v-2023.md) (later-work) GPT-4V: A later paper that takes something from this work into its own.
 - [src-hugginggpt-2023](src-hugginggpt-2023.md) (later-work) HuggingGPT: A later paper that takes something from this work into its own.
 - [src-lats-2023](src-lats-2023.md) (later-work) LATS: A later paper that takes something from this work into its own.
@@ -333,7 +344,7 @@ COPA and ReCoRD are "near-SOTA" (COPA second place on the leaderboard behind a f
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - [ingest] 2026-06-10 — ingested by Fable 5 (/auto-run ultracode Phase 2, queue p17). Source arXiv:2005.14165 (in-hand PDF v4, 22 Jul 2020); citation_key `brown2020gpt3` resolved (first author Tom B. Brown, OpenAI, verified PDF p.1 visual render; year 2020, arXiv-hosted, no venue stamp → no preprint-vs-venue divergence). 75-page paper read in full incl. appendices A–H; `pdftotext -layout`-displaced Tables 2.2/3.2/3.4/3.6/3.8/3.11/3.12/D.1 displacement-corrected against visual PDF renders BEFORE transcription; paper-internal prose-vs-table variants documented rather than silently harmonised. 35 figures extracted (Docling sidecar, `--pdf-backend pypdfium2`). Tier-1 light review 8/8 pass.
 - [promote] 2026-06-10 — `draft → audit-passed`. Gate 1 (7 fresh-spawn theme-rounds + V-round disconfirmation) verdict **passed** (0 Critical, 0 Major): the single Critical candidate ("control 160M is fabricated; source says GPT-3 Small = 125M") was **REFUTED** by the V-round — the source's §3.9.4 prose (p.25) and Appendix E both say "160M"; the discrepancy vs Table 3.11's "GPT-3 Small" caption (125M per Table 2.1) is the *paper's own* internal variant, now documented on-page. Gate 2 cross-model (codex GPT-5) **VERDICT: CLEAN (mismatches=0)** over 61 items (0 mismatch; 8 EXTRACTION-SUSPECT = the displaced-table artifact class, each pre-adjudicated against visual renders). Report: `_meta/audit-reports/2026-06-10-1845-src-gpt-3-2020.md`. 2 genuine Minors fixed pre-promotion ("prompting" beyond-source flags ×2; "100B+" → "100 billion" per §7); 1 Minor dismissed on evidence (its quoted text does not exist on the page; the 215-word figure is the §3.9.4 prose value, with Table E.1's 216 a further paper-internal variant).

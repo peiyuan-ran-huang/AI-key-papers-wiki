@@ -3,7 +3,7 @@ title: "Distilling the Knowledge in a Neural Network"
 type: source
 tags: [CV, ASR, knowledge-distillation, model-compression, soft-targets, ensembles]
 created: 2026-11-28
-last_updated: 2026-12-26
+last_updated: 2026-12-27
 status: cross-verified
 sources: [hinton2015distilling]
 citation_key: hinton2015distilling
@@ -19,7 +19,7 @@ lineage: [bucilua2006compression]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-17
 audited_by: paper-audit-v0.25.0
-cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under ADR 0028 and ADR 0032 (mixed authorship: Codex ingest 81c9251a + Claude FIX-1): codex(gpt-6.2-sol) + claude(claude-opus-5-5), all two chunks CLEAN, report _meta/audit-reports/2026-12-17-0345-src-knowledge-distillation-2015.md
+cross_model_verified_by: codex(gpt-6.2-sol)
 cross_model_verified_on: 2026-12-17
 ---
 > **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
@@ -137,6 +137,7 @@ Distillation, as the paper names its method, treats the teacher's distribution o
 - [src-dinov2-2023](src-dinov2-2023.md) (led-to) DINOv2: A later paper whose core contribution grew out of this one.
 - [src-gemma-2-2024](src-gemma-2-2024.md) (led-to) Gemma 2: A later paper whose core contribution grew out of this one.
 - [src-bge-m3-2024](src-bge-m3-2024.md) (later-work) BGE-M3: A later paper that takes something from this work into its own.
+- [src-biomni-2026](src-biomni-2026.md) (later-work) Biomni: A later paper that takes something from this work into its own.
 - [src-blip-2022](src-blip-2022.md) (later-work) BLIP: A later paper that sets itself beside this work.
 - [src-computable-patient-journeys-2026](src-computable-patient-journeys-2026.md) (later-work) Computable patient journeys: A later paper that takes something from this work into its own.
 - [src-e5-2022](src-e5-2022.md) (later-work) E5: A later paper that takes something from this work into its own.

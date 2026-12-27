@@ -3,7 +3,7 @@ title: "Deep residual learning for image recognition (ResNet)"
 type: source
 tags: [residual-learning, skip-connection, bottleneck, CNN, CV, image-classification]
 created: 2026-06-06
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-09-24
@@ -175,29 +175,36 @@ The 110-layer ResNet (1.7M params, 6.43% error) is "among the state-of-the-art r
 **Competition results (abstract / §4.3 / appendices).** Deep residual nets won **1st place in ILSVRC 2015 classification** (3.57% ensemble top-5) and 1st places in **ImageNet detection, ImageNet localization, COCO detection, and COCO segmentation** (ILSVRC & COCO 2015). The appendices report the detection/localization improvement sweeps (box refinement, global context, multi-scale testing) used for the competitions; headline figures: COCO detection ensemble reaches 37.4% mAP@[.5, .95] on test-dev (Table 9); ImageNet localization top-5 error is reduced to **9.0%** on the test set (ensemble; Table 14), a "64% relative reduction" over the ILSVRC'14 winner; ImageNet detection ensemble reaches 62.1% mAP@.5 on the DET test set, winning "by 8.5 points (absolute)" (Table 12). *(The appendix tables A/B/C are summarized here in prose rather than transcribed cell-by-cell — a deliberate ingest scope decision, recorded in `wiki/log.md`'s p04 Tier-1 entry.)*
 
 ## Figures
-> Figure images extracted **2026-06-06** via the vetted Docling sidecar (`paper-ingest/scripts/extract-figures.py`, wrapper `0.4-aikp.1`, Docling 2.94.0); manifest: `wiki/source-figures/src-resnet-2015/manifest.json`. Every embedded image was **visually verified** against its caption at backfill time; `raw/` files are extractor ground-truth (never hand-edited). *Extractor-caption note (verified visually)*: the manifest's idx-3 entry carries a **mis-associated caption** ("Table 1 …" — Docling attached the adjacent table's caption to this picture), but the image `raw/fig-04-page-5.png` is in fact **Figure 4** (training curves on ImageNet). The manifest is preserved untouched as extractor ground-truth; the verified mapping is recorded here and in `wiki/log.md`. (Table 1 itself is transcribed as markdown in `## Method` — no image needed.)
+> Figure images extracted **2026-06-06** via the vetted Docling sidecar (`paper-ingest/scripts/extract-figures.py`, wrapper `0.4-aikp.1`, Docling 2.94.0); manifest: `wiki/source-figures/src-resnet-2015/manifest.json`. Every embedded image was **visually verified** against its caption at backfill time; `raw/` files are extractor ground-truth (never hand-edited). Each caption names its source. *Extractor-caption note (verified visually)*: the manifest's idx-3 entry carries a **mis-associated caption** ("Table 1 …" — Docling attached the adjacent table's caption to this picture), but the image `raw/fig-04-page-5.png` is in fact **Figure 4** (training curves on ImageNet). The manifest is preserved untouched as extractor ground-truth; the verified mapping is recorded here and in `wiki/log.md`. (Table 1 itself is transcribed as markdown in `## Method` — no image needed.)
 
 - **Figure 1 — the degradation problem on CIFAR-10.** Training error (left) and test error (right) of 20-layer vs 56-layer *plain* networks: the deeper (56-layer) net has *higher* training **and** test error — degradation, not overfitting.
-  *Figure omitted in the public edition; see Figure 1 in the [original paper](https://arxiv.org/abs/1512.03385).*
+  ![Figure 1 — the degradation problem on CIFAR-10](../figures/src-resnet-2015/fig-01-page-1.png)
   *Source: He et al. (2016), "Deep Residual Learning for Image Recognition", Fig 1.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 2 — a residual learning building block.** Two weight layers compute $`\mathcal{F}(x)`$; an identity shortcut carries $`x`$ around them; the two are added ($`\mathcal{F}(x) + x`$) and passed through ReLU.
-  *Figure omitted in the public edition; see Figure 2 in the [original paper](https://arxiv.org/abs/1512.03385).*
+  ![Figure 2 — a residual learning building block](../figures/src-resnet-2015/fig-02-page-2.png)
   *Source: He et al. (2016), "Deep Residual Learning for Image Recognition", Fig 2.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 3 — example architectures for ImageNet.** Left: VGG-19 (19.6 billion FLOPs). Middle: a 34-layer plain net (3.6 billion FLOPs). Right: a 34-layer residual net (3.6 billion FLOPs); solid shortcuts are identity, dotted shortcuts increase dimensions.
-  *Figure omitted in the public edition; see Figure 3 in the [original paper](https://arxiv.org/abs/1512.03385).*
+  ![Figure 3 — example architectures for ImageNet (VGG-19 / 34-layer plain / 34-layer residual)](../figures/src-resnet-2015/fig-03-page-4.png)
   *Source: He et al. (2016), "Deep Residual Learning for Image Recognition", Fig 3.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 4 — training on ImageNet.** Thin curves = training error, bold = validation error (center crops). Left: plain-18 vs plain-34 (the deeper plain net is worse — degradation). Right: ResNet-18 vs ResNet-34 (the deeper ResNet is better).
-  *Figure omitted in the public edition; see Figure 4 in the [original paper](https://arxiv.org/abs/1512.03385).*
+  ![Figure 4 — training on ImageNet (plain vs ResNet)](../figures/src-resnet-2015/fig-04-page-5.png)
   *Source: He et al. (2016), "Deep Residual Learning for Image Recognition", Fig 4. (Extractor mis-associated this image's manifest caption with Table 1 — see the note above; the image is visually verified as Fig 4.)*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 5 — a deeper "bottleneck" building block.** Left: a basic $`3{\times}3 + 3{\times}3`$ block (for ResNet-34). Right: a $`1{\times}1, 3{\times}3, 1{\times}1`$ bottleneck block (for ResNet-50/101/152), reducing then restoring dimensions around the $`3{\times}3`$.
-  *Figure omitted in the public edition; see Figure 5 in the [original paper](https://arxiv.org/abs/1512.03385).*
+  ![Figure 5 — basic vs bottleneck building block](../figures/src-resnet-2015/fig-05-page-6.png)
   *Source: He et al. (2016), "Deep Residual Learning for Image Recognition", Fig 5.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 6 — training on CIFAR-10.** Dashed = training error, bold = test error. Left: plain nets (plain-110 error >60%, not displayed). Middle: ResNets (20/32/44/56/110). Right: ResNet-110 vs ResNet-1202.
-  *Figure omitted in the public edition; see Figure 6 in the [original paper](https://arxiv.org/abs/1512.03385).*
+  ![Figure 6 — training on CIFAR-10](../figures/src-resnet-2015/fig-06-page-8.png)
   *Source: He et al. (2016), "Deep Residual Learning for Image Recognition", Fig 6.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 7 — standard deviations of layer responses on CIFAR-10** (each $`3{\times}3`$ layer, after BN, before nonlinearity), shown in original order (top) and sorted by magnitude (bottom): ResNets have generally smaller responses than plain nets.
-  *Figure omitted in the public edition; see Figure 7 in the [original paper](https://arxiv.org/abs/1512.03385).*
+  ![Figure 7 — standard deviations of layer responses on CIFAR-10](../figures/src-resnet-2015/fig-07-page-8.png)
   *Source: He et al. (2016), "Deep Residual Learning for Image Recognition", Fig 7.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 ## Key innovation
 **Residual learning via identity shortcut connections.** Reformulating each block to fit $`\mathcal{F}(x) = \mathcal{H}(x) - x`$ and computing $`\mathcal{F}(x) + x`$ turns "learn the whole mapping" into "learn the deviation from the input." The shortcut that carries $`x`$ forward is a plain **identity** (element-wise addition) that adds "neither extra parameter nor computation complexity", so with identity shortcuts (zero-padding where dimensions increase — the paper's option A) a residual net and its plain counterpart have the same parameters, depth, width and computational cost "(except for the negligible element-wise addition)" — which lets the paper fairly compare them (Table 2, Fig 4), a comparison it says "verifies the effectiveness of residual learning on extremely deep systems". (ResNet-50/101/152 instead use projection shortcuts where dimensions increase, option B.) Two consequences set it apart: (1) the **degradation** problem is well-addressed, so accuracy now *increases* with depth instead of saturating then falling (up to 152 layers on ImageNet and 110 on CIFAR-10), and even a 1202-layer CIFAR net trains without optimization difficulty, though it tests worse than the 110-layer net (7.93% vs 6.43%, which the authors attribute to overfitting); (2) for very deep nets, the **bottleneck** ($`1{\times}1, 3{\times}3, 1{\times}1`$) block keeps the parameter-free shortcut economical. The result is both a competition-winning model family (ResNet-18/34/50/101/152) and a reusable primitive: the residual / skip connection. *(Its later propagation throughout deep learning is post-2015 history, noted as context in "Why it mattered" — not a claim of the source.)*
@@ -308,7 +315,7 @@ The 110-layer ResNet (1.7M params, 6.43% error) is "among the state-of-the-art r
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - [migration] 2026-06-07 — status `canonical` → `ai-verified` (constitution v0.4). The new ladder inserts an `ai-verified` level meaning "all three AI audit gates cleared"; `canonical` now additionally requires human review (`human_reviewed_by` / `human_reviewed_on`), which this page has not had. A re-classification, not a demotion: the four AI-audit fields are preserved, and this page's Gate-3 clearance is the existing `[promote] … → canonical (gate3-id …)` line in `wiki/log.md` (now read as the `ai-verified` clearance).
 - [maintenance] 2026-06-09 — `lineage:` citation-key reconciliation: stale provisional key `batchnorm2015` → `ioffe2015batchnorm` (BatchNorm now ingested as p06, `status: ai-verified`; verified against that page's own `citation_key`), completing the same-class fix as the 2026-06-06 `vggnet2014` → `simonyan2015vgg` reconciliation. `last_updated` 2026-06-07 → 2026-06-09; status stays `ai-verified` (bookkeeping fix, not a content change — the resulting `last_updated` > `audited_on` staleness soft-warn is expected and benign; the four AI-audit fields are preserved).

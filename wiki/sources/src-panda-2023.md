@@ -3,7 +3,7 @@ title: "Large-scale pancreatic cancer detection via non-contrast CT and deep lea
 type: source
 tags: [PANDA, CT, CNN, transformer, segmentation, health-bio]
 created: 2026-09-28
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [cao2023panda]
 citation_key: cao2023panda
@@ -115,7 +115,7 @@ The contribution is a cascaded supervised system trained to learn subtle pancrea
 **Source not named**
 
 - Data augmentation that cuts off the pancreas region to imitate chest CT: presented as the paper's own, no source.
-- Hard example mining and incremental learning behind PANDA Plus: named as known in machine learning, no work cited for them.
+- Hard example mining and incremental learning behind PANDA Plus: named as known in machine learning, with no work cited at that place; the discussion calls the step continual learning and cites a general review for it (Rajpurkar and Lungren 2023).
 
 ## Connections
 

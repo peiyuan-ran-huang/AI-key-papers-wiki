@@ -3,7 +3,7 @@ title: "High-resolution image synthesis with latent diffusion models (LDM / Stab
 type: source
 tags: [diffusion, generative, latent-diffusion, autoencoder, cross-attention, text-to-image, super-resolution, inpainting, CV]
 created: 2026-06-17
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [rombach2022ldm]
 citation_key: rombach2022ldm
@@ -117,51 +117,62 @@ $`\tau_\theta`$ is flexible: an (unmasked) **transformer** for text prompts; for
 
 ## Figures
 
-> **Figure extraction (11 of 34 embedded — the full main body, Figs 1–11).** All eleven main-body figures are embedded below, captured by **rasterizing each original page with poppler `pdftoppm` (200 DPI) and cropping the figure region with Pillow** — the universal fallback for image-dense PDFs that defeat Docling (here `docling_parse` `std::bad_alloc`; `pypdfium2` timeout >540 s on this 45-page, 40 MB PDF, 0 captures at ingest). `pdftoppm` rasterizes a single page with no document-wide parse tree, so neither failure occurs. **Every embedded crop was visually verified (Read) against the source page render before its description was written** (the 62bd9f30 visual-verification mandate); `raw/` files are extractor ground-truth (never hand-edited). The remaining **23 figures (appendix Figs 12–34** — mostly full-page uncurated sample grids, convolutional-sampling landscape samples, and VGG-16 nearest-neighbour panels) stay **text-described** below: near-duplicate decorative content, low marginal pedagogical value at high context cost. Per the ingest skill, deferred figure capture is **non-blocking** — no fact, equation or table was left unverified **for want of a figure** — each was checked against the source text plus visual PDF renders at ingest, so deferring a figure cost no verification. *(Scoped 2026-08-27. This read “every fact, equation, and table on this page is verified … regardless”, a present-tense universal over the WHOLE page; the page was substantively edited on 2026-08-19 while `cross_model_verified_on` still reads 2026-06-21 and this page’s queue row is open for exactly that reason, so the sentence asserted a currency it does not have. What it was actually about — that the figure deferral is non-blocking — is true and is what it now says.)* Manifest: `wiki/source-figures/src-stable-diffusion-2022/manifest.json`.
+> **Figure extraction (11 of 34 embedded — the full main body, Figs 1–11).** All eleven main-body figures are embedded below, captured by **rasterizing each original page with poppler `pdftoppm` (200 DPI) and cropping the figure region with Pillow** — the universal fallback for image-dense PDFs that defeat Docling (here `docling_parse` `std::bad_alloc`; `pypdfium2` timeout >540 s on this 45-page, 40 MB PDF, 0 captures at ingest). `pdftoppm` rasterizes a single page with no document-wide parse tree, so neither failure occurs. **Every embedded crop was visually verified (Read) against the source page render before its description was written** (the 62bd9f30 visual-verification mandate); `raw/` files are extractor ground-truth (never hand-edited). The remaining **23 figures (appendix Figs 12–34** — mostly full-page uncurated sample grids, convolutional-sampling landscape samples, and VGG-16 nearest-neighbour panels) stay **text-described** below: near-duplicate decorative content, low marginal pedagogical value at high context cost. Per the ingest skill, deferred figure capture is **non-blocking** — no fact, equation or table was left unverified **for want of a figure** — each was checked against the source text plus visual PDF renders at ingest, so deferring a figure cost no verification. *(Scoped 2026-08-27. This read “every fact, equation, and table on this page is verified … regardless”, a present-tense universal over the WHOLE page; the page was substantively edited on 2026-08-19 while `cross_model_verified_on` still reads 2026-06-21 and this page’s queue row is open for exactly that reason, so the sentence asserted a currency it does not have. What it was actually about — that the figure deferral is non-blocking — is true and is what it now says.)* Manifest: `wiki/source-figures/src-stable-diffusion-2022/manifest.json`. *(The images are taken from the paper and shown here to explain and discuss it: the authors' diagrams, plots and generated samples, and also images from the data sets.)*
 
 - **Figure 1 — boosting quality with less aggressive downsampling (reconstruction comparison).** A four-column comparison — **Input**, then autoencoder reconstructions at three downsampling factors: **ours ($`f{=}4`$): PSNR 27.4 / R-FID 0.58**, **DALL-E ($`f{=}8`$): PSNR 22.8 / R-FID 32.01**, **VQGAN ($`f{=}16`$): PSNR 19.9 / R-FID 4.98** — over two example rows (a stack of patterned plates; a close portrait of a woman). The display images are from the DIV2K validation set at 512² px, but the PSNR / R-FID **numbers are computed on ImageNet-val** (cf. Table 8). The motivating result: less aggressive downsampling ($`f{=}4`$) loses very little image quality (the paper calls the loss “very small” for its $`f = 4`$ models, §5), raising the upper bound on achievable generation quality.
-  *Figure omitted in the public edition; see Figure 1 in the [original paper](https://arxiv.org/abs/2112.10752).*
+  ![Figure 1 — reconstruction quality vs downsampling factor](../figures/src-stable-diffusion-2022/fig-02-page-1.png)
   *Source: Rombach et al. (2022), "High-Resolution Image Synthesis with Latent Diffusion Models", Fig 1 (p.1).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 2 — perceptual vs semantic compression (the rate–distortion motivation).** A curve of **Distortion (RMSE)** against **Rate (bits/dim)** drops steeply, then flattens. Two regions are annotated: the steep low-rate region is **semantic compression** ("Generative Model: Latent Diffusion Model (LDM)"), the flat high-rate region is **perceptual compression** ("Autoencoder+GAN"). Five face thumbnails below the x-axis show reconstruction quality improving with rate. The message that drives the paper: most bits of a digital image are imperceptible detail (perceptual), which the autoencoder removes cheaply, leaving the diffusion model to spend its capacity on semantic content.
-  *Figure omitted in the public edition; see Figure 2 in the [original paper](https://arxiv.org/abs/2112.10752).*
+  ![Figure 2 — perceptual vs semantic compression rate–distortion plot](../figures/src-stable-diffusion-2022/fig-03-page-2.png)
   *Source: Rombach et al. (2022), "High-Resolution Image Synthesis with Latent Diffusion Models", Fig 2 (p.2).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 3 — the LDM architecture (the key schematic).** Three coupled blocks: **Pixel Space** (left) — the encoder $`\mathcal{E}`$ maps an image $`x`$ to a latent and the decoder $`\mathcal{D}`$ reconstructs $`\tilde{x}`$; **Latent Space** (centre) — the fixed forward **Diffusion Process** noises $`z\to z_T`$ and a time-conditional **Denoising U-Net** $`\epsilon_\theta`$ (the $`\times(T{-}1)`$ loop) denoises back, its blocks carrying $`Q/K/V`$ **cross-attention**; and **Conditioning** (right) — semantic maps, text, representations, images — encoded by $`\tau_\theta`$ and injected through the cross-attention $`K/V`$ (spatially-aligned inputs are concatenated instead). The legend defines the denoising-step, cross-attention, switch, skip-connection, and concatenation icons. This schematic underlies all of **Method**.
-  *Figure omitted in the public edition; see Figure 3 in the [original paper](https://arxiv.org/abs/2112.10752).*
+  ![Figure 3 — the LDM architecture diagram](../figures/src-stable-diffusion-2022/fig-01-page-4.png)
   *Source: Rombach et al. (2022), "High-Resolution Image Synthesis with Latent Diffusion Models", Fig 3 (p.4).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 4 — samples across five datasets.** Samples from LDMs, each at 256×256 resolution (the paper presents them as “qualitative results on each dataset” and does not say how they were selected); the figure's column headers read **CelebAHQ | FFHQ | LSUN-Churches | LSUN-Beds | ImageNet** (i.e. CelebA-HQ, FFHQ, LSUN-Churches, LSUN-Bedrooms, and class-conditional ImageNet): faces, faces, churches, bedrooms, and ImageNet objects/animals, respectively.
-  *Figure omitted in the public edition; see Figure 4 in the [original paper](https://arxiv.org/abs/2112.10752).*
+  ![Figure 4 — 256×256 LDM samples on five datasets](../figures/src-stable-diffusion-2022/fig-04-page-5.png)
   *Source: Rombach et al. (2022), "High-Resolution Image Synthesis with Latent Diffusion Models", Fig 4 (p.5).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 5 — text-to-image samples.** Two sample rows for each of seven user-defined prompts from the **LDM-8 (KL)** text-to-image model trained on **LAION** (the 1.45B model; 200 DDIM steps, $`\eta=1.0`$, classifier-free guidance $`s=10.0`$). The prompts include a street sign that reads "Latent Diffusion", "a zombie in the style of Picasso", an animal "half mouse half octopus", "a slightly conscious neural network", "a squirrel eating a burger", a watercolour chair shaped like an octopus, and a shirt that says "I love generative models!".
-  *Figure omitted in the public edition; see Figure 5 in the [original paper](https://arxiv.org/abs/2112.10752).*
+  ![Figure 5 — text-to-image samples for seven prompts](../figures/src-stable-diffusion-2022/fig-05-page-6.png)
   *Source: Rombach et al. (2022), "High-Resolution Image Synthesis with Latent Diffusion Models", Fig 5 (p.6).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 6 — training analysis: quality vs downsampling factor.** Two training-progress plots for class-conditional LDMs at **$`f\in\{1,2,4,8,16,32\}`$** over 2M steps on ImageNet: **FID vs. training progress** and **Inception Score vs. training progress** (x-axis train step, 0–$`2.0\times10^6`$). Pixel-based **LDM-1** (no compression) “requires substantially larger train times compared to models with larger downsampling factors (LDM-{4-16})”; and for over-compressed **LDM-32**, “Too much perceptual compression as in LDM-32 limits the overall sample quality”. Results use 100 DDIM steps; the caption prints “$`\kappa = 0`$”, most likely the DDIM $`\eta`$, which the paper prints for this parameter elsewhere (Figs 5, 16).
-  *Figure omitted in the public edition; see Figure 6 in the [original paper](https://arxiv.org/abs/2112.10752).*
+  ![Figure 6 — FID and Inception Score vs training progress](../figures/src-stable-diffusion-2022/fig-06-page-6.png)
   *Source: Rombach et al. (2022), "High-Resolution Image Synthesis with Latent Diffusion Models", Fig 6 (p.6).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 7 — quality vs sampling speed.** **FID vs sample throughput** on **CelebA-HQ (left)** and **ImageNet (right)**; y-axis log FID, x-axis throughput [samples/s]. Each model **LDM-{1…32}** is a curve whose markers correspond to **{10, 20, 50, 100, 200} DDIM sampling steps** (from right to left along each line); the dashed line marks the 200-step FID. **LDM-{4–8}** hit the best quality–speed trade-off.
-  *Figure omitted in the public edition; see Figure 7 in the [original paper](https://arxiv.org/abs/2112.10752).*
+  ![Figure 7 — FID vs sample throughput on CelebA-HQ and ImageNet](../figures/src-stable-diffusion-2022/fig-07-page-6.png)
   *Source: Rombach et al. (2022), "High-Resolution Image Synthesis with Latent Diffusion Models", Fig 7 (p.6).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 8 — layout-to-image synthesis on COCO.** Three rows (street/traffic scenes, trains, flowers); each row shows a bounding-box **layout** panel (left) and four images generated to match that layout.
-  *Figure omitted in the public edition; see Figure 8 in the [original paper](https://arxiv.org/abs/2112.10752).*
+  ![Figure 8 — layout-to-image synthesis on COCO](../figures/src-stable-diffusion-2022/fig-08-page-7.png)
   *Source: Rombach et al. (2022), "High-Resolution Image Synthesis with Latent Diffusion Models", Fig 8 (p.7).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 9 — convolutional generalization to larger resolution.** A 512×1024 sunset landscape (a large sky over water, distant mountains and a treed foreground), with the conditioning **semantic map** shown as an inset in the top-left corner: an LDM trained at 256² generalizes to the larger 512×1024 resolution by convolutional sampling, for spatially conditioned tasks such as **semantic synthesis** of landscape images.
-  *Figure omitted in the public edition; see Figure 9 in the [original paper](https://arxiv.org/abs/2112.10752).*
+  ![Figure 9 — 512×1024 semantic-synthesis landscape with its semantic-map inset, from a 256²-trained LDM](../figures/src-stable-diffusion-2022/fig-09-page-7.png)
   *Source: Rombach et al. (2022), "High-Resolution Image Synthesis with Latent Diffusion Models", Fig 9 (p.7).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 10 — ×4 super-resolution (64→256 on ImageNet-Val).** Three columns — **bicubic | LDM-SR | SR3** — over two example rows (a tabby cat; a vintage yellow car). Per the caption, LDM-SR renders more realistic textures while SR3 synthesizes more coherent fine structures.
-  *Figure omitted in the public edition; see Figure 10 in the [original paper](https://arxiv.org/abs/2112.10752).*
+  ![Figure 10 — bicubic vs LDM-SR vs SR3 super-resolution](../figures/src-stable-diffusion-2022/fig-10-page-8.png)
   *Source: Rombach et al. (2022), "High-Resolution Image Synthesis with Latent Diffusion Models", Fig 10 (p.8).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 11 — object-removal inpainting.** With the big, fine-tuned (w/ ft) inpainting model; columns **input | result**, three rows (a woman by a chain-link fence; a person on a park bench; an object against an apartment facade). The masked region (red outline in the input) is removed and plausibly filled in the result.
-  *Figure omitted in the public edition; see Figure 11 in the [original paper](https://arxiv.org/abs/2112.10752).*
+  ![Figure 11 — object-removal inpainting, input vs result](../figures/src-stable-diffusion-2022/fig-11-page-9.png)
   *Source: Rombach et al. (2022), "High-Resolution Image Synthesis with Latent Diffusion Models", Fig 11 (p.9).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 **Deferred — text-described from the source (appendix figures; backfill pending the same per-page `pdftoppm` capture):**
 
@@ -258,7 +269,7 @@ Take pixel-space diffusion ([DDPM](src-ddpm-2020.md)/ADM), which is faithful but
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - [maintenance] 2026-06-18 — figure backfill: embedded **Figure 3** (the LDM architecture diagram, p.4) into `## Figures` and set `figures_manifest`. Captured via the poppler `pdftoppm` (200 DPI) rasterize-then-crop fallback (Docling defeated this image-dense PDF at ingest: `docling_parse` `std::bad_alloc`; `pypdfium2` timeout >540s, 0 captures). The embedded crop was **visually verified** against the page render; no fact, number, equation, or attribution changed. Non-cosmetic edit to an `ai-verified` page (editor-requeue duty, CLAUDE.md §6): `last_updated` bumped 2026-06-17 → 2026-06-18, the five AI-audit fields preserved, status unchanged (`ai-verified`); a `stale-reverify` entry appended to `_meta/ingest-pipeline/pending-verification-queue.md` (drain via a full re-audit Gate 1+2 + `--gate3`). Item 4 of the 2026-06-17 `/auto-run` 1+3+4 maintenance pass (`/days` → Option C).
 - [maintenance] 2026-06-20 — figure backfill (continuation): embedded the remaining **10 main-body figures** — Figs 1, 2, 4, 5, 6, 7, 8, 9, 10, 11 — into `## Figures`, bringing coverage to **11 of 34** (Fig 3 was embedded 2026-06-18). Each crop was captured via the poppler `pdftoppm` (200 DPI) rasterize-then-Pillow-crop fallback (Docling defeated this image-dense PDF at ingest) and **visually verified (Read) against the source page render before its description was written** (the 62bd9f30 visual-verification mandate); 10 entries appended to `manifest.json` (idx 1–10) with verbatim captions (math glyphs dropped by the PDF text layer — ×, →, η, the 512²/256² superscripts — restored to their canonical printed form, verified against the render). No fact, number, equation, or attribution changed. Appendix Figs 12–34 (sample grids / NN panels) remain text-described. Non-cosmetic edit to an `ai-verified` page (editor-requeue duty, CLAUDE.md §6): `last_updated` bumped 2026-06-18 → 2026-06-20, the five AI-audit fields preserved, status unchanged (`ai-verified`); a `stale-reverify` entry appended to `_meta/ingest-pipeline/pending-verification-queue.md` (drain via a full re-audit Gate 1+2 + `--gate3`). The global `wiki/log.md` line was deferred (an uncommitted parallel `src-dit-2023` ingest is touching that file; adding it now would entangle that work in this commit).

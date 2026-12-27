@@ -3,7 +3,7 @@ title: "Lineage of language-model agents: what each of nineteen works grew out o
 type: lineage
 tags: [agent, LLM, reasoning, tool-use, memory, prompting, NLP]
 created: 2026-12-23
-last_updated: 2026-12-26
+last_updated: 2026-12-27
 status: cross-verified
 sources: [wei2022chain, wang2023selfconsistency, yao2023tree, hao2023rap, huang2022zeroshot, yao2023react, zhou2024lats, shinn2023reflexion, schick2023toolformer, patil2023gorilla, wang2025toolgen, zeng2026omicos, park2023generative, packer2023memgpt, chhikara2025mem0, patel2025engram, patel2025engramr, shao2024storm, jiang2024costorm]
 root_family: other
@@ -13,20 +13,20 @@ audited_by: paper-audit-v0.28.1; claude-opus-5-6
 cross_model_verified_by: provenance-chain
 cross_model_verified_on: 2026-12-24
 ---
-> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: a check of its claims against the wiki's own cross-verified source pages that it cites; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: a check of its claims against the wiki's own cross-verified source pages that it cites; and a check of its teaching section, its links and its consistency with other cross-verified pages. No separate fact check against the original papers was made for this page; it relies on the checks of the pages it cites. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # Lineage of language-model agents: what each of nineteen works grew out of
 
-> **Status: `cross-verified`.** A lineage page synthesised from the nineteen source pages in its `sources:`; it cleared the non-source audit path (source-grounding gate + Gate 3). Its cross-model guarantee is inherited from those pages (`cross_model_verified_by: provenance-chain`). Groupings and interpretations that no source page states are marked as *this page's reading*.
+> **Status: `cross-verified`.** A lineage page synthesised from the nineteen source pages in its `sources:`. Groupings and interpretations that no source page states are marked as *this page's reading*.
 
 ## TL;DR
 
 This page takes nineteen works on reasoning, tools, memory and agents built around language models, and asks one question of each: out of which earlier works did its core contribution grow?
 
-- **There are 39 arrows.** Only ten join two of the nineteen works. The other 29 lead to works outside them, some of these far from computer science: studies of human reasoning and memory, and works on writing and note-taking.
-- **If only descendants among the nineteen works are counted, chain-of-thought prompting has the most.** Self-consistency, Tree of Thoughts and ReAct each grew out of it. LATS joins these three in one method, with a tree search like that of RAP.
-- **The works on tools, on memory and on writing hang together less.** No arrow joins two of the four works on tools. In the memory group one work continues another (ENGRAM-R continues ENGRAM), and in the writing group Co-STORM continues STORM.
+- **There are 43 arrows.** Only twelve join two of the nineteen works. The other 31 lead to works outside them, some of these far from computer science: studies of human reasoning, memory and learning, and works on writing and note-taking.
+- **If only descendants among the nineteen works are counted, chain-of-thought prompting has the most.** Self-consistency, Tree of Thoughts and ReAct each grew out of it. LATS joins these three in one method, with a tree search like that of RAP and written notes on failed attempts like those of Reflexion.
+- **The works on tools, on memory and on writing hang together less.** Among the four works on tools, one arrow joins two (ToolGen, like Toolformer, trains a model further so that it calls tools, but for a very large collection). In the memory group one work continues another (ENGRAM-R continues ENGRAM), and in the writing group Co-STORM continues STORM.
 - **Two works have no arrow:** the zero-shot planners and Mem0. Their papers name only parts that they use or join.
 - **A missing arrow does not mean that two works are unrelated.** It means that the later paper does not show that its core grew out of this one earlier work. If a paper credits an idea to three or more works in the same words, they count as a line of research, and as a rule none of them gets an arrow.
 
@@ -71,7 +71,7 @@ Most of these methods are explained, with what their tests show, in [llm-reasoni
 
 ## How to read the tree
 
-An arrow runs **from the later work to an earlier work out of which its core grew**. So the arrows point back in time, while those of a causal diagram usually run forward. The later paper itself has to show this, in its own words. It does not always say outright that it took something; it may, for example, describe its own method as an earlier one with a part changed. An arrow is also drawn where the paper calls an earlier work the closest to its own, or says that this work does the same as what the paper offers as new, and names what it does differently, as long as its text shows what is kept; a likeness alone is not enough. Two arrows rest on this rule: chain-of-thought prompting to Nye et al. (2021), and LATS to RAP. Two readers (two AI models from different makers) judged each case separately and had to agree: the first read the whole paper, the second its opening and the passages that the first had picked out. Where they differed, both judged again with both arguments in view. Every arrow repeats one that the page of the later work already gives, with a quotation; this page decides none of its own.
+An arrow runs **from the later work to an earlier work out of which its core grew**. So the arrows point back in time, while those of a causal diagram usually run forward. The later paper itself has to show this, in its own words. It does not always say outright that it took something; it may, for example, describe its own method as an earlier one with a part changed. An arrow is also drawn where the paper calls an earlier work the closest to its own, or says that this work does the same as what the paper offers as new, and names what it does differently, as long as its text shows what is kept; a likeness alone is not enough. Examples are the arrows from chain-of-thought prompting to Nye et al. (2021), from LATS to RAP, from Toolformer to TALM, and from ToolGen to Toolformer. Two readers (two AI models from different makers) judged each case separately and had to agree: the first read the whole paper, the second its opening and the passages that the first had picked out. Where they differed, both judged again with both arguments in view. Every arrow repeats one that the page of the later work already gives, with a quotation; this page decides none of its own.
 
 **Which of several cited works counts.** If a paper credits the same thing to one or two works in the same words, each of them can be a source. If it credits it to three or more works in the same words, they stand for a line of research, and none of them gets an arrow, even if the paper says that it builds on them. There are two exceptions. If the paper gives one of these works a clause or sentence to itself that says what this work did or gave, the work is judged by itself, also inside a longer list. And if a paper takes over a method by its name and cites three or more works for it, the earliest one whose title carries that name counts as its source.
 
@@ -135,6 +135,8 @@ graph LR
   ram1991questions["Ram (1991)"]
   rohman1965prewriting["Rohman (1965)"]
   buzan1974noting["Buzan (1974)"]
+  parisi2022talm["TALM (2022)"]
+  nussbaum2008discourse["Nussbaum (2008)"]
   wei2022chain --> nye2021scratchpads
   wei2022chain --> ling2017rationale
   wei2022chain --> brown2020gpt3
@@ -153,11 +155,14 @@ graph LR
   zhou2024lats --> yao2023tree
   zhou2024lats --> yao2023react
   zhou2024lats --> hao2023rap
+  zhou2024lats --> shinn2023reflexion
   shinn2023reflexion --> brooks2022icpi
   schick2023toolformer --> wang2021gptj
+  schick2023toolformer --> parisi2022talm
   patil2023gorilla --> touvron2023llama
   patil2023gorilla --> wang2022selfinstruct
   wang2025toolgen --> hao2023toolkengpt
+  wang2025toolgen --> schick2023toolformer
   zeng2026omicos --> bredikhin2022muon
   zeng2026omicos --> zeng2024omicverse
   zeng2026omicos --> virshup2024anndata
@@ -173,14 +178,15 @@ graph LR
   shao2024storm --> ram1991questions
   shao2024storm --> rohman1965prewriting
   jiang2024costorm --> buzan1974noting
+  jiang2024costorm --> nussbaum2008discourse
   jiang2024costorm --> shao2024storm
   classDef outside stroke-dasharray: 4 3
-  class nye2021scratchpads,ling2017rationale,cobbe2021verifiers,stanovich2000individual,newell1959gps,newell1972problem,kocsis2006uct,coulom2006mcts,huang2022monologue,jiang2023flare,brooks2022icpi,wang2021gptj,wang2022selfinstruct,hao2023toolkengpt,bredikhin2022muon,zeng2024omicverse,virshup2024anndata,yang2026skillopt,park2022simulacra,patterson1988raid,khattab2023dsp,wu2021books,tulving1972episodic,cohen1980amnesia,ram1991questions,rohman1965prewriting,buzan1974noting outside
+  class nye2021scratchpads,ling2017rationale,cobbe2021verifiers,stanovich2000individual,newell1959gps,newell1972problem,kocsis2006uct,coulom2006mcts,huang2022monologue,jiang2023flare,brooks2022icpi,wang2021gptj,wang2022selfinstruct,hao2023toolkengpt,bredikhin2022muon,zeng2024omicverse,virshup2024anndata,yang2026skillopt,park2022simulacra,patterson1988raid,khattab2023dsp,wu2021books,tulving1972episodic,cohen1980amnesia,ram1991questions,rohman1965prewriting,buzan1974noting,parisi2022talm,nussbaum2008discourse outside
 ```
 
 The zero-shot planners and Mem0 have no arrow and are drawn alone. For a work without a page here, the year is that of this wiki's list of outside works. It can differ by a year from the one in the citing paper: RAP cites Coulom's work as 2007. Four of these works appeared as preprints before the year shown: MUON and anndata in 2021, Khattab et al. in 2022 and OmicVerse in 2023. The work of Patterson et al. appeared as a technical report in 1987.
 
-## The 39 arrows
+## The 43 arrows
 
 | From | To | Kind |
 |---|---|---|
@@ -202,11 +208,14 @@ The zero-shot planners and Mem0 have no arrow and are drawn alone. For a work wi
 | [LATS](../sources/src-lats-2023.md) | [Tree of Thoughts](../sources/src-tot-2023.md) | idea |
 | [LATS](../sources/src-lats-2023.md) | [ReAct](../sources/src-react-2022.md) | method |
 | [LATS](../sources/src-lats-2023.md) | [RAP](../sources/src-rap-2023.md) | method |
+| [LATS](../sources/src-lats-2023.md) | [Reflexion](../sources/src-reflexion-2023.md) | method |
 | [Reflexion](../sources/src-reflexion-2023.md) | `brooks2022icpi` | idea |
 | [Toolformer](../sources/src-toolformer-2023.md) | `wang2021gptj` | weights |
+| [Toolformer](../sources/src-toolformer-2023.md) | `parisi2022talm` | method |
 | [Gorilla](../sources/src-gorilla-2023.md) | [LLaMA](../sources/src-llama-2023.md) | weights |
 | [Gorilla](../sources/src-gorilla-2023.md) | `wang2022selfinstruct` | method |
 | [ToolGen](../sources/src-toolgen-2024.md) | `hao2023toolkengpt` | idea |
+| [ToolGen](../sources/src-toolgen-2024.md) | [Toolformer](../sources/src-toolformer-2023.md) | method |
 | [OmicOS](../sources/src-omicos-2026.md) | `bredikhin2022muon` | method |
 | [OmicOS](../sources/src-omicos-2026.md) | `zeng2024omicverse` | method |
 | [OmicOS](../sources/src-omicos-2026.md) | `virshup2024anndata` | method |
@@ -223,6 +232,7 @@ The zero-shot planners and Mem0 have no arrow and are drawn alone. For a work wi
 | [STORM](../sources/src-storm-2024.md) | `rohman1965prewriting` | idea |
 | [Co-STORM](../sources/src-co-storm-2024.md) | [STORM](../sources/src-storm-2024.md) | method |
 | [Co-STORM](../sources/src-co-storm-2024.md) | `buzan1974noting` | idea |
+| [Co-STORM](../sources/src-co-storm-2024.md) | `nussbaum2008discourse` | idea |
 
 The works without a page here are:
 
@@ -242,7 +252,9 @@ The works without a page here are:
 | `ling2017rationale` | Wang Ling, Dani Yogatama, Chris Dyer et al. (2017). *Program Induction by Rationale Generation: Learning to Solve and Explain Algebraic Word Problems* |
 | `newell1959gps` | Allen Newell, J. C. Shaw, Herbert A. Simon (1959). *Report on a General Problem-Solving Program* |
 | `newell1972problem` | Allen Newell, Herbert A. Simon (1972). *Human problem solving* |
+| `nussbaum2008discourse` | E. Michael Nussbaum (2008). *Collaborative discourse, argumentation, and learning: Preface and literature review* |
 | `nye2021scratchpads` | Maxwell Nye, Anders Johan Andreassen, Guy Gur-Ari et al. (2021). *Show Your Work: Scratchpads for Intermediate Computation with Language Models* |
+| `parisi2022talm` | Aaron Parisi, Yao Zhao, Noah Fiedel (2022). *TALM: Tool Augmented Language Models* |
 | `park2022simulacra` | Joon Sung Park, Lindsay Popowski, Carrie J. Cai et al. (2022). *Social Simulacra: Creating Populated Prototypes for Social Computing Systems* |
 | `patterson1988raid` | David A. Patterson, Garth Gibson, Randy H. Katz (1988). *A case for redundant arrays of inexpensive disks (RAID)* |
 | `ram1991questions` | Ashwin Ram (1991). *A Theory of Questions and Question Asking* |
@@ -289,14 +301,17 @@ The works without a page here are:
 - **LATS to ReAct.** LATS keeps the mixture of thoughts, actions and observations. One line of them becomes a search over many possible lines, held in a tree.
 - **LATS to Tree of Thoughts.** The language model is asked to score how promising a state is. Where there is feedback from the environment, LATS asks for this score only after it has come in.
 - **LATS to self-consistency.** The thought is kept that what is sampled several times is more likely to be right. LATS applies it to single actions and makes it one of the two terms of its score; the other is the model's own judgement from the point above.
+- **LATS to Reflexion.** After a failed attempt, the language model writes down what went wrong and what would have been better, and later attempts read this note. In LATS the notes also go to the part that scores the branches of the search.
 - **Reflexion to Brooks et al. (2022).** A *policy* says what action to take in a given state. Brooks et al. improve a policy through the text in the model's input and not through its weights ([in-context-learning](../concepts/in-context-learning.md)). In Reflexion this text holds the agent's own notes on its failed attempts, kept in a memory.
 
 ### 4. Teaching a model to use tools
 
 - **Toolformer to GPT-J (Wang and Komatsuzaki, 2021).** Toolformer is this trained model, trained further on text into which calls to tools have been inserted.
+- **Toolformer to TALM (Parisi et al., 2022).** The Toolformer paper calls TALM perhaps the work closest to its own. In both, a language model learns to use tools without people marking the right calls. The paper names the difference: TALM was tried only on models that are tuned for one particular task. Toolformer learns the use of tools in general.
 - **Gorilla to [LLaMA](../sources/src-llama-2023.md).** Gorilla is the LLaMA model with 7 billion weights, fine-tuned on pairs of an instruction and the matching call to a programming interface.
 - **Gorilla to Self-Instruct (Wang et al., 2022).** A language model writes the training instructions from a few examples. For Gorilla, GPT-4 writes them, from three examples and the documentation of the interface, and only for calls to such interfaces.
 - **ToolGen to ToolkenGPT (Hao et al., 2023).** Each tool becomes a token of its own, and the model calls the tool by writing the token. ToolGen trains the whole model to know its tools, and it uses the token also to find the right tool among very many.
+- **ToolGen to Toolformer.** The ToolGen paper says that both Toolformer and ToolkenGPT already enlarged the vocabulary of a language model so that it can use tools, and that this was shown for a very small number of tools. (The Toolformer paper itself says that its vocabulary stays as it was.) Like Toolformer, ToolGen trains the model further so that it calls tools while it writes, but for a very large collection, and the tools no longer have to be listed in the prompt.
 
 **OmicOS** is a tool environment for biology. Three of its four roots are in the software of that field, and the fourth is a work on agents. None of them is one of the other works on tools on this page.
 
@@ -319,21 +334,18 @@ The works without a page here are:
 - **STORM to Ram (1991).** Answers raise new questions, so asking goes on in rounds. STORM turns this into a simulated conversation between a writer and an expert.
 - **Co-STORM to STORM.** The questions from several perspectives and the report with citations are kept. The fixed procedure becomes a live conversation, in which a moderator steers and the user can join.
 - **Co-STORM to Buzan (1974).** From this work comes the mind map, a branching overview of a topic. In Co-STORM the system keeps it up to date while the conversation goes on.
+- **Co-STORM to Nussbaum (2008).** From this work on learning comes the thought that people understand a topic better when they discuss it with each other. A group of human experts is hard to bring together for every topic, so Co-STORM lets several language models hold the discussion.
 
-*This page's reading:* the arrows to works on how people solve problems, remember, ask or write are all of the kind *idea*. As the later papers use them, these earlier works describe how people think or work, or give them a technique for it, and the later work turned this into a procedure for a language model.
+*This page's reading:* the arrows to works on how people solve problems, remember, learn, ask or write are all of the kind *idea*. As the later papers use them, these earlier works describe how people think or work, or give them a technique for it, and the later work turned this into a procedure for a language model.
 
 ## Links without an arrow
 
-Each entry names a link that a reader might expect, or that the papers themselves make much of. The reasons come from the reading records, which note for each paper what it says about its sources (`_meta/lineage-records/`); the linked pages do not repeat all of them.
+Each entry names a link that a reader might expect, or that the papers themselves make much of. The reasons come from the wiki's working records, which are not part of this edition and note for each paper what it says about its sources; the linked pages do not repeat all of them, so this section cannot be checked in full against those pages.
 
 **The two works without any arrow**
 
 - **Zero-shot planners.** The paper takes finished parts: language models that it questions through prompts, and a ready-made model that turns sentences into rows of numbers, so that their meanings can be compared. For its own step, the translation of a plan into allowed actions, it names no source.
 - **Mem0.** The paper uses a ready-made language model as a part. It names no source for the way in which Mem0 extracts and updates its facts. From MemGPT it takes something else: elements of the prompt for the model that grades the answers in the evaluation.
-
-**Left open**
-
-- **Tree of Thoughts and Xie et al. (2023).** That work, too, searches a tree of steps that the model judges itself. The paper points out the likeness and one difference, and it does not say that it took anything. One reader saw the same approach with a named difference, the other only a likeness, so there is no arrow.
 
 **Credited to a group of works**
 
@@ -344,17 +356,18 @@ Each entry names a link that a reader might expect, or that the papers themselve
 
 **Used as a part, compared, or only close**
 
+- **Tree of Thoughts** has much in common with a work by Xie et al. (2023), which also searches a tree of steps that the model judges itself. The paper calls that work very relevant and similar, and names one difference. But it does not call it the closest to its own, and it offers the judging by the model itself as its own new step. So its text shows a likeness and not something that is kept, and there is no arrow. This is a borderline case.
 - **LATS** joins several earlier pieces. Some of them, and one work that inspired it, have no arrow of their own.
   - *Chain-of-thought prompting.* For tasks without feedback LATS uses this way of prompting as it is, so there is no arrow.
-  - *Written reflections.* LATS shows the model written reflections on failed attempts. The paper credits this to Reflexion and Self-Refine together, and it reports no change to it. A way of prompting that is taken over unchanged always counts as a part, even if the paper names it among the things that it joins.
+  - *Self-Refine.* The paper cites this work beside Reflexion for the written notes on failed attempts, and it names self-refinement among the methods that it joins. But what LATS keeps, a written note on a failed attempt that later attempts read, is the way of Reflexion. Self-Refine improves an answer by the feedback of the model itself. So only Reflexion has an arrow.
   - *The search method.* Monte Carlo Tree Search is central to LATS. The arrow to RAP stands for the use of this search with a language model. For the search method itself, which is older, there is no arrow: the paper cites a review article for it, and a review is not the source of a method that it did not introduce.
   - *AlphaZero.* The paper also says that the success of the search in AlphaZero, a program that plays board games, inspired it. That is a reason to use the search, not the place it comes from.
   - *The rule for the next path.* One piece of the search, the rule that chooses which path to follow next, is credited to Kocsis and Szepesvári (2006). LATS uses this rule unchanged and does not name it where the paper says what is new. A piece that is used as it is can have an arrow only if the paper names it there as something that the new work is, is made of or is trained by. RAP, which has an arrow to the same work, is a different case: it cites it for Monte Carlo Tree Search as a whole, names this search in its abstract as the basis of its planning, and adapts it to a language model.
 - **Reflexion** can work with chain-of-thought prompting or with ReAct as the part that acts. Both are used as they are and can be exchanged for one another.
 - **RAP** names Tree of Thoughts as work done at the same time. It uses chain-of-thought prompting as a method to compare itself with.
-- **Toolformer** names TALM, another method for teaching a language model to use tools, as perhaps the work closest to its own. It calls the training goal of TALM similar and names a difference, but it names nothing that it keeps from TALM. Both readers therefore found only a likeness, and a likeness alone does not make an arrow. GPT-3's way of prompting is used as it is, to produce the training data.
+- **Toolformer** uses GPT-3's way of prompting as it is, to produce the training data.
 - **MemGPT** lets the model manage its memory by function calls, that is, by starting small programs by itself. For the progress in this ability the paper cites Toolformer together with a second work, AgentBench. What it presents as its own contribution is the memory in layers that is managed with this ability, so there is no arrow.
-- **Gorilla and ToolGen** both describe Toolformer mainly to say how they differ from it.
+- **Gorilla** describes Toolformer mainly to say how it differs from it.
 - **ToolGen** starts from the trained model Llama 3. There is no arrow, because the paper offers a method, which it shows on several models, and not one new model. It also takes over ReAct's alternation of thoughts and actions and splits each step into three turns, similar to a further work, Agent-Flan (Chen et al., 2024). The paper does not name this format where it says what is new, so there is no arrow for this either.
 - **OmicOS** cites ReAct and Gorilla. Its runtime also works in a loop of model answer, tool call and result, but the paper cites ReAct only for language-model agents in general, together with other works. Nothing is said to be taken from Gorilla.
 - **ENGRAM** compares itself with Mem0 and cites MemGPT as an example of a type of system.
@@ -363,7 +376,7 @@ Each entry names a link that a reader might expect, or that the papers themselve
 ## Common confusions
 
 - **Used often is not the same as being an ancestor.** Reflexion and LATS both work with ReAct. LATS turns ReAct into something new, a search over many of its runs, so there is an arrow. Reflexion can put ReAct in or leave it out, so there is none.
-- **The same topic does not mean descent.** All four works in the tool group are about models that call outside programs, but no arrow joins two of them. MemGPT, which is about memory, lets its model call programs and cites Toolformer for this ability, but no arrow leads from it to Toolformer.
+- **The same topic does not mean descent.** All four works in the tool group are about models that call outside programs, but only one arrow joins two of them, from ToolGen to Toolformer. MemGPT, which is about memory, lets its model call programs and cites Toolformer for this ability, but no arrow leads from it to Toolformer.
 - **Not every work here is an agent.** The Tree of Thoughts page calls that work a reasoning framework and not an autonomous agent. The page on chain-of-thought prompting says that the paper has no agent framing. STORM is a borderline case: it fits the working definition above, but its page notes that the paper does not use the word "agent" for it.
 - **The word "expert" changes its meaning** from STORM to Co-STORM. In STORM the expert answers questions that a simulated writer asks from a given perspective. In Co-STORM each expert has a perspective and both asks and answers. In both systems the experts are prompted language models, not people.
 - **The "zero-shot" planners do get an example.** A zero-shot prompt usually gives an instruction and no worked example ([zero-shot](../concepts/zero-shot.md)). In the name of the zero-shot planners the word says only that no model is trained for the task. Their prompt does hold one worked example, which in the terms of the GPT-3 paper is *one-shot* prompting ([few-shot](../concepts/few-shot.md)).
@@ -386,11 +399,11 @@ Each entry names a link that a reader might expect, or that the papers themselve
 - [src-rap-2023](../sources/src-rap-2023.md) (grounded-in) RAP: The paper shows how a known planning method, Monte Carlo Tree Search, is adapted to a language model that also predicts what follows from each step.
 - [src-zero-shot-planners-2022](../sources/src-zero-shot-planners-2022.md) (grounded-in) Language models as zero-shot planners: The paper shows which finished parts the planners use, and that no source is named for the translation of a plan into allowed actions.
 - [src-react-2022](../sources/src-react-2022.md) (grounded-in) ReAct: From the paper comes the stream in which reasoning and actions alternate, with its two roots: written reasoning and the closed loop of an earlier embodied agent.
-- [src-lats-2023](../sources/src-lats-2023.md) (grounded-in) LATS: The paper shows how three earlier methods are joined in one search over reasoning and actions, what is changed in each of them, and how this search differs from the similar one of RAP.
+- [src-lats-2023](../sources/src-lats-2023.md) (grounded-in) LATS: The paper shows how four earlier methods are joined in one search over reasoning and actions, what is changed in each of them, and how this search differs from the similar one of RAP.
 - [src-reflexion-2023](../sources/src-reflexion-2023.md) (grounded-in) Reflexion: From the paper comes the memory of written notes on failed attempts, and the earlier work on improving behaviour through the input that inspired it.
-- [src-toolformer-2023](../sources/src-toolformer-2023.md) (grounded-in) Toolformer: The paper shows that Toolformer is an existing language model, trained further on text into which calls to tools were inserted.
+- [src-toolformer-2023](../sources/src-toolformer-2023.md) (grounded-in) Toolformer: The paper shows that Toolformer is an existing language model, trained further on text into which calls to tools were inserted, and which earlier method comes closest to it.
 - [src-gorilla-2023](../sources/src-gorilla-2023.md) (grounded-in) Gorilla: The paper shows that Gorilla is a fine-tuned LLaMA model, and from which method it takes training instructions written by a language model.
-- [src-toolgen-2024](../sources/src-toolgen-2024.md) (grounded-in) ToolGen: From the paper comes the use of one token for each tool, for finding as well as for calling it, and the earlier work that had already given each tool a token of its own.
+- [src-toolgen-2024](../sources/src-toolgen-2024.md) (grounded-in) ToolGen: From the paper come the use of one token for each tool, for finding as well as for calling it, and the two earlier works on tool use from which it sets out.
 - [src-omicos-2026](../sources/src-omicos-2026.md) (grounded-in) OmicOS: The paper shows which software for omics data OmicOS extends, and from which work on agents it takes the loop that improves written instructions.
 - [src-generative-agents-2023](../sources/src-generative-agents-2023.md) (grounded-in) Generative agents: From the paper come the diary, the reflections on it and the plans of simulated characters, and the three works whose ideas are carried further.
 - [src-memgpt-2023](../sources/src-memgpt-2023.md) (grounded-in) MemGPT: From the paper come the use of function calls to manage a memory and the central idea of moving data between a main memory and a store outside it. The paper credits this idea to operating systems.
@@ -398,7 +411,7 @@ Each entry names a link that a reader might expect, or that the papers themselve
 - [src-engram-2025](../sources/src-engram-2025.md) (grounded-in) ENGRAM: From the paper come the separate stores for kinds of memory and the two studies of human memory from which this division is taken.
 - [src-engram-r-2025](../sources/src-engram-r-2025.md) (grounded-in) ENGRAM-R: The paper shows what is kept of ENGRAM and what is added: short cards for the memories that were found, and the duty to cite them.
 - [src-storm-2024](../sources/src-storm-2024.md) (grounded-in) STORM: From the paper come the research by simulated conversation before writing starts, and its two roots in work on writing and on asking questions.
-- [src-co-storm-2024](../sources/src-co-storm-2024.md) (grounded-in) Co-STORM: The paper shows how the fixed procedure of STORM becomes a conversation that the user can join, with a mind map that keeps the overview.
+- [src-co-storm-2024](../sources/src-co-storm-2024.md) (grounded-in) Co-STORM: The paper shows how the fixed procedure of STORM becomes a conversation that the user can join, with a mind map that keeps the overview, and which work on learning by discussion it follows.
 - [llm-reasoning](../concepts/llm-reasoning.md) (treats) Reasoning in large language models: Reasoning in written steps is one of the subjects: the works are followed from a single chain of steps to many chains, to a tree of steps and to a search with feedback.
 - [tool-use](../concepts/tool-use.md) (treats) Tool use: Letting a language model call outside programs is one of the subjects: the works are followed back to the models, training methods and software out of which they were made.
 - [agent-memory](../concepts/agent-memory.md) (treats) Agent memory: Memory for a language model is one of the subjects: how an agent stores what it learned and finds it again, and which of these designs go back to studies of human memory.

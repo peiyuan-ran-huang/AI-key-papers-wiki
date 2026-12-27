@@ -3,7 +3,7 @@ title: "Playing Atari with deep reinforcement learning (DQN)"
 type: source
 tags: [RL, CNN, DQN, Q-learning, experience-replay, Atari, off-policy, model-free, value-function]
 created: 2026-06-25
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [mnih2013dqn]
 citation_key: mnih2013dqn
@@ -155,19 +155,22 @@ Key result claims (verbatim in force):
 
 ## Figures
 
-> **Figures (3 of 3 captured + Table 1 transcribed inline).** DQN's figures are game screenshots and training-curve line plots; the substantive quantitative content is **Table 1**, transcribed verbatim inline in **## Results** (not re-extracted as an image). Figure 1 was extracted from the source PDF with PyMuPDF at 200 DPI, with annotations suppressed, and visually checked to retain all five complete screenshots. Figures 2 and 3 retain the original poppler `pdftoppm` page-rasterize and crop extraction at 200 DPI. `raw/` files are extractor ground-truth (never hand-edited); the manifest records each figure's page and box.
+> **Figures (3 of 3 captured + Table 1 transcribed inline).** DQN's figures are game screenshots and training-curve line plots; the substantive quantitative content is **Table 1**, transcribed verbatim inline in **## Results** (not re-extracted as an image). Figure 1 was extracted from the source PDF with PyMuPDF at 200 DPI, with annotations suppressed, and visually checked to retain all five complete screenshots. Figures 2 and 3 retain the original poppler `pdftoppm` page-rasterize and crop extraction at 200 DPI. `raw/` files are extractor ground-truth (never hand-edited); the manifest records each figure's page and box. *(The figures are taken from the paper and shown here to explain and discuss it: the authors' screenshots of Atari games and their own plots.)*
 
 - **Figure 1 — sample Atari screens.** Five Atari 2600 game screenshots in a row (left-to-right): **Pong, Breakout, Space Invaders, Seaquest, Beam Rider** — illustrating the diversity of the visual inputs the single DQN agent learns from.
-  *Figure omitted in the public edition; see Figure 1 in the [original paper](https://arxiv.org/abs/1312.5602).*
+  ![Figure 1 — five Atari game screenshots](../figures/src-dqn-2013/fig-01-page-2-complete.png)
   *Source: Mnih et al. (2013), "Playing Atari with Deep Reinforcement Learning", Fig 1 (p.2).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 2 — training curves (reward vs predicted Q).** Four line plots over training epochs. The **two left plots** show **average reward per episode** on Breakout and Seaquest — visibly **noisy**, giving the impression of unsteady progress. The **two right plots** show the **average maximum predicted action-value $`Q`$** on a held-out state set for Breakout and Seaquest — rising **much more smoothly**, the paper's evidence for stable learning. (Statistics computed with an ε-greedy ε = 0.05 policy for 10 000 steps; one epoch = 50 000 minibatch weight updates ≈ 30 min of training.)
-  *Figure omitted in the public edition; see Figure 2 in the [original paper](https://arxiv.org/abs/1312.5602).*
+  ![Figure 2 — average reward and average Q training curves](../figures/src-dqn-2013/fig-02-page-7.png)
   *Source: Mnih et al. (2013), "Playing Atari with Deep Reinforcement Learning", Fig 2 (p.7).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 3 — learned value function on Seaquest.** A line plot of the predicted value over a 30-frame segment of Seaquest, annotated with three points **A, B, C** and the corresponding game screenshots: the predicted value **jumps when an enemy appears** (A), **peaks as the agent's torpedo is about to hit** (B), and **falls back after the enemy disappears** (C) — illustrating that the network learned how value evolves over a complex event sequence.
-  *Figure omitted in the public edition; see Figure 3 in the [original paper](https://arxiv.org/abs/1312.5602).*
+  ![Figure 3 — predicted value function on Seaquest with three annotated frames](../figures/src-dqn-2013/fig-03-page-7.png)
   *Source: Mnih et al. (2013), "Playing Atari with Deep Reinforcement Learning", Fig 3 (p.7).*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 ## Key innovation
 Two ideas DQN is remembered for. **(1) Deep RL from raw pixels, end-to-end.** It is the first deep-learning model to learn control policies directly from high-dimensional raw sensory input via RL — a single CNN serving as the Q-learning value-function approximator, with one architecture and — bar a single frame-skip value — one hyperparameter set learning seven different games from nothing but pixels, rewards, terminal (game-over) signals and the action set. **(2) Experience replay for stable deep Q-learning.** Storing transitions in a replay memory and training on uniform random minibatches breaks the temporal correlation of consecutive frames, reuses data efficiently, and smooths the behaviour distribution — directly addressing the divergence/instability that had previously plagued Q-learning with non-linear function approximators. A secondary architectural choice (one output per action, single forward pass) makes action-value computation efficient.
@@ -234,7 +237,7 @@ Two ideas DQN is remembered for. **(1) Deep RL from raw pixels, end-to-end.** It
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - 2026-06-25 — **Ingested** from `raw/papers/src-dqn-2013.pdf` → `draft` (category `rl`, architecture `cnn`, paradigm `reinforcement-learning`).
 - 2026-06-25 — **`draft → audit-passed`** (Gate 1+2 substantive adversarial + genuine cross-model; audit-id `b2d0d653`; report `_meta/audit-reports/2026-06-25-1852-src-dqn-2013.md`). Gate 1 = 7 fresh-spawn Opus theme-rounds R1–R7 → 0 Critical / 0 Major / 8 Minor (6 source-grounded Minor fixes applied pre-promotion: 49-game over-read corrected, TD-Gammon V(s)/on-policy footnote, restored "widespread"/"perhaps" qualifiers, "terminal signals" restored, "shares→uses convolutional architecture", FIFO eviction nuance; 2 dismissed-defensible). Gate 2 codex(gpt-5.5)/MODEL=GPT-5 **CLEAN** (verified=83, mismatch=0; 62 EXTRACTION-SUSPECT [56 Table-1 `-layout`-displacement + 6 math-glyph-loss] all blind-adjudicated resolved-in-favour by 3 fresh-spawn Opus visual-render witnesses, reconciliation 62=62; Table-1 56/56 cells exact incl. full bold pattern).

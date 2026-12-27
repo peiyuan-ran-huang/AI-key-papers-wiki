@@ -3,7 +3,7 @@ title: "Reuse, Don't Recompute: Efficient Large Reasoning Model Inference via Me
 type: source
 tags: [LRM, CoT, agent, memory, retrieval, reasoning, efficiency]
 created: 2026-07-07
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [patel2025engramr]
 citation_key: patel2025engramr
@@ -169,7 +169,7 @@ ENGRAM-R "consistently delivers order-of-magnitude input compression and large r
 
 **Provenance discipline (per skill):** the description below is drawn from the source **text** — the verbatim `Figure N:` caption and, where quoted, verbatim in-figure labels (strings rendered inside the diagram). It is NOT from visual interpretation of the diagram image. Panel identifiers "(1)"–"(5)" appear in the caption itself, which reads "Numbers (1)–(5) mark the main components and are referenced below", as well as inside the diagram.
 
-Collective attribution: *All figures and tables — Patel & Patel (2025), "Reuse, Don't Recompute: Efficient Large Reasoning Model Inference via Memory Orchestration", arXiv:2511.12987.*
+Collective attribution (no image reproduced): *All figures and tables — Patel & Patel (2025), "Reuse, Don't Recompute: Efficient Large Reasoning Model Inference via Memory Orchestration", arXiv:2511.12987.*
 
 - **Figure 1** (caption): "System overview of ENGRAM-R. Dialogue turns are routed into typed stores (episodic, semantic, procedural), embedded, and retrieved at query time. Retrieved items are re-rendered into compact Fact Cards, which provide atomic, anchored claims for direct citation. This design bounds input size, shortens reasoning, and enables LRMs to achieve efficient long-horizon inference. Numbers (1)–(5) mark the main components and are referenced below." In-figure labels include the two phases "Memory Creation" (Memory Router → Episodic / Semantic / Procedural Extractors → typed stores) and "Memory Retrieval" (Query → Embedding → per-store Top-k → Rank + Truncation → Fact Card Rendering `[E1] … [E2] … [E3] …` → Prompt Injection → Output Context).
 - **Table 1** (caption): "LoCoMo results: input tokens, reasoning tokens, and judge accuracy across QA categories. ENGRAM-R yields large efficiency gains while improving multi-hop and temporal accuracy." — transcribed in `## Results`.
@@ -257,7 +257,7 @@ The distinctive framing is that **external memory is repurposed as an *efficienc
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - 2026-07-07 — [ingest] Draft created from arXiv:2511.12987 (v3 extract, `2 Mar 2026`; vault slug-year **2025** = v1 preprint, `2025-11-17`, per the preprint-year convention). Primary oracle = pdftotext extract (`(local working file)`, whole paper incl. appendices + references); **all six tables** (LoCoMo, LongMemEval$`_S`$, latency, ENGRAM-Base/ENGRAM-R ablation, HealthBench) independently verified against the PDF render (pp. 5–6, 12–13) because `-layout` column-displaced every table. citation_key resolved `engramr2025` → **patel2025engramr** (a1 = Daivik Patel, Rutgers, byline-verified; model-name shortword keeps it distinct from sibling p72 `patel2025engram`). Frontmatter enums (`category: agent`, `architecture_family: other`, `paradigm: other`) are five-question-mantra judgment calls (rationale recorded in the Gate-1+2 audit report). Figures on the `[figure-extract-deferred]` branch (single conceptual schematic; no figures_manifest). Tier-1 review **8/8 pass**. status: **draft**.
 - 2026-07-07 — [promote] `draft` → `audit-passed`. Gate 1 (7-round adversarial, Workflow `wf_7e2c8fc8-36d`) + Gate 2 (cross-model codex gpt-5.5) **passed** — audit-id `d25ca09c`: 0 Critical, 1 Major + 6 genuine faithfulness Minors, all **fixed before promotion** (8 edits) and re-verified. The Major: the TL;DR mislabelled the LongMemEval$`_S`$ slice "multi-hop" → fixed to **multi-session + temporal** (triply D-reported R2/R4/R7; all three V-rounds Confirm). Gate-2 **CLEAN** (verified=236; the 1 codex "mismatch" is a false-positive on the vault-metadata `citation_key` line; 6 extraction-suspect all resolved-in-favour vs the PDF render, reconciliation 6==6). 5 AI-audit fields written; `__ingest_review` block stripped. Report `_meta/audit-reports/2026-07-07-1554-src-engram-r-2025.md`.

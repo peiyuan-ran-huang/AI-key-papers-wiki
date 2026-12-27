@@ -3,8 +3,8 @@ title: "Sentence-BERT: sentence embeddings using siamese BERT-networks (SBERT)"
 type: source
 tags: [NLP, BERT, transformer, sentence-embedding, semantic-search, siamese, triplet, STS, retrieval, fine-tuning]
 created: 2026-08-19
-last_updated: 2026-12-24
-status: cross-verified   # Gate 1 `passed` at audit #4 (0 Critical / 0 Major / 7 raw Minors -> 4 deduped, seven fresh-spawn Opus theme-rounds); Gate 2 CLEAN by an independent model family over the region FIX-3 edited (69 atoms, 0 mismatches, 0 unverifiable), the full 385-atom sweep having discharged on 2026-08-19 with an atom-roster set difference proving FIX-3 added zero atoms; Gate 3 `passed` (0 Critical / 0 Major / 1 Minor). Four Gate-1 audits and three fix passes reached this. The five carried Minors are accuracy-neutral and are recorded in `wiki/log.md`; Minors do not block promotion.
+last_updated: 2026-12-27
+status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-08-21
 audited_by: paper-audit-v0.10.1
@@ -281,7 +281,7 @@ Sentences per second; higher is better. Measured on "a server with Intel i7-5820
 "On CPU, InferSent is about 65% faster than SBERT. This is due to the much simpler network architecture." On GPU, "SBERT with smart batching is about 9% faster than InferSent and about 55% faster than Universal Sentence Encoder." Smart batching itself "achieves a speed-up of 89% on CPU and 48% on GPU", and "Average GloVe embeddings is obviously by a large margin the fastest method to compute sentence embeddings".
 
 ## Figures
-> Figure images extracted **2026-08-19** via the vetted Docling sidecar (`paper-ingest/scripts/extract-figures.py`, wrapper `0.4-aikp.2`); manifest: `wiki/source-figures/src-sentence-bert-2019/manifest.json`. Both figures carry Docling Tier-1 ("high"-quality) captions, and each embedded image was **visually verified** against its caption at ingest. `raw/` files are extractor ground-truth (never hand-edited). Docling additionally detected **7** tables, matching the paper's Tables 1–7, which are transcribed in `## Results`; the manifest records this under `extraction_caveats` with the string "not yet copied to manifest; **v0.1 limitation**". That version token is the wrapper's own hardcoded caveat text and does **not** describe the wrapper that ran here, which reports `wrapper_version: 0.4-aikp.2`; the two readings of that token are recorded rather than adjudicated here: it may be a stale hardcode, or it may be the script's own `v0.N` vintage convention — the same file comments changes as `v0.2:` and `v0.4:` — under which it reads "a limitation dating from v0.1". Either way the script lives in a governance path this lane does not edit.
+> Figure images extracted **2026-08-19** via the vetted Docling sidecar (`paper-ingest/scripts/extract-figures.py`, wrapper `0.4-aikp.2`); manifest: `wiki/source-figures/src-sentence-bert-2019/manifest.json`. Both figures carry Docling Tier-1 ("high"-quality) captions, and each embedded image was **visually verified** against its caption at ingest. `raw/` files are extractor ground-truth (never hand-edited). Each caption names its source; the captions were diffed against the **PDF text layer**, not against the manifest — both are verbatim. Docling additionally detected **7** tables, matching the paper's Tables 1–7, which are transcribed in `## Results`; the manifest records this under `extraction_caveats` with the string "not yet copied to manifest; **v0.1 limitation**". That version token is the wrapper's own hardcoded caveat text and does **not** describe the wrapper that ran here, which reports `wrapper_version: 0.4-aikp.2`; the two readings of that token are recorded rather than adjudicated here: it may be a stale hardcode, or it may be the script's own `v0.N` vintage convention — the same file comments changes as `v0.2:` and `v0.4:` — under which it reads "a limitation dating from v0.1". Either way the script lives in a governance path this lane does not edit.
 
 - **Figure 1 — SBERT with the classification objective.** "SBERT architecture with classification objective function, e.g., for fine-tuning on SNLI dataset. The two BERT networks have tied weights (siamese network structure)."
   ![Figure 1 — Sentence A and Sentence B each pass through a BERT box then a pooling box, producing u and v; both feed a concatenation box labelled (u, v, |u-v|), which feeds a Softmax classifier](../figures/src-sentence-bert-2019/fig-01-page-3.png)
@@ -313,7 +313,7 @@ A third contribution is a negative result: **averaging BERT's output layer, or t
 
 **Source not named**
 
-- The pooling step (mean of the output vectors as default) and the classification objective over (u, v, |u - v|) are given without a source; the second is only compared with InferSent and Universal Sentence Encoder.
+- The pooling step (mean of the output vectors as default) and the classification objective over (u, v, |u - v|) are given without a source; for pooling, the related work mentions that others had already averaged the outputs of BERT, and for the objective the paper only compares its classifier inputs with those of InferSent and Universal Sentence Encoder.
 
 ## Connections
 

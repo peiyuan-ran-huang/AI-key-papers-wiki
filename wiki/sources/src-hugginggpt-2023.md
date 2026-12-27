@@ -191,7 +191,7 @@ Reading: **GPT-4 is the best planner**, but the paper notes a **"substantial gap
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - 2026-07-01 — **[ingest]** created from `raw/papers/src-hugginggpt-2023.pdf` (paper-ingest v0.2.0): 13-section source page + `## 🎓 For the newcomer` tutor layer. citation_key `shen2023hugginggpt` (first author Yongliang Shen, Zhejiang University / MSRA intern); arxiv_id 2303.17580 (v4, 3 Dec 2023) + NeurIPS 2023 (in-source p.1 footer). All 6 result tables (`-layout`-displaced in extraction) reconstructed and visually confirmed against the rendered PDF pp.7–10. Tier-1 review 8/8. status: draft. [/auto-run run-20260701-025644-f9f0]
 - 2026-07-01 — **[audit → audit-passed]** Gate 1 = 7 fresh-spawn Opus theme-rounds R1–R7 (+ V-round) → 0 Critical / 0 Major / 5 Minor; Gate 2 = genuine cross-model codex/GPT-5 (`codex exec -m gpt-5.5`, smoke MODEL=GPT-5 Codex) → verified 66 / mismatch 0 / extraction-suspect 0 → **VERDICT CLEAN**. Verdict **passed** (audit-id e2617348; report `_meta/audit-reports/2026-07-01-0510-src-hugginggpt-2023.md`). FIX-1 applied the 5 Minor (lineage key `toolformer2023`→`schick2023toolformer`; JARVIS in-source/external boundary; TL;DR "widely regarded as" hedge; "across the stages where they were compared"; Table 10 appendix vs Table 1 main-body) — all prose/frontmatter-key, no source number touched. Wrote the 5 AI-audit fields; stripped the `__ingest_review` scaffold.

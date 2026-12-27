@@ -13,12 +13,12 @@ audited_by: paper-audit-v0.28.1; claude-opus-5-6
 cross_model_verified_by: provenance-chain
 cross_model_verified_on: 2026-12-24
 ---
-> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: a check of its claims against the wiki's own cross-verified source pages that it cites; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: a check of its claims against the wiki's own cross-verified source pages that it cites; and a check of its teaching section, its links and its consistency with other cross-verified pages. No separate fact check against the original papers was made for this page; it relies on the checks of the pages it cites. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # Transformer lineage: what each of twelve works grew out of
 
-> **Status: `cross-verified`.** A lineage page synthesised from the twelve source pages in its `sources:`; it cleared the non-source audit path (source-grounding gate + Gate 3). Its cross-model guarantee is inherited from those pages (`cross_model_verified_by: provenance-chain`). Groupings and interpretations that no source page states are marked as *this page's reading*.
+> **Status: `cross-verified`.** A lineage page synthesised from the twelve source pages in its `sources:`. Groupings and interpretations that no source page states are marked as *this page's reading*.
 
 ## TL;DR
 
@@ -261,7 +261,7 @@ All eleven later works contain Transformer parts, whether or not an arrow leads 
 
 ## Arrows that a reader might expect
 
-The reasons come from the reading records, which note for each paper what it says about its sources (`_meta/lineage-records/`); the linked pages do not repeat all of them.
+The reasons come from the wiki's working records, which are not part of this edition and note for each paper what it says about its sources; the linked pages do not repeat all of them, so this section cannot be checked in full against those pages.
 
 - **From the Transformer to anything.** Its paper says that it follows the overall structure of encoder and decoder, and credits this structure to three works together (Cho, Bahdanau and Sutskever with their colleagues, all 2014). Such a group stands for a line of research and gets no arrow. Self-attention was not new either: the paper names four earlier works that had used it with success, and does not say from which of them it takes it. The paper presents its own way of running several attentions side by side as a new step and names no source for it. Parts such as the residual connection, which adds the input of each sub-layer to its output, are taken over as they are ([residual-connection](../concepts/residual-connection.md)).
 - **From LLaMA to the Transformer.** The network is based on the Transformer, and the paper says so where it describes the network. The title, the abstract and the paragraphs of the introduction that say what the paper offers as new never name it. The introduction names it only in its closing outline. What LLaMA offers as new is a family of models that are meant to perform as well as possible for a given cost of running them.

@@ -3,7 +3,7 @@ title: "Reflexion: Language agents with verbal reinforcement learning"
 type: source
 tags: [Reflexion, LLM, agent, RL, self-reflection, memory, reasoning, decision-making, code-generation, prompting, NLP]
 created: 2026-07-01
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [shinn2023reflexion]
 citation_key: shinn2023reflexion
@@ -131,6 +131,7 @@ The single idea: **replace the numeric gradient of reinforcement learning with a
 
 **Led to**
 
+- [LATS](src-lats-2023.md) (method)
 - [ARIS](src-aris-2026.md) (idea)
 
 ## Connections
@@ -145,9 +146,9 @@ The single idea: **replace the numeric gradient of reinforcement learning with a
 - [prompting](../concepts/prompting.md) (related) Prompting: Reflexion prompts its actor to produce text and actions. Its prompts for ReAct and for writing self-reflections include worked examples.
 - [llm-agent-lineage](../lineages/llm-agent-lineage.md) (treated-in) Lineage of language-model agents: Shows the descent of this work among related ones.
 - [src-aris-2026](src-aris-2026.md) (led-to) ARIS: A later paper whose core contribution grew out of this one.
+- [src-lats-2023](src-lats-2023.md) (led-to) LATS: A later paper whose core contribution grew out of this one.
 - [src-ai-research-automation-2026](src-ai-research-automation-2026.md) (later-work) The AI Scientist: A later paper that takes something from this work into its own.
 - [src-gpt-4v-2023](src-gpt-4v-2023.md) (later-work) GPT-4V: A later paper that takes something from this work into its own.
-- [src-lats-2023](src-lats-2023.md) (later-work) LATS: A later paper that takes something from this work into its own.
 - [src-metagpt-2023](src-metagpt-2023.md) (later-work) MetaGPT: A later paper that sets itself beside this work.
 - [src-toolgen-2024](src-toolgen-2024.md) (later-work) ToolGen: A later paper that sets itself beside this work.
 - [src-tot-2023](src-tot-2023.md) (later-work) Tree of Thoughts: A later paper that mentions this work.
@@ -191,7 +192,7 @@ The single idea: **replace the numeric gradient of reinforcement learning with a
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - 2026-07-01 — **Ingested** from `raw/papers/src-reflexion-2023.pdf` → `draft` (category `agent`, architecture `other`, paradigm `other`). First paper of the worktree parallel-ingest lane s1 (branch `ingest-s1-p46-50`, base HEAD 13c0969). `citation_key` `shinn2023reflexion` (first author Noah Shinn, Northeastern University; verified from the PDF p.1 byline + arXiv title-match); `arxiv_id` 2303.11366 (PDF margin "arXiv:2303.11366v4 [cs.AI] 10 Oct 2023"); **year `2023`** (arXiv v4; footer "Preprint. Under review." — no venue stamped, so NeurIPS-2023 NOT asserted, faithful-to-source per the mae2021 / dit2023 no-venue precedent). `lineage: [yao2023react, wei2022chain]` (ReAct + CoT used *as* Actors; Self-Refine reclassified **concurrent**, not an ancestor — see the Gate-1+2 entry). Figures deferred (text-first, agent-batch precedent) — the 7 figures are schematics (Fig 1/2/5/7) + curves whose numbers are tabulated or figure-only (Fig 3/4/6), so no transcribable quantitative content is lost. Tier-1 light review 8/8 pass; Tables 1–5 all VISUALLY CONFIRMED against the rendered PDF pp.7,8,12 (all 5 `-layout`-column-displaced, resolved via the render).
 - 2026-07-01 — **Gate 1+2 → `audit-passed`** (audit-id 1753p46r; report `_meta/audit-reports/2026-07-01-1753-src-reflexion-2023.md`). Gate 1: 7 fresh-spawn Opus rounds R1–R7 → 0 Critical / 3 Major / several Minor (needs-fix → FIX-1 → passed; FIX-1 independently re-verified **ALL-CLEAR 10/10 faithful, 0 refuted** by a blind fresh-spawn Opus refuter). The 3 Majors were prose/lineage/glossary only, touching ZERO source numbers: (a) the glossary mislabelled the Evaluator as an LLM (paper §3/§4.1: EM-grading for reasoning / heuristic for decision-making / LLM only a variant); (b) Self-Refine was mis-framed as a *prior* ancestor Reflexion "generalises" — it is **concurrent** (trusted Self-Refine page + arXiv 2303.11366 precedes 2303.17651, both March 2023; Reflexion cites it only in Related Work §2); (c) a broken `[[src-toolformer-2023]]` wikilink (p48, not yet ingested) → plain text. Gate 2: genuine GPT-5 (`codex exec -m gpt-5.5`) verified=43 mismatch=0 extraction-suspect=5 not-in-source=6 → CLEAN; the 5 `-layout` table suspects (T1–T5) blind-adjudicated against the PDF render → all resolved-in-favour (reconciliation 5==5). codex A6/A7/A14 independently corroborate FIX-B/F/D.

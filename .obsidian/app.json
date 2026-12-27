@@ -1,0 +1,13 @@
+{
+  "defaultViewMode": "preview",
+  "readableLineLength": true,
+  "useMarkdownLinks": true,
+  "newLinkFormat": "relative",
+  "alwaysUpdateLinks": false,
+  "promptDelete": true,
+  "trashOption": "local",
+  "userIgnoreFilters": [
+    "wiki/figures/",
+    "tools/"
+  ]
+}

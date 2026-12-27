@@ -156,7 +156,7 @@ Beyond these, the survey flags that the **governance framework is a proposal, no
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - 2026-07-03 — [paper-audit] Gate 1 (7 fresh-spawn Opus D-rounds R1–R7) + Gate 2 (codex GPT-5, genuine cross-model) → **passed** (0 Critical, 1 Major). The 1 Major (§1 "limited composability" overstated to "can't be composed"/"non-composable", plus an unsourced "or audited" of model weights) was V-round-confirmed on the PDF visual render and fixed; 8 beneficial edits applied total (Major + affiliation + 6 Minors) and re-verified 8/8 by a fresh Opus pass. Gate 2: `verified=68 mismatch=1 extraction-suspect=0 not-in-source=7` (the 1 mismatch = the "Zhejiang University" email-domain affiliation gloss, corroborating R2 — fixed; the 7 not-in-source all benign). Report `_meta/audit-reports/2026-07-03-1929-src-agent-skills-2026.md` (+ gate2 codex transcript sidecar); audit-id `3de0c74f`.
 - 2026-07-03 — [promote] draft → audit-passed (5 AI-audit fields written; `__ingest_review` removed).

@@ -3,7 +3,7 @@ title: "On-premise medical AI agents for reliable clinical decision-making"
 type: source
 tags: [LLM, agent, health-bio, uncertainty, calibration, selective-prediction, on-premise, evaluation]
 created: 2026-11-04
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [zhang2026onpremiseagents]
 audit_scope: facts-and-teaching
@@ -18,7 +18,7 @@ category: health-bio  # a clinical diagnostic agent and its reliability signals,
 architecture_family: other  # an agent framework run on third-party open-weight LLMs; no model architecture is proposed or trained
 paradigm: other  # no model is trained; the contribution is a deployment setting and an evaluation of inference-time reliability signals
 key_innovation: "A fully on-premise, tool-using physician-and-patient agent simulation for diagnosis, adapted from the MIRA framework, evaluated with a multi-perspective reliability framework that scores both the final diagnosis and the reasoning trace by internal token likelihood, hedging language, clinical concept density and cross-run semantic consistency, finding that cross-run consistency of the diagnosis best separated correct from incorrect answers and could gate which cases the agent handles alone and which it defers to a clinician."
-lineage: [wang2023selfconsistency, ferber2026autonomousagents]
+lineage: [wang2023selfconsistency, farquhar2024semanticentropy, ferber2026autonomousagents]
 task: clinical-diagnosis-agent-with-decision-time-reliability-signals
 venue: "Nature Medicine 32, 3705–3716 (October 2026); received 10 February 2026, accepted 27 July 2026, published online 15 September 2026 (p. 1). The PDF read for this page is the journal article (30 PDF pages: main text, Methods, Extended Data Tables 1–4 and Extended Data Figs 1–6 on pp. 1–27, and the Nature Portfolio Reporting Summary on pp. 28–30, which has no text layer and was not read) with its Supplementary Information PDF (Supplementary Fig. 1, Tables S1–S38)."
 ---
@@ -176,6 +176,7 @@ The paper addresses two requirements jointly, institutionally governed deploymen
 **Grew out of**
 
 - [Self-consistency](src-self-consistency-2022.md) (`wang2023selfconsistency`; idea). For: multi-perspective confidence framework. Kept: drawing several outputs for the same case and reading how far they agree. Changed: agreement is measured on embeddings of whole outputs and serves as a signal of reliability, not to choose the answer. “This choice was motivated by previous work on self-consistency reasoning and related semantic uncertainty methods \[26,42\], but here the resulting cross-run agreement score was used as an inference-time reliability signal rather than as a decoding or answer-selection rule.” (PDF p. 16)
+- Farquhar, 2024, Detecting hallucinations in large language models using semantic entropy (`farquhar2024semanticentropy`; method; no page here). For: multi-perspective confidence framework (internal likelihood, expressed uncertainty in language, behavioral stability across repeated runs). Kept: The same question is asked several times, and answers that agree in meaning count as a sign that the model is sure. Changed: The agreement is measured on the whole answers, turned into rows of numbers, instead of by sorting the answers into groups, and separately for the diagnosis and for the reasoning. “We report ConsistencyDx and ConsistencyR. This approach is ... related to self-consistency methods and semantic entropy but differs ... in that it operates on full-output embeddings rather than discrete ... answer clusters” (PDF p. 16)
 - [Towards autonomous medical AI agents](src-autonomous-medical-agents-2026.md) (`ferber2026autonomousagents`; method). For: a fully on-premise clinical agent. Kept: the simulation in which a physician agent talks to a patient agent and requests findings through tools, with its prompts and its benchmark cases. Changed: runs on local open-weight models, the explicit Plan tool is removed, and reliability measures are added. “The architecture is adapted from the MIRA \[29\] framework and centers on two interacting agents: a Physician Agent and a Patient Agent” (PDF p. 13)
 
 **Source not named**

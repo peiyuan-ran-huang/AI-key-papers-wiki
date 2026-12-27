@@ -3,7 +3,7 @@ title: "Medical world models: representing medical states, modelling clinical dy
 type: source
 tags: [world-model, clinical-simulation, multimodal, intervention, planning]
 created: 2026-10-17
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [liu2026medical]
 citation_key: liu2026medical
@@ -17,7 +17,7 @@ lineage: []
 audit_scope: facts-and-teaching
 audited_on: 2026-10-31
 audited_by: paper-audit-v0.21.5
-cross_model_verified_by: codex(gpt-6.1-sol)   # dual Gate 2 under ADR 0028 and ADR 0032 (mixed authorship): codex(gpt-6.1-sol) + claude(claude-opus-5-5), both CLEAN, report _meta/audit-reports/2026-10-31-0643-src-medical-world-models-2026-r5.md
+cross_model_verified_by: codex(gpt-6.1-sol)
 cross_model_verified_on: 2026-10-31
 ---
 > **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
@@ -118,7 +118,7 @@ The roadmap classifies systems by **what they can do within a clinical simulator
 
 **Source not named**
 
-- the three coupled capabilities (state construction, dynamics, decision support): presented as the review's own order, no source named.
+- the three coupled capabilities (state construction, dynamics, decision support): the division is presented as the review's own; the paper says that it carries the general view of world models over to medicine, for which it cites Sutton 1998, Ha 2018 and Hafner 2019 (two works).
 
 ## Connections
 

@@ -3,7 +3,7 @@ title: "DINOv2: Learning Robust Visual Features without Supervision"
 type: source
 tags: [ViT, CV, SSL, knowledge-distillation]
 created: 2026-11-28
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [oquab2024dinov2]
 citation_key: oquab2024dinov2
@@ -19,7 +19,7 @@ lineage: [hinton2015distilling, wenzek2020ccnet, caron2021dino, dosovitskiy2021v
 audit_scope: facts-and-teaching
 audited_on: 2026-12-17
 audited_by: paper-audit-v0.25.0
-cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under ADR 0028 and ADR 0032 (mixed authorship: Codex ingest 1a3c2dc2 + Claude FIX-1 and FIX-2): codex(gpt-6.2-sol) + claude(claude-opus-5-5), all four chunks CLEAN, report _meta/audit-reports/2026-12-17-0546-src-dinov2-2023.md
+cross_model_verified_by: codex(gpt-6.2-sol)
 cross_model_verified_on: 2026-12-17
 ---
 > **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
@@ -144,6 +144,11 @@ The paper adapts a discriminative self-supervised recipe to make large curated p
 - [ViT](src-vit-2020.md) (`dosovitskiy2021vit`; method). For: DINOv2 models. Kept: the Vision Transformer as the architecture of all released encoders. Changed: sizes adapted for compute efficiency; trained without labels. “In terms of models, we train a ViT model (Dosovitskiy et al., 2021) with 1B parameters and distill it into a series of smaller models” (PDF p. 1)
 - Zhou 2022, iBOT: image BERT pre-training with online tokenizer (`zhou2022ibot`; method; no page here). For: training method that combines and scales existing techniques. Kept: the self-distillation training with an image-level and a masked patch-level objective. Changed: separate heads for the two objectives, Sinkhorn-Knopp centering, an added regularizer, a high-resolution phase and a faster implementation. “We revisit existing discriminative self-supervised approaches that learn features at both the image and patch level, such as iBOT (Zhou et al., 2022a), and we reconsider some of their design choices under the lens of a larger dataset.” (PDF p. 2)
 
+**Undecided**
+
+- Yalniz 2019, Billion-scale semi-supervised learning for image classification. For: The paper says that its way of building a training set borrows from image retrieval, names this work for enlarging a training set by retrieval, and states what it does differently: it uses no labels, no accompanying data and no network trained beforehand to filter the images. Against: Retrieval is one stage of a longer procedure for collecting images. Where the paper says what is new, it names the procedure as a whole and not this stage.
+- Zhai 2022, Scaling vision transformers. For: The largest network of the paper, ViT-g, follows the design of this work with slight changes, so that it computes more efficiently. Against: The only changes that the paper names are sizes: how many numbers describe each image patch, and how many attention heads there are. It does not offer these as new.
+
 **Line of research**
 
 - Image retrieval (Weinzaepfel 2021, Radenović 2018, Berman 2019, Douze 2009, Tolias 2016, Revaud 2019): the dataset construction 'borrows from the image retrieval community'.
@@ -154,21 +159,21 @@ The paper adapts a discriminative self-supervised recipe to make large curated p
 
 ## Connections
 
-- [src-dino-2021](src-dino-2021.md) (builds-on) DINO: DINOv2 combines DINO’s training objective with iBOT’s. The DINO objective compares features from different crops of the same image.
+- [src-dino-2021](src-dino-2021.md) (builds-on) DINO: DINOv2 combines DINO’s training objective with iBOT’s. Its image-level objective compares features from different crops of the same image.
 - [src-knowledge-distillation-2015](src-knowledge-distillation-2015.md) (builds-on) Knowledge distillation (the 2015 paper): The smaller DINOv2 models are made by knowledge distillation, for which the paper cites Hinton and co-authors: a small model learns to reproduce the outputs of a large, finished one instead of being trained from scratch.
 - [src-vit-2020](src-vit-2020.md) (builds-on) ViT: DINOv2 trains a Vision Transformer without labels and uses it to train smaller models. The Vision Transformer treats patches of an image like words in a text.
 - [src-adam-2014](src-adam-2014.md) (uses) Adam: DINOv2 is trained with AdamW, a later version of the optimisation method Adam.
 - [src-deit-2020](src-deit-2020.md) (uses) DeiT: For one check, DINOv2 adopts the fine-tuning procedure from DeiT III, a later version of DeiT, and keeps its training settings.
 - [src-faiss-2024](src-faiss-2024.md) (uses) Faiss: DINOv2 uses Faiss to index numerical descriptions of images and search them in batches, both to find duplicates and to retrieve similar images.
 - [src-flashattention-2022](src-flashattention-2022.md) (uses) FlashAttention: DINOv2 uses its own version of FlashAttention, a way of computing the attention layers of the network that needs less memory and time.
-- [src-llama-2023](src-llama-2023.md) (uses) LLaMA: To estimate training emissions, DINOv2 uses the LLaMA paper’s assumptions about data centre energy efficiency and the carbon intensity of grid electricity.
+- [src-llama-2023](src-llama-2023.md) (uses) LLaMA: DINOv2 adopts the LLaMA paper’s values for data centre energy efficiency and the carbon intensity of grid electricity.
 - [src-moco-2019](src-moco-2019.md) (uses) MoCo: DINOv2 builds part of its teacher network as a running average of earlier states of the student network, and cites MoCo for this way of updating.
 - [src-simclr-2020](src-simclr-2020.md) (uses) SimCLR: DINOv2 takes over a test procedure from SimCLR: the same set of image classification tasks, each solved by a simple classifier on top of the finished image features.
 - [src-swav-2020](src-swav-2020.md) (uses) SwAV: DINOv2 borrows one step from SwAV: a procedure that normalises the teacher network's outputs over a whole batch of images. It replaces the centering step of DINO and iBOT.
 - [src-clip-2021](src-clip-2021.md) (compares-with) CLIP: DINOv2 compares its features with CLIP’s. CLIP learns from images paired with text, while DINOv2 learns from images alone.
 - [src-mae-2021](src-mae-2021.md) (compares-with) MAE: DINOv2 compares itself with MAE, which learns by filling in hidden parts of an image. According to the paper, MAE features need further training with labels, while those of DINOv2 work as they are.
-- [src-swin-2021](src-swin-2021.md) (compares-with) Swin Transformer: DINOv2 is set beside other self-trained models in a test of image classification, among them EsViT, whose underlying network is a Swin Transformer.
-- [contrastive-learning](../concepts/contrastive-learning.md) (contrasts-with) Contrastive learning: Contrastive learning distinguishes between examples, while the DINOv2 objective described here trains a student network to agree with a teacher network on different crops of one image.
+- [src-swin-2021](src-swin-2021.md) (compares-with) Swin Transformer: DINOv2 is compared in a table with other models, among them EsViT, whose underlying network is a Swin Transformer.
+- [contrastive-learning](../concepts/contrastive-learning.md) (contrasts-with) Contrastive learning: DINOv2 trains a student network to match a teacher network’s output from a different crop of the same image.
 - [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: DINOv2 is a large-scale test of this idea: it asks whether a model that learns from images alone, without labels or captions, can deliver image features that serve many tasks.
 - [src-oncoformer-2026](src-oncoformer-2026.md) (later-work) Oncoformer: A later paper that takes something from this work into its own.
 - [src-platonic-representation-jepa-2026](src-platonic-representation-jepa-2026.md) (later-work) Platonic Representation Hypothesis with JEPAs: A later paper that takes something from this work into its own.

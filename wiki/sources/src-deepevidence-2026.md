@@ -3,7 +3,7 @@ title: "Empowering biomedical evidence exploration and synthesis with deep knowl
 type: source
 tags: [agent, LLM, deep-research, multi-agent, knowledge-graph, biomedical, evidence-synthesis, tool-use, code-execution, benchmark, health-bio]
 created: 2026-09-25
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [wang2026deepevidence]
 audit_scope: facts-and-teaching
@@ -132,7 +132,7 @@ The Supplementary Information adds two figures (gene-level correctness on target
 
 **Source not named**
 
-- breadth-first and depth-first research: set against the conventional graph searches BFS and DFS, for which no reference is given.
+- breadth-first and depth-first research: set against the conventional graph searches BFS and DFS; no source is given for the two strategies or for these algorithms, only a work on a biomedical network (Bell 2011) where the discussion mentions such searches over knowledge graphs.
 - the orchestrator with specialized subagents: no source is given beyond the software library used.
 - the evidence graph as the agent's memory: no source is given.
 - the benchmark tasks on mechanism of action, target identification, metabolic flux, surrogate endpoints and evidence gaps: described as curated by the authors.

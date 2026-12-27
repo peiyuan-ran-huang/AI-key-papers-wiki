@@ -9,7 +9,7 @@ sources: [margolis2026drugtargetworld]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-10
 audited_by: paper-audit-v0.23.0
-cross_model_verified_by: codex(gpt-6.2-sol)   # Gate 2 under the _meta/agent-runtime.md writer-family route (mixed authorship: Codex ingest 7ba63e8a + Claude FIX-1 and FIX-2): codex(gpt-6.2-sol) + claude(claude-opus-5-5), both arms, GPT arm codex exec --profile verify with profile-load check match (gpt-6.2-sol, xhigh), Claude arm claude -p --model opus, modelUsage claude-opus-5-5 only; report _meta/audit-reports/2026-12-10-0353-src-drugtargetworld-2026.md
+cross_model_verified_by: codex(gpt-6.2-sol)
 cross_model_verified_on: 2026-12-10
 citation_key: margolis2026drugtargetworld
 arxiv_id: "2610.09558"

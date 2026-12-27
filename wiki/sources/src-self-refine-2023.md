@@ -3,7 +3,7 @@ title: "Self-Refine: Iterative refinement with self-feedback"
 type: source
 tags: [self-refine, LLM, NLP, prompting, in-context-learning, feedback, iterative-refinement, test-time, code-generation, reasoning, GPT-4]
 created: 2026-06-26
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [madaan2023selfrefine]
 citation_key: madaan2023selfrefine
@@ -133,7 +133,7 @@ A **single frozen LLM, used three ways at test time, refines its own output with
 
 **Source not named**
 
-- A single model as writer, critic and refiner: the paper calls itself the only method that does this and names no source.
+- A single model as writer, critic and refiner: the paper calls itself the only method that does this and names no earlier method as its source; as its motive it gives how humans revise their own drafts (Simon 1962, Flower and Hayes 1981, Amabile 1983).
 
 **Led to**
 
@@ -191,7 +191,7 @@ A **single frozen LLM, used three ways at test time, refines its own output with
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - 2026-06-26 — **Ingested** from `raw/papers/src-self-refine-2023.pdf` → `draft` (category `agent`, architecture `other`, paradigm `other`). The fourth `agent`-batch (batch 2) page, immediate successor to [Tree of Thoughts](src-tot-2023.md) and a peer/concurrent of [CoT](src-cot-2022.md) / [Self-Consistency](src-self-consistency-2022.md) / ToT; `citation_key` `madaan2023selfrefine` (first author Aman Madaan, CMU LTI; `arxiv_id` 2303.17651 verified from the PDF p.1 margin + arXiv abs title-match); `year` `2023` (arXiv 2303.17651 and the NeurIPS 2023 venue are both 2023; in-hand PDF marked "Preprint. Under review."). `lineage: [brown2020gpt3]` — Self-Refine is entirely few-shot-prompt-driven over a frozen LM, so only the few-shot-prompting parent is in lineage. Figures deferred (text-first) — every result number lives in the verbatim-transcribed Tables 1/2/4 + Figure 4. Tier-1 light review 8/8 pass (Table 1 `-layout` row-interleaving displacement reconstructed and visually confirmed against PDF p.5).
 - 2026-06-26 — **`draft → audit-passed`** (Gate 1+2 substantive adversarial + genuine cross-model; audit-id `b54607fb`; report `_meta/audit-reports/2026-06-26-2205-src-self-refine-2023.md`). Gate 1 = 7 fresh-spawn Opus theme-rounds R1–R7 + V-round → **0 Critical / 3 Major / ~8 Minor** → first-pass **needs-fix**. The 3 Major: **M1** the Table-1 Acronym Generation row blanked the ChatGPT (27.2→37.2) + GPT-4 (30.4→56.0) cells at ingest — V-round (PDF p.5 re-render) confirmed a real **data omission**; **M2** `## Figures` "no quantitative content is lost by deferral" overclaim (Self-Refine has numeric appendix Figs 6/14/11); **M3** `## Key innovation` mislabelled error-recognition as the §6 "main limitation" (the actual main limitation = sufficient few-shot/instruction-following ability, src §6 L551). Per the "foolproof" [translated from Chinese] mandate **FIX-1** applied 9 edits (the 3 Major + 6 Minors: fill the Acronym cells with the verified source values; narrow the figures claim; reword the main-limitation; add the 3 other §6 limitations [English-only, closed-source, misuse]; un-mark Reflexion-concurrent as in-paper [App B]; scope 94% to ChatGPT feedback; 2-segment Connections wikilinks; clarify ≈35 figures; soften "ToT ref [20]"). A blind fresh-spawn Opus re-verify of all 6 change-clusters returned **all-faithful**, with M1 **triple-independently confirmed** (ingest visual read + Gate-2 codex + the CI Table 13 found by the re-verify); a "foolproof" [translated from Chinese] quote-fidelity deep-check confirmed all 4 `## Quotes` verbatim (no FIX-2). Gate 2 = genuine cross-model GPT-5 (`codex exec -m gpt-5.5`, smoke `MODEL=GPT-5 Codex`) over a bounded 49-item checklist → **`verified=48 mismatch=0 extraction-suspect=0 not-in-source=1` → CLEAN** (the 1 NOT-IN-SOURCE = the NeurIPS-2023 venue, DBLP-verified external metadata absent from the preprint PDF text; the `-layout`-displaced Table 1 confirmed by internal consistency, no adjudication needed). Final verdict **passed** (0C/0M residual).

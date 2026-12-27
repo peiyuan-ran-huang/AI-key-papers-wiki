@@ -3,12 +3,12 @@ title: "Mastering the game of Go with deep neural networks and tree search (Alph
 type: source
 tags: [RL, CNN, AlphaGo, MCTS, Go, policy-network, value-network, self-play, game-playing]
 created: 2026-06-25
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-10-22
 audited_by: paper-audit-v0.21.2
-cross_model_verified_by: codex(gpt-6.1-sol)   # dual Gate 2 2026-10-22 (owner ruling 2026-10-22, p35 only; Claude Step-6 FIX-1..5, FIX-4 and FIX-5 under owner grants): codex(gpt-6.1-sol) + claude(claude-opus-5-5), report _meta/audit-reports/2026-10-22-2009-src-alphago-2016-audit.md
+cross_model_verified_by: codex(gpt-6.1-sol)
 cross_model_verified_on: 2026-10-22
 sources: [silver2016alphago]
 citation_key: silver2016alphago
@@ -18,7 +18,7 @@ category: rl
 architecture_family: hybrid
 paradigm: reinforcement-learning
 key_innovation: "The first program to defeat a human professional at full-sized Go, by combining deep convolutional policy and value networks — trained by supervised learning from human expert games then reinforcement learning from self-play — with Monte Carlo tree search to reduce the search's breadth and depth."
-lineage: [tesauro1996rollout, sheppard2002scrabble, coulom2006mcts, kocsis2006uct, coulom2007elo]
+lineage: [tesauro1996rollout, sheppard2002scrabble, coulom2006mcts, kocsis2006uct, coulom2007elo, maddison2015go]
 task: go-playing
 venue: "Nature 529 (2016), pp 484–489"
 ---
@@ -137,6 +137,7 @@ AlphaGo's enduring contribution is the **architecture of "learned policy + learn
 - Coulom, 2006, Efficient selectivity and backup operators in Monte-Carlo tree search (`coulom2006mcts`; method; no page here). For: A new search algorithm that combines Monte Carlo simulation with value and policy networks. Kept: Monte Carlo tree search: a tree that grows with each simulated game and stores an average result for every move, which guides the next simulations. Changed: Neural networks enter the search: the policy network gives each move a prior probability, and the value network judges positions beside the simulated games. “Monte Carlo tree search (MCTS) \[11,12\] uses Monte Carlo rollouts to estimate the value of each state in a search tree.” (PDF p. 1)
 - Kocsis, 2006, Bandit based Monte-Carlo planning (UCT) (`kocsis2006uct`; method; no page here). For: A new search algorithm that combines Monte Carlo simulation with value and policy networks. Kept: Monte Carlo tree search is kept: the program estimates how good a position is by playing out many simulated games from it. Changed: The paper joins this search with two neural networks, a policy network and a value network, which select moves and evaluate positions. “Monte Carlo tree search (MCTS) \[11,12\] uses Monte Carlo rollouts to estimate the value of each state in a search tree.” (PDF p. 1)
 - Coulom, 2007, Computing Elo ratings of move patterns in the game of Go (`coulom2007elo`; idea; no page here). For: The training of these networks by a combination of supervised learning from human games and reinforcement learning from self-play. Kept: The idea of training a move-choosing component to predict the moves of human experts is kept. Changed: The paper trains a policy network for this task and then improves it further by letting it learn from the outcomes of games played against itself. “For the first stage of the training pipeline, we build on prior work on predicting expert moves in the game of Go using supervised learning” (PDF p. 1)
+- Maddison, 2015, Move evaluation in Go using deep convolutional neural networks (`maddison2015go`; method; no page here). For: The training of these networks by a combination of supervised learning from human games and reinforcement learning from self-play. Kept: A convolutional network learns from the moves of human experts which move comes next. Changed: This is only the first stage: the network is then trained further by reinforcement learning on games against earlier versions of itself. “For the first stage of the training pipeline, we build on prior work ... on predicting expert moves in the game of Go using supervised ... learning13,21–24” (PDF p. 1)
 
 **Line of research**
 
@@ -198,7 +199,7 @@ AlphaGo's enduring contribution is the **architecture of "learned policy + learn
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - 2026-06-25 — **Ingested** from `raw/papers/src-alphago-2016.pdf` → `draft` (category `rl`, architecture `hybrid`, paradigm `reinforcement-learning`).
 - 2026-06-25 — **`draft → audit-passed`** (Gate 1+2 substantive adversarial + genuine cross-model; audit-id `c597824b`; report `_meta/audit-reports/2026-06-25-2053-src-alphago-2016.md`). Gate 1 = 7 fresh-spawn Opus theme-rounds R1–R7 → 0 Critical / 0 Major / 2 Minor (Deep Blue out-of-source specifics re-flagged external; Lee Sedol "two months" → "weeks after publication, March 2016"). Gate 2 codex(gpt-5.5)/MODEL=GPT-5: the INITIAL run returned **MISMATCHES-FOUND** — 1 genuine attribution mismatch (GM-1: the `## Connections` `monte-carlo-tree-search` typed verb `introduces` implied AlphaGo invented MCTS, which predates it — Coulom 2006 / Kocsis & Szepesvári 2006). FIX-1 corrected it (`introduces → builds-on` + gloss) and the post-fix codex re-run returned **CLEAN** (verified=81, mismatch=0); 3 EXTRACTION-SUSPECT (ED Table 5 params n_vl=3 / n_thr=40 / c_puct=5, `-layout` last-column displacement) blind-adjudicated resolved-in-favour by 2 fresh-spawn Opus visual-render witnesses (PDF p.14, reconciliation 3=3).

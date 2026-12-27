@@ -19,7 +19,7 @@ venue: "OpenAI technical report, February 15, 2024"
 audit_scope: facts-and-teaching
 audited_on: 2026-12-21
 audited_by: paper-audit-v0.26.0
-cross_model_verified_by: codex(gpt-6.2-sol)   # dual Gate 2 under ADR 0031 § 2026-12-20 audit addendum p235, approval 4 and ADR 0032 (mixed authorship: Codex ingest e39ea20b + Claude U5g edit 0432ec8b, pre-audit step FIX-0 and FIX-1): codex(gpt-6.2-sol) + claude(claude-opus-5-5), one chunk per arm, both CLEAN, report _meta/audit-reports/2026-12-21-0040-src-sora-2024.md
+cross_model_verified_by: codex(gpt-6.2-sol)
 cross_model_verified_on: 2026-12-21
 ---
 > **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)

@@ -3,7 +3,7 @@ title: "You only look once: unified, real-time object detection (YOLO)"
 type: source
 tags: [CNN, CV, object-detection, real-time]
 created: 2026-06-07
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [redmon2016yolo]
 audit_scope: facts-and-teaching
@@ -18,7 +18,7 @@ category: cv
 architecture_family: cnn
 paradigm: supervised
 key_innovation: "Reframes object detection as a single regression problem: one convolutional network maps the full image directly to an S×S×(B∗5+C) tensor of bounding boxes and class probabilities in a single evaluation — base YOLO runs at 45 fps (Fast YOLO 155 fps at more than twice the mAP of other real-time detectors)."
-lineage: [redmon2014multigrasp, szegedy2014googlenet]
+lineage: [erhan2014multibox, girshick2014rcnn, redmon2014multigrasp, szegedy2014googlenet]
 task: object-detection
 venue: "CVPR 2016, pp. 779–788 (external context, CVF Open Access-verified; the in-hand source is arXiv:1506.02640v5, 9 May 2016, which carries no venue stamp)"
 ---
@@ -149,23 +149,29 @@ R-CNN "drops off considerably when applied to artwork" (its Selective Search pro
 > Figure images extracted **2026-06-07** via the vetted Docling sidecar (`paper-ingest/scripts/extract-figures.py`, wrapper `0.4-aikp.1`); manifest: `wiki/source-figures/src-yolo-2016/manifest.json`. All 10 PDF pages were read as visual renders at ingest. The manifest's idx-4 file `fig-05-page-8.png` is a **combined capture of PDF p. 8**: it contains BOTH Figure 5 (Picasso PR curves + quantitative table, caption included) and Figure 6's qualitative image grid in one image — the manifest labels it "Figure 6" only (v0.1 wrapper limitation; the manifest is extractor ground-truth and is not hand-edited, so the discrepancy is documented here instead — established at the R6 audit round). Figure 5's quantitative table is also transcribed in `## Results` above. Docling additionally detected 4 tables (not copied into the manifest; v0.1 limitation).
 
 - **Figure 1 — The YOLO Detection System.** "Processing images with YOLO is simple and straightforward. Our system (1) resizes the input image to 448 × 448, (2) runs a single convolutional network on the image, and (3) thresholds the resulting detections by the model's confidence."
-  *Figure omitted in the public edition; see Figure 1 in the [original paper](https://arxiv.org/abs/1506.02640).*
+  ![Figure 1 — the three-step YOLO detection system](../figures/src-yolo-2016/fig-01-page-1.png)
   *Source: Redmon et al. (2016), "You Only Look Once: Unified, Real-Time Object Detection", Fig 1.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 2 — The Model.** "Our system models detection as a regression problem. It divides the image into an S × S grid and for each grid cell predicts B bounding boxes, confidence for those boxes, and C class probabilities. These predictions are encoded as an S × S × (B ∗ 5 + C) tensor."
-  *Figure omitted in the public edition; see Figure 2 in the [original paper](https://arxiv.org/abs/1506.02640).*
+  ![Figure 2 — the S×S grid, box+confidence predictions, class probability map, final detections](../figures/src-yolo-2016/fig-02-page-2.png)
   *Source: Redmon et al. (2016), "You Only Look Once: Unified, Real-Time Object Detection", Fig 2.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 3 — The Architecture.** "Our detection network has 24 convolutional layers followed by 2 fully connected layers. Alternating 1 × 1 convolutional layers reduce the features space from preceding layers. We pretrain the convolutional layers on the ImageNet classification task at half the resolution (224 × 224 input image) and then double the resolution for detection."
-  *Figure omitted in the public edition; see Figure 3 in the [original paper](https://arxiv.org/abs/1506.02640).*
+  ![Figure 3 — 24 conv layers + 2 FC layers ending in the 7×7×30 output tensor](../figures/src-yolo-2016/fig-03-page-3.png)
   *Source: Redmon et al. (2016), "You Only Look Once: Unified, Real-Time Object Detection", Fig 3.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 4 — Error Analysis: Fast R-CNN vs. YOLO.** "These charts show the percentage of localization and background errors in the top N detections for various categories (N = # objects in that category)." Pie charts; values transcribed in `## Results`.
-  *Figure omitted in the public edition; see Figure 4 in the [original paper](https://arxiv.org/abs/1506.02640).*
+  ![Figure 4 — error-type pie charts for Fast R-CNN vs YOLO](../figures/src-yolo-2016/fig-04-page-6.png)
   *Source: Redmon et al. (2016), "You Only Look Once: Unified, Real-Time Object Detection", Fig 4.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 5 — Generalization results.** Caption verbatim from the p. 8 render: "Figure 5: Generalization results on Picasso and People-Art datasets." — panel "(a) Picasso Dataset precision-recall curves."; panel "(b) Quantitative results on the VOC 2007, Picasso, and People-Art Datasets. The Picasso Dataset evaluates on both AP and best F₁ score." The quantitative table is transcribed in `## Results`; the figure occupies the upper portion of the combined p. 8 capture below.
-  *Figure omitted in the public edition; see Figure 5 in the [original paper](https://arxiv.org/abs/1506.02640).*
+  ![Figure 5 — Picasso PR curves and VOC/Picasso/People-Art quantitative table (upper portion of the combined capture)](../figures/src-yolo-2016/fig-05-page-8.png)
   *Source: Redmon et al. (2016), "You Only Look Once: Unified, Real-Time Object Detection", Fig 5.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 6 — Qualitative Results.** "YOLO running on sample artwork and natural images from the internet. It is mostly accurate although it does think one person is an airplane." (Lower portion of the same combined p. 8 capture, file `fig-05-page-8.png` — the extractor's sequential file naming.)
-  *Figure omitted in the public edition; see Figure 6 in the [original paper](https://arxiv.org/abs/1506.02640).*
+  ![Figure 6 — qualitative detections on artwork and internet images (lower portion of the combined capture)](../figures/src-yolo-2016/fig-05-page-8.png)
   *Source: Redmon et al. (2016), "You Only Look Once: Unified, Real-Time Object Detection", Fig 6.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 ## Key innovation
 
@@ -176,6 +182,8 @@ R-CNN "drops off considerably when applied to artwork" (its Selective Search pro
 
 **Grew out of**
 
+- Erhan, 2014, Scalable object detection using deep neural networks (MultiBox) (`erhan2014multibox`; method; no page here). For: YOLO, a detector that treats detection as one regression from the full image to boxes and class probabilities. Kept: A convolutional network predicts directly where the boxes around objects lie. Changed: The network also names the object in each box, so that it is a complete detector and not one step of a longer procedure. “Both YOLO and MultiBox use a convolutional network to predict bounding boxes in an image but YOLO is a complete detection system.” (PDF p. 5)
+- Girshick, 2014, Rich feature hierarchies for object detection (R-CNN) (`girshick2014rcnn`; method; no page here). For: YOLO, a detector that treats detection as one regression from the full image to boxes and class probabilities. Kept: Boxes that may hold an object are proposed and then scored with features from a convolutional network. Changed: Proposing and scoring are joined in one network that is trained as a whole, instead of separate parts one after the other. “YOLO shares some similarities with R-CNN. Each grid cell proposes potential bounding boxes and scores those boxes using convolutional features.” (PDF p. 5)
 - Redmon, 2014, Real-time grasp detection using convolutional neural networks (MultiGrasp) (`redmon2014multigrasp`; method; no page here). For: YOLO, a detector that treats detection as one regression from the full image to boxes and class probabilities. Kept: The grid approach to prediction by regression. Changed: From one graspable region in an image with one object to boxes and class probabilities for many objects of many classes. “Our work is similar in design to work on grasp detection by Redmon et al \[27\]. Our grid approach to bounding box prediction is based on the MultiGrasp system for regression to grasps.” (PDF p. 5)
 - [GoogLeNet](src-googlenet-2014.md) (`szegedy2014googlenet`; method). For: YOLO, a detector that treats detection as one regression from the full image to boxes and class probabilities. Kept: The design of an image classification network, taken as the example for the detection network. Changed: The inception modules are replaced by 1 × 1 reduction layers followed by 3 × 3 convolutional layers. “Our network architecture is inspired by the GoogLeNet model for image classification \[34\].” (PDF p. 2)
 
@@ -189,10 +197,10 @@ R-CNN "drops off considerably when applied to artwork" (its Selective Search pro
 - [src-vggnet-2014](src-vggnet-2014.md) (uses) VGGNet: Besides their own network, the authors also train YOLO on the VGG-16 network. That version is more accurate but slower, so the rest of the paper keeps to the faster networks.
 - [src-faster-rcnn-2015](src-faster-rcnn-2015.md) (compares-with) Faster R-CNN: YOLO predicts boxes and object classes in one pass, while Faster R-CNN first proposes boxes. In the paper’s test, YOLO ran faster and the VGG-16 version of Faster R-CNN scored higher on detection.
 - [convolution](../concepts/convolution.md) (applies) Convolution: YOLO is one convolutional network: its first, convolutional layers draw features from the image, and fully connected layers turn these into boxes and class probabilities.
-- intersection-over-union (applies) Intersection over union: YOLO gives each box a confidence that should equal the overlap between that box and the true one, measured as intersection over union. In training, the same measure decides which predictor is responsible for an object.
-- non-maximum-suppression (applies) Non-maximum suppression: YOLO can use non-maximum suppression at the end to remove repeated detections of one object; the paper says that this step matters less for YOLO than for R-CNN or DPM.
 - object-detection (applies) Object detection: YOLO is a method for object detection: from one look at an image, a single network predicts boxes around the objects and says to which class each belongs.
 - [dropout](../concepts/dropout.md) (related) Dropout: YOLO uses dropout after its first fully connected layer, together with altered copies of the training images, to avoid fitting the training data too closely.
+- intersection-over-union (related) Intersection over union: YOLO gives each predicted box a confidence score that should equal its overlap with the true box, measured as intersection over union. The same measure decides which predictor is responsible for an object.
+- non-maximum-suppression (related) Non-maximum suppression: YOLO can use non-maximum suppression to remove repeated detections, which improves its results somewhat; the paper says that this step is less critical for YOLO than for R-CNN or DPM.
 - [transfer-learning](../concepts/transfer-learning.md) (related) Transfer learning: The convolutional layers of YOLO are first trained to classify the images of ImageNet. The network is then converted to a detector by adding new layers.
 - [src-detr-2020](src-detr-2020.md) (later-work) DETR: A later paper that sets itself beside this work.
 - [src-swin-2021](src-swin-2021.md) (later-work) Swin Transformer: A later paper that sets itself beside this work.
@@ -239,7 +247,7 @@ R-CNN "drops off considerably when applied to artwork" (its Selective Search pro
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - [migration] 2026-06-07 — status `canonical` → `ai-verified` (constitution v0.4). The new ladder inserts an `ai-verified` level meaning "all three AI audit gates cleared"; `canonical` now additionally requires human review (`human_reviewed_by` / `human_reviewed_on`), which this page has not had. A re-classification, not a demotion: the four AI-audit fields are preserved, and this page's Gate-3 clearance is the existing `[promote] … → canonical (gate3-id …)` line in `wiki/log.md` (now read as the `ai-verified` clearance).
 - [maintenance] 2026-06-10 — Fable 5 full re-verification (5-dimension fan-out vs raw PDF + extracts; report `_meta/audit-reports/2026-06-10-src-yolo-2016-reverify.md`). All numbers (Table 1/2/3, Fig 4 error analysis, Fig 5 generalizability, loss Eq 3), metadata, figures, and prose re-verified clean. The 6-`## Figures`-blocks-vs-5-manifest-figs item was re-confirmed as the documented benign p.8 combined-capture disposition (not re-flagged). 3 qualifier-fidelity fixes applied (each verified against the extract): (1) §2.2 — "most grid cells contain no object" → "many grid cells…" (source: "many grid cells do not contain any object"; "most" overstated a majority); (2) §2.2 schedule — "starting high diverges" → "starting high often diverges" (restored the source's "often" modal: "our model often diverges due to unstable gradients") and moved the quote boundary to include "often diverges"; (3) §2.4 Limitations — "new or unusual aspect ratios" → "…aspect ratios or configurations" (restored the dropped second failure mode "or configurations"). Status stays `ai-verified`; the four AI-audit fields preserved (qualifier-force restoration, no numeric change).

@@ -1,0 +1,6 @@
+# Papers may not be passed on, and trash is only for undoing.
+/papers/
+/trash/
+__pycache__/
+*.part
+.trash/

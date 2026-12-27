@@ -3,7 +3,7 @@ title: "A Programming Paradigm for Spatiotemporal Composability"
 type: source
 tags: [cordis, agent, programming-languages, dynamic-composition, effects, coeffects, hot-module-replacement]
 created: 2026-10-05
-last_updated: 2026-12-26
+last_updated: 2026-12-27
 status: cross-verified
 sources: [shi2026cordis]
 citation_key: shi2026cordis
@@ -13,7 +13,7 @@ category: agent
 architecture_family: other
 paradigm: other
 key_innovation: "The context paradigm combines runtime-tracked revertible effects with reactively resolved coeffects, giving a calculus and Cordis implementation for dynamic component composition under explicit recovery and independence conditions."
-lineage: [lucassen1988polymorphic, swift2003nooks, cervantes2004gravity, escoffier2007ipojo, kim2011inverse, petricek2013coeffects, petricek2014coeffects, heunen2018reversible, osgialliance2020core, shigma2023cordis, fowler2004injection]
+lineage: [lucassen1988polymorphic, swift2003nooks, cervantes2004gravity, escoffier2007ipojo, kim2011inverse, petricek2013coeffects, petricek2014coeffects, heunen2018reversible, brachthauser2020effekt, osgialliance2020core, shigma2023cordis, fowler2004injection]
 audit_scope: facts-and-teaching
 audited_on: 2026-10-19
 audited_by: paper-audit-v0.20.0
@@ -208,23 +208,24 @@ Inverse composition over component lifetimes works with reactive requirements an
 - Petricek 2013, Coeffects: unified static analysis of context-dependence (`petricek2013coeffects`; idea; no page here). For: Reactive coeffects. Kept: the notion of a coeffect: a declared account of what a computation requires from its context. Changed: from a static analysis at compile time to a runtime mechanism: each change of the context is classified against a component's specification and activates or deactivates it. “These two directions are what effect systems \[16, 17\] and coeffect systems \[18, 19\] formalize: effects provide the formal vocabulary for reasoning about environmental modifications, and coeffects for reasoning about environmental requirements.” (PDF p. 6)
 - Petricek 2014, Coeffects: a calculus of context-dependent computation (`petricek2014coeffects`; idea; no page here). For: Reactive coeffects. Kept: The concept of a coeffect is kept: a formal description of what a piece of software needs from its surroundings. Changed: The earlier concept is checked before the program runs; the paper turns it into a mechanism that settles such needs while the program is running. “Dually to effects, a coeffect system \[18, 31\] enriches the context rather than the type” (PDF p. 7)
 - Heunen 2018, Reversible effects as inverse arrows (`heunen2018reversible`; idea; no page here). For: Revertible effects. Kept: The idea is kept that every change a program makes to its surroundings (an effect) comes together with the means to undo it. Changed: The means to undo are tracked while the program runs, whereas in the earlier work the whole computation is reversible by its mathematical construction. “This is the formal account closest to our revertible effects: both pair each effect with the means to undo it rather than discharging it through a handler. The two differ in where reversibility resides” (PDF p. 78)
+- Brachthäuser 2020, Effects as capabilities (Effekt) (`brachthauser2020effekt`; idea; no page here). For: Context paradigm. Kept: The context of a program, meaning what its surroundings provide, hands out the abilities that a part of the program may use. Changed: The control moves from the check before the program runs to the running program, and every change to the context gets a counterpart that undoes it. “The extension closest to our work is Brachthäuser et al.‘s Effekt language, which reinterprets effect types as capabilities \[87, 88\]” (PDF p. 77)
 - OSGi Alliance 2020, OSGi Core Release 8 (`osgialliance2020core`; idea; no page here). For: Reactive coeffects. Kept: components declare the services they need, and the runtime switches them on and off as those services appear and disappear. Changed: switching off undoes the component's recorded effects automatically instead of through a hand-written callback, and waits for asynchronous teardown; the whole is given a formal theory of coeffects. “The closest precedent to our reactive coeffects reacts to service availability. OSGi’s Declarative Services and iPOJO \[121, 122\] let components declare provided and required services, with the runtime automatically activating and ... them as services appear and disappear” (PDF p. 82)
 - Cordis v3, no year or reference given (before 2026), earlier version of the framework (`shigma2023cordis`; method; no page here). For: Cordis, the meta-framework. Kept: the core compositional model, which is shared across both versions. Changed: Cordis v4 refines the effect and coeffect semantics and redesigns the loader. “Koishi currently uses Cordis v3. This paper presents Cordis v4, which refines the effect and coeffect semantics and redesigns the loader; the core compositional model is shared across both versions.” (PDF p. 69)
 - Fowler, before 2026 (no year in the paper), Inversion of control containers and the dependency injection pattern (`fowler2004injection`; idea; no page here). For: Reactive coeffects. Kept: components receive what they need from a container that binds keys to values. Changed: the container becomes a typed coeffect context whose bindings carry an inverse and whose changes activate or deactivate the dependent components. “Traditional inversion-of-control (IoC) containers \[39\] typically model dependencies as simple key-value mappings. This section formalizes IoC as a coeffect context that synergizes with revertible effects” (PDF p. 17)
 
 **Source not named**
 
-- Calculus of dynamic composition: no source for its rules, only for single proof tools.
+- Calculus of dynamic composition: no source for its rules as a whole; works are cited only for single elements, such as the fresh names of running components (Pitts and Stark 1993) and some tools in the proofs.
 - Declarative component loader with configuration reconciliation: no source.
 - Hot module replacement: other implementations are named only for the difference.
 - Context paradigm: compared with functional, imperative, context-oriented and aspect-oriented programming, no source named.
 
 ## Connections
 
+- dependency-injection (applies) Dependency injection: The paper treats supplying what software components depend on as dependency injection. The dependency injection frameworks it discusses supply dependencies when components start, and its own mechanism also activates or deactivates components as those dependencies become available or unavailable.
 - observational-equivalence (applies) Observational equivalence: The paper’s recovery guarantee treats two context states as equivalent when no sequence of operations can tell them apart.
 - software-effects (applies) Software effects: The paper takes the classical concept of effects, the ways in which a computation modifies its environment, and makes them reversible: the running system holds an undo step for every change to the context, so that the context is recovered when a component is removed.
 - [src-memgpt-2023](src-memgpt-2023.md) (cites) MemGPT: The Cordis paper cites MemGPT, a system that manages storage tiers to extend the limited context of a language model, for the memory systems in agent harnesses. Harnesses that change their own components while running are one of its motivating examples.
-- dependency-injection (related) Dependency injection: The paper treats supplying what software components depend on as dependency injection. The dependency injection frameworks it discusses supply dependencies when components start, and its own mechanism also activates or deactivates components as those dependencies become available or unavailable.
 
 ## Common confusions
 

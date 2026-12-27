@@ -19,7 +19,7 @@ lineage: [bradley1952paired, ziegler2019finetuning]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-17
 audited_by: paper-audit-v0.25.0
-cross_model_verified_by: claude(claude-opus-5-5)   # Gate 2 under ADR 0032 (GPT-only authorship: Codex ingest a04aefff): claude(claude-opus-5-5), all two chunks CLEAN, report _meta/audit-reports/2026-12-17-0556-src-dpo-2023.md
+cross_model_verified_by: claude(claude-opus-5-5)
 cross_model_verified_on: 2026-12-17
 ---
 > **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an Anthropic Claude model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)

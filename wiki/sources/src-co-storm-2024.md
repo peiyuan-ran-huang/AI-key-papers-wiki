@@ -3,7 +3,7 @@ title: "Co-STORM: into the unknown unknowns: engaged human learning through part
 type: source
 tags: [NLP, agent, LLM, multi-agent, information-seeking, human-in-the-loop, retrieval-augmented-generation, mind-map, dataset, evaluation, prompting]
 created: 2026-09-25
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [jiang2024costorm]
 citation_key: jiang2024costorm
@@ -16,7 +16,7 @@ paradigm: other   # taxonomy bucket: no training of any kind; zero-shot promptin
 task: [complex-information-seeking, long-form-report-generation]
 venue: "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing (EMNLP 2024, Miami, Florida, USA), pp. 9917–9955, DOI 10.18653/v1/2024.emnlp-main.554. arXiv 2408.15232 v1 27 Aug 2024; the ingested PDF is arXiv v2 (17 Oct 2024), whose arXiv comment reads 'EMNLP 2024 Main'."
 key_innovation: Co-STORM, an information-seeking system in which a human user observes, and can join at any time, a round-table discourse among search-grounded LM "experts" with different perspectives and an LM "moderator" that asks questions from retrieved but not-yet-used information, while a dynamically updated mind map organises what has been found and later serves as the outline of a cited report; evaluated on WildSeek, a new dataset of real users' topics and goals.
-lineage: [buzan1974noting, shao2024storm]
+lineage: [buzan1974noting, nussbaum2008discourse, shao2024storm]
 audit_scope: facts-and-teaching
 audited_on: 2026-11-01
 audited_by: paper-audit-v0.21.5
@@ -218,49 +218,59 @@ Figures 13 and 14 show moderator turns on "The effects of NMN supplements on hum
 > Figure images extracted **2026-09-25** via the vetted Docling sidecar (`paper-ingest/scripts/extract-figures.py`), run with its documented `--pdf-backend pypdfium2` option (recorded in the manifest); manifest: `wiki/source-figures/src-co-storm-2024/manifest.json`. The paper has **14** numbered figures. Docling produced **11** captures, and each was viewed: they are Figures 1–7 and 12–14, plus one capture (`fig-11-page-25.png`, which has no caption in the manifest) that is the first page of the App. G discourse transcript rather than a numbered figure. **Figures 8–11 were not captured**: Figures 8–10 are the rating and preference questionnaires and Figure 11 the consent screen (rendered pp.17–18); they are described below from the rendered pages and not embedded. The tables on this page follow the rendered PDF pages, not Docling.
 
 - **Figure 1 — ways of seeking information.** "Figure 1: Comparison of different paradigms for learning and information seeking. Co-STORM enables humans to observe and participate in a collaborative discourse among LM agents with different roles. Users can request the system to generate a full-length cited report based on the discourse history and the information collected."
-  *Figure omitted in the public edition; see Figure 1 in the [original paper](https://arxiv.org/abs/2408.15232).*
+  ![Figure 1 — three panels at the top: "Use Search Engines" ("So much to read…"; User Effort: High; Explore "Unknown Unknowns" ✗), "Read Existing Reports" ("How to tailor it for my need…"; User Effort: Low; Support Interaction ✗) and "Interact with Chatbots" ("What shall I ask now…"; User Effort: High; Explore "Unknown Unknowns" ✗), around a cloud labelled "Universe of "Known Unknowns"" inside a larger "Universe of "Unknown Unknowns""; the bottom panel, "Interact with Co-STORM", shows a moderator and participants with Perspective A and B in a cycle, a user who can "Observe the Discourse / Take a Turn" and "Request Generation from Discourse" of a "Cited Report", with User Effort: Low, Support Interaction ✓ and Explore "Unknown Unknowns" ✓](../figures/src-co-storm-2024/fig-01-page-1.png)
   *Source: Jiang et al. (2024), "Into the Unknown Unknowns: Engaged Human Learning through Participation in Language Model Agent Conversations", Fig 1.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 2 — how Co-STORM works.** "Figure 2: Overview of Co-STORM. Co-STORM emulates a collaborative discourse among the user, simulated perspective-guided experts, and a simulated moderator. It maintains a dynamically updated mind map (§3.2) to help user track and engage in the discourse (§3.3) . The simulated expert is prompted to determine the utterance intent based on discourse history and generate a question or an answer grounded in the Internet (§3.4). The simulated moderator is prompted with unused information and the mind map to generate a new question to automatically steer the discourse (§3.5). The mind map can be used to generate a full-length cited report as takeaways. Complete discourse transcript and the associated report are detailed in Appendix §G and §H."
-  *Figure omitted in the public edition; see Figure 2 in the [original paper](https://arxiv.org/abs/2408.15232).*
+  ![Figure 2 — top: a user asks to learn about "Alphafold 3" to "report this technical breakthrough"; on the left "Track the Discourse" shows a "Mind Map (§3.2)" with headings such as "Background and Development", "Technical Aspects" and "Impact and Applications" (subtopics include "Drug Discovery Acceleration"); on the right "Observe and Participate" shows a "Collaborative Discourse" with an AI Expert, a Geneticist, the User asking about impact and applications, a Molecular Biology Expert citing [13] [14], and a Moderator asking about integration with self-driving laboratories "(inspired by [20][21])". Bottom: the "Perspective-Guided Expert Pipeline (§3.4)" goes from "Discourse History" to "Choose Intent", then either "Question Asking → Generate Question" or "Question Answering → Generate Queries and Retrieve" (from a "Large Information Respository (e.g., The Internet)" through a "Filter") "→ Generate Cited Response", then "Polish Utterance" and "Update" of the "Mind Map", which can "Generate" a "Cited Report"; the "Moderator Pipeline (§3.5)" goes "Rerank Unused information → Generate Question → Polish Utterance / Update Participant List"](../figures/src-co-storm-2024/fig-02-page-4.png)
   *Source: Jiang et al. (2024), "Into the Unknown Unknowns: Engaged Human Learning through Participation in Language Model Agent Conversations", Fig 2.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
   "Respository" is spelled as printed in the figure.
 
 - **Figure 3 — question-asking turns in the ablations.** "Figure 3: Rubric grading results for question-asking turn quality in automatic evaluation with simulated users."
-  *Figure omitted in the public edition; see Figure 3 in the [original paper](https://arxiv.org/abs/2408.15232).*
+  ![Figure 3 — a key table (User / Expert / Moderator counts: Co-STORM 1 / N / 1; w/o Multi-Expert 1 / 1 / 1; w/o Moderator 1 / N / 0) above grouped bars on a 2.5–4.5 axis for Novelty, Intent Alignment and No Repetition; in each group the Co-STORM bar is highest and the w/o Moderator bar lowest](../figures/src-co-storm-2024/fig-03-page-7.png)
   *Source: Jiang et al. (2024), "Into the Unknown Unknowns: Engaged Human Learning through Participation in Language Model Agent Conversations", Fig 3.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
   The bars carry no printed values.
 
 - **Figure 4 — pairwise preferences.** "Figure 4: Survey results of the pairwise comparison (*i.e.*, agreement on whether Co-STORM is better than Search Engine/RAG Chatbot) in human evaluation."
-  *Figure omitted in the public edition; see Figure 4 in the [original paper](https://arxiv.org/abs/2408.15232).*
+  ![Figure 4 — two stacked-bar panels on a five-point scale (Strongly Disagree to Strongly Agree), "Co-STORM is better than Search Engine" and "Co-STORM is better than RAG Chatbot", each with rows Less Effort, User Engagement, Addresses Echo Chamber and Overall Experience, and the disagree and agree shares printed at either end (values transcribed in the Results table above)](../figures/src-co-storm-2024/fig-04-page-8.png)
   *Source: Jiang et al. (2024), "Into the Unknown Unknowns: Engaged Human Learning through Participation in Language Model Agent Conversations", Fig 4.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 5 — WildSeek's topics.** "Figure 5: WildSeek taxonomy. The number in the parenthesis denotes the number of data points classified under the corresponding category or its descendants."
-  *Figure omitted in the public edition; see Figure 5 in the [original paper](https://arxiv.org/abs/2408.15232).*
+  ![Figure 5 — a tree from "Root (100)" to six domains: Science (58), split into Applied science (51: Agriculture 1, Computer science 45, Environment science 5) and Natural science (7: Biology 4, Physics 2, Geology 1); Health & Fitness (10: Fitness 1, Medicine & healthcare 9); Culture & Society (10: Law 1, News 2, Politics 1, Urban study 1, Cultural study 5); Lifestyle & Leisure (8: Design 1, Gaming 2, Music 3, Food 1, Travel 1); Social science & Humanities (8: Education 1, Management 1, Business and econ 6); Others (6: Animal 3, Transportation 2, Emergency management 1)](../figures/src-co-storm-2024/fig-05-page-14.png)
   *Source: Jiang et al. (2024), "Into the Unknown Unknowns: Engaged Human Learning through Participation in Language Model Agent Conversations", Fig 5.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
   The figure has 24 leaf categories; Computer science alone accounts for 45 of the 100 data points.
 
 - **Figure 6 — participants' ages.** "Figure 6: Age distribution of participants in the human evaluation."
-  *Figure omitted in the public edition; see Figure 6 in the [original paper](https://arxiv.org/abs/2408.15232).*
+  ![Figure 6 — bar chart of "Number of Evaluators" by "Age": Under 25 = 8, 25-35 = 6, 35-45 = 2, Above 45 = 4](../figures/src-co-storm-2024/fig-06-page-15.png)
   *Source: Jiang et al. (2024), "Into the Unknown Unknowns: Engaged Human Learning through Participation in Language Model Agent Conversations", Fig 6.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 7 — participants' education.** "Figure 7: Education level distribution of participants in the human evaluation."
-  *Figure omitted in the public edition; see Figure 7 in the [original paper](https://arxiv.org/abs/2408.15232).*
+  ![Figure 7 — bar chart of "Number of Evaluators" by "Education": Bachelor / Associate = 10, Master = 1, PhD = 5, Other = 3, Not Disclosed = 1](../figures/src-co-storm-2024/fig-07-page-15.png)
   *Source: Jiang et al. (2024), "Into the Unknown Unknowns: Engaged Human Learning through Participation in Language Model Agent Conversations", Fig 7.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figures 8–11 — not captured (described from the rendered pp.17–18).** Figure 8 is the per-system rating grid (Relevance, Breadth, Depth, Information Serendipity; "Terrible" to "Excellent"); Figures 9 and 10 are the pairwise-preference grids against Google Search and the RAG Chatbot (Effort Required to Seek Information, User Engagement, Addressing the Echo Chamber Issue, Overall Satisfaction; from "… is much better than Co-STORM" to "Co-STORM is much better than …"); Figure 11 is the Qualtrics consent screen. Note that the questionnaire rows read "Overall Satisfaction" while Figure 4 labels the same row "Overall Experience".
 
 - **Figure 12 — the web application.** "Figure 12: Screenshot of the interactive web application for human evaluation."
-  *Figure omitted in the public edition; see Figure 12 in the [original paper](https://arxiv.org/abs/2408.15232).*
+  ![Figure 12 — a web page titled "Human-Steerable Collaborative Conversation" with a mind map in the left panel and the discourse in the main panel (a Computational Biologist turn, the user's question "Any impact on the stock market?", and a General Knowledge Provider answer with citations); red annotations read "Switch between discourse and final report" (Conversation / Article tabs), "Click to provide feedback for each turn", "Click a discourse turn to highlight mind map" and "Click to continue observe OR actively take a turn" (a "Generate" button and a "Join their conversation" input box)](../figures/src-co-storm-2024/fig-08-page-23.png)
   *Source: Jiang et al. (2024), "Into the Unknown Unknowns: Engaged Human Learning through Participation in Language Model Agent Conversations", Fig 12.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 13 — a moderator steering (NMN).** "Figure 13: Example discourse highlight on the topic "The effects of NMN supplements on human anti-aging"."
-  *Figure omitted in the public edition; see Figure 13 in the [original paper](https://arxiv.org/abs/2408.15232).*
+  ![Figure 13 — a transcript excerpt: after earlier discussion of NMN's mechanisms, side effects and clinical trials, the Moderator asks how personalized NMN supplementation tailored to genetics, lifestyle and health factors could optimize anti-aging benefits "(inspired by [89][90])"; a "Geneticist specializing in personalized medicine" answers with citations; the Moderator then asks how to create a genetic profiling method to tailor NMN supplementation plans](../figures/src-co-storm-2024/fig-09-page-23.png)
   *Source: Jiang et al. (2024), "Into the Unknown Unknowns: Engaged Human Learning through Participation in Language Model Agent Conversations", Fig 13.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Figure 14 — a moderator steering (artificial super intelligence).** "Figure 14: Example discourse highlight on the topic "The Emergence of Artificial Super Intelligence: Future Prospects and Impacts"."
-  *Figure omitted in the public edition; see Figure 14 in the [original paper](https://arxiv.org/abs/2408.15232).*
+  ![Figure 14 — a transcript excerpt: after discussion of technological hurdles, computational power, societal impact, and risks and mitigation, the Moderator asks how combining digital twins with AI and quantum computing could speed up artificial super intelligence "(inspired by [77])", and a General Knowledge Provider answers about quantum digital twins (QDTs) with citations](../figures/src-co-storm-2024/fig-10-page-24.png)
   *Source: Jiang et al. (2024), "Into the Unknown Unknowns: Engaged Human Learning through Participation in Language Model Agent Conversations", Fig 14.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 - **Uncaptioned capture — the start of App. G.** `fig-11-page-25.png` is the boxed opening of the "AlphaFold 3" discourse transcript (turns by a "Default Background Researcher", a "Bioinformatics Specialist" and a "Pharmaceutical Industry Expert"). It is not a numbered figure and is not embedded here.
 
@@ -275,6 +285,7 @@ Figures 13 and 14 show moderator turns on "The effects of NMN supplements on hum
 **Grew out of**
 
 - Buzan, 1974, Noting (chapter of Using both sides of your brain) (`buzan1974noting`; idea; no page here). For: Co-STORM, an information-seeking assistance system: simulated perspective-guided experts and a moderator converse, the user observes and steers, a dynamic mind map tracks the discourse and yields a cited report. Kept: The mind map, a branching overview of a topic that helps people to follow it, is kept. Changed: The mind map becomes dynamic: the system itself keeps sorting newly found information into it while the conversation goes on. “Co-STORM maintains a dynamic, hierarchical mind map to ensure they can easily follow and engage (Buzan, 1974).” (PDF p. 2)
+- Nussbaum, 2008, Collaborative discourse, argumentation, and learning: Preface and literature review (`nussbaum2008discourse`; idea; no page here). For: Co-STORM, an information-seeking assistance system: simulated perspective-guided experts and a moderator converse, the user observes and steers, a dynamic mind map tracks the discourse and yields a cited report. Kept: People learn by discussing a topic with each other from different points of view. Changed: Several language models play the experts of the discussion, so that a person can follow it or join it on any topic at any time. “Nussbaum (2008) emphasizes the importance of collaborative discourse in fostering deep understanding and critical thinking in human learning.” (PDF p. 3)
 - [STORM](src-storm-2024.md) (`shao2024storm`; method). For: Co-STORM system. Kept: Perspective-guided question asking by simulated participants grounded in web search, and a cited report written section by section from an outline. Changed: The static report pipeline becomes a live conversation: experts personalised by perspective take turns, a moderator steers, the user can step in, and a dynamic mind map serves as the outline. “Following STORM (Shao et al., 2024), which uses perspective-guided question asking to improve the question diversity and quality, Co-STORM personalizes simulated experts with different expertise to represent different perspectives.” (PDF p. 5)
 
 **Line of research**
@@ -283,16 +294,16 @@ Figures 13 and 14 show moderator turns on "The effects of NMN supplements on hum
 
 **Source not named**
 
-- The simulated moderator who raises questions from unused sources: no source given.
+- The simulated moderator who raises questions from unused sources: no source given for this mechanism; for the general role of a facilitator who asks questions the paper cites Onrubia 2022.
 - WildSeek dataset: no earlier dataset named; the records come from the authors' own STORM web application.
 
 ## Connections
 
 - [src-storm-2024](src-storm-2024.md) (builds-on) STORM: Co-STORM keeps STORM's idea of asking questions from several perspectives, now carried by simulated experts. Where STORM ends in a fixed report, Co-STORM holds a conversation that a moderator steers and that the user can join.
 - [src-rag-2020](src-rag-2020.md) (compares-with) RAG: Co-STORM is tested against a chatbot built on retrieval-augmented generation, the approach for which it cites the RAG paper. That chatbot looks up information and answers one question at a time; in Co-STORM the agents also ask questions for the user.
-- [language-model](../concepts/language-model.md) (applies) Language model: Every simulated participant in the conversation, the experts as well as the moderator, is played by a language model that asks or answers questions grounded in web search.
+- [language-model](../concepts/language-model.md) (applies) Language model: In Co-STORM, language models play the experts and the moderator in a conversation grounded in web search that users can observe and steer.
 - [src-generative-agents-2023](src-generative-agents-2023.md) (cites) Generative agents: Cited as an example that groups of language-model agents can do more than automate tasks: Generative Agents uses them to study social behaviour, while Co-STORM uses them to help people learn.
-- [embedding-space](../concepts/embedding-space.md) (related) Embedding space: Co-STORM represents text as numbers to favour information close in meaning to the topic and less like its associated question. It also compares meanings to suggest where new information fits in the mind map.
+- [embedding-space](../concepts/embedding-space.md) (related) Embedding space: Co-STORM uses numerical representations of text to favour information closer in meaning to the topic and less like the associated question. It also compares meanings to suggest candidate concepts.
 - [prompting](../concepts/prompting.md) (related) Prompting: Co-STORM prompts a language model to play the experts and moderator, for example by asking it to write search queries or answers with citations.
 - [zero-shot](../concepts/zero-shot.md) (related) Zero-shot learning: Co-STORM prompts its language model without showing it worked examples of the task.
 - [llm-agent-lineage](../lineages/llm-agent-lineage.md) (treated-in) Lineage of language-model agents: Shows the descent of this work among related ones.

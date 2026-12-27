@@ -3,13 +3,13 @@ title: "AgentClinic: a multimodal benchmark for tool-using clinical AI agents"
 type: source
 tags: [LLM, agent, multimodal, benchmark, health-bio, tool-use, evaluation, bias]
 created: 2026-11-05
-last_updated: 2026-12-26
+last_updated: 2026-12-27
 status: cross-verified
 sources: [schmidgall2026agentclinic]
 audit_scope: facts-and-teaching
 audited_on: 2026-12-26
 audited_by: paper-audit-v0.28.2
-cross_model_verified_by: codex(gpt-6.2-sol)   # mixed authorship (Codex ingest f6183cca + Claude FIX-1 and FIX-2): codex(gpt-6.2-sol) + claude(claude-opus-5-6), fresh GPT arm and fresh Claude arm claude(claude-opus-5-6) under the _meta/agent-runtime.md writer-family route
+cross_model_verified_by: codex(gpt-6.2-sol)
 cross_model_verified_on: 2026-12-26
 citation_key: schmidgall2026agentclinic
 doi: "10.1038/s41746-026-02674-7"
@@ -18,7 +18,7 @@ category: health-bio
 architecture_family: other
 paradigm: other
 key_innovation: "An interactive clinical benchmark in which a doctor LLM must gather information through dialogue with simulated patients, can request measurements or images, and can be equipped with reasoning, retrieval, or memory tools before giving an open-ended diagnosis."
-lineage: [jin2021medqa, schmidgall2024biasmedqa]
+lineage: [jin2021medqa, li2024agenthospital, schmidgall2024biasmedqa]
 task: interactive-clinical-diagnosis-benchmark
 venue: "npj Digital Medicine 9, 499 (2026)"
 source_version: "Journal article, printed pp. 1–12; received 19 April 2025 and accepted 14 April 2026. The earlier AgentClinic preprint has a different title and author list; its results are not substituted for the journal article."
@@ -132,6 +132,7 @@ AgentClinic makes missing information and actions part of a medical LLM benchmar
 **Grew out of**
 
 - Jin, 2021, What disease does this patient have? (MedQA) (`jin2021medqa`; method; no page here). For: AgentClinic, a multimodal agent benchmark: simulated clinical environments in which a doctor agent must reach a diagnosis by dialogue with a patient agent and by ordering tests from a measurement agent. Kept: A sample of the medical questions of MedQA, which supplies the case studies for one part of the benchmark. Changed: Each selected question is rewritten as a structured case, and the doctor agent has to gather the information step by step through interactions. “we first select from a sample of questions from the MedQA and MIMIC-IV dataset respectively and then populate a structured JSON formatted file containing information about the case study” (PDF p. 3)
+- Li, 2024, Agent Hospital: a simulacrum of hospital with evolvable medical agents (`li2024agenthospital`; idea; no page here). For: Agent Toolbox: six tools for the doctor agent, among them adaptive retrieval and a persistent notebook for experiential learning. Kept: An agent stores what it learned from earlier patients and looks up fitting experience when a new patient comes. Changed: The store becomes a notebook that the doctor agent keeps from patient to patient, one of the six tools of the toolbox. “This was previously explored in Agent Hospital27 through an experience retrieval system.” (PDF p. 10)
 - Schmidgall, 2024, Evaluation and mitigation of cognitive biases in medical language models (BiasMedQA) (`schmidgall2024biasmedqa`; method; no page here). For: Seeding of 23 cognitive and implicit biases into the prompts of doctor and patient agents, with patient-centred ratings. Kept: Sentences that suggest a biased way of thinking are put into a model's prompt, to see whether its diagnoses get worse. Changed: The bias is no longer a short snippet at the beginning of each exam question. It stands in the system prompts of the doctor and patient agents, so that it can show itself in their conversation. “In this work, we introduce cognitive bias prompts in the LLM system prompt for both the patient and doctor agents.” (PDF p. 10)
 
 **Source not named**
@@ -141,11 +142,11 @@ AgentClinic makes missing information and actions part of a medical LLM benchmar
 
 ## Connections
 
+- [src-cot-2022](src-cot-2022.md) (evaluates) Chain-of-thought prompting: AgentClinic tests chain-of-thought prompting, in which a language model sets out its reasoning step by step, as one of the tools for its simulated doctor. One tested version gives the model a single example to guide its thinking.
 - [src-gpt-3-2020](src-gpt-3-2020.md) (evaluates) GPT-3: GPT-3.5, which the paper describes as GPT-3 trained further, also with human feedback, is one of the models tested in the role of the doctor who must reach a diagnosis by talking to a simulated patient.
 - [src-llama-2023](src-llama-2023.md) (evaluates) LLaMA: Two later versions of LLaMA, Llama 2 and Llama 3, are among the language models that AgentClinic puts in the role of the doctor, to see how well they reach a diagnosis by talking to a simulated patient.
-- [src-cot-2022](src-cot-2022.md) (uses) Chain-of-thought prompting: AgentClinic tests chain-of-thought prompting as a tool that lets its simulated doctor explain its reasoning step by step. It cites the chain-of-thought paper for the version that gives the model one example.
-- [src-rag-2020](src-rag-2020.md) (uses) RAG: AgentClinic's simulated doctor can look things up in medical textbooks and on the internet by an adaptive form of retrieval-augmented generation: the model itself decides when to search and for what. For retrieval-augmented generation in general the paper cites a survey, not the work that introduced it.
-- [src-amie-ddx-2025](src-amie-ddx-2025.md) (compares-with) AMIE: AgentClinic counts AMIE, an AI system that holds diagnostic conversations, among earlier benchmarks and cites another paper on it. These, it says, focus on conversation and leave out images, real-world biases, tool use, several languages and specialist cases.
+- [src-rag-2020](src-rag-2020.md) (uses) RAG: AgentClinic adapts retrieval-augmented generation so its simulated doctor can decide when to search medical textbooks or the internet and what information to look up.
+- [src-amie-ddx-2025](src-amie-ddx-2025.md) (compares-with) AMIE: AgentClinic contrasts its benchmark with earlier dialogue-based evaluations such as AMIE, which it describes as lacking multimodal testing, tool use, multilingual cases and specialist cases.
 - [tool-use](../concepts/tool-use.md) (applies) Tool use: AgentClinic tests how much language models acting as doctors gain from tools, such as looking up medical sources or keeping a notebook across cases. It treats effective tool use as a key point on which models should be judged.
 - [in-context-learning](../concepts/in-context-learning.md) (related) In-context learning: The simulated doctor learns from earlier cases in this way: short takeaways from solved cases are put into its instructions for a new case, while the model itself stays unchanged.
 - [medical-agent-evaluation](../comparisons/medical-agent-evaluation.md) (treated-in) Medical agent evaluation: Sets this work beside others on the same question.

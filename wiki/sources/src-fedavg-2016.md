@@ -3,7 +3,7 @@ title: 'Communication-efficient learning of deep networks from decentralized dat
 type: source
 tags: [FL, SGD, NLP, distributed-learning, optimization, communication-efficiency]
 created: 2026-10-06
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [mcmahan2017communication]
 citation_key: mcmahan2017communication
@@ -18,7 +18,7 @@ lineage: [mcdonald2010perceptron, povey2015averaging, chen2016syncsgd]
 audit_scope: facts-and-teaching
 audited_on: 2026-10-20
 audited_by: paper-audit-v0.20.0
-cross_model_verified_by: codex(gpt-6.1-sol)   # dual Gate 2 2026-10-20 (mixed route: GPT ingest + Claude FIX-1): codex(gpt-6.1-sol) + claude(claude-opus-5-5), report _meta/audit-reports/2026-10-20-2037-src-fedavg-2016.md
+cross_model_verified_by: codex(gpt-6.1-sol)
 cross_model_verified_on: 2026-10-20
 task: federated-optimization
 venue: 'AISTATS 2017, PMLR 54:1273–1282'
@@ -210,7 +210,7 @@ FedAvg turns one local gradient step followed by averaging into multiple local S
 
 **Source not named**
 
-- Federated Learning as an approach and as a problem: described as the paper's own, set beside related work only.
+- Federated Learning as an approach and as a problem: described as the paper's own and set beside related work; one outside root is named, for sending only the model updates: this is called a direct application of the privacy principle of data minimization from a White House report of 2012.
 
 ## Connections
 

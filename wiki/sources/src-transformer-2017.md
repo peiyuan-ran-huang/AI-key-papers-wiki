@@ -3,7 +3,7 @@ title: "Attention is all you need (the Transformer)"
 type: source
 tags: [attention, self-attention, transformer, NLP, machine-translation, seq2seq]
 created: 2026-06-06
-last_updated: 2026-12-26
+last_updated: 2026-12-27
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-11-01
@@ -195,24 +195,29 @@ Key reads (§6.2): single-head attention is "0.9 BLEU worse than the best settin
 > **⚠️ Source-internal tension (transcribed, not resolved).** §6.3's exception clause — "with the exception of the Recurrent Neural Network Grammar [8]" — does not sit easily beside this page's own Table 4 above, where Luong et al. (2015) [23] reports **93.0** F1 against the Transformer's 92.7: higher, and not the RNNG. The paper's sentence is recorded here as written, because §0's academic-integrity rule forbids editing this page to say the Transformer did *not* beat those models when the source says it did. A per-training-regime reading reconciles the two: 92.7 is the Transformer's **semi-supervised** result and does beat every semi-supervised row (91.3, 91.3, 92.1, 92.1), while Luong is **multi-task** and Dyer's 93.3 is **generative** — different regimes, hence arguably outside the comparison class the sentence intends. That reconciliation is this page's reading, not the paper's, which names the RNNG as the sole exception.
 
 ## Figures
-> Figure images extracted **2026-06-06** via the vetted Docling sidecar (`.claude/skills/paper-ingest/scripts/extract-figures.py`, wrapper `0.4-aikp.1`, Docling 2.94.0); manifest: `wiki/source-figures/src-transformer-2017/manifest.json`. Every embedded image was **visually verified** against its caption at backfill time; `raw/` files are extractor ground-truth (never hand-edited). *Extractor note*: Docling exported Figure 2's two panels as separate files — both are embedded under the single Figure 2 entry.
+> Figure images extracted **2026-06-06** via the vetted Docling sidecar (`.claude/skills/paper-ingest/scripts/extract-figures.py`, wrapper `0.4-aikp.1`, Docling 2.94.0); manifest: `wiki/source-figures/src-transformer-2017/manifest.json`. Every embedded image was **visually verified** against its caption at backfill time; `raw/` files are extractor ground-truth (never hand-edited). Each caption names its source. *Extractor note*: Docling exported Figure 2's two panels as separate files — both are embedded under the single Figure 2 entry.
 
 - **Figure 1 — the model architecture.** The encoder (left) and decoder (right) stacks, each $`N = 6`$ layers; the decoder's masked self-attention, encoder–decoder attention, and the input/output embeddings with added positional encodings.
-  *Figure omitted in the public edition; see Figure 1 in the [original paper](https://arxiv.org/abs/1706.03762).*
+  ![Figure 1 — the Transformer model architecture](../figures/src-transformer-2017/fig-01-page-3.png)
   *Source: Vaswani et al. (2017), "Attention Is All You Need", Fig 1.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 2 — (left) Scaled Dot-Product Attention; (right) Multi-Head Attention.** The left panel shows MatMul → Scale → (optional Mask) → SoftMax → MatMul; the right shows $`h`$ scaled-dot-product attentions running in parallel, then Concat and a final Linear.
-  *Figure omitted in the public edition; see Figure 2 in the [original paper](https://arxiv.org/abs/1706.03762).*
-  *Figure omitted in the public edition; see Figure 2 in the [original paper](https://arxiv.org/abs/1706.03762).*
+  ![Figure 2 (left panel) — Scaled Dot-Product Attention](../figures/src-transformer-2017/fig-02-page-4.png)
+  ![Figure 2 (right panel) — Multi-Head Attention](../figures/src-transformer-2017/fig-03-page-4.png)
   *Source: Vaswani et al. (2017), "Attention Is All You Need", Fig 2.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 3 — long-distance dependency in encoder self-attention (layer 5 of 6).** Many heads attend from the verb ‘making’ to its distant dependency, completing the phrase ‘making...more difficult’.
-  *Figure omitted in the public edition; see Figure 3 in the [original paper](https://arxiv.org/abs/1706.03762).*
+  ![Figure 3 — long-distance dependency in encoder self-attention](../figures/src-transformer-2017/fig-04-page-13.png)
   *Source: Vaswani et al. (2017), "Attention Is All You Need", Fig 3.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 4 — two heads "apparently involved in anaphora resolution" (layer 5 of 6).** Attention from the word "its" is very sharp.
-  *Figure omitted in the public edition; see Figure 4 in the [original paper](https://arxiv.org/abs/1706.03762).*
+  ![Figure 4 — anaphora resolution attention heads](../figures/src-transformer-2017/fig-05-page-14.png)
   *Source: Vaswani et al. (2017), "Attention Is All You Need", Fig 4.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 5 — heads that *seem* to exhibit sentence-structure-related behaviour (layer 5 of 6).** Two different heads clearly learned different tasks.
-  *Figure omitted in the public edition; see Figure 5 in the [original paper](https://arxiv.org/abs/1706.03762).*
+  ![Figure 5 — sentence-structure-related attention heads](../figures/src-transformer-2017/fig-06-page-15.png)
   *Source: Vaswani et al. (2017), "Attention Is All You Need", Fig 5.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 ## Key innovation
 Sequence transduction performed with **attention alone** — specifically multi-head self-attention plus position-wise feed-forward layers — with **no recurrence and no convolution**. Two consequences set it apart from its predecessors: (1) every pair of positions is connected with an $`O(1)`$ maximum path length and $`O(1)`$ sequential operations, so training parallelizes across positions instead of being serialized like an RNN; and (2) multi-head attention lets the model attend to several representation subspaces at once. The scaled dot-product ($`1/\sqrt{d_k}`$) and sinusoidal positional encodings are the supporting tricks that make the pure-attention design workable: the first is the authors' **conjectured** remedy for softmax gradients vanishing at large $`d_k`$ (§3.2.1 says "We suspect", and reports no stability measurement), the second supplies the token order that attention alone cannot see.
@@ -240,7 +245,6 @@ Sequence transduction performed with **attention alone** — specifically multi-
 - [GPT-2](src-gpt-2-2019.md) (method)
 - [T5](src-t5-2019.md) (method)
 - [DETR](src-detr-2020.md) (method)
-- [Deformable DETR](src-deformable-detr-2021.md) (method)
 - [ViT](src-vit-2020.md) (method)
 - [Swin Transformer](src-swin-2021.md) (method)
 - [DALL-E](src-dall-e-2021.md) (method)
@@ -272,7 +276,6 @@ Sequence transduction performed with **attention alone** — specifically multi-
 - [src-attnres-2026](src-attnres-2026.md) (led-to) Attention Residuals: A later paper whose core contribution grew out of this one.
 - [src-bert-2018](src-bert-2018.md) (led-to) BERT: A later paper whose core contribution grew out of this one.
 - [src-dall-e-2021](src-dall-e-2021.md) (led-to) DALL-E: A later paper whose core contribution grew out of this one.
-- [src-deformable-detr-2021](src-deformable-detr-2021.md) (led-to) Deformable DETR: A later paper whose core contribution grew out of this one.
 - [src-detr-2020](src-detr-2020.md) (led-to) DETR: A later paper whose core contribution grew out of this one.
 - [src-ehrformer-lifeclock-2025](src-ehrformer-lifeclock-2025.md) (led-to) LifeClock: A later paper whose core contribution grew out of this one.
 - [src-gat-2017](src-gat-2017.md) (led-to) GAT: A later paper whose core contribution grew out of this one.
@@ -299,6 +302,7 @@ Sequence transduction performed with **attention alone** — specifically multi-
 - [src-chinchilla-2022](src-chinchilla-2022.md) (later-work) Chinchilla: A later paper that takes something from this work into its own.
 - [src-clip-2021](src-clip-2021.md) (later-work) CLIP: A later paper that takes something from this work into its own.
 - [src-ddpm-2020](src-ddpm-2020.md) (later-work) DDPM: A later paper that takes something from this work into its own.
+- [src-deformable-detr-2021](src-deformable-detr-2021.md) (later-work) Deformable DETR: A later paper that takes something from this work into its own.
 - [src-deit-2020](src-deit-2020.md) (later-work) DeiT: A later paper that takes something from this work into its own.
 - [src-delphi-2m-2025](src-delphi-2m-2025.md) (later-work) Delphi-2M: A later paper that takes something from this work into its own.
 - [src-dino-2021](src-dino-2021.md) (later-work) DINO: A later paper that takes something from this work into its own.
@@ -381,7 +385,7 @@ Sequence transduction performed with **attention alone** — specifically multi-
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - [migration] 2026-06-07 — status `canonical` → `ai-verified` (constitution v0.4). The new ladder inserts an `ai-verified` level meaning "all three AI audit gates cleared"; `canonical` now additionally requires human review (`human_reviewed_by` / `human_reviewed_on`), which this page has not had. A re-classification, not a demotion: the four AI-audit fields are preserved, and this page's Gate-3 clearance is the existing `[promote] … → canonical (gate3-id …)` line in `wiki/log.md` (now read as the `ai-verified` clearance).
 - [maintenance] 2026-06-10 — Fable 5 full re-verification (5-dimension fan-out vs raw PDF + extracts; report `_meta/audit-reports/2026-06-10-src-transformer-2017-reverify.md`). 5 fidelity fixes applied, all verified against the visual PDF render before editing: (1) TL;DR — restored the paper's own "single-model" qualifier on the EN-FR 41.8 SOTA claim (abstract: "establishes a new single-model state-of-the-art BLEU score of 41.8"; Tier-1 Q7 claim calibration); (2) `## Lineage` Led-to + `## Connections` — added the missing reciprocal [src-gpt-2-2019](src-gpt-2-2019.md) (led-to) (GPT-2's page records builds-on the Transformer; GPT-2 was ingested after this page's last lineage update); (3) §3.5 paraphrase — restored the paper's "hypothesized" hedge for the relative-position rationale (§3.5: "We chose this function because we hypothesized it would allow…"); (4) Open Questions — corrected the too-many-heads example from "h = 16/32" to "h = 32" (Table 3 row A, visually verified: h=16 → BLEU 25.8 ties base; only h=32 → 25.4 drops); (5) Glossary "Warmup schedule" — added "linearly" (§5.3: "increasing the learning rate linearly"). No numeric, identifier, or attribution changes; figures and all table transcriptions re-verified clean. Status stays `ai-verified`; the four AI-audit fields are preserved (fixes restore source fidelity — they introduce no new factual claims; changed spans re-checked verbatim against the source extract + cross-model spot-check logged in the report).

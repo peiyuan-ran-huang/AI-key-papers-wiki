@@ -3,7 +3,7 @@ title: "ImageNet classification with deep convolutional neural networks (AlexNet
 type: source
 tags: [CNN, CV, image-classification, ReLU, dropout, GPU, data-augmentation]
 created: 2026-06-06
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 status: cross-verified
 sources: [krizhevsky2012imagenet]
 citation_key: krizhevsky2012imagenet
@@ -123,20 +123,24 @@ The single CNN described in the paper achieves 18.2% top-5; averaging five simil
 **Depth ablation (§1, §7).** "Removing any of the middle layers results in a loss of about 2% for the top-1 performance of the network. So the depth really is important for achieving our results." (§1 adds that no single convolutional layer holds more than 1% of the parameters.)
 
 ## Figures
-> Figure images extracted **2026-06-06** via the vetted Docling sidecar (`paper-ingest/scripts/extract-figures.py`, wrapper `0.4-aikp.1`); manifest: `wiki/source-figures/src-alexnet-2012/manifest.json`. Every embedded image was **visually verified** against its caption at ingest time; `raw/` files are extractor ground-truth (never hand-edited). All four extractor caption associations are correct. *(The paper's two data tables were not image-extracted — Tables 1 and 2 are transcribed as markdown in `## Results`.)*
+> Figure images extracted **2026-06-06** via the vetted Docling sidecar (`paper-ingest/scripts/extract-figures.py`, wrapper `0.4-aikp.1`); manifest: `wiki/source-figures/src-alexnet-2012/manifest.json`. Every embedded image was **visually verified** against its caption at ingest time; `raw/` files are extractor ground-truth (never hand-edited). Each caption names its source. All four extractor caption associations are correct. *(The paper's two data tables were not image-extracted — Tables 1 and 2 are transcribed as markdown in `## Results`.)*
 
 - **Figure 1 — ReLU vs tanh training speed.** A four-layer CNN with ReLUs (solid line) reaches 25% training error on CIFAR-10 six times faster than its tanh equivalent (dashed line); learning rates chosen independently per network, no regularization. The caption cautions that the magnitude of the effect "varies with network architecture" — the general claim is that ReLUs are "consistently" several times faster, 6× being this particular network's figure.
-  *Figure omitted in the public edition; see Figure 1 in the [original paper](https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf).*
+  ![Figure 1 — ReLU (solid) vs tanh (dashed) training error on CIFAR-10](../figures/src-alexnet-2012/fig-01-page-3.png)
   *Source: Krizhevsky et al. (2012), "ImageNet Classification with Deep Convolutional Neural Networks", Fig 1.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 2 — the architecture.** The eight-layer CNN drawn across its two GPUs: one GPU runs the top layer-parts, the other the bottom; they communicate only at certain layers. Input 150,528-dimensional; remaining layer neuron counts 253,440–186,624–64,896–64,896–43,264–4096–4096–1000.
-  *Figure omitted in the public edition; see Figure 2 in the [original paper](https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf).*
+  ![Figure 2 — the two-GPU AlexNet architecture](../figures/src-alexnet-2012/fig-02-page-5.png)
   *Source: Krizhevsky et al. (2012), "ImageNet Classification with Deep Convolutional Neural Networks", Fig 2.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 3 — learned first-layer kernels.** The 96 11×11×3 kernels of conv1, the top 48 learned on GPU 1 and the bottom 48 on GPU 2 (the caption defers details to §6.1, which says the network learned "a variety of frequency- and orientation-selective kernels, as well as various colored blobs," and splits the GPUs by colour: GPU 1's kernels are "largely color-agnostic," GPU 2's "largely color-specific").
-  *Figure omitted in the public edition; see Figure 3 in the [original paper](https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf).*
+  ![Figure 3 — 96 learned 11×11×3 conv1 kernels](../figures/src-alexnet-2012/fig-03-page-6.png)
   *Source: Krizhevsky et al. (2012), "ImageNet Classification with Deep Convolutional Neural Networks", Fig 3.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 - **Figure 4 — qualitative results.** (Left) Eight ILSVRC-2010 test images with the model's five most probable labels (correct label written beneath; red bar marks its probability if in the top 5). (Right) Five ILSVRC-2010 test images (first column) with the six training images whose last-hidden-layer feature vectors are closest in Euclidean distance.
-  *Figure omitted in the public edition; see Figure 4 in the [original paper](https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf).*
+  ![Figure 4 — top-5 predictions and feature-space nearest neighbours](../figures/src-alexnet-2012/fig-04-page-8.png)
   *Source: Krizhevsky et al. (2012), "ImageNet Classification with Deep Convolutional Neural Networks", Fig 4.*
+  *Copyright: the authors, publisher or other rights holders. Shown here to explain and discuss the source; not covered by this edition's licence.*
 
 ## Key innovation
 **Scale made trainable: the demonstration that a large, deep CNN trained purely supervised is "capable of achieving record-breaking results on a highly challenging dataset" (§7).** None of CNNs, ReLUs or dropout was new — CNNs predate it (the paper's own CNN citations reach back to Le Cun et al., 1990 [15]), the ReLU name to Nair & Hinton (2010) [20] (the paper credits the naming, not the nonlinearity's origin), dropout to Hinton et al. (2012) — and the paper is careful to cite each. (The paper does claim "some of the novel or unusual features of our network's architecture" for itself — §3; see Method.) The innovation was making the *combination* work at large scale — "one of the largest convolutional neural networks to date" (§1): a 60-million-parameter, eight-layer CNN trained end-to-end on raw pixels, using ReLUs and a custom two-GPU implementation to make training *fast enough* (5–6 days) and augmentation + dropout to make it *generalize*. Trained on the 1.2 million ILSVRC-2010 training images, one such network cut top-5 test error from the best published 25.7% to 17.0% (Table 1; 8.7 points, derived). At ILSVRC-2012 the winning 15.3% came from averaging seven CNNs, two of them first trained on the 15-million-image Fall 2011 release, against the second-best entry's 26.2% (Table 2; 10.9 points, derived). Two lessons the source draws about its own results: depth "is important for achieving our results" (removing any middle layer costs about 2% top-1; §7), and "all of our experiments suggest that our results can be improved simply by waiting for faster GPUs and bigger datasets to become available" (§1) — a suggestion about its results, not a demonstrated law.
@@ -228,7 +232,7 @@ The single CNN described in the paper achieves 18.2% top-5; averaging five simil
 ## Wiki Log
 
 <details>
-<summary>Working log of the AI checks (internal shorthand; not needed to read the page)</summary>
+<summary>Working log of the AI checks (internal shorthand; not needed to read the page, whose current status stands at its top)</summary>
 
 - [migration] 2026-06-07 — status `canonical` → `ai-verified` (constitution v0.4). The new ladder inserts an `ai-verified` level meaning "all three AI audit gates cleared"; `canonical` now additionally requires human review (`human_reviewed_by` / `human_reviewed_on`), which this page has not had. A re-classification, not a demotion: the four AI-audit fields are preserved, and this page's Gate-3 clearance is the existing `[promote] … → canonical (gate3-id …)` line in `wiki/log.md` (now read as the `ai-verified` clearance).
 - [maintenance] 2026-06-10 — Fable 5 full re-verification (5-dimension fan-out vs raw PDF + extracts; report `_meta/audit-reports/2026-06-10-src-alexnet-2012-reverify.md`). All numbers/tables/figures/prose re-verified clean. 2 fixes applied: (1) §3.1 inline quote extended to the source's full scope — "…alternatives to traditional neuron models **in CNNs**" (the scope qualifier was already rendered correctly in Common confusions; the Method rendering now matches; verified against PDF p.3); (2) `## Lineage` Led-to + `## Connections` — added the missing reciprocal [src-u-net-2015](src-u-net-2015.md) (led-to) (U-Net's frontmatter `lineage:` names `krizhevsky2012imagenet` as its sole in-vault ancestor; surfaced by the U-Net-side re-verification, same class as the Transformer→GPT-2 backfill of 2026-06-10). The "ReLU" mixed-case tag was re-flagged by a finder and re-dispositioned as ACCEPTED (proper-noun/abbreviation tag, per the 2026-06-09 lint entry). Status stays `ai-verified`; the four AI-audit fields are preserved (no new factual claims — quote-scope restoration + synthesis of two already-verified relations).
