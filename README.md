@@ -65,7 +65,7 @@ Pages open in reading view.
 
 ## Use the wiki with an AI assistant, or build your own
 
-This repository also holds seven *skills*: written instructions that an AI coding assistant follows when you type their name. With them you can ask the wiki questions, add papers of your own and have pages checked. They are written for [Claude Code](https://code.claude.com/docs/en/overview), Anthropic's assistant that works in a folder on your computer, and I tried all seven with it. OpenAI's Codex I tried only as the checker in `/cross-verify`. `AGENTS.md` tells Codex how to follow the skills itself, but that is untested. A small script starts an empty wiki on your own subject.
+This repository also holds seven *skills*: written instructions that an AI coding assistant follows when you type their name. With them you can ask the wiki questions, add papers of your own and have pages checked. They are written for [Claude Code](https://code.claude.com/docs/en/overview), Anthropic's assistant that works in a folder on your computer. AI sessions tried all seven with it, on Windows, from a fresh copy of this repository; no trial by a person is on record yet. OpenAI's Codex was tried only as the checker in `/cross-verify`. `AGENTS.md` tells Codex how to follow the skills itself, but that is untested. A small script starts an empty wiki on your own subject.
 
 | You type | What happens |
 |---|---|
@@ -96,15 +96,15 @@ If you already have a skill of your own with one of these names, Claude Code run
 <details>
 <summary>What these skills promise, what they leave out, and what to watch for</summary>
 
-- **They are shorter versions of what I use.** My own checks have more reviewers (seven instead of four), a second look at how grave each fault is, two readings of every paper's lineage (the earlier work that it grew out of) by models of two companies, checks of figures against their pictures, and lists of small faults that are followed up. The skills here do not have these.
+- **They are shorter versions of what the private wiki uses.** The AI checks there have more reviewers (seven instead of four), a second look at how grave each fault is, two readings of every paper's lineage (the earlier work that it grew out of) by models of two companies, checks of figures against their pictures, and lists of small faults that are followed up. The skills here do not have these.
 - **A page made with them never carries `cross-verified`.** It is a `draft`, then `reader-audited` once it has passed `/audit` and you agree, then `reader-verified` once it has also passed `/cross-verify`, and its banner says which model checked it and that it is not a page of this edition. If you change a page of this edition, its banner says that too.
 - **They can be wrong.** AI models write the pages and check them. A passed check means that the reviewers found no critical or major fault left, not that there is none.
 - **Do not put patient data, confidential files or unpublished work of others into the folder.** What the assistant reads is sent to the company that runs it.
 - **Notes of your own on a page** go at its end, under the heading `## Personal Notes`, spelled exactly so. The tools and skills leave out what stands there; under another heading it is treated as a part of the page. They are ordinary text in the file: if you put your copy on GitHub, your notes and the folder `notes/` go with it.
 - **Use only papers that you have a right to read.** The skills take open copies and otherwise ask you for the file. They do not get past a paywall or a robot check. `papers/` and `trash/` stay out of git, so that you do not publish them by accident.
 - **You stay in charge.** Whether the assistant asks before it runs a command depends on its permission settings. The skills themselves ask before they repair a page, raise a status, keep an answer or send anything to another company, and only you can start `/erase --apply`. No skill publishes or uploads anything on its own. `/cross-verify` says what it would send to another company, and waits for your answer. Papers and web pages can hold hidden orders to AI models; the rules tell the assistant to ignore them, but no rule is a guarantee, so look at what it asks to do.
-- **It costs.** An audit of one page starts at least five AI sessions and can use a good part of a plan's allowance. For one paper of nine pages, measured once with Claude Opus, Claude Code itself reported about 2 dollars for `/ingest`, 3.60 for an audit of one round, 6.40 for an audit with repairs and a second round, and 1.80 for `/cross-verify` by a fresh session. An audit often asks for that second round, and a longer paper costs more.
-- I have tried the tools on Windows only. They use nothing that is known to differ on macOS or Linux; please [tell me](#feedback) if something does not work.
+- **It costs.** An audit of one page starts at least five AI sessions and can use a good part of a plan's allowance. For one paper of nine pages, measured once in such a trial with Claude Opus, Claude Code itself reported about 2 dollars for `/ingest`, 3.60 for an audit of one round, 6.40 for an audit with repairs and a second round, and 1.80 for `/cross-verify` by a fresh session. An audit often asks for that second round, and a longer paper costs more.
+- The tools were tried on Windows only. They use nothing that is known to differ on macOS or Linux; please [tell me](#feedback) if something does not work.
 
 </details>
 

@@ -1,6 +1,6 @@
 # For Codex and other agents
 
-The skills here were tried with Claude Code. Following them in Codex or another program is untested, so tell the reader when a step does not work as written.
+The skills here were tried by AI sessions with Claude Code. Following them in Codex or another program is untested, so tell the reader when a step does not work as written.
 
 Read [CLAUDE.md](CLAUDE.md) in full before you do anything here: its rules bind you too.
 
