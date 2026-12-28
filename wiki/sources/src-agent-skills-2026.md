@@ -3,7 +3,7 @@ title: 'Agent skills for large language models: Architecture, acquisition, secur
 type: source
 tags: [agentskills, agent, LLM, MCP, skill-engineering, progressive-disclosure, computer-use-agents, security, governance, survey, tool-use]
 created: 2026-07-03
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [xu2026agentskills]
 citation_key: xu2026agentskills
@@ -112,6 +112,7 @@ Figures are described in text (text-first, agent-batch convention — no figure-
 - [src-autogen-2023](src-autogen-2023.md) (contrasts-with) AutoGen: AutoGen has several agents talk to each other to solve a task; the survey is about giving an agent packages of instructions that it loads when needed. One study that the survey describes found that multi-agent systems can often be turned into a single agent with skills.
 - [fine-tuning](../concepts/fine-tuning.md) (contrasts-with) Fine-tuning: Skills are presented as another way to give a model special knowledge. Finetuning, the survey says, does so only partly, at significant cost, and its results are hard to combine; skills are loaded when needed, without retraining the model.
 - [prompting](../concepts/prompting.md) (contrasts-with) Prompting: The survey sets skills apart from prompts. Prompts are short-lived and hard to share; a skill is a package of instructions, optionally with scripts and reference documents, that an agent finds and loads when a task calls for it.
+- [tool-use](../concepts/tool-use.md) (contrasts-with) Tool use: The survey separates skills from tools. A tool is a single function that runs and returns a result, whereas a skill holds instructions for a procedure, which are loaded only when the skill is needed.
 - [src-gorilla-2023](src-gorilla-2023.md) (related) Gorilla: Gorilla is trained to write calls to outside software. The survey describes skills that guide an agent through a whole task, which may require several calls.
 - [src-hugginggpt-2023](src-hugginggpt-2023.md) (related) HuggingGPT: Both let a language model call in outside help by matching a request to short descriptions. HuggingGPT picks other AI models in this way; the agents in the survey load packages of instructions.
 - [in-context-learning](../concepts/in-context-learning.md) (related) In-context learning: A skill works through the context of a model: its instructions are placed in the conversation, and the agent can then do something new without any retraining.

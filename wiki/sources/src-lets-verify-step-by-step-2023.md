@@ -3,7 +3,7 @@ title: "Let's Verify Step by Step"
 type: source
 tags: [NLP, reasoning, verification, reward-modeling, active-learning]
 created: 2026-11-29
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [lightman2024verify]
 citation_key: lightman2024verify
@@ -93,6 +93,7 @@ Training a verifier to locate the first bad step gave it a way to distinguish co
 ## Connections
 
 - [src-self-consistency-2022](src-self-consistency-2022.md) (compares-with) Self-consistency: Majority voting, for which the paper cites self-consistency, takes the answer that most sampled solutions reach. The paper uses it as a baseline for its trained reward models, which score the sampled solutions and pick the best one.
+- [llm-reasoning](../concepts/llm-reasoning.md) (applies) Reasoning in large language models: The paper describes training with feedback either on the final result or on every reasoning step. For each test problem, the authors use a model to rank the solutions and select the highest-ranked one.
 - [src-cot-2022](src-cot-2022.md) (cites) Chain-of-thought prompting: Chain-of-thought prompting makes a language model write out its intermediate steps. The paper cites it for this way of solving problems; written steps are also what its human labellers judge one by one.
 - [src-deepseek-r1-2025](src-deepseek-r1-2025.md) (later-work) DeepSeek-R1: A later paper that takes something from this work into its own.
 

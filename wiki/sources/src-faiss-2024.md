@@ -3,7 +3,7 @@ title: "The Faiss library"
 type: source
 tags: [ANN, vector-search, nearest-neighbor, quantization, PQ, IVF, HNSW, indexing, retrieval, library]
 created: 2026-09-25
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [douze2026faiss]
 audit_scope: facts-and-teaching
@@ -146,6 +146,7 @@ The paper states that, "Although this is not by design", there is a strict order
 - [embedding-space](../concepts/embedding-space.md) (applies) Embedding space: Faiss searches in such a space: a separate system turns texts or images into vectors whose closeness reflects their meaning. The library does not make these vectors; it indexes them and finds those nearest to a given one.
 - [src-memorybank-2023](src-memorybank-2023.md) (related) MemoryBank: MemoryBank is an example of what the Faiss library is used for: it stores conversation turns and event summaries as vectors and indexes them with Faiss, so that the memories that fit the present conversation can be found quickly.
 - [src-rag-2020](src-rag-2020.md) (related) RAG: RAG is an example of what Faiss is used for: a language model that draws on passages retrieved from Wikipedia. The RAG paper built its searchable index of Wikipedia with the Faiss library.
+- [text-embedding-and-retrieval](../concepts/text-embedding-and-retrieval.md) (related) Text embedding and retrieval: The paper describes a software library for searching large collections of vectors, that is, lists of numbers that stand for items. Finding texts is one of the uses it reviews.
 - [src-bge-m3-2024](src-bge-m3-2024.md) (later-work) BGE-M3: A later paper that takes something from this work into its own.
 - [src-llm-kg-mental-health-2025](src-llm-kg-mental-health-2025.md) (later-work) LLM-built knowledge graph for mental health: A later paper that takes something from this work into its own.
 

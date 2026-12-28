@@ -3,7 +3,7 @@ title: "AI-based large-scale screening of gastric cancer from noncontrast CT ima
 type: source
 tags: [GRAPE, CT, CNN, segmentation, health-bio]
 created: 2026-09-28
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [hu2025grape]
 citation_key: hu2025grape
@@ -96,6 +96,7 @@ GRAPE combines organ localization, lesion segmentation and patient-level classif
 ## Connections
 
 - [src-u-net-2015](src-u-net-2015.md) (uses) U-Net: GRAPE uses a U-Net twice, in the form of nnU-Net: one finds the stomach on the scan, another is the backbone of the second stage, which outlines the tumour and classifies the patient.
+- [medical-imaging-ai](../concepts/medical-imaging-ai.md) (applies) Medical-imaging AI: The paper develops an artificial intelligence system for one set medical task: it reads computed tomography scans taken without contrast agent and identifies stomach cancer on them.
 - [src-panda-2023](src-panda-2023.md) (cites) PANDA: The paper names pancreatic cancer detection, citing PANDA, as an example that artificial intelligence can find cancer on CT scans taken without contrast medium. PANDA looks for lesions of the pancreas, GRAPE for gastric cancer.
 - [convolution](../concepts/convolution.md) (related) Convolution: GRAPE's classification branch works with convolutional feature maps. The authors draw one of them as a heatmap to show which regions of the scan counted most for the classification.
 - [data-augmentation](../concepts/data-augmentation.md) (related) Data augmentation: During training, GRAPE is shown randomly chosen pieces of the scans with random noise added, a simple form of data augmentation meant to make the model more robust.

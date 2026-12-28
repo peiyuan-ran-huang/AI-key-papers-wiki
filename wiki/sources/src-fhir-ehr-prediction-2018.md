@@ -3,7 +3,7 @@ title: "Scalable and accurate deep learning with electronic health records"
 type: source
 tags: [EHR, FHIR, LSTM, clinical-prediction, longitudinal-data, attention, ensembling]
 created: 2026-11-25
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [rajkomar2018ehr]
 citation_key: rajkomar2018ehr
@@ -139,6 +139,7 @@ A common time-ordered representation supports different downstream outcomes and 
 - [src-bahdanau-attention-2014](src-bahdanau-attention-2014.md) (uses) Bahdanau attention: Bahdanau attention finds parts of a source sentence relevant to a word in the translation. The paper draws on that idea to identify entries in a patient’s record that may influence a prediction.
 - [src-lstm-1997](src-lstm-1997.md) (uses) LSTM: The paper uses an LSTM to read a sequence representing a patient’s record. At each step, it decides what information to carry forward.
 - [src-computable-patient-journeys-2026](src-computable-patient-journeys-2026.md) (contrasts-with) Computable patient journeys: This paper represents patient records, including notes, to predict medical events. The later work uses language models to extract clinical facts from notes and links those facts with structured records in a graph.
+- [ehr-foundation-model](../concepts/ehr-foundation-model.md) (contrasts-with) EHR foundation model: The paper puts entire patient records into one common format, from which deep learning models predict several medical events. A foundation model for health records is defined by something else: it first learns from unlabelled records and is then reused for many tasks.
 - [src-tripod-ai-2024](src-tripod-ai-2024.md) (related) TRIPOD+AI: Both concern models that predict what will happen to a patient. This paper builds such models, for example for death in hospital and readmission; TRIPOD+AI is a later checklist of what authors should report when they develop or test one.
 - [attention](../concepts/attention.md) (related) Attention: The paper uses attention to give weights to parts of a patient’s record and identify entries that may have influenced a prediction.
 - [src-high-performance-medicine-2019](src-high-performance-medicine-2019.md) (later-work) High-performance medicine: A later review that describes this work.

@@ -3,7 +3,7 @@ title: "A Classification of Safety Risks in Medical AI"
 type: source
 tags: [health-bio, medical, AI, safety, governance, surveillance, LLM]
 created: 2026-10-05
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [sheng2026safety]
 citation_key: sheng2026safety
@@ -117,6 +117,7 @@ The contribution is a **deployment-specific safety label with corresponding clin
 ## Connections
 
 - clinical-ai-risk-classification (introduces) Clinical AI risk classification: The paper proposes a classification of its own with four safety levels, from narrow, testable uses to risky autonomous actions. The level depends on how a system is used in the clinic, not on the model alone.
+- [clinical-ai-deployment-and-safety](../concepts/clinical-ai-deployment-and-safety.md) (applies) Clinical AI deployment and safety: The paper proposes a classification of medical AI by levels of clinical safety. It also proposes monitoring after a system is put into use, from early signals to long-term follow-up.
 - postdeployment-surveillance (applies) Postdeployment surveillance: Because harm from medical AI can appear years later, the paper asks for monitoring after introduction in several time windows: quick signals, planned follow-up checks and long-term observation.
 - [language-model](../concepts/language-model.md) (related) Language model: The system on which the paper explains its safety levels, a tool for diabetes care, joins a large language model with image analysis. How it is used in the clinic decides its level.
 

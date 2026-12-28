@@ -3,7 +3,7 @@ title: "LLM-assisted systematic review of large language models in clinical medi
 type: source
 tags: [health-bio, LLM, systematic-review, clinical-evaluation, evidence-tiering, screening]
 created: 2026-11-07
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [chen2026llmassistedreview]
 audit_scope: facts-and-teaching
@@ -146,6 +146,7 @@ The contribution combines an explicit evaluation-realism taxonomy with an LLM-as
 ## Connections
 
 - [src-medical-ai-safety-risks-2026](src-medical-ai-safety-risks-2026.md) (contrasts-with) Safety risks in medical AI: Two schemes with four levels that are easily confused: the review sorts published studies of language models by how real their data are and how they were designed, the other paper sorts uses of medical AI by the harm they may cause and the safeguards they need.
+- [llm-assisted-evidence-synthesis](../concepts/llm-assisted-evidence-synthesis.md) (applies) LLM-assisted evidence synthesis: The paper is a systematic review carried out with the help of a large language model, which screened the studies, sorted them by level of evidence and extracted data from their abstracts.
 - [in-context-learning](../concepts/in-context-learning.md) (related) In-context learning: The review names in-context learning, the ability of a model to adapt to a new task from examples in its prompt, as one of the reasons for the wide interest in language models in medicine.
 
 ## Common confusions

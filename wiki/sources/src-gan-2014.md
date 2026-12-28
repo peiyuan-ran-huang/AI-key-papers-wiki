@@ -3,7 +3,7 @@ title: "Generative adversarial nets (GAN)"
 type: source
 tags: [GAN, generative, adversarial-training, minimax, deep-learning, image-generation]
 created: 2026-06-16
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [goodfellow2014gan]
 citation_key: goodfellow2014gan
@@ -144,6 +144,7 @@ On MNIST the reported numbers are the mean test-set log-likelihood with standard
 
 ## Connections
 
+- [dropout](../concepts/dropout.md) (applies) Dropout: The paper names dropout as one of the two existing algorithms that suffice to train its two models. In its experiments, dropout was applied in training one of the two, the discriminator.
 - [src-vae-2013](src-vae-2013.md) (cites) VAE: The GAN paper cites the variational autoencoder as another way to train a generator by passing error signals back through it. The autoencoder uses a separate network to estimate the hidden factors behind each example.
 - jensen-shannon-divergence (related) Jensen-Shannon divergence: With the best possible discriminator, the paper uses Jensen–Shannon divergence to show when the generator’s training objective is lowest. The measure is zero only when the generated and real data follow the same distribution.
 - mode-collapse (related) Mode collapse: The paper warns of this failure under the name “Helvetica scenario”: if the generator is trained too much without updating the discriminator, it turns too many different inputs into the same output and loses variety.

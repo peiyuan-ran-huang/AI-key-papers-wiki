@@ -3,7 +3,7 @@ title: "Ensemble learning of pathology foundation models for precision oncology"
 type: source
 tags: [CV, pathology, foundation-model, ensemble-learning, contrastive-learning, weak-supervision, precision-oncology]
 created: 2026-11-08
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [luo2026pathologyensemble]
 audit_scope: facts-and-teaching
@@ -19,7 +19,7 @@ category: health-bio
 architecture_family: hybrid
 paradigm: other
 key_innovation: "ELF trains a shared slide encoder across heterogeneous pathology foundation-model features and concatenates attention-pooled native embeddings for downstream oncology prediction."
-lineage: [ilse2018abmil, vandenoord2018cpc, he2020moco, lenz2025cobra]
+lineage: [ilse2018abmil, vandenoord2018cpc, chen2021mocov3, lenz2025cobra]
 task: [disease-subtyping, biomarker-prediction, treatment-response-prediction]
 venue: "Cancer Cell 44(10):1981-1996.e8"
 ---
@@ -163,24 +163,23 @@ The contribution is a jointly pretrained, shared slide-aggregation module for he
 
 - Ilse, 2018, Attention-based deep multiple instance learning (ABMIL) (`ilse2018abmil`; method; no page here). For: ELF. Kept: a learned attention weight for each image tile, with which the tiles are averaged into one description of the slide. Changed: eight such networks side by side, shared by the features of five models and trained in advance without task labels. “ELF employs the attention-based multiple instance learning (ABMIL) model \[28,71\] with multiple attention heads as a backbone, \[6,29,74\] because many recent studies \[18,75,76\] have demonstrated that ABMIL is a broadly applicable and effective method” (PDF p. 20)
 - van den Oord, 2018, Representation learning with contrastive predictive coding (InfoNCE) (`vandenoord2018cpc`; method; no page here). For: ELF (Ensemble Learning of Foundation models), a pretrained slide-level foundation model. Kept: the InfoNCE contrastive loss: pull a query to its positive key and away from negative samples. Changed: positive and negative pairs are formed across foundation models and tissue regions, and a weakly supervised classification loss is added. “The contrastive loss follows the InfoNCE formulation,80 where for a given query q, the objective maximizes agreement with its corresponding positive key k+ while minimizing similarity to negative samples:” (PDF p. 21)
-- [MoCo](src-moco-2019.md) (`he2020moco`; method). For: ELF. Kept: contrastive learning with a base encoder and a slowly updated momentum encoder. Changed: what counts as a matching pair: the same tissue seen by different pathology models, or overlapping regions seen by one model; a classification task is added. “We trained ELF with the momentum contrastive learning framework (MoCoV3), \[16\] which consists of a base encoder and a momentum encoder to learn discriminative slide-level representations.” (PDF p. 20)
+- Chen, 2021, An empirical study of training self-supervised vision transformers (MoCo v3) (`chen2021mocov3`; method; no page here). For: ELF. Kept: contrastive learning with a base encoder and a slowly updated momentum encoder. Changed: what counts as a matching pair: the same tissue seen by different pathology models, or overlapping regions seen by one model; a classification task is added. “We trained ELF with the momentum contrastive learning framework (MoCoV3), \[16\] which consists of a base encoder and a momentum encoder to learn discriminative slide-level representations.” (PDF p. 20)
 - Lenz, 2025, Unsupervised foundation model-agnostic slide-level representation learning (COBRA II) (`lenz2025cobra`; method; no page here). For: ELF (Ensemble Learning of Foundation models), a pretrained slide-level foundation model. Kept: The outputs of several foundation models for tissue images are joined into one description of a slide, with weights that are learned. Changed: The weights are learned under the guidance of all five models together during pretraining. “Although both COBRAII and ELF integrate information from multiple foundation models, COBRAII learns attention weights by fusing features from multiple models and applies the same weights to tile-level features, whereas ELF jointly optimizes these weights under the supervision of all five models during pretraining” (PDF p. 7)
 
 **Source not named**
 
-- combining several pathology models by ensemble learning: earlier attempts are named mainly as what does not work well enough; one of them, COBRA II, is also said to integrate several foundation models, like ELF, though in another way.
 - the added classification task (cancer or not, organ of origin): the text does not say where it was taken from; it cites CHIEF and SuperCLIP for training with both losses, contrastive and classification, and a supplement table puts a citation of CHIEF beside the weakly-supervised learning, to which this task belongs.
 
 ## Connections
 
-- [src-moco-2019](src-moco-2019.md) (builds-on) MoCo: ELF trains with MoCo v3, using a slowly updated encoder. It matches descriptions of the same tissue region from different models, or descriptions of overlapping regions from the same model.
 - [src-adam-2014](src-adam-2014.md) (uses) Adam: ELF is pretrained with AdamW, a later version of the optimisation method Adam.
 - [src-mae-2021](src-mae-2021.md) (uses) MAE: For its tests ELF adopts linear probing and cites MAE for it: the trained model is frozen, and only a simple classifier is fitted on its output for each task.
+- [src-moco-2019](src-moco-2019.md) (uses) MoCo: ELF trains with MoCo v3, a later version of MoCo, using a slowly updated encoder. It matches descriptions of the same tissue region from different models, or descriptions of overlapping regions from the same model.
 - [src-vit-2020](src-vit-2020.md) (uses) ViT: The ELF study applies the pretrained model CellViT-SAM-H to patches of tissue images. The title of the paper that it cites for this model describes it as vision transformers for cell segmentation.
 - [fine-tuning](../concepts/fine-tuning.md) (contrasts-with) Fine-tuning: For downstream tasks, ELF leaves the slide encoder unchanged and fits a simple classifier to its output. The authors suggest this can help when there are too few data to fine-tune a model.
-- [self-attention](../concepts/self-attention.md) (contrasts-with) Self-attention: ELF’s multi-head pooling differs from self-attention. Each head scores the image tiles, and the combined scores determine how much each tile contributes to the slide summary.
 - [contrastive-learning](../concepts/contrastive-learning.md) (applies) Contrastive learning: ELF uses contrastive learning to bring together slide descriptions from different models or different views of the same slide. It pushes apart descriptions from separate tissue regions.
 - [embedding-space](../concepts/embedding-space.md) (applies) Embedding space: ELF turns each tissue slide into one list of numbers, a point in an embedding space, by joining what five pathology models say about it. In this space, slides of the same brain tumour type lie in clusters.
+- [medical-imaging-ai](../concepts/medical-imaging-ai.md) (applies) Medical-imaging AI: The paper is a case of AI for medical images: it combines several pretrained models for pathology into one description of a whole tissue slide, and tests it on classifying disease and predicting response to treatment.
 - [self-supervised-learning](../concepts/self-supervised-learning.md) (related) Self-supervised learning: ELF learns to align features from its pathology models without using slide labels. Another part of pretraining uses weak supervision to learn to detect cancer and identify the organ.
 - [softmax](../concepts/softmax.md) (related) Softmax: ELF uses softmax as a standard step: it turns the raw attention scores of all image tiles of a slide into weights for averaging them, so that slides with few or many tiles can be treated alike.
 

@@ -3,7 +3,7 @@ title: "A simple framework for contrastive learning of visual representations (S
 type: source
 tags: [SSL, CV, CNN, contrastive, self-supervised, data-augmentation, representation-learning]
 created: 2026-06-21
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [chen2020simclr]
 citation_key: chen2020simclr
@@ -303,6 +303,10 @@ Not a new architecture or a new loss in isolation — the paper is explicit that
 - [src-alexnet-2012](src-alexnet-2012.md) (compares-with) AlexNet: SimCLR measures itself against AlexNet: after learning from unlabelled images and fine-tuning with a small share of the labels, it classifies better than AlexNet, which was trained with labelled images.
 - [src-moco-2019](src-moco-2019.md) (compares-with) MoCo: Both methods learn by comparing matching and non-matching views of unlabelled images. MoCo draws non-matching examples from a queue of representations made by a slowly changing encoder, while SimCLR draws them from the current batch.
 - [src-word2vec-2013](src-word2vec-2013.md) (compares-with) Word2Vec: SimCLR also tries out the logistic loss, a training objective for which it cites Word2Vec, as an alternative to its own contrastive loss. Its own choice gave much better results.
+- [contrastive-learning](../concepts/contrastive-learning.md) (applies) Contrastive learning: The method learns by contrast: it brings two altered versions of the same image into agreement and treats the other images processed at the same time as examples that do not match.
+- [data-augmentation](../concepts/data-augmentation.md) (applies) Data augmentation: The method alters each image at random to obtain two related versions of it, from which the model learns. The authors find that combining random cropping with colour changes is crucial for good performance.
+- [embedding-space](../concepts/embedding-space.md) (applies) Embedding space: The method turns images into learned lists of numbers and maps these into a separate space, where the training comparison takes place. After training, that last mapping is discarded and the representation before it is used for further tasks.
+- [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: The method trains an image model without human labels. The learning signal comes from the images themselves: the model must bring differently altered versions of the same image into agreement.
 - [src-e5-2022](src-e5-2022.md) (led-to) E5: A later paper whose core contribution grew out of this one.
 - [src-simsiam-2021](src-simsiam-2021.md) (led-to) SimSiam: A later paper whose core contribution grew out of this one.
 - [src-barlow-twins-2021](src-barlow-twins-2021.md) (later-work) Barlow Twins: A later paper that sets itself beside this work.
@@ -339,7 +343,7 @@ Not a new architecture or a new loss in isolation — the paper is explicit that
 
 ## Open Questions
 - Why does linear-probe accuracy favour contrastive methods while fine-tuning/transfer can favour masked-image modeling (MAE)? The "right" metric for representation quality remains debated across the SSL literature.
-- How much of SimCLR's gain is the large batch vs the augmentation/head choices? Later work (MoCo, BYOL) removed the large-batch requirement — what is the minimal recipe?
+- How much of SimCLR's gain is the large batch vs the augmentation/head choices? Other work depends less on the large batch: [MoCo](src-moco-2019.md), which appeared before SimCLR, takes its negatives from a queue, and [BYOL](src-byol-2020.md), which came after it, uses no negatives and, by its authors' tests, stays stable for batch sizes from 256 to 4096 — what is the minimal recipe?
 - **Health-research bridge.** Contrastive self-supervised pretraining on large *unlabeled* medical-imaging corpora (radiology, pathology, retinal, dermatology) could cut the labeled-data burden that limits clinical CV — but SimCLR's reliance on *natural-image* augmentations (colour jitter, crops) may transfer poorly to modalities where colour/intensity is diagnostic. Which augmentations define a sensible "same patient/lesion" invariance in medical images is an open, domain-specific question (and connects to the owner's AI-method → health-application translation goal).
 
 ## Wiki Log

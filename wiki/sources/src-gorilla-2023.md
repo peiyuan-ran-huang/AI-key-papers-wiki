@@ -3,7 +3,7 @@ title: "Gorilla: Large Language Model Connected with Massive APIs"
 type: source
 tags: [NLP, agent, tool-use, API, LLM, retrieval, fine-tuning]
 created: 2026-07-01
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [patil2023gorilla]
 citation_key: patil2023gorilla
@@ -136,6 +136,7 @@ The core contribution is a **systematic recipe — dataset + retriever-aware fin
 - [src-toolformer-2023](src-toolformer-2023.md) (compares-with) Toolformer: Toolformer also teaches a language model to call tools, among them a calculator and a search engine. The Gorilla paper says that such work generally keeps to specific tools, while Gorilla aims at a vast range of programming interfaces.
 - [src-vicuna-2023](src-vicuna-2023.md) (compares-with) Vicuna: The Gorilla paper says that it uses techniques akin to those of open models such as Vicuna, a chatbot made by fine-tuning LLaMA, but aims at the use of tools rather than at better conversation.
 - [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: Gorilla is made by fine-tuning: a language model that is already trained learns further from pairs of an instruction and the matching API call. In one variant the documentation of the API is added to the training prompt.
+- [tool-use](../concepts/tool-use.md) (applies) Tool use: Gorilla is a language model given extra training to write the calls by which outside software is used. The paper explores such training and the looking up of information to help models select from a large, changing set of tools.
 - [in-context-learning](../concepts/in-context-learning.md) (related) In-context learning: The paper gives GPT-4 examples in its prompt to guide it in writing training instructions for Gorilla.
 - [zero-shot](../concepts/zero-shot.md) (related) Zero-shot learning: The paper calls Gorilla’s mode with only the user’s request zero-shot. In its other mode, Gorilla also receives retrieved documentation.
 - [llm-agent-lineage](../lineages/llm-agent-lineage.md) (treated-in) Lineage of language-model agents: Shows the descent of this work among related ones.

@@ -3,7 +3,7 @@ title: Will Autonomous AI Exceed AI-Aided Physicians as the Best Medical Care?
 type: source
 tags: [AI, LLM, medicine, clinical-evaluation, human-AI-collaboration]
 created: 2026-10-04
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [emanuel2026autonomous]
 citation_key: emanuel2026autonomous
@@ -115,6 +115,7 @@ The useful organizing distinction is between **augmentation relative to unaided 
 - [src-sequential-diagnosis-2026](src-sequential-diagnosis-2026.md) (reviews) Sequential diagnosis with language models: The commentary uses the study on sequential diagnosis as its example that AI can choose tests better than physicians: held to a fixed budget, the system reached the right diagnosis more often and at lower cost than physicians who had no colleagues, textbooks or internet to consult.
 - [src-amie-multimodal-2026](src-amie-multimodal-2026.md) (related) Multimodal AMIE: Both discuss tests of Google’s AMIE against physicians in simulated consultations. The commentary reports how AMIE elicited patients’ complaints, and the other study tests a version that can also interpret images and documents.
 - [src-llm-vs-clinical-ai-2026](src-llm-vs-clinical-ai-2026.md) (related) General-purpose LLMs and clinical AI tools compared: Both ask how well AI performs medical tasks, but against different comparators: the commentary weighs AI alone against physicians and against physicians aided by AI, while the other study compares general-purpose language models with specialised clinical AI tools.
+- [clinical-ai-deployment-and-safety](../concepts/clinical-ai-deployment-and-safety.md) (related) Clinical AI deployment and safety: The article expects artificial intelligence that works without a doctor to be ready for some medical tasks soon. It touches on safe introduction into care by calling for urgent work on liability and regulation.
 - [clinical-ai-diagnostic-evaluation](../comparisons/clinical-ai-diagnostic-evaluation.md) (related) Clinical-AI diagnostic evaluation: The commentary discusses how studies compare AI with physicians on diagnosis and other medical tasks. It notes that most studies simulate individual tasks instead of observing real clinical encounters.
 
 ## Common confusions

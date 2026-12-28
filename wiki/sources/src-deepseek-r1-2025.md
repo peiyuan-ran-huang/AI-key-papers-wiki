@@ -3,7 +3,7 @@ title: "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learnin
 type: source
 tags: [LLM, RL, reasoning, post-training, distillation]
 created: 2026-11-27
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [guo2025deepseekr1]
 citation_key: guo2025deepseekr1
@@ -139,6 +139,9 @@ The study combines an outcome-verifiable RL experiment on a pretrained model wit
 - [src-self-consistency-2022](src-self-consistency-2022.md) (uses) Self-consistency: The paper uses self-consistency on a mathematics competition benchmark. The model answers each problem several times, and the most frequent answer counts, which can improve performance.
 - [src-instructgpt-2022](src-instructgpt-2022.md) (compares-with) InstructGPT: The paper names InstructGPT as an example of training first on human-written answers and then with reinforcement learning. DeepSeek-R1-Zero skips the first stage to give the model more room to explore ways of reasoning.
 - [src-ppo-2017](src-ppo-2017.md) (compares-with) PPO: DeepSeek-R1 uses GRPO, which estimates how well answers did from scores within a group. The paper compares it with PPO, which typically uses a separate model to predict future rewards and requires extra tuning.
+- [llm-reasoning](../concepts/llm-reasoning.md) (applies) Reasoning in large language models: The paper brings out reasoning in a language model by training it with rewards. The reward depends only on whether the final answer is correct, and habits such as checking its own work emerge during this training.
+- [preference-optimisation](../concepts/preference-optimisation.md) (applies) Preference optimisation: Besides reasoning, the training of DeepSeek-R1 also steers the model towards what people prefer. For general questions, separate reward models that capture human preferences supply the signal for this.
+- [mixture-of-experts](../concepts/mixture-of-experts.md) (related) Mixture of experts: The model from which the paper starts its training is a mixture of experts. Only a small part of its adjustable numbers is therefore active for each piece of text that it processes.
 - [src-aging-biology-benchmark-2026](src-aging-biology-benchmark-2026.md) (later-work) Open benchmark for AI in aging biology: A later paper that studies or tests this work.
 - [src-ai-co-scientist-2026](src-ai-co-scientist-2026.md) (later-work) Co-Scientist: A later paper that sets itself beside this work.
 - [src-ehr-r1-2025](src-ehr-r1-2025.md) (later-work) EHR-R1: A later paper that sets itself beside this work.

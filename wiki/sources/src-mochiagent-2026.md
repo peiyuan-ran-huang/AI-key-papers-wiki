@@ -3,7 +3,7 @@ title: "Prediction of maternal and infant outcomes from longitudinal electronic 
 type: source
 tags: [EHR, health-bio, transformer, LLM, agent, self-supervised, maternal-health, pediatrics, biological-age, clustering, SHAP, retrieval]
 created: 2026-11-03
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [liu2026mochiagent]
 citation_key: liu2026mochiagent
@@ -182,6 +182,7 @@ Attribution for all figures below: Source: Liu et al. (2026), *Prediction of mat
 - [src-delphi-2m-2025](src-delphi-2m-2025.md) (contrasts-with) Delphi-2M: Both predict later diseases from the history of a person. Delphi-2M generates possible future courses of disease step by step; MoChiFormer turns the visits into a representation from which separate classifiers estimate the risk of each disease.
 - [src-ehr-r1-2025](src-ehr-r1-2025.md) (contrasts-with) EHR-R1: Both analyse health records with the help of language models. In EHR-R1 the language model itself reasons over the record and makes the prediction; in MoChiAgent it only chooses tools and writes the report, and a separate model predicts.
 - [src-llm-ehr-encoders-2026](src-llm-ehr-encoders-2026.md) (contrasts-with) LLMs as electronic health record encoders: The other study replaces medical codes with plain text for a general-purpose language model. MoChiFormer learns from maternal and infant records in which laboratory measurements are encoded in time order.
+- [ehr-foundation-model](../concepts/ehr-foundation-model.md) (applies) EHR foundation model: The prediction engine of the paper's assistant is such a foundation model. It first learns general representations by filling in hidden values in the records of clinic visits, and these serve several tasks, from estimating age to assessing current and future disease risk.
 - [embedding-space](../concepts/embedding-space.md) (applies) Embedding space: MoChiFormer represents patients’ health histories as points in a shared space. MoChiAgent assigns patients to groups by comparing those points with each group’s center, then uses the groups to distinguish levels of disease risk.
 - [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: After learning from individual visits, MoChiFormer trains further on sequences of patients’ visits to estimate age, identify current diseases and predict future disease risk.
 - [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: MoChiFormer first learns from health records without labels: some entries of a visit are hidden, and the model has to reconstruct them. What it learns in this way is then adapted to the prediction tasks.

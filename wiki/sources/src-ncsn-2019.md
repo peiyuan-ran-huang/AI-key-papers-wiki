@@ -3,7 +3,7 @@ title: "Generative Modeling by Estimating Gradients of the Data Distribution"
 type: source
 tags: [generative, score-matching, langevin-dynamics, image-generation, inpainting, CNN]
 created: 2026-11-28
-last_updated: 2026-12-26
+last_updated: 2026-12-28
 status: cross-verified
 sources: [song2019ncsn]
 citation_key: song2019ncsn
@@ -152,6 +152,7 @@ One noise-conditioned network jointly estimates the scores of all the smoothed d
 - [src-u-net-2015](src-u-net-2015.md) (uses) U-Net: The network that estimates the gradients combines the design of U-Net with dilated convolutions. In the experiments this is a RefineNet, which the paper calls a modern variant of U-Net.
 - [src-gan-2014](src-gan-2014.md) (compares-with) GAN: The paper reports image samples comparable to those of GANs. A GAN trains a generator together with a second model that judges whether a sample is real; the paper's method needs no such adversarial training, which it says can be unstable.
 - [src-vae-2013](src-vae-2013.md) (compares-with) VAE: Variational autoencoders are trained with a stand-in for how likely the model makes the observed data. This paper's own training goal needs no such stand-in and does not rest on that likelihood.
+- [diffusion-process](../concepts/diffusion-process.md) (contrasts-with) Diffusion process: Both make new data by going from strong noise to little noise. A diffusion model learns to undo noise that was added step by step; this paper's model learns, for several noise levels, in which direction data become more likely.
 - [gan-vs-vae-vs-diffusion](../comparisons/gan-vs-vae-vs-diffusion.md) (treated-in) GAN, VAE and diffusion: Sets this work beside others on the same question.
 - [src-ddpm-2020](src-ddpm-2020.md) (led-to) DDPM: A later paper whose core contribution grew out of this one.
 

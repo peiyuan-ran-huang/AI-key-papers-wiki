@@ -1,8 +1,8 @@
-> **Public reader edition**, a snapshot of the wiki on 2026-12-27. AI models wrote these pages, and AI models carry out the checks the README describes; drafts have not passed them, and no human expert has reviewed any page. What each page status means: [About page status](../README.md#page-status).
+> **Public reader edition**, a snapshot of the wiki on 2026-12-28. AI models wrote these pages, and AI models carry out the checks the README describes; drafts have not passed them, and no human expert has reviewed any page. What each page status means: [About page status](../README.md#page-status).
 
 # AI Key Papers: overview
 
-> A map of the wiki for a reader who is not a computer scientist. The full list of pages is in `wiki/index.md`. Counts are of 2026-12-26.
+> A map of the wiki for a reader who is not a computer scientist. The full list of pages is in `wiki/index.md`. Counts are of 2026-12-28.
 
 ## What the wiki holds
 
@@ -20,10 +20,10 @@ Each paper is counted once, under its main subject. The three largest topics are
 | Health and biology | 93 | In groups: clinical decisions and advice; patient and cohort data; simulated interventions (models that predict how a cell or a person responds to a drug, a gene change or a change of behaviour); standards and governance; cells and omics (what can be measured in cells and tissues); proteins and molecules; medical images; automated research (AI that does biomedical research); evidence and knowledge (AI that finds and sums up what is already published); genomes and variants; drug discovery |
 | Language | 38 | In groups: language models themselves; embeddings and retrieval (texts turned into lists of numbers, and finding texts by meaning); tuning and alignment (what is done to a model after its first training, for example so that it follows instructions) |
 | Agents: language models that act in several steps | 37 | In groups: agents for research (in other fields than biomedicine, or in general); several agents together; reasoning and planning; memory (how an agent keeps and finds what it has seen); tools (how an agent uses other programs); self-improvement |
-| Images | 17 | Recognising and finding things in images, and marking their outline |
+| Images | 16 | Recognising and finding things in images, and marking their outline |
 | Images without labels, and transformers for images | 12 | Learning from pictures that nobody has labelled, and ViT, a transformer for images that learns from labels. Two later ones of that kind, DeiT and Swin, are counted under Images |
 | Making images and other data | 11 | Models that produce new pictures or other data |
-| General methods of machine learning | 10 | Methods not tied to text or images: how a model is trained (Adam), how a small model learns from a large one (distillation), training across several centres without pooling the data (federated learning), a layer that uses only a few of its many parts for each input (mixture of experts), learning from tables, and learning from networks of linked items |
+| General methods of machine learning | 11 | Methods not tied to text or images: how a model is trained (Adam), how a small model learns from a large one (distillation), training across several centres without pooling the data (federated learning), a layer that uses only a few of its many parts for each input (mixture of experts), learning from tables, and learning from networks of linked items |
 | Images and text together | 8 | Models that link pictures and words |
 | Learning by trial and error (reinforcement learning) | 8 | Learning from rewards: playing games, models that imagine the result of an action, and a language model trained to reason |
 | People and society | 1 | So far one page: can a language model predict the results of social science experiments? Papers on what AI does to people and their work are registered, but have no page yet |
@@ -122,7 +122,7 @@ Every content page of this edition, listed by a script: the source pages by topi
 
 ### Source pages by topic
 
-Category and sub-class say what a paper is mainly about. They come from the wiki's list of all papers, not from the pages themselves. On these pages (10) the block at the top still names another category, given here in brackets; it is looked at again when the page is next checked: [Kimi K3: Open Frontier Intelligence](sources/src-kimi-k3-2026.md) (`multimodal`); [Adam: A method for stochastic optimization](sources/src-adam-2014.md) (`cv`); [Distilling the Knowledge in a Neural Network](sources/src-knowledge-distillation-2015.md) (`cv`); [Communication-efficient learning of deep networks from decentralized data (FedAvg)](sources/src-fedavg-2016.md) (`nlp`); [Semi-Supervised Classification with Graph Convolutional Networks](sources/src-gcn-2016.md) (`nlp`); [Graph Attention Networks](sources/src-gat-2017.md) (`nlp`); [Federated learning: challenges, methods, and future directions](sources/src-fl-challenges-2019.md) (`nlp`); [A field guide to federated optimization](sources/src-fl-field-guide-2021.md) (`nlp`); [Advances and open problems in federated learning](sources/src-fl-open-problems-2019.md) (`nlp`); [TabPFN: A transformer that solves small tabular classification problems in a second](sources/src-tabpfn-2023.md) (`health-bio`).
+Category and sub-class say what a paper is mainly about. They come from the wiki's list of all papers, not from the pages themselves. On these pages (9) the block at the top still names another category, given here in brackets; it is looked at again when the page is next checked: [Adam: A method for stochastic optimization](sources/src-adam-2014.md) (`cv`); [Distilling the Knowledge in a Neural Network](sources/src-knowledge-distillation-2015.md) (`cv`); [Communication-efficient learning of deep networks from decentralized data (FedAvg)](sources/src-fedavg-2016.md) (`nlp`); [Semi-Supervised Classification with Graph Convolutional Networks](sources/src-gcn-2016.md) (`nlp`); [Graph Attention Networks](sources/src-gat-2017.md) (`nlp`); [Federated learning: challenges, methods, and future directions](sources/src-fl-challenges-2019.md) (`nlp`); [A field guide to federated optimization](sources/src-fl-field-guide-2021.md) (`nlp`); [Advances and open problems in federated learning](sources/src-fl-open-problems-2019.md) (`nlp`); [TabPFN: A transformer that solves small tabular classification problems in a second](sources/src-tabpfn-2023.md) (`health-bio`).
 
 #### Health and biomedicine (`health-bio`)
 
@@ -410,11 +410,10 @@ What is done to a language model after pretraining: fine-tuning, learning from p
 
 #### Computer vision (`cv`)
 
-17 pages: 17 cross-verified.
+16 pages: 16 cross-verified.
 
 - [ImageNet classification with deep convolutional neural networks (AlexNet)](sources/src-alexnet-2012.md) (2012, cross-verified)
 - [Going deeper with convolutions (GoogLeNet / Inception)](sources/src-googlenet-2014.md) (2014, cross-verified)
-- [Batch normalization: accelerating deep network training by reducing internal covariate shift](sources/src-batchnorm-2015.md) (2015, cross-verified)
 - [Faster R-CNN: towards real-time object detection with region proposal networks](sources/src-faster-rcnn-2015.md) (2015, cross-verified)
 - [U-Net: convolutional networks for biomedical image segmentation](sources/src-u-net-2015.md) (2015, cross-verified)
 - [Very deep convolutional networks for large-scale image recognition (VGGNet)](sources/src-vggnet-2014.md) (2015, cross-verified)
@@ -491,9 +490,10 @@ What is done to a language model after pretraining: fine-tuning, learning from p
 
 #### General machine-learning methods (`ml-methods`)
 
-10 pages: 10 cross-verified.
+11 pages: 11 cross-verified.
 
 - [Adam: A method for stochastic optimization](sources/src-adam-2014.md) (2015, cross-verified)
+- [Batch normalization: accelerating deep network training by reducing internal covariate shift](sources/src-batchnorm-2015.md) (2015, cross-verified)
 - [Distilling the Knowledge in a Neural Network](sources/src-knowledge-distillation-2015.md) (2015, cross-verified)
 - [Communication-efficient learning of deep networks from decentralized data (FedAvg)](sources/src-fedavg-2016.md) (2017, cross-verified)
 - [Outrageously large neural networks: the sparsely-gated mixture-of-experts layer (MoE)](sources/src-moe-2017.md) (2017, cross-verified)

@@ -3,7 +3,7 @@ title: "Language Agent Tree Search unifies reasoning, acting, and planning in la
 type: source
 tags: [LATS, LLM, agent, MCTS, tree-search, planning, reasoning, search, self-reflection, tool-use, decision-making, in-context-learning, RL, NLP]
 created: 2026-07-01
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [zhou2024lats]
 citation_key: zhou2024lats
@@ -136,6 +136,7 @@ Adapting **Monte Carlo Tree Search to language-model agents** by using a *single
 - [src-gpt-3-2020](src-gpt-3-2020.md) (uses) GPT-3: LATS lets a language model judge how promising a step is from its prompt alone, an ability for which it cites GPT-3, instead of training a separate model for it. Some of its experiments run on GPT-3.5, a later version of GPT-3.
 - [src-self-refine-2023](src-self-refine-2023.md) (uses) Self-Refine: LATS draws on Self-Refine for its reflection step, in which the language model describes its errors and proposes better alternatives.
 - [in-context-learning](../concepts/in-context-learning.md) (applies) In-context learning: LATS relies on the ability of language models to learn from the text put before them. Failed attempts and reflections on them are added to this text, so that the acting model and its scoring of states improve without additional training.
+- [llm-reasoning](../concepts/llm-reasoning.md) (applies) Reasoning in large language models: The paper's method joins reasoning with acting and planning in one framework. The language model proposes several possible next steps, and a search procedure builds the best path from them instead of following a single one.
 - [prompting](../concepts/prompting.md) (applies) Prompting: In LATS the same language model plays several roles, each called up by a prompt: it proposes the next step, judges a state and reflects on a failed attempt. The paper names the design of these prompts as part of its own work.
 - [src-alphago-2016](src-alphago-2016.md) (cites) AlphaGo: LATS adapts Monte Carlo Tree Search to agents driven by a language model. It names the game of Go, with AlphaGo as the reference, as one example of a decision problem on which this kind of search has proved successful.
 - [few-shot](../concepts/few-shot.md) (related) Few-shot learning: In the question-answering experiment, LATS and the other methods receive the same number of worked examples in their prompts.

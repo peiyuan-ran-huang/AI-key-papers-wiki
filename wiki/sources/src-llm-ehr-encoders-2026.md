@@ -3,7 +3,7 @@ title: "Large language models are powerful electronic health record encoders"
 type: source
 tags: [EHR, health-bio, LLM, text-embedding, transformer, EHRSHOT, UKB, few-shot, logistic-regression, fine-tuning, serialization, foundation-model]
 created: 2026-11-03
-last_updated: 2026-12-26
+last_updated: 2026-12-28
 status: cross-verified
 sources: [hegselmann2026ehrencoders]
 citation_key: hegselmann2026ehrencoders
@@ -203,6 +203,7 @@ The paper's contribution is an evaluation, not a new architecture (by its own st
 - [src-bert-2018](src-bert-2018.md) (compares-with) BERT: The study runs BERT as one of several established text encoders beside the newer language model embeddings. Because these encoders accept only short texts, each patient record is cut into pieces for them.
 - [src-ehrformer-lifeclock-2025](src-ehrformer-lifeclock-2025.md) (contrasts-with) LifeClock: Both approaches extract information from patient records, but this study turns medical codes into plain text for a general-purpose language model. EHRFormer learns to extract features by training on patient data.
 - [in-context-learning](../concepts/in-context-learning.md) (contrasts-with) In-context learning: The study's main approach lets an unchanged language model turn a health record into a vector and trains a simple classifier on these vectors. In-context learning, tested for comparison, trains nothing: labelled examples stand in the prompt, and a language model itself answers yes or no.
+- [ehr-foundation-model](../concepts/ehr-foundation-model.md) (applies) EHR foundation model: The study tests whether general language models can stand in for a model built specially for health records. Both turn patient records into numbers for clinical prediction, and they perform about equally well.
 - [embedding-space](../concepts/embedding-space.md) (applies) Embedding space: The study turns the record of each patient into an embedding, a long row of numbers that stands for the patient, and trains a simple classifier on these numbers for each clinical question.
 - [few-shot](../concepts/few-shot.md) (applies) Few-shot learning: To test generalization, the study trains classifiers on small, balanced sets of labelled examples. It separately tests giving examples to a language model in its prompt.
 - [src-gpt-2-2019](src-gpt-2-2019.md) (cites) GPT-2: The paper cites GPT-2 for training a model to predict the next word of a text, and says that some models of patient records work in the same way when they predict the next medical code.
@@ -211,6 +212,7 @@ The paper's contribution is an evaluation, not a new architecture (by its own st
 - [contrastive-learning](../concepts/contrastive-learning.md) (related) Contrastive learning: The study uses language models that had been adapted by contrastive learning to produce embeddings. The authors name this as one of the ways in which their study differs from earlier work.
 - [fine-tuning](../concepts/fine-tuning.md) (related) Fine-tuning: The study fine-tunes an embedding model and a text-generating model by training small added components. Neither outperformed the unchanged embedding model within the training budgets tested.
 - [self-attention](../concepts/self-attention.md) (related) Self-attention: The tested models differ in how attention runs over the text: some keep the left-to-right attention of language models, while others were changed so that attention runs in both directions.
+- [tokenization](../concepts/tokenization.md) (related) Tokenization: The authors replace medical codes with descriptions in ordinary language, so that each patient's record becomes plain text. A general language model then processes this text as tokens, the pieces into which text is split.
 - [src-ehr-r1-2025](src-ehr-r1-2025.md) (later-work) EHR-R1: A later paper that takes something from this work into its own.
 
 ## Common confusions

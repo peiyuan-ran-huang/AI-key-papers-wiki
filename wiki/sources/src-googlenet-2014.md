@@ -3,7 +3,7 @@ title: "Going deeper with convolutions (GoogLeNet / Inception)"
 type: source
 tags: [CNN, CV, image-classification, object-detection, inception, multi-scale, efficiency]
 created: 2026-06-06
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-11-10
@@ -173,6 +173,8 @@ Single-model detection (Table 5): Trimps-Soushen 31.6%, Berkeley Vision 34.5%, U
 - [src-alexnet-2012](src-alexnet-2012.md) (uses) AlexNet: All convolutions of GoogLeNet use the rectified linear activation, for which the paper cites AlexNet. GoogLeNet is also more accurate than AlexNet, which won the same image recognition challenge two years earlier, with far fewer parameters.
 - [src-vggnet-2014](src-vggnet-2014.md) (compares-with) VGGNet: VGG was the runner-up in the same image classification challenge that GoogLeNet won, and stands beside it in the results table. VGG stacks many layers of one small filter size; GoogLeNet places filters of several sizes side by side.
 - inception-module (introduces) Inception module: The paper introduces the Inception module, which runs filters of different sizes alongside a pooling step and joins their outputs. A preliminary step reduces the amount of data processed by the larger filters.
+- [convolution](../concepts/convolution.md) (applies) Convolution: Inception is a deep neural network built from convolutions, which slide small learned filters over a map of features. It uses smaller convolutions first, to reduce what the larger, more expensive ones have to process.
+- [dropout](../concepts/dropout.md) (related) Dropout: Dropout is a remedy for overfitting, that is, learning the training examples too closely. The authors found that their network still needed it after its fully connected layers had been removed.
 - ensemble (related) Ensemble: The authors averaged predictions from several independently trained versions of GoogLeNet for the challenge. The combined predictions had a lower error rate than those from a single network.
 - pooling (related) Pooling: GoogLeNet uses pooling alongside filters inside Inception modules, to reduce resolution between modules, and to average outputs before final classification.
 - [image-network-designs](../comparisons/image-network-designs.md) (treated-in) Image network designs: Sets this work beside others on the same question.

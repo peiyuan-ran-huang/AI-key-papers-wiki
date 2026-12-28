@@ -3,7 +3,7 @@ title: "Large-scale pancreatic cancer detection via non-contrast CT and deep lea
 type: source
 tags: [PANDA, CT, CNN, transformer, segmentation, health-bio]
 created: 2026-09-28
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [cao2023panda]
 citation_key: cao2023panda
@@ -122,6 +122,7 @@ The contribution is a cascaded supervised system trained to learn subtle pancrea
 - [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: In its last stage PANDA sorts lesions of the pancreas into types. A transformer branch added there learns the typical texture and position of each type, so that the types can be told apart more accurately.
 - [src-u-net-2015](src-u-net-2015.md) (uses) U-Net: All three stages of PANDA work with U-Net networks, taken in the form of nnU-Net: one outlines the pancreas, one forms the backbone for finding lesions, and one supplies image features for telling lesion types apart.
 - [src-vit-2020](src-vit-2020.md) (uses) ViT: PANDA credits the Vision Transformer paper as one source for the design of the transformer branch that helps distinguish types of pancreatic lesion.
+- [medical-imaging-ai](../concepts/medical-imaging-ai.md) (applies) Medical-imaging AI: The paper develops a medical-imaging model for one set clinical task: it finds and classifies lesions of the pancreas on scans taken without contrast agent, after training with confirmed diagnoses and marked lesions.
 - [convolution](../concepts/convolution.md) (related) Convolution: PANDA detects lesions with convolutional neural networks and a classification component, which together pick up subtle changes of texture in the CT images.
 - [cross-attention](../concepts/cross-attention.md) (related) Cross-attention: PANDA uses cross-attention alongside self-attention to draw on image features from several levels of the network and help distinguish types of pancreatic lesion.
 - [src-eagle-2026](src-eagle-2026.md) (later-work) EAGLE: A later paper that mentions this work.

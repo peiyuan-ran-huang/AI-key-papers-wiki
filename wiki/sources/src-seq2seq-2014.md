@@ -3,7 +3,7 @@ title: "Sequence to sequence learning with neural networks (Seq2Seq)"
 type: source
 tags: [NLP, RNN, LSTM, encoder-decoder, machine-translation]
 created: 2026-11-26
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [sutskever2014seq2seq]
 citation_key: sutskever2014seq2seq
@@ -128,6 +128,7 @@ A fixed-dimensional handoff between separate deep LSTMs allows the source and ta
 ## Connections
 
 - [src-lstm-1997](src-lstm-1997.md) (builds-on) LSTM: The method is made of LSTMs, networks that can learn links over long stretches of a sequence: one LSTM turns the input sequence into a vector, a second one writes the output sequence from that vector.
+- [encoder-decoder](../concepts/encoder-decoder.md) (applies) Encoder and decoder: The paper's method consists of two such parts. One network turns the input sequence into a list of numbers of fixed length, and a second network produces the output sequence from that list.
 - [src-bahdanau-attention-2014](src-bahdanau-attention-2014.md) (led-to) Bahdanau attention: A later paper whose core contribution grew out of this one.
 - [src-gpt-2-2019](src-gpt-2-2019.md) (later-work) GPT-2: A later paper that sets itself beside this work.
 - [src-t5-2019](src-t5-2019.md) (later-work) T5: A later paper that takes something from this work into its own.

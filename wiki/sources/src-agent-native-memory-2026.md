@@ -3,7 +3,7 @@ title: "Are we ready for an agent-native memory system?"
 type: source
 tags: [LLM, agent, memory, evaluation, benchmark, retrieval, RAG]
 created: 2026-07-07
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [zhou2026agentmemory]
 citation_key: zhou2026agentmemory
@@ -194,6 +194,7 @@ Two linked contributions. **(1) A data-management reframing of agent memory** in
 - [src-mem0-2025](src-mem0-2025.md) (evaluates) Mem0: Mem0, which extracts separate factual statements from conversations and stores them, is one of the memory systems this study tests, among other things on questions about updated facts, on questions about time, and for the time its operations take.
 - [src-memgpt-2023](src-memgpt-2023.md) (evaluates) MemGPT: MemGPT, listed under the name Letta, is one of the memory systems this study tests. It stands for the tiered type: a core memory kept apart from archival storage, with explicit movement between the tiers.
 - [src-rag-2020](src-rag-2020.md) (compares-with) RAG: The study sets agent memory systems apart from retrieval-augmented generation (RAG), which typically looks up passages in a fixed collection to support a single generation step, and runs a simple form of RAG as a baseline in its tests.
+- [agent-memory](../concepts/agent-memory.md) (applies) Agent memory: Agent memory is what the paper studies. It divides such memory into parts, for storing, extracting, finding and maintaining information, and examines it in systematic experiments.
 - [language-model](../concepts/language-model.md) (applies) Language model: The memory systems tested serve agents driven by large language models. One experiment exchanges only the language model behind the memory system, and finds that this changes the ranking of the memory systems only modestly.
 - [src-memorybank-2023](src-memorybank-2023.md) (cites) MemoryBank: MemoryBank is the example this paper gives for its first class of agent memory: experiences are kept as a time-stamped stream and summarised periodically into higher-level reflections.
 - [src-generative-agents-2023](src-generative-agents-2023.md) (related) Generative agents: Generative Agents keeps a record of an agent’s experiences and generates higher-level reflections. This study describes a class of memory systems that also combine a stream of experiences with reflections.

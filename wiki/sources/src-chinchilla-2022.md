@@ -3,7 +3,7 @@ title: "Training Compute-Optimal Large Language Models (Chinchilla)"
 type: source
 tags: [NLP, LLM, transformer, scaling-laws, compute-optimal, pretraining, language-model, power-law, data-scaling]
 created: 2026-08-02
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-12-27
@@ -184,6 +184,7 @@ Not a new architecture — Chinchilla is deliberately Gopher's architecture — 
 - [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: The study uses the attention-based Transformer architecture to investigate how large a language model should be and how much text it should train on for a given computing budget.
 - [src-gpt-3-2020](src-gpt-3-2020.md) (compares-with) GPT-3: GPT-3 is one of the large models beside which the paper sets Chinchilla. Chinchilla has fewer parameters but was trained on far more text, and it does better on a broad range of tests.
 - [language-model](../concepts/language-model.md) (applies) Language model: The paper asks how large a language model should be, and how much text it should be trained on, when the computing budget is fixed. It tests its answer by training one such model, Chinchilla.
+- [scaling-laws](../concepts/scaling-laws.md) (applies) Scaling laws: The paper fits curves that estimate the best model size and amount of training text for a given amount of computing. It finds that the two should grow equally.
 - [few-shot](../concepts/few-shot.md) (related) Few-shot learning: The study gives Chinchilla a few examples before testing it on exam-like questions in academic subjects.
 - [fine-tuning](../concepts/fine-tuning.md) (related) Fine-tuning: Chinchilla needs less computing than Gopher to adapt to a specific task through further training.
 - [zero-shot](../concepts/zero-shot.md) (related) Zero-shot learning: The study tests common sense and checks for gender bias in how models interpret pronouns, in both cases without giving examples first.

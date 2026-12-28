@@ -3,7 +3,7 @@ title: "Generative modeling via drifting"
 type: source
 tags: [generative, drifting, transformer, kernel, image-generation, robotics]
 created: 2026-10-05
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [deng2026drifting]
 citation_key: deng2026drifting
@@ -205,6 +205,7 @@ The feature-space and training-time CFG constructions turn that idea into the re
 - [src-gan-2014](src-gan-2014.md) (compares-with) GAN: Both methods turn noise into new samples in a single pass. GANs train through competition, while the drifting model trains by reducing the drift of its generated samples.
 - [src-vit-2020](src-vit-2020.md) (compares-with) ViT: The paper trains an encoder of the masked-autoencoder kind to describe pictures by their features. It says that the standard one is based on ViT, whereas its own is a convolutional network that gives features at several scales.
 - [contrastive-learning](../concepts/contrastive-learning.md) (contrasts-with) Contrastive learning: Both methods use positive and negative examples. Contrastive learning uses them to learn how to represent data, while the drifting model uses real and generated examples to guide what the generator produces.
+- [diffusion-process](../concepts/diffusion-process.md) (contrasts-with) Diffusion process: Diffusion models create new data by cleaning noisy samples little by little at the moment of generation. The paper proposes an alternative in which the gradual change takes place during training instead.
 - [embedding-space](../concepts/embedding-space.md) (related) Embedding space: The method works in the feature space of an encoder, where similar samples are meant to lie close together. The authors report that they could not make it work on ImageNet without such an encoder.
 - [softmax](../concepts/softmax.md) (related) Softmax: The paper uses softmax to work out how strongly each real or generated sample pulls or pushes a new sample. The weight depends on the distance between the two.
 

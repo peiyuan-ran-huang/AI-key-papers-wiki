@@ -3,7 +3,7 @@ title: "TranscriptFormer: a generative cell atlas across 1.5 billion years of ev
 type: source
 tags: [foundation-model, single-cell, transcriptomics, generative, autoregressive, transformer, cross-species, health-bio]
 created: 2026-07-19
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [pearce2026transcriptformer]
 citation_key: pearce2026transcriptformer
@@ -107,6 +107,7 @@ Two coupled ideas. **(1) A generative, autoregressive formulation of a cell** �
 - [attention](../concepts/attention.md) (applies) Attention: TranscriptFormer changes how attention weighs genes. Genes with higher measured expression have more influence on its predictions.
 - [embedding-space](../concepts/embedding-space.md) (applies) Embedding space: TranscriptFormer uses information from the proteins genes encode to put genes from different species in a shared embedding space. This lets it compare cells across species without first matching their genes.
 - [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: TranscriptFormer learns from unlabeled gene activity data by making predictions based on the genes it has already seen in each cell’s sequence.
+- [single-cell-foundation-model](../concepts/single-cell-foundation-model.md) (applies) Single-cell foundation model: TranscriptFormer is a family of foundation models trained on cells from many species. The models learn which genes occur in a cell together with how active these genes are.
 - [zero-shot](../concepts/zero-shot.md) (applies) Zero-shot learning: The paper calls cell type and disease state prediction zero-shot when TranscriptFormer stays fixed. Its cell type tests train a separate classifier on the model’s outputs for labelled cells.
 - [src-evo2-2026](src-evo2-2026.md) (related) Evo 2: Both are foundation models of biology trained on data from species far apart in evolution. Evo 2 learns from DNA sequences, TranscriptFormer from the gene activity of single cells.
 - [src-logos-2026](src-logos-2026.md) (related) LOGOS: Both write objects of science as sequences and learn to predict the next element. TranscriptFormer does this for the genes active in a cell, LOGOS for many kinds of scientific objects in one shared vocabulary.

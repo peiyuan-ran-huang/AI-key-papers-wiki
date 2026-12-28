@@ -132,7 +132,7 @@ The architecture makes task isolation a system choice. A Router preserves the sh
 
 - Two-level architecture (Router and Worker layers): no source named; the article compares it with "a typical Agent Team", a general pattern without a work: similar in structure, different in focus.
 - Event-driven design: Fast Path / Slow Path, Inline and Spill, locality and speculative execution are credited to computer systems and compiler optimization in general, no work named.
-- Separating compute, state and environments: compute-storage separation is credited to computer systems in general; the one work named for this part is Anthropic's article "Decoupling the brain from the hands", which is said to take the same approach.
+- Separating compute, state and environments: the separation of compute and storage, which the article says it borrows, is credited to computer systems in general, no work named.
 - Watchdog: an independent control loop outside the main system; no source named.
 
 ## Connections

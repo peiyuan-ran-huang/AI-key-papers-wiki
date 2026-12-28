@@ -3,7 +3,7 @@ title: "Recurrent world models facilitate policy evolution"
 type: source
 tags: [RL, RNN, LSTM, VAE, MDN-RNN, CMA-ES, world-model, policy-evolution, latent-dynamics]
 created: 2026-11-26
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [ha2018worldmodels]
 citation_key: ha2018worldmodels
@@ -136,6 +136,7 @@ The world model learns the dynamics of compressed observations separately from t
 - [src-lstm-1997](src-lstm-1997.md) (uses) LSTM: The agent's memory part M, which predicts the next image code from what happened before, is built with an LSTM, the recurrent network designed to store information over long time intervals.
 - [src-vae-2013](src-vae-2013.md) (uses) VAE: The agent uses a variational autoencoder to compress each image frame into a short code. A decoder reconstructs the frame from that code.
 - [src-dqn-2013](src-dqn-2013.md) (compares-with) DQN: DQN, in another author's version for the car racing game, is one of the baselines. It learns directly from play without modelling the environment, whereas this agent first learns a model that predicts what comes next.
+- [world-model](../concepts/world-model.md) (applies) World model: In the paper, a learned world model supplies the features on which a small decision-making program acts. The program can also be trained entirely inside the environment that this model generates, and is then transferred to the actual one.
 - [src-dream-rsi-2026](src-dream-rsi-2026.md) (led-to) Dream-RSI: A later paper whose core contribution grew out of this one.
 - [src-biomedical-world-models-2026](src-biomedical-world-models-2026.md) (later-work) World models for biomedicine: A later review that describes this work.
 - [src-dreamer-2019](src-dreamer-2019.md) (later-work) Dreamer: A later paper that takes something from this work into its own.

@@ -3,7 +3,7 @@ title: "A full life cycle biological clock based on routine clinical data and it
 type: source
 tags: [lifeclock, ehrformer, EHR, aging, biological-age, transformer, self-supervised, foundation-model, health-bio, disease-prediction]
 created: 2026-07-03
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [wang2025lifeclock]
 citation_key: wang2025lifeclock
@@ -143,6 +143,7 @@ Figures are handled **text-first** (no figure-extraction manifest is attached: `
 - [src-transformer-2017](src-transformer-2017.md) (builds-on) Transformer: EHRFormer is built as a transformer with an encoder and a decoder: the encoder reads the single examination, the decoder follows the patient from visit to visit. The paper does not name the work that introduced the transformer.
 - [src-adam-2014](src-adam-2014.md) (uses) Adam: EHRFormer is trained with the optimisation method Adam, both in its general first training and for the later tasks.
 - [src-bert-2018](src-bert-2018.md) (uses) BERT: The input layer of EHRFormer is modelled on BERT, where several embeddings (vectors) together describe each input. Here one stands for the size of a test result and one for the kind of test.
+- [ehr-foundation-model](../concepts/ehr-foundation-model.md) (applies) EHR foundation model: The paper develops a foundation model for health records, EHRFormer. In a first training stage, in which the data themselves supply the learning signal, it learns general descriptions of the records.
 - [embedding-space](../concepts/embedding-space.md) (applies) Embedding space: LifeClock projects patient representations drawn from visit records into a learned space. Healthy people in different age groups form distinct clusters there, and the authors discuss how clusters can signal future disease risk.
 - [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: EHRFormer is trained in two stages. In pre-training it learns general representations of health records; fine-tuning then adapts these to particular predictions, for example, with the help of disease labels, to the risk of a disease.
 - [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: EHRFormer first learns from health records without disease labels: part of the test results is hidden, and the model has to fill in the hidden values and predict those of the next visit.

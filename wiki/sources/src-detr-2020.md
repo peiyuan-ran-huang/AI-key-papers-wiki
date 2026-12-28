@@ -3,7 +3,7 @@ title: "End-to-End Object Detection with Transformers"
 type: source
 tags: [CV, CNN, attention, object-detection, segmentation, set-prediction]
 created: 2026-11-27
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [carion2020detr]
 citation_key: carion2020detr
@@ -154,6 +154,7 @@ The matching objective gives each real target a unique assignment. Parallel deco
 - [src-resnet-2015](src-resnet-2015.md) (uses) ResNet: DETR uses a ResNet that was already trained on ImageNet as its first stage. This network turns the image into a compact set of features, which the transformer then works on.
 - [src-faster-rcnn-2015](src-faster-rcnn-2015.md) (compares-with) Faster R-CNN: DETR is measured against Faster R-CNN. Faster R-CNN predicts boxes relative to proposed regions, which training rules assign to the true objects; DETR predicts the set of boxes directly and matches each true object to one prediction.
 - [src-yolo-2016](src-yolo-2016.md) (compares-with) YOLO: DETR counts YOLO among earlier detectors that also used a matching loss. Unlike DETR, these relate their predictions to one another only through convolutional or fully connected layers, and a hand-designed removal of duplicates can still improve them.
+- [encoder-decoder](../concepts/encoder-decoder.md) (applies) Encoder and decoder: The paper's method for finding objects in images is built from an encoder and a decoder. The decoder starts from a small, fixed number of learned inputs and also draws on what the encoder delivers.
 - [self-attention](../concepts/self-attention.md) (applies) Self-attention: DETR uses self-attention in the encoder, over all positions of the image, and in the decoder, where it relates the predicted objects to one another. This helps the model not to predict the same object twice.
 - [cross-attention](../concepts/cross-attention.md) (related) Cross-attention: In the decoder, each of DETR's object slots reads the encoded image through cross-attention, the attention between encoder and decoder.
 - [src-deformable-detr-2021](src-deformable-detr-2021.md) (led-to) Deformable DETR: A later paper whose core contribution grew out of this one.

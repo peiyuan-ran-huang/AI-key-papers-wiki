@@ -3,7 +3,7 @@ title: "Why machines don't speak biology: Toward native biological language mode
 type: source
 tags: [health-bio, perspective, AI, foundation-model, world-model, systems-biology, emergence, reductionism, genomics, single-cell, causal-inference]
 created: 2026-09-25
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [stelzer2026biology]
 audit_scope: facts-and-teaching
@@ -80,6 +80,7 @@ The paper has no figures or tables, so nothing was extracted.
 - [src-transcriptformer-2026](src-transcriptformer-2026.md) (contrasts-with) TranscriptFormer: TranscriptFormer builds a cell atlas across species. The Perspective proposes models that explain how biological processes link molecules and cells across space and time.
 - [src-uce-2026](src-uce-2026.md) (contrasts-with) UCE: UCE learns a shared way to represent cells across tissues and species. The Perspective proposes models grounded in biological processes that link molecules and cells across space and time.
 - [language-model](../concepts/language-model.md) (contrasts-with) Language model: Large language models have encouraged general models of biology that rely on scale, not on built-in knowledge. The Perspective proposes another course: models grounded in recurring biological processes, with explicit links between molecules, cells and their changes over time.
+- [single-cell-foundation-model](../concepts/single-cell-foundation-model.md) (contrasts-with) Single-cell foundation model: Others try to build foundation models of cells from large collections of cell measurements. The authors propose another route: models grounded in established biological processes, with explicit links between molecules, cells and their changes in space and time.
 - [src-evo2-2026](src-evo2-2026.md) (cites) Evo 2: The Perspective cites Evo 2 as an example of models trained on DNA sequences to predict what parts of the genome do.
 - [src-ai-multiomics-cancer-2026](src-ai-multiomics-cancer-2026.md) (related) AI for multi-omics in cancer research: Both deal with computer models of living systems. The cancer paper discusses digital twins that could simulate the course of an individual patient's disease; the Perspective discusses virtual cells and proposes models of biological processes.
 

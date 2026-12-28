@@ -3,7 +3,7 @@ title: "Very deep convolutional networks for large-scale image recognition (VGGN
 type: source
 tags: [CNN, CV, image-classification, depth, small-filters, transfer-learning]
 created: 2026-06-06
-last_updated: 2026-12-26
+last_updated: 2026-12-28
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-12-26
@@ -135,6 +135,7 @@ The paper has no numbered figures.
 - [src-googlenet-2014](src-googlenet-2014.md) (compares-with) GoogLeNet: VGGNet and GoogLeNet were developed independently, and both rest on very deep networks with small filters. The VGGNet paper calls the layout of GoogLeNet more complex than its own and compares the results of the two in the same image classification challenge.
 - [convolution](../concepts/convolution.md) (applies) Convolution: VGGNet stacks many convolutional layers, all with very small filters. The small filters make it feasible to add more and more layers, and the paper studies how this growing depth affects accuracy.
 - dense-evaluation (related) Dense evaluation: At test time VGGNet is run over the whole rescaled image instead of over many cut-out pieces (crops). The paper compares the two ways and finds that they complement each other.
+- [dropout](../concepts/dropout.md) (related) Dropout: The paper uses dropout, which switches off randomly chosen outputs during training, in the first two of its layers of the kind called fully connected. It is one of the two means by which the training is regularised.
 - [fine-tuning](../concepts/fine-tuning.md) (related) Fine-tuning: Fine-tuning serves as a training step in the paper: networks for images at many scales are trained further from a network trained at one scale, and the networks for locating objects start from the classification networks.
 - receptive-field (related) Receptive field: The paper explains its small filters by the receptive field, the patch of the input that a filter covers: stacked layers with small filters cover as large a patch as one layer with a large filter, with more non-linear steps and fewer parameters.
 - scale-jittering (related) Scale jittering: VGGNet trains on images that are rescaled to randomly chosen sizes, and also averages its answers over several sizes of a test image. The paper reports that both improve the results.

@@ -3,7 +3,7 @@ title: "Attention Residuals"
 type: source
 tags: [NLP, LLM, attention, residuals, pretraining, scaling, MoE]
 created: 2026-10-05
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [chen2026attnres]
 citation_key: chen2026attnres
@@ -212,7 +212,10 @@ The structured-matrix analysis (§6.2; Table 5) casts older residual recurrences
 - [src-moe-2017](src-moe-2017.md) (uses) Mixture-of-experts layer: The models in which Attention Residuals are tested contain mixture-of-experts layers, in which only a few of many specialised sub-networks work on each input. The paper leaves this part of the design unchanged.
 - [src-scaling-laws-2020](src-scaling-laws-2020.md) (uses) Scaling laws for neural language models: The report trains models of several sizes and fits a power law linking prediction loss on held-out data to training computation. It cites Scaling Laws for Neural Language Models for the fit.
 - [attention](../concepts/attention.md) (applies) Attention: Attention Residuals apply attention across network layers, using learned weights that depend on the input to combine outputs from earlier layers.
+- [residual-connection](../concepts/residual-connection.md) (applies) Residual connection: The paper redesigns the residual connection. The standard form adds up the results of all layers with equal, fixed weights; the proposed form learns how much weight each earlier layer should get.
 - [softmax](../concepts/softmax.md) (applies) Softmax: Softmax turns the scores that a layer gives to the outputs of earlier layers into weights that add up to one. Because the sources compete for weight, the choice among them is sharper; replacing softmax by a sigmoid gave worse results.
+- [mixture-of-experts](../concepts/mixture-of-experts.md) (related) Mixture of experts: The model in which the paper tries out its method is a mixture of experts. This part of the design is taken over unchanged; only the connections between the layers are modified.
+- [normalization](../concepts/normalization.md) (related) Normalisation: The paper notes that one way of placing normalisation, a rescaling step, lets the numbers inside the network grow without limit. Its own method also uses such a step, so that differences in size do not bias its attention weights.
 - [src-kimi-k3-2026](src-kimi-k3-2026.md) (led-to) Kimi K3: A later paper whose core contribution grew out of this one.
 
 ## Common confusions

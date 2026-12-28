@@ -3,7 +3,7 @@ title: "Video generation models as world simulators"
 type: source
 tags: [video-generation, diffusion, transformer, latent-diffusion, prompting, CV]
 created: 2026-11-29
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [brooks2024sora]
 citation_key: brooks2024sora
@@ -94,6 +94,8 @@ The patch grid does two jobs. It gives a transformer a common unit for learning 
 - [src-dall-e-2021](src-dall-e-2021.md) (uses) DALL-E: From DALL-E 3, a later version of DALL-E, Sora takes the step of rewriting training captions: a captioning model writes detailed descriptions of all training videos. Images made by DALL-E 2 and DALL-E 3 also serve as starting pictures for videos.
 - [src-genie-2024](src-genie-2024.md) (contrasts-with) Genie: Both generate video and are discussed as models of a world. Genie produces the next frame from an action that the user chooses at each step, so one can act inside its world; Sora generates a video from a prompt.
 - [src-world-models-2018](src-world-models-2018.md) (contrasts-with) World Models: Both speak of a learned model that imitates a world. World Models predicts the next frame from an agent's action and can train the agent inside that model; Sora generates video from prompts and is offered as a path towards simulators of the physical world.
+- [diffusion-process](../concepts/diffusion-process.md) (applies) Diffusion process: The paper's video model is a diffusion model: it is trained to recover clean pieces of videos and images from noisy ones, with guidance such as a written description.
+- [tokenization](../concepts/tokenization.md) (applies) Tokenization: The paper cuts compressed videos and images into small pieces that extend over space and time. These pieces are the tokens, the units that the model works on, and give all visual data one common form.
 - [prompting](../concepts/prompting.md) (related) Prompting: Sora is steered by prompts. A short text prompt is first turned by GPT into a longer, detailed caption that goes to the video model; images and existing videos can serve as prompts too.
 - [src-xunzi-2026](src-xunzi-2026.md) (later-work) XunZi: A later paper that mentions this work.
 

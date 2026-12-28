@@ -3,7 +3,7 @@ title: 'ARIS: Autonomous Research via Adversarial Multi-Agent Collaboration'
 type: source
 tags: [LLM, agent, research-automation, harness, multi-agent, verification, memory]
 created: 2026-10-04
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [yang2026aris]
 citation_key: yang2026aris
@@ -138,6 +138,7 @@ The contribution joins durable project state and composable research workflows t
 - [src-autogen-2023](src-autogen-2023.md) (compares-with) AutoGen: AutoGen lets agents work together by talking to each other. Aris groups it with general-purpose or software-engineering frameworks and distinguishes its own research workflows, where one model family reviews another’s work.
 - [src-camel-2023](src-camel-2023.md) (compares-with) CAMEL: CAMEL studies how chat agents can take roles and work together on a task. Aris groups it with general-purpose or software-engineering frameworks and contrasts them with its research workflows and skills.
 - [src-metagpt-2023](src-metagpt-2023.md) (compares-with) MetaGPT: MetaGPT gives agents different roles and writes fixed working procedures into their prompts. Aris lists it among general-purpose and software frameworks; its own workflows are made for research, with executor and reviewer from different model families.
+- [ai-research-agent](../concepts/ai-research-agent.md) (applies) AI research agents: The paper describes an open system in which AI agents carry out machine-learning research. One model moves the work forward, while a model from a different family is meant to criticise the interim results and ask for changes.
 - [src-autoresearch-2026](src-autoresearch-2026.md) (later-work) AutoResearch AI: A later review that describes this work.
 
 ## Common confusions

@@ -3,7 +3,7 @@ title: "MemGPT: Towards LLMs as operating systems"
 type: source
 tags: [memgpt, agent, LLM, memory, context-window, virtual-memory, function-calling, retrieval, operating-systems]
 created: 2026-07-01
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [packer2023memgpt]
 citation_key: packer2023memgpt
@@ -129,6 +129,7 @@ The results shown in Figures 5 and 7 are given in `## Results` as the paper's te
 - [src-generative-agents-2023](src-generative-agents-2023.md) (compares-with) Generative agents: Generative Agents uses language models with memory to plan the actions of characters in a simulated world. MemGPT’s authors say their focus is giving an agent long-term memory of what users tell it.
 - [src-react-2022](src-react-2022.md) (compares-with) ReAct: MemGPT's authors see a likeness to ReAct, where written reasoning between actions improves planning: in MemGPT, too, the model can plan aloud when it calls functions. They set their own work apart by its focus on long-term memory.
 - [src-memorybank-2023](src-memorybank-2023.md) (contrasts-with) MemoryBank: Both give language models a long-term memory. MemoryBank lets stored memories fade or grow stronger with time, after a psychological theory of forgetting; in MemGPT the model itself moves information between its context window and external storage.
+- [agent-memory](../concepts/agent-memory.md) (introduces) Agent memory: The paper proposes a memory for language models inspired by the layered memory of computer operating systems. The system moves information between the limited text that the model can use at once and an external store.
 - [embedding-space](../concepts/embedding-space.md) (related) Embedding space: When MemGPT searches its external archive of documents, it does a vector search: embeddings of the texts are compared by cosine similarity, and the best matches are brought into the context.
 - [prompting](../concepts/prompting.md) (related) Prompting: Instructions in the prompt tell the language model which levels of memory MemGPT has and which functions it can call, so that the model edits and searches its memory by itself.
 - [llm-agent-lineage](../lineages/llm-agent-lineage.md) (treated-in) Lineage of language-model agents: Shows the descent of this work among related ones.

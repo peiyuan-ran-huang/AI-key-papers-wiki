@@ -3,7 +3,7 @@ title: "Toward autonomous science with agentic artificial intelligence"
 type: source
 tags: [AI, agent, health-bio, scientific-discovery]
 created: 2026-10-18
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [guo2026autonomousscience]
 citation_key: guo2026autonomousscience
@@ -94,6 +94,7 @@ On this page's reading, the article's most distinctive contribution is an evalua
 - [src-esmfold-2023](src-esmfold-2023.md) (reviews) ESMFold: In its history of AI in biology, this perspective describes ESMFold, which predicts protein structures directly from single sequences with a protein language model, without aligning related sequences first.
 - [src-robin-2025](src-robin-2025.md) (reviews) Robin: This perspective describes Robin as one of its three main examples of agentic science: agents read the literature, propose drug candidates and analyse the experimental data, while people select candidates and do the laboratory work. It notes where human scientists overruled the system.
 - [src-scaling-laws-2020](src-scaling-laws-2020.md) (reviews) Scaling laws for neural language models: The perspective explains the scaling laws of language models, by which more data, computing power and parameters make a system predictably more capable, and discusses why this may not carry over to scientific discovery.
+- [ai-research-agent](../concepts/ai-research-agent.md) (related) AI research agents: The perspective discusses AI systems that propose hypotheses, design experiments and analyse data. It also compares what these systems and what human researchers contribute to a discovery.
 
 ## Common confusions
 

@@ -3,7 +3,7 @@ title: "Sentence-BERT: sentence embeddings using siamese BERT-networks (SBERT)"
 type: source
 tags: [NLP, BERT, transformer, sentence-embedding, semantic-search, siamese, triplet, STS, retrieval, fine-tuning]
 created: 2026-08-19
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-08-21
@@ -322,6 +322,7 @@ A third contribution is a negative result: **averaging BERT's output layer, or t
 - [src-adam-2014](src-adam-2014.md) (uses) Adam: The authors use Adam to adjust SBERT’s weights during fine-tuning.
 - [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: SBERT works with the Transformer architecture by way of BERT, which the paper describes as a pre-trained transformer network made of stacked transformer layers. It sees an advantage of such networks in their efficiency on graphics processors.
 - [src-lstm-1997](src-lstm-1997.md) (compares-with) LSTM: The paper compares its method, built from transformer layers, with two methods built on LSTM networks. It judges the similarity of sentences better than both; it is slightly faster than one of them on graphics processors, but slower on ordinary processors.
+- [text-embedding-and-retrieval](../concepts/text-embedding-and-retrieval.md) (applies) Text embedding and retrieval: The paper presents a model that turns each sentence into an embedding, a list of numbers of fixed length that reflects the meaning of the sentence.
 - [src-rag-2020](src-rag-2020.md) (related) RAG: Both use BERT-based models to produce separate vectors for similarity search. SBERT uses sentence vectors to find or group similar sentences, and RAG uses vectors to retrieve documents that provide context for generating text.
 - [attention](../concepts/attention.md) (related) Attention: Attention comes up where the paper explains a limit of SBERT. With it, BERT can compare two sentences directly, word by word, whereas SBERT has to turn each sentence into numbers on its own.
 - [softmax](../concepts/softmax.md) (related) Softmax: In one training setup, SBERT combines the two sentence vectors with their differences. A softmax classifier uses those values to assign a label such as contradiction or entailment.

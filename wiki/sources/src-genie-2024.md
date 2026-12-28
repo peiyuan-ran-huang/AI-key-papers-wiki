@@ -3,7 +3,7 @@ title: "Genie: Generative Interactive Environments"
 type: source
 tags: [world-model, video-generation, latent-actions, transformer, RL]
 created: 2026-11-29
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [bruce2024genie]
 citation_key: bruce2024genie
@@ -109,6 +109,7 @@ The action code has two jobs. In training, it helps explain the change between t
 - [src-vit-2020](src-vit-2020.md) (uses) ViT: Several components of Genie are based on the Vision Transformer, which treats an image as a sequence of patches. Genie adds attention over time to the attention within each frame, and tests a purely spatial version as a tokenizer.
 - [src-world-models-2018](src-world-models-2018.md) (compares-with) World Models: Genie counts itself among world models, the class for which it cites the paper World Models. It says that such models typically need recorded actions for training, whereas Genie learns from videos alone.
 - [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: Genie learns from unlabelled video: the next frame of the video itself is the target of the prediction, and the actions between frames are inferred without any action labels.
+- [world-model](../concepts/world-model.md) (applies) World model: The paper presents its model Genie as a foundation world model. It generates environments in which a user can act picture by picture, although its training had no labels saying which actions were taken.
 
 ## Common confusions
 

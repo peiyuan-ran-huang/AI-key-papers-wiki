@@ -3,7 +3,7 @@ title: "AutoResearch AI: Towards AI-Powered Research Automation for Scientific D
 type: source
 tags: [agent, LLM, survey, multi-agent, AI-for-science, research-automation, autonomy, scientific-discovery]
 created: 2026-07-04
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-12-27
@@ -22,7 +22,7 @@ venue: "arXiv:2605.23204 (survey)"
 key_innovation: "A workflow-centered conceptual framework for AI-powered scientific research automation, built on a five-level autonomy spectrum (L0–L4) that separates human-steered 'Vibe Research' (L1–L2) from the stricter AI-led 'AutoResearch' frontier (L3–L4), a five-stage technical taxonomy of the discovery loop, and five scientific-quality evaluation dimensions (novelty, validity, impact, reliability, provenance)."
 lineage: []
 ---
-> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # AutoResearch AI: Towards AI-Powered Research Automation for Scientific Discovery (2026)
@@ -123,6 +123,7 @@ A **conservative, workflow-centered conceptualization** of AI-for-science that (
 - [src-biomni-2026](src-biomni-2026.md) (reviews) Biomni: The survey describes Biomni as a research agent that connects biomedical reasoning to external tools and scientific resources.
 - [src-robin-2025](src-robin-2025.md) (reviews) Robin: The survey describes Robin as an example of research in repeated rounds: agents for literature search and data analysis propose hypotheses, and results from the laboratory lead to updated ones.
 - [src-storm-2024](src-storm-2024.md) (reviews) STORM: The survey describes STORM as a system for writing long articles that searches for sources and asks questions from several perspectives.
+- [ai-research-agent](../concepts/ai-research-agent.md) (applies) AI research agents: The paper offers a common frame for comparing AI research agents and related systems. It looks at the whole course of a research project, from organizing and carrying out the work to checking and communicating it.
 - [prompting](../concepts/prompting.md) (applies) Prompting: Instructing a model by prompts is what the survey associates with the lowest level at which AI takes part in research: the system answers bounded requests, while the researcher keeps control of the work.
 - [src-alphafold2-2021](src-alphafold2-2021.md) (cites) AlphaFold 2: The survey names AlphaFold as a canonical example: its success in predicting the structure of proteins showed how a highly capable AI system could transform an important scientific task while working on a narrow, clearly defined problem.
 - [src-marrvel-mcp-2026](src-marrvel-mcp-2026.md) (related) MARRVEL-MCP: The survey describes how research agents select and call tools. MARRVEL-MCP illustrates this in genetics by letting language models choose and sequence tools to interpret genetic variants.

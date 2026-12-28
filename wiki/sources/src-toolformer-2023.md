@@ -3,7 +3,7 @@ title: "Toolformer: Language models can teach themselves to use tools"
 type: source
 tags: [NLP, agent, tool-use, self-supervised, LLM, API, zero-shot]
 created: 2026-07-01
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [schick2023toolformer]
 citation_key: schick2023toolformer
@@ -228,6 +228,7 @@ The single most important contribution is a **self-supervised recipe for general
 - [src-react-2022](src-react-2022.md) (compares-with) ReAct: Toolformer groups ReAct with methods that give the model examples in a task-specific prompt. Toolformer learns when and how to use tools through self-supervised training.
 - [in-context-learning](../concepts/in-context-learning.md) (applies) In-context learning: Toolformer makes its training data by in-context learning: the language model is shown a few examples of tool calls written by people and then adds possible calls to a large collection of text.
 - [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: Toolformer uses a training score to identify which suggested tool calls help. This lets it learn to use tools without extensive human labelling.
+- [tool-use](../concepts/tool-use.md) (applies) Tool use: The paper teaches a language model to call outside programs. It finds out which of these calls help the model to predict the text that follows, and then trains the model further on the useful ones.
 - [llm-agent-lineage](../lineages/llm-agent-lineage.md) (treated-in) Lineage of language-model agents: Shows the descent of this work among related ones.
 - [src-toolgen-2024](src-toolgen-2024.md) (led-to) ToolGen: A later paper whose core contribution grew out of this one.
 - [src-agent-skills-2026](src-agent-skills-2026.md) (later-work) Agent skills for large language models: A later review that describes this work.

@@ -3,7 +3,7 @@ title: "Large-scale esophageal cancer screening through noncontrast computed tom
 type: source
 tags: [EAGLE, CT, CNN, segmentation, health-bio]
 created: 2026-09-28
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [zhou2026eagle]
 citation_key: zhou2026eagle
@@ -103,6 +103,7 @@ EAGLE combines organ localization, joint lesion segmentation and patient classif
 - [src-resnet-2015](src-resnet-2015.md) (uses) ResNet: EAGLE uses ResEnc, a ResNet encoder in the nnU-Net V2 framework for medical imaging. The authors selected it after comparing it with networks based on Transformers and Mamba.
 - [src-swin-2021](src-swin-2021.md) (uses) Swin Transformer: EAGLE's authors tried Swin-UNETR, a network based on the Swin Transformer, as one of several candidates for the core of their cancer detector, and then chose a simpler network.
 - [src-u-net-2015](src-u-net-2015.md) (uses) U-Net: EAGLE works with networks of the U-Net type, which outline structures in medical images. One finds the esophagus on the scan; a second outlines suspicious lesions and also judges whether the patient has a malignant lesion.
+- [medical-imaging-ai](../concepts/medical-imaging-ai.md) (applies) Medical-imaging AI: The paper develops a medical-imaging model for one set clinical task: it looks for cancer of the esophagus (the food pipe), and for lesions that may precede it, on a widely available kind of chest scan.
 - [src-grape-2025](src-grape-2025.md) (cites) GRAPE: EAGLE cites GRAPE among earlier studies showing that AI can find subtle lesions on medical images. Both are meant for screening with CT scans taken without contrast dye: GRAPE for stomach cancer, EAGLE for cancer of the esophagus and its precursors.
 - [src-panda-2023](src-panda-2023.md) (cites) PANDA: EAGLE cites PANDA among earlier studies showing that AI can find subtle lesions on medical images. Both look for cancer on CT scans taken without contrast dye: PANDA in the pancreas, EAGLE in the esophagus, including the stage before cancer.
 - [convolution](../concepts/convolution.md) (related) Convolution: EAGLE reads CT scans with a purely convolutional network. The authors also tried networks based on Transformers and on Mamba, and kept the convolutional one because it is simple and held up well on data from many hospitals.

@@ -3,7 +3,7 @@ title: "MemoryBank: Enhancing large language models with long-term memory"
 type: source
 tags: [memorybank, agent, LLM, memory, long-term-memory, retrieval, forgetting-curve, dialogue]
 created: 2026-07-01
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [zhong2023memorybank]
 citation_key: zhong2023memorybank
@@ -129,6 +129,7 @@ All quantitative content is in Table 2 (transcribed above); Figs. 2–4 and Tabl
 - [src-llama-2023](src-llama-2023.md) (uses) LLaMA: SiliconFriend, the chatbot built with MemoryBank, uses BELLE, an open-source bilingual model fine-tuned from LLaMA.
 - [src-lora-2021](src-lora-2021.md) (uses) LoRA: The open-source language models behind SiliconFriend, the chatbot built with MemoryBank, are tuned on psychological dialogues with LoRA, which trains small added matrices and keeps the original weights frozen.
 - [src-memgpt-2023](src-memgpt-2023.md) (contrasts-with) MemGPT: Both give a language model a long-term memory. MemoryBank stores conversations, summaries and views of the user and lets unused memories fade; MemGPT moves information between the model's context window and external storage, as operating systems do with memory.
+- [agent-memory](../concepts/agent-memory.md) (applies) Agent memory: MemoryBank gives a language model a long-term memory that can be stored, recalled and updated. It keeps records of daily conversations, summaries of past events and changing assessments of the user's personality.
 - [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: SiliconFriend, the chatbot built with MemoryBank, is based on several language models. The open-source ones are first tuned on psychological dialogues, so that the chatbot can give empathetic support; then the memory is added.
 - [language-model](../concepts/language-model.md) (applies) Language model: MemoryBank is a long-term memory for large language models: it stores past conversations and puts relevant memories, a portrait of the user and a summary of events into the prompt.
 - [embedding-space](../concepts/embedding-space.md) (related) Embedding space: To find fitting memories, MemoryBank turns every turn of conversation and every event summary into a vector, does the same with the current conversation, and searches for the most relevant stored memories.

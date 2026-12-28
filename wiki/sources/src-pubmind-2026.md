@@ -3,7 +3,7 @@ title: "PubMind: literature-based genetic variant extraction and functional anno
 type: source
 tags: [NLP, LLM, genomics, variant-interpretation, literature-mining, prompting, few-shot]
 created: 2026-11-09
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [wang2026pubmind]
 audit_scope: facts-and-teaching
@@ -163,6 +163,7 @@ The distinctive contribution is the integration of inexpensive semantic screenin
 - [src-deepseek-r1-2025](src-deepseek-r1-2025.md) (uses) DeepSeek-R1: PubMind tested models of the DeepSeek-R1 series beside those of the LLaMA family for recognising genetic variants in text; a LLaMA model was the most precise and was chosen.
 - [src-llama-2023](src-llama-2023.md) (uses) LLaMA: PubMind uses a later model of the LLaMA family, LLaMA 3.3 in its 70B instruction-tuned form, as it is: prompts make it read the filtered texts and extract which variant is linked to which disease.
 - [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: PubMind trains a small existing language model further on labelled abstracts, so that it can tell which paragraphs contain information on genetic variants. This model filters the text for the framework.
+- [llm-assisted-evidence-synthesis](../concepts/llm-assisted-evidence-synthesis.md) (applies) LLM-assisted evidence synthesis: The paper uses large language models to extract from biomedical texts how genetic variants relate to functions and diseases, with the supporting evidence. The result is a database of variants.
 - [prompting](../concepts/prompting.md) (applies) Prompting: PubMind extracts its data on genetic variants with written instructions, called prompts. Each prompt is tailored to one class of variants and tells a ready-made language model, which was not trained further, which details to pick out of a text.
 - [embedding-space](../concepts/embedding-space.md) (related) Embedding space: PubMind matches the disease and phenotype names written by the language model to standard vocabularies by comparing their embeddings, number vectors produced by PubMedBERT, and accepts a match only when the two are very similar.
 - [few-shot](../concepts/few-shot.md) (related) Few-shot learning: In PubMind a short instruction with a few worked examples gave the best balance between accuracy of variant extraction and computing time. The language model itself was not trained further.

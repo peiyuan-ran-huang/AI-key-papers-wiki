@@ -3,7 +3,7 @@ title: "Mastering Atari, Go, chess and shogi by planning with a learned model"
 type: source
 tags: [RL, CNN, MCTS, atari, world-model, policy-improvement, self-play]
 created: 2026-11-26
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [schrittwieser2020muzero]
 citation_key: schrittwieser2020muzero
@@ -147,6 +147,7 @@ Policy, value and reward are the prediction targets for the same iterable model.
 - [src-resnet-2015](src-resnet-2015.md) (uses) ResNet: MuZero’s networks are built from residual blocks, as AlphaZero’s are. For them the paper cites a later paper of the ResNet authors, on identity mappings.
 - [src-alphago-2016](src-alphago-2016.md) (compares-with) AlphaGo: The paper sets MuZero beside AlphaGo Zero, a later program of the AlphaGo line. That program plans with a given simulator of the game; MuZero plans with a model that it has learned, and is meant for more general settings.
 - [src-world-models-2018](src-world-models-2018.md) (compares-with) World Models: World Models predicts how its internal picture of the environment will change, an approach that, as the MuZero paper says, still spends most of a model's capacity on detail that may not matter. MuZero's model predicts only moves, rewards and how promising a situation is.
+- [world-model](../concepts/world-model.md) (applies) World model: The paper's program learns its own model of its surroundings and uses it to plan ahead, without knowing how they work. The model makes predictions that matter for planning: which actions to favour, how good the situation is, and the reward.
 - [src-dreamer-2019](src-dreamer-2019.md) (later-work) Dreamer: A later paper that sets itself beside this work.
 
 ## Common confusions

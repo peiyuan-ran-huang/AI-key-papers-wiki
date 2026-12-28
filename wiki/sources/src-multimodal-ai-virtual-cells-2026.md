@@ -3,7 +3,7 @@ title: "Multimodal artificial intelligence for predictive and programmable virtu
 type: source
 tags: [AI, multimodal, virtual-cell, foundation-model, single-cell, perturbation]
 created: 2026-11-08
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [ramadurai2026virtualcells]
 citation_key: ramadurai2026virtualcells
@@ -17,12 +17,12 @@ paradigm: other
 key_innovation: "A review connecting multimodal cell representations, perturbation prediction and experimental feedback while separating current foundation-model capabilities from the validation needed for programmable biology."
 lineage: []
 audit_scope: facts-and-teaching
-audited_on: 2026-12-20
-audited_by: paper-audit-v0.25.0
+audited_on: 2026-12-28
+audited_by: paper-audit-v0.31.0
 cross_model_verified_by: codex(gpt-6.2-sol)
-cross_model_verified_on: 2026-12-20
+cross_model_verified_on: 2026-12-28
 ---
-> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # Multimodal artificial intelligence for predictive and programmable virtual cells (2026)
@@ -105,6 +105,7 @@ The contribution is a synthesis: **connect reusable cell representations to inte
 - [src-scbasecount-2026](src-scbasecount-2026.md) (reviews) scBaseCount: The review presents scBaseCount as one of the data collections in a large open atlas of cells: it spans many species, is checked for quality automatically, and is free to use for training computer models of cells.
 - [src-scgpt-2024](src-scgpt-2024.md) (reviews) scGPT: The review explains how scGPT learns by predicting hidden gene activity in data from human cells and can be trained further for specific tasks. It reports that simpler methods could better predict how cells respond to interventions.
 - [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: The review discusses fine-tuning of virtual cell models, for example on data from experiments that intervene on cells, so that they predict how gene expression responds. It counts the fact that many models still need such task-specific training among their present shortcomings.
+- [single-cell-foundation-model](../concepts/single-cell-foundation-model.md) (applies) Single-cell foundation model: The review describes how virtual cells differ from single-cell foundation models. The latter are trained on large collections of cell data, typically without labels; virtual cells are meant to predict how a cell responds to a disturbance.
 - [embedding-space](../concepts/embedding-space.md) (related) Embedding space: The review pictures a shared internal representation of the cell's state, into which several kinds of cell data are encoded. Different tasks, such as naming the cell type or predicting a response to an intervention, can start from it.
 - [zero-shot](../concepts/zero-shot.md) (related) Zero-shot learning: The review discusses zero-shot use, that is, applying a pretrained model to a new task without training data for that task. It reports a study in which single-cell models used this way often failed to outperform established tools.
 

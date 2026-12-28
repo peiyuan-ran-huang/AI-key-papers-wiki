@@ -3,7 +3,7 @@ title: "LLaMA: Open and Efficient Foundation Language Models"
 type: source
 tags: [NLP, LLM, transformer, pretraining, scaling-laws]
 created: 2026-09-28
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-10-13
@@ -111,8 +111,10 @@ The paper changes the optimization target from training compute alone to the com
 - [src-self-consistency-2022](src-self-consistency-2022.md) (uses) Self-consistency: On its mathematics tests LLaMA is also scored with the majority vote of self-consistency: the model writes many answers to each problem, and the answer that occurs most often counts.
 - [src-t5-2019](src-t5-2019.md) (uses) T5: LLaMA trains in part on C4, the publicly available collection of cleaned English web text described in the T5 paper.
 - [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: LLaMA's network is based on the Transformer architecture. It adds improvements that were proposed later, among them another activation function and another way to encode the positions of the words.
+- [scaling-laws](../concepts/scaling-laws.md) (contrasts-with) Scaling laws: The scaling laws of an earlier work ask how to divide a fixed training budget between model size and data. LLaMA instead looks at the computing budget for running the finished model, and trains on more text than is usual.
 - [few-shot](../concepts/few-shot.md) (related) Few-shot learning: In few-shot testing, LLaMA sees worked examples of a task before it answers a new question.
 - [instruction-tuning](../concepts/instruction-tuning.md) (related) Instruction tuning: In a side experiment, the authors fine-tune LLaMA to follow instructions. The resulting model, LLaMA-I, follows instructions better and performs better on a broad test of knowledge.
+- [normalization](../concepts/normalization.md) (related) Normalisation: The LLaMA models contain normalisation as a building block. It is applied to what goes into each part of a layer and not to what comes out, in order to make training more stable.
 - [zero-shot](../concepts/zero-shot.md) (related) Zero-shot learning: LLaMA is tested, among other ways, in the zero-shot setting: the model gets a description of the task and the question to solve, but no worked example.
 - [transformer-lineage](../lineages/transformer-lineage.md) (treated-in) Transformer lineage: Shows the descent of this work among related ones.
 - [src-gorilla-2023](src-gorilla-2023.md) (led-to) Gorilla: A later paper whose core contribution grew out of this one.

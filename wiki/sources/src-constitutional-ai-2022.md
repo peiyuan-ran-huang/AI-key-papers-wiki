@@ -3,7 +3,7 @@ title: "Constitutional AI: Harmlessness from AI Feedback"
 type: source
 tags: [NLP, RL, RLHF, RLAIF, alignment, preference-learning, fine-tuning]
 created: 2026-11-29
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [bai2022constitutional]
 citation_key: bai2022constitutional
@@ -103,6 +103,7 @@ Natural-language principles guide both the production of improved supervised exa
 
 - [src-cot-2022](src-cot-2022.md) (uses) Chain-of-thought prompting: In one variant of Constitutional AI, the model that compares two answers first writes out its reasons, as in chain-of-thought prompting, and only then chooses the less harmful one. This is meant to improve its judgements and make them transparent.
 - [src-instructgpt-2022](src-instructgpt-2022.md) (compares-with) InstructGPT: Both papers train a language model using a learned score for its answers. InstructGPT learns the score from human preferences, while Constitutional AI uses a model guided by written principles to judge which answers are less harmful.
+- [preference-optimisation](../concepts/preference-optimisation.md) (applies) Preference optimisation: The paper trains its assistant with preference judgements, but for harmlessness an AI model decides which of two answers is better. A second model learns from these and from human judgements on helpfulness, and supplies the reward for further training.
 - [src-dpo-2023](src-dpo-2023.md) (later-work) DPO: A later paper that mentions this work.
 - [src-self-refine-2023](src-self-refine-2023.md) (later-work) Self-Refine: A later paper that sets itself beside this work.
 

@@ -3,7 +3,7 @@ title: "Large language model powered knowledge graph construction for mental hea
 type: source
 tags: [LLM, NLP, knowledge-graph, information-extraction, mental-health, EHR, prediction, health-bio]
 created: 2026-11-08
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [gao2025mentalhealthkg]
 audit_scope: facts-and-teaching
@@ -149,6 +149,7 @@ The contribution is a mental-health knowledge resource that makes context and pr
 - [src-bert-2018](src-bert-2018.md) (uses) BERT: The authors fine-tune an extraction model built around BERT on an annotated dataset so it can identify entities and classify their relationships.
 - [src-faiss-2024](src-faiss-2024.md) (uses) Faiss: The authors use Faiss to find the closest vector match for a term. They treat terms as referring to the same entity when their vectors are sufficiently similar.
 - [src-deepevidence-2026](src-deepevidence-2026.md) (contrasts-with) DeepEvidence: MDKG is a public graph that consolidates evidence on mental disorders. DeepEvidence queries separate sources during a research task and keeps an internal graph of the entities and relationships it finds.
+- [llm-assisted-evidence-synthesis](../concepts/llm-assisted-evidence-synthesis.md) (applies) LLM-assisted evidence synthesis: The paper uses large language models to bring together evidence from the medical literature and from curated databases. The result is a large network of linked statements about mental disorders.
 - [embedding-space](../concepts/embedding-space.md) (related) Embedding space: The authors turn their knowledge graph into vectors and average the vectors of the medical codes recorded for a patient. This summary of the patient's medical history then helps to predict mental disorders.
 - [fine-tuning](../concepts/fine-tuning.md) (related) Fine-tuning: The authors further train an existing extraction model on annotated data, then use it to identify entities and relationships in unannotated abstracts.
 - [prompting](../concepts/prompting.md) (related) Prompting: The authors prompt language models to identify types of relationships in sentences, refine extracted relationships, and answer questions about content extracted from tables.

@@ -3,7 +3,7 @@ title: "Plan-and-Solve Prompting: Improving zero-shot chain-of-thought reasoning
 type: source
 tags: [plan-and-solve, prompting, zero-shot, chain-of-thought, reasoning, LLM, GPT-3, NLP, in-context-learning, math-reasoning]
 created: 2026-07-01
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [wang2023plansolve]
 citation_key: wang2023plansolve
@@ -118,6 +118,7 @@ Key readings: (i) **PS+ beats Zero-shot-CoT on every arithmetic dataset** — by
 - [src-cot-2022](src-cot-2022.md) (uses) Chain-of-thought prompting: Plan-and-Solve takes two of its test tasks, joining last letters and following coin flips, from the chain-of-thought paper. It is also compared with that paper's prompting by hand-made worked examples, which Plan-and-Solve does without.
 - [src-gpt-3-2020](src-gpt-3-2020.md) (uses) GPT-3: Plan-and-Solve uses GPT-3, a language model open to the public through a programming interface, as the model that receives its prompts.
 - [src-self-consistency-2022](src-self-consistency-2022.md) (uses) Self-consistency: The paper combines PS+, its more detailed Plan-and-Solve prompt, with self-consistency. The model works out the same problem several times and chooses the answer that appears most often.
+- [llm-reasoning](../concepts/llm-reasoning.md) (applies) Reasoning in large language models: The paper gets a language model to reason in steps through the wording of its instruction, without worked examples. The model first plans smaller subtasks and then carries them out.
 - [prompting](../concepts/prompting.md) (applies) Prompting: Plan-and-Solve consists of a change in the prompt: in place of the sentence “Let’s think step by step”, the model is asked first to make a plan for the task and then to carry it out.
 
 ## Common confusions

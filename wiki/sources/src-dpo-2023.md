@@ -3,7 +3,7 @@ title: "Direct Preference Optimization: Your Language Model is Secretly a Reward
 type: source
 tags: [DPO, NLP, RLHF, preference-learning, alignment, fine-tuning, language-model]
 created: 2026-11-28
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [rafailov2023dpo]
 citation_key: rafailov2023dpo
@@ -145,6 +145,7 @@ The reference policy makes it possible to describe an optimal policy as a reward
 - [src-instructgpt-2022](src-instructgpt-2022.md) (compares-with) InstructGPT: InstructGPT trains a reward model on human preferences and then improves the language model with reinforcement learning. DPO pursues the same training goal, but skips both steps and trains the language model directly on the preference data.
 - [src-ppo-2017](src-ppo-2017.md) (compares-with) PPO: The paper compares DPO with PPO, a common reinforcement learning method, and reports better performance for DPO in the comparison.
 - [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: DPO is a way of fine-tuning: it takes an already trained language model and trains it further on pairs of answers of which people preferred one, so that it more often gives the preferred kind of answer.
+- [preference-optimisation](../concepts/preference-optimisation.md) (applies) Preference optimisation: Direct Preference Optimization trains a language model directly on human preferences. It needs neither a separate model that scores the answers nor reinforcement learning, which is training by trial and reward.
 - [src-constitutional-ai-2022](src-constitutional-ai-2022.md) (cites) Constitutional AI: The paper cites Constitutional AI as an example of creating extra preference data for goals such as harmlessness with little human supervision: a language model makes the judgements, guided by criteria that people wrote down as a text.
 
 ## Common confusions

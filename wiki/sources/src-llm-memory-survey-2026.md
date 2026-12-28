@@ -3,7 +3,7 @@ title: "Memory for Large Language Models"
 type: source
 tags: [NLP, LLM, memory, survey, attention, recurrence, retrieval, test-time-training, MoE]
 created: 2026-10-04
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [zhoubian2026memory]
 citation_key: zhoubian2026memory
@@ -138,6 +138,7 @@ The contribution is a **mechanism-centered vocabulary**: storage form, update ti
 - [src-engram-r-2025](src-engram-r-2025.md) (contrasts-with) ENGRAM-R: ENGRAM-R retrieves stored facts to save a reasoning model from repeating work. It operates outside the model’s weights, while the similarly named Engram discussed in the survey retrieves information from storage built into the model.
 - [src-memgpt-2023](src-memgpt-2023.md) (contrasts-with) MemGPT: Both are about memory for language models. MemGPT leaves the model as it is and moves information between its limited reading window and outside storage; the survey is about memory built into the model and leaves such outside systems aside.
 - [src-rag-2020](src-rag-2020.md) (contrasts-with) RAG: RAG gives a text generator a searchable index of Wikipedia as a second memory. The survey deals with memory built into the model and sets it apart from systems that search outside collections of documents.
+- [agent-memory](../concepts/agent-memory.md) (contrasts-with) Agent memory: The paper covers memory that sits inside the language model itself or arises while it runs. It leaves out agent memory, which relies on external software around the model.
 - [src-kimi-k3-2026](src-kimi-k3-2026.md) (related) Kimi K3: Kimi K3 is a language model built on Kimi Delta Attention. The survey describes this mechanism as a compact memory that is revised with every new piece of text instead of storing all of it.
 - [src-moe-2017](src-moe-2017.md) (related) Mixture-of-experts layer: Both deal with networks in which a learned router switches on only a few specialised parts for each input: the MoE paper proposes such a layer, while the survey reads these parts as a stored memory that is addressed selectively.
 - [self-attention](../concepts/self-attention.md) (related) Self-attention: The survey treats attention as the standard example of implicit memory, which arises while a model computes. The model can look up information from earlier text within a fixed window, and this memory is typically discarded when processing ends.

@@ -3,7 +3,7 @@ title: "Generative agents: Interactive simulacra of human behavior"
 type: source
 tags: [generative-agents, agent, LLM, memory, simulation, retrieval, reflection, planning, believability, HCI]
 created: 2026-07-01
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [park2023generative]
 citation_key: park2023generative
@@ -138,6 +138,7 @@ The central idea is the **memory stream architecture**: give a frozen LLM a grow
 - [src-mem0-2025](src-mem0-2025.md) (contrasts-with) Mem0: To work within the amount of text a model can read at once, generative agents keep a full record of experiences and retrieve relevant entries, while Mem0 selects, combines and retrieves important details from conversations.
 - [src-memorybank-2023](src-memorybank-2023.md) (contrasts-with) MemoryBank: Generative agents record their experiences and retrieve relevant memories. MemoryBank recalls past user interactions, summarizes the user’s personality and can forget memories.
 - [in-context-learning](../concepts/in-context-learning.md) (contrasts-with) In-context learning: The authors describe earlier templates that use a few examples in the prompt to guide behavior in the current situation. They argue that believable agents also need to draw on past experience.
+- [agent-memory](../concepts/agent-memory.md) (introduces) Agent memory: The paper offers its own design for giving a language model a memory: a complete record of experiences in everyday language, condensed over time into broader reflections and called up again when the agent plans what to do.
 - [language-model](../concepts/language-model.md) (applies) Language model: The authors extend a large language model with a record of each agent’s experiences. The architecture draws reflections from those experiences and retrieves relevant memories to plan what the agent does.
 - [src-react-2022](src-react-2022.md) (related) ReAct: Both works concern agents driven by a language model. ReAct interleaves written reasoning with actions while solving a task; generative agents simulate believable human behavior and reflect on remembered days as they plan the next.
 - [embedding-space](../concepts/embedding-space.md) (related) Embedding space: To find memories that matter for the moment, each memory and the current query are turned into embedding vectors; the more similar the two vectors, the more relevant the memory counts.

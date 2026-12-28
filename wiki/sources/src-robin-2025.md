@@ -3,7 +3,7 @@ title: "A multi-agent system for automating scientific discovery"
 type: source
 tags: [AI, agent, health-bio, drug-discovery, scientific-discovery]
 created: 2026-10-19
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [ghareeb2026robin]
 citation_key: ghareeb2026robin
@@ -116,6 +116,7 @@ Robin joins literature-grounded suggestions with autonomous analysis of new expe
 - [src-react-2022](src-react-2022.md) (uses) ReAct: Finch, the agent that analyses the experimental data for Robin, is instructed in a way based on ReAct, which the paper describes as balancing logical reasoning with practical execution.
 - [src-ai-co-scientist-2026](src-ai-co-scientist-2026.md) (compares-with) Co-Scientist: The paper names Co-Scientist for dividing scientific reasoning into smaller tasks for several agents. It says that no such earlier system automates all key steps of research; Robin joins the forming of hypotheses with the analysis of experimental results.
 - [src-biomni-2026](src-biomni-2026.md) (contrasts-with) Biomni: Both are AI agents for biomedical research, built in different ways: Biomni is a general-purpose agent that puts together its workflow for diverse research tasks, whereas Robin joins specialised agents in one continuous workflow from hypothesis to the analysis of experimental data.
+- [ai-research-agent](../concepts/ai-research-agent.md) (applies) AI research agents: The paper presents Robin, an AI research agent for experimental biology: a system of cooperating agents that generates hypotheses, proposes experiments, interprets the results and then updates its hypotheses.
 - [language-model](../concepts/language-model.md) (applies) Language model: Robin runs on language models: one summarises the literature and writes the hypotheses, another compares the hypotheses in pairs to rank them, and specialised agents search papers and analyse experimental data.
 - [src-autonomous-science-agentic-ai-2026](src-autonomous-science-agentic-ai-2026.md) (later-work) Autonomous science with agentic AI: A later review that describes this work.
 - [src-autoresearch-2026](src-autoresearch-2026.md) (later-work) AutoResearch AI: A later review that describes this work.

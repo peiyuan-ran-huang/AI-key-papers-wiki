@@ -3,7 +3,7 @@ title: "A Bayesian framework for longitudinal EHR and genetic discovery (ALADYNO
 type: source
 tags: [ALADYNOULLI, EHR, biobank, UKB, GWAS, RVAS, PRS, gaussian-process, latent-signatures, multimorbidity, risk-prediction, selection-bias, IPW, health-bio]
 created: 2026-09-25
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [urbut2026aladynoulli]
 audit_scope: facts-and-teaching
@@ -217,6 +217,7 @@ All numbers are quoted from the paper with their cohort and setting. Where two p
 - [src-adam-2014](src-adam-2014.md) (uses) Adam: The parameters of ALADYNOULLI are fitted with Adam, a gradient-based algorithm for optimization.
 - [src-delphi-2m-2025](src-delphi-2m-2025.md) (compares-with) Delphi-2M: The paper compares the models’ performance using published results for Delphi-2M. ALADYNOULLI predicts diseases defined by groups of diagnosis codes, while Delphi-2M predicts individual codes.
 - [src-ehrformer-lifeclock-2025](src-ehrformer-lifeclock-2025.md) (contrasts-with) LifeClock: Both estimate disease risk from routine health records. ALADYNOULLI describes patients by patterns of diagnoses that change over time and adds inherited risk; LifeClock estimates a biological age from records and laboratory tests, and its underlying model is trained further to predict diseases.
+- [ehr-foundation-model](../concepts/ehr-foundation-model.md) (contrasts-with) EHR foundation model: The paper's statistical model describes recorded diagnoses, age and inherited risk together to uncover hidden disease patterns. It predicts at the level of diseases, which the paper calls a complement to foundation models that work at the level of single codes.
 - [softmax](../concepts/softmax.md) (related) Softmax: ALADYNOULLI uses the softmax function to turn a person's raw signature values at each age into shares that add up to one across all signatures.
 - [transfer-learning](../concepts/transfer-learning.md) (related) Transfer learning: The paper uses the term transfer learning for fitting new patients: the patterns learned from large cohorts stay fixed, and only the personal signature loadings are estimated.
 

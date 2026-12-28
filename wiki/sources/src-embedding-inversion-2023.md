@@ -3,7 +3,7 @@ title: "Text embeddings reveal (almost) as much as text"
 type: source
 tags: [embeddings, privacy, inversion, vec2text, NLP, security, clinical-notes, MIMIC, retrieval]
 created: 2026-09-25
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [morris2023inversion]
 audit_scope: facts-and-teaching
@@ -152,6 +152,7 @@ Treating inversion as **iterative, query-based controlled generation**. The pape
 - [embedding-space](../concepts/embedding-space.md) (applies) Embedding space: The method searches for the text whose embedding lies close to a given point in embedding space. The difference between the embedding of the current guess and the target embedding tells the model how to correct the guess.
 - [src-mteb-2022](src-mteb-2022.md) (cites) MTEB: The paper points to the MTEB benchmark to show how strong its targets are: the two families of embedding models whose embeddings it turns back into text are among the best performers there.
 - [src-rag-2020](src-rag-2020.md) (related) RAG: RAG uses stored text embeddings to find passages for a language model. Vec2Text studies the privacy risk of storing such embeddings by testing whether a trained model can recover the text they represent.
+- [text-embedding-and-retrieval](../concepts/text-embedding-and-retrieval.md) (related) Text embedding and retrieval: Some text searches use embeddings, lists of numbers that represent texts. The paper's method works in the reverse direction: it rebuilds a text from its embedding, revising a guess by the difference between the guess's numbers and the given ones.
 
 ## Common confusions
 - **Black-box query access, not the weights.** The threat model assumes the attacker can call the embedding model; it does not assume access to the model's weights or gradients. (In the experiments the inverters are also trained on texts embedded with the target embedder, §4.) The paper lists the need for one query per refinement step as a limitation.

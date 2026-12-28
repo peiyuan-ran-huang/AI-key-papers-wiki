@@ -3,7 +3,7 @@ title: "AI, health, and health care today and tomorrow: the JAMA Summit report o
 type: source
 tags: [AI, evaluation, implementation, governance, health-bio]
 created: 2026-11-07
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [angus2025jamasummit]
 audit_scope: facts-and-teaching
@@ -124,6 +124,7 @@ The report's contribution is to connect the **whole deployed intervention** (the
 
 ## Connections
 
+- [clinical-ai-deployment-and-safety](../concepts/clinical-ai-deployment-and-safety.md) (applies) Clinical AI deployment and safety: The report discusses how artificial intelligence in health care should be evaluated, regulated and monitored. It calls for developers, regulators and health care systems to work together more closely in evaluating tools as they are put into use.
 - [src-consort-ai-2020](src-consort-ai-2020.md) (cites) CONSORT-AI: The report names CONSORT-AI, a guideline for reporting clinical trials of interventions with an AI component, among the tools by which the quality of an evaluation of an AI tool could be judged.
 - [src-decide-ai-2022](src-decide-ai-2022.md) (cites) DECIDE-AI: The report names DECIDE-AI, a guideline for what should be reported in early clinical studies of AI-based decision support systems, among the tools by which the quality of an evaluation of an AI tool could be judged.
 - [src-spirit-ai-2020](src-spirit-ai-2020.md) (cites) SPIRIT-AI: The report names SPIRIT-AI among the tools by which the quality of an evaluation of an AI tool could be judged. SPIRIT-AI is a guideline for trial protocols, the documents that set out how a clinical trial will be conducted.

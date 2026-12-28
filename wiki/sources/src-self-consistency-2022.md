@@ -3,7 +3,7 @@ title: "Self-consistency improves chain of thought reasoning in language models"
 type: source
 tags: [self-consistency, LLM, NLP, prompting, reasoning, chain-of-thought, in-context-learning, few-shot, decoding, sampling, arithmetic-reasoning, commonsense-reasoning]
 created: 2026-06-26
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [wang2023selfconsistency]
 citation_key: wang2023selfconsistency
@@ -187,6 +187,7 @@ Ye & Durrett (2022) showed CoT can sometimes hurt vs standard prompting; self-co
 - [src-bert-2018](src-bert-2018.md) (compares-with) BERT: The paper compares self-consistency with a previous best result from a system that used DeBERTaV3-large, a later BERT variant.
 - [fine-tuning](../concepts/fine-tuning.md) (contrasts-with) Fine-tuning: Fine-tuning updates a model through further training. Self-consistency aims to improve answers while keeping the pretrained model as it is.
 - [language-model](../concepts/language-model.md) (applies) Language model: Self-consistency samples several lines of reasoning from a single trained language model and returns the final answer that appears most often.
+- [llm-reasoning](../concepts/llm-reasoning.md) (applies) Reasoning in large language models: The paper offers a way to improve step-by-step reasoning in language models without training them further: the model works through a problem along several different paths, and the answer on which the paths agree most is taken.
 - [prompting](../concepts/prompting.md) (applies) Prompting: Self-consistency starts from a prompt that makes the model write out its reasoning. The prompt stays as it is; what changes is how answers are drawn from the model and combined.
 - [few-shot](../concepts/few-shot.md) (related) Few-shot learning: In the few-shot tests, self-consistency and the chain-of-thought baseline use the same worked examples. The paper also reports that self-consistency works with prompts that ask for reasoning without giving examples.
 - [in-context-learning](../concepts/in-context-learning.md) (related) In-context learning: The models are used as they are, with a few worked examples in the prompt and no training. The paper also shows that self-consistency helps on common language tasks where adding reasoning to such examples had hurt performance.

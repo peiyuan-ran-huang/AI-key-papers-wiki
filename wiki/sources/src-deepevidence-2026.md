@@ -3,7 +3,7 @@ title: "Empowering biomedical evidence exploration and synthesis with deep knowl
 type: source
 tags: [agent, LLM, deep-research, multi-agent, knowledge-graph, biomedical, evidence-synthesis, tool-use, code-execution, benchmark, health-bio]
 created: 2026-09-25
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [wang2026deepevidence]
 audit_scope: facts-and-teaching
@@ -142,6 +142,7 @@ The Supplementary Information adds two figures (gene-level correctness on target
 - [src-react-2022](src-react-2022.md) (uses) ReAct: DeepEvidence's agents run the ReAct loop, which alternates reasoning and actions: they read error messages, revise their program code and run it again. Plain ReAct agents without the paper's search strategies also serve as simpler variants in its component tests.
 - [src-biomni-2026](src-biomni-2026.md) (compares-with) Biomni: The paper compares Biomni’s typically brief searches with DeepEvidence’s deeper searches, which are guided by a continually updated record of the evidence it finds.
 - [src-rag-2020](src-rag-2020.md) (contrasts-with) RAG: RAG fetches text passages for a question and lets a language model write the answer from them. DeepEvidence instead sends several agents on a search of many steps through databases and literature, and collects what they find in an evidence graph.
+- [llm-assisted-evidence-synthesis](../concepts/llm-assisted-evidence-synthesis.md) (applies) LLM-assisted evidence synthesis: The paper builds a research assistant, driven by a large language model, that explores many different biomedical knowledge sources and brings the evidence found there together.
 - [src-marrvel-mcp-2026](src-marrvel-mcp-2026.md) (related) MARRVEL-MCP: In both, a language model answers biomedical questions by calling tools that query specialist databases and the literature. MARRVEL-MCP is made for interpreting genetic variants; DeepEvidence covers questions from drug discovery to evidence-based medicine.
 
 ## Common confusions

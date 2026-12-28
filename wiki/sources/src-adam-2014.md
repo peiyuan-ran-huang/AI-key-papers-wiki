@@ -3,7 +3,7 @@ title: "Adam: A method for stochastic optimization"
 type: source
 tags: [optimization, gradients, momentum, learning-rate, CNN]
 created: 2026-11-26
-last_updated: 2026-12-26
+last_updated: 2026-12-27
 status: cross-verified
 sources: [kingma2015adam]
 citation_key: kingma2015adam
@@ -116,7 +116,7 @@ The update combines a smoothed **gradient mean** (the first moment, which keeps 
 - [src-alphagenome-atlas-2026](src-alphagenome-atlas-2026.md) (later-work) AlphaGenome Atlas: A later paper that takes something from this work into its own.
 - [src-bert-2018](src-bert-2018.md) (later-work) BERT: A later paper that takes something from this work into its own.
 - [src-blip-2022](src-blip-2022.md) (later-work) BLIP: A later paper that takes something from this work into its own.
-- [src-chinchilla-2022](src-chinchilla-2022.md) (later-work) Chinchilla: A later paper that sets itself beside this work.
+- [src-chinchilla-2022](src-chinchilla-2022.md) (later-work) Chinchilla: A later paper that takes something from this work into its own.
 - [src-clip-2021](src-clip-2021.md) (later-work) CLIP: A later paper that takes something from this work into its own.
 - [src-computable-patient-journeys-2026](src-computable-patient-journeys-2026.md) (later-work) Computable patient journeys: A later paper that takes something from this work into its own.
 - [src-dall-e-2021](src-dall-e-2021.md) (later-work) DALL-E: A later paper that takes something from this work into its own.

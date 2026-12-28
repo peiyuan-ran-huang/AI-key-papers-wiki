@@ -3,7 +3,7 @@ title: "Efficient and robust approximate nearest neighbor search using Hierarchi
 type: source
 tags: [ANN, HNSW, NSW, vector-search, nearest-neighbor, graph, indexing, retrieval]
 created: 2026-09-25
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [malkov2020hnsw]
 audit_scope: facts-and-teaching
@@ -189,6 +189,7 @@ so insertion scales like search and, "at least for relatively low dimensional da
 - [src-faiss-2024](src-faiss-2024.md) (compares-with) Faiss: The HNSW paper takes the Faiss library as the baseline when it compares its graph-based search with methods that use product quantization. The later Faiss paper says that the library also implements HNSW.
 - [src-mteb-2022](src-mteb-2022.md) (related) MTEB: Both concern finding the stored items closest to a query. HNSW is about searching a large collection efficiently; the MTEB benchmark tests how well the number vectors that a model makes from texts serve this and other tasks.
 - [embedding-space](../concepts/embedding-space.md) (related) Embedding space: The paper tests HNSW on word vectors learned from tweets, using distances between the vectors to look for nearby items approximately.
+- [text-embedding-and-retrieval](../concepts/text-embedding-and-retrieval.md) (related) Text embedding and retrieval: The paper offers a method for finding, approximately, the stored items that lie closest to a query. A search of this kind can be used to look up texts that have been turned into lists of numbers.
 - [src-memgpt-2023](src-memgpt-2023.md) (later-work) MemGPT: A later paper that takes something from this work into its own.
 - [src-rag-2020](src-rag-2020.md) (later-work) RAG: A later paper that takes something from this work into its own.
 

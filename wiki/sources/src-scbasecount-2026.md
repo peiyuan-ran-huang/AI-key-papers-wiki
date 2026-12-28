@@ -3,7 +3,7 @@ title: "scBaseCount: An AI agent-curated, standardized, auto-updated single-cell
 type: source
 tags: [AI, LLM, single-cell, transcriptomics, data-curation, agents, health-bio]
 created: 2026-10-18
-last_updated: 2026-12-26
+last_updated: 2026-12-28
 status: cross-verified
 sources: [youngblut2026scbasecount]
 citation_key: youngblut2026scbasecount
@@ -157,6 +157,7 @@ The paper couples agent-driven interpretation of public archive metadata with un
 - [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: To test scBaseCount as training data, the authors trained a model that uses a Transformer to turn gene activity measurements into a compact description of a cell.
 - [embedding-space](../concepts/embedding-space.md) (related) Embedding space: To test what their data are worth, the authors train a model that turns the gene activity of a cell into an embedding, a compact representation, and check what simple classifiers can read from it. Embeddings also serve to label cell types.
 - [prompting](../concepts/prompting.md) (related) Prompting: The authors tune a prompt for a model that classifies confidence in disease labels and ask another model to give clusters short names based on what they contain.
+- [single-cell-foundation-model](../concepts/single-cell-foundation-model.md) (related) Single-cell foundation model: The paper presents a large repository of reprocessed measurements from single cells, intended among other things for training AI models. Single-cell foundation models are trained on measurements of this kind.
 - [src-biomni-2026](src-biomni-2026.md) (later-work) Biomni: A later paper that sets itself beside this work.
 - [src-multimodal-ai-virtual-cells-2026](src-multimodal-ai-virtual-cells-2026.md) (later-work) Multimodal AI for virtual cells: A later review that describes this work.
 

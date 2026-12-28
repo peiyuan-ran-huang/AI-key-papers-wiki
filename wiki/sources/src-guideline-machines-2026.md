@@ -3,7 +3,7 @@ title: "Guideline Machines"
 type: source
 tags: [LLM, guidelines, clinical-decision-support, evidence-synthesis, patient-safety, editorial]
 created: 2026-10-04
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [kohane2026guideline]
 citation_key: kohane2026guideline
@@ -97,6 +97,7 @@ The editorial distinguishes **safety-oriented reminders** from **guideline gener
 
 - [src-autonomous-ai-vs-physicians-2026](src-autonomous-ai-vs-physicians-2026.md) (contrasts-with) Autonomous AI and AI-aided physicians: The editorial asks how AI can help clinicians prevent harm while preserving their judgment. The other paper predicts that AI working alone will likely perform better on cognitive medical tasks than physicians working with or without AI.
 - [language-model](../concepts/language-model.md) (applies) Language model: The editorial considers using large language models to read medical literature and draft clinical guidance. It warns that fluent output with citations can make unreliable advice look credible.
+- [llm-assisted-evidence-synthesis](../concepts/llm-assisted-evidence-synthesis.md) (applies) LLM-assisted evidence synthesis: The editorial discusses how artificial intelligence should help to turn medical evidence into guidelines. It wants the focus to be on what has been left out, and it wants unbiased expert clinicians to read the original sources themselves.
 - [src-amie-ddx-2025](src-amie-ddx-2025.md) (related) AMIE: Both touch on helping doctors not to overlook something. The editorial wants AI support to focus on such omissions, for example a missed diagnosis; in the AMIE study, doctors helped by the AI drew up more complete lists of possible diagnoses.
 - [src-deepevidence-2026](src-deepevidence-2026.md) (related) DeepEvidence: Both are about AI that gathers and sums up medical evidence: DeepEvidence is a system built to do this, while the editorial says what such a summary may be used for and that expert clinicians must still read the original studies.
 

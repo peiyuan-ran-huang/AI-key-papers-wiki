@@ -3,7 +3,7 @@ title: "Deep residual learning for image recognition (ResNet)"
 type: source
 tags: [residual-learning, skip-connection, bottleneck, CNN, CV, image-classification]
 created: 2026-06-06
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-09-24
@@ -239,6 +239,8 @@ The 110-layer ResNet (1.7M params, 6.43% error) is "among the state-of-the-art r
 - degradation-problem (applies) Degradation problem: The degradation problem is what ResNet sets out to solve: when more layers are added to a plain network that is already deep, its training error rises, although overfitting is not the cause.
 - skip-connection (applies) Skip connection: ResNet uses connections that skip one or more layers, an older idea by its own account, in their simplest form: they pass the input on unchanged, without adding parameters.
 - [src-lstm-1997](src-lstm-1997.md) (cites) LSTM: The ResNet paper cites Long Short-Term Memory as the reference for gating functions, where it mentions shortcut connections that are fitted with such gates.
+- [convolution](../concepts/convolution.md) (related) Convolution: Convolutions are the working layers inside a building block of the paper's networks. In one design, a first convolution shrinks the data, a middle one works on the smaller form, and a last one restores the size.
+- [normalization](../concepts/normalization.md) (related) Normalisation: The paper's networks use batch normalisation, a known rescaling step, after each convolution layer. In the networks that the paper calls plain, it keeps the signals from dying out on their way through the layers.
 - [image-network-designs](../comparisons/image-network-designs.md) (treated-in) Image network designs: Sets this work beside others on the same question.
 - [src-attnres-2026](src-attnres-2026.md) (led-to) Attention Residuals: A later paper whose core contribution grew out of this one.
 - [src-alphafold2-2021](src-alphafold2-2021.md) (later-work) AlphaFold 2: A later paper that takes something from this work into its own.

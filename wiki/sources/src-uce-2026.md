@@ -3,7 +3,7 @@ title: "UCE: a universal cell embedding foundation model for cell biology"
 type: source
 tags: [foundation-model, single-cell, transcriptomics, self-supervised, transformer, cross-species, zero-shot, embedding, health-bio]
 created: 2026-07-19
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [rosen2026uce]
 audit_scope: facts-and-teaching
@@ -94,6 +94,7 @@ Two coupled ideas make a *universal, zero-shot* cell model possible. **(1) Prote
 - [src-scgpt-2024](src-scgpt-2024.md) (compares-with) scGPT: UCE is tested against scGPT, another self-supervised transformer for single cells. scGPT represents a cell as a list of genes with expression values sorted into bins, UCE as a sample of genes weighted by expression.
 - [embedding-space](../concepts/embedding-space.md) (applies) Embedding space: What UCE offers is one shared embedding space for cells of different tissues and species. Cells of the same type gather together in it, although the model was never told the types.
 - [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: UCE is trained without any cell type labels: a part of the genes that a cell expresses is hidden, and the model learns to predict whether a given gene was expressed.
+- [single-cell-foundation-model](../concepts/single-cell-foundation-model.md) (applies) Single-cell foundation model: The paper presents a model of this kind. It learned from a large collection of cell data without human labels, and it can describe new cells in a shared space without further training.
 - [zero-shot](../concepts/zero-shot.md) (applies) Zero-shot learning: New data can be placed into the space of UCE as they are, without labels and without further training. The paper calls this zero-shot and also tests it on species that were not in the training data.
 - [attention](../concepts/attention.md) (related) Attention: Self-attention is a standard part of the network inside UCE. Because its cost grows steeply with the length of the input, only a limited number of genes is sampled from each cell.
 - [src-biomni-2026](src-biomni-2026.md) (later-work) Biomni: A later paper that takes something from this work into its own.

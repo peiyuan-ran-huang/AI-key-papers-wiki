@@ -3,7 +3,7 @@ title: "Dream to Control: Learning Behaviors by Latent Imagination"
 type: source
 tags: [RL, RNN, CNN, actor-critic, world-model, latent-dynamics, continuous-control]
 created: 2026-11-28
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [hafner2020dreamer]
 citation_key: hafner2020dreamer
@@ -151,6 +151,7 @@ Dreamer couples finite latent rollouts with a learned state-value function that 
 - [src-dqn-2013](src-dqn-2013.md) (compares-with) DQN: Dreamer gives DQN results from another study as a reference point for its own tests on selected Atari games.
 - [src-muzero-2020](src-muzero-2020.md) (compares-with) MuZero: Dreamer sets itself apart from MuZero in its related work: MuZero learns reward and value models specific to the task and, in the words of the authors, requires large amounts of experience, while Dreamer learns behaviour by gradients through imagined paths.
 - [src-ppo-2017](src-ppo-2017.md) (compares-with) PPO: Dreamer contrasts its way of learning with agents such as PPO: these use value estimates as a baseline that reduces the variance of the gradient, while Dreamer passes gradients back through its value model.
+- [world-model](../concepts/world-model.md) (applies) World model: The agent in this paper learns how to act inside a world model. It predicts how imagined courses of events would unfold there and uses these predictions to improve its behaviour.
 - [contrastive-learning](../concepts/contrastive-learning.md) (related) Contrastive learning: A contrastive objective is one of three ways in which Dreamer is tried out for learning its world model: instead of redrawing the image, the model state is made predictable from the current image and kept diverse to prevent collapse.
 - [src-biomedical-world-models-2026](src-biomedical-world-models-2026.md) (later-work) World models for biomedicine: A later review that describes this work.
 - [src-dream-rsi-2026](src-dream-rsi-2026.md) (later-work) Dream-RSI: A later paper that mentions this work.

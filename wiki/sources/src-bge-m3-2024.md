@@ -3,7 +3,7 @@ title: "M3-Embedding (BGE-M3): multi-linguality, multi-functionality, multi-gran
 type: source
 tags: [NLP, transformer, text-embedding, retrieval, dense-retrieval, sparse-retrieval, multi-vector, knowledge-distillation, multilingual, long-document, contrastive, fine-tuning]
 created: 2026-09-25
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [chen2024m3embedding]
 citation_key: chen2024m3embedding
@@ -309,6 +309,7 @@ The main tables use BM25 with the XLM-R tokenizer. With Lucene's analyzer, BM25 
 - [src-e5-2022](src-e5-2022.md) (compares-with) E5: M3-Embedding compares its search performance with mE5large, a multilingual version of E5.
 - [contrastive-learning](../concepts/contrastive-learning.md) (applies) Contrastive learning: M3-Embedding trains its search methods to give matching texts higher scores than nonmatching ones. In the initial stage on unlabelled data, basic contrastive learning trains only the dense retrieval method.
 - [embedding-space](../concepts/embedding-space.md) (applies) Embedding space: M3-Embedding represents texts from different languages in a shared space, allowing it to search within and across languages. Its dense search method scores how closely the representations of the query and the text match.
+- [text-embedding-and-retrieval](../concepts/text-embedding-and-retrieval.md) (applies) Text embedding and retrieval: The paper offers a model that turns text into embeddings, numbers by whose similarity relevant answers to a question can be found. This one model supports several ways of searching.
 - [fine-tuning](../concepts/fine-tuning.md) (related) Fine-tuning: Fine-tuning is the second training stage of M3-Embedding: on labelled and synthetic data the pre-trained model learns its three retrieval functions, with its own combined score as the teacher.
 - [softmax](../concepts/softmax.md) (related) Softmax: M3-Embedding applies softmax to each search method’s scores during training and uses the methods’ combined score as the teaching signal.
 

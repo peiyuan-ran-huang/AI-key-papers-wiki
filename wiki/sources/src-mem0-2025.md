@@ -3,7 +3,7 @@ title: "Mem0: Building production-ready AI agents with scalable long-term memory
 type: source
 tags: [mem0, agent, LLM, memory, long-term-memory, graph-memory, retrieval, RAG, LOCOMO]
 created: 2026-07-01
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [chhikara2025mem0]
 citation_key: chhikara2025mem0
@@ -121,6 +121,7 @@ The numbers behind the figures are in the paper's Tables 1 and 2, of which `## R
 - [src-memgpt-2023](src-memgpt-2023.md) (compares-with) MemGPT: Mem0 compares its memory system with MemGPT, which moves information in and out of a language model’s limited context. To grade answers, Mem0 adapts parts of a prompt released by MemGPT’s authors.
 - [src-memorybank-2023](src-memorybank-2023.md) (compares-with) MemoryBank: Mem0 compares itself with MemoryBank as an established memory system. MemoryBank keeps conversation logs, event summaries and user profiles, and unused memories fade with time; in Mem0 a language model decides whether a memory is added, updated or deleted.
 - [src-rag-2020](src-rag-2020.md) (compares-with) RAG: Mem0 compares itself with retrieval-augmented generation as a baseline. There the conversation is cut into pieces of fixed length and the most similar pieces are given to the language model; Mem0 keeps only the most salient facts in memory.
+- [agent-memory](../concepts/agent-memory.md) (applies) Agent memory: Mem0 is a form of agent memory: it picks out important facts from ongoing conversations, stores them and brings them back when needed. Each new fact is checked against the stored ones to avoid contradictions and repetition.
 - [embedding-space](../concepts/embedding-space.md) (related) Embedding space: Mem0 represents memories as vectors, so that it can find stored memories close in meaning to a new fact before it updates them. The graph variant also represents entities and whole questions as vectors for its searches.
 - [prompting](../concepts/prompting.md) (related) Prompting: Mem0 gives a language model a conversation summary, recent messages and the new exchange in a prompt that guides it in picking out what to remember.
 - [llm-agent-lineage](../lineages/llm-agent-lineage.md) (treated-in) Lineage of language-model agents: Shows the descent of this work among related ones.

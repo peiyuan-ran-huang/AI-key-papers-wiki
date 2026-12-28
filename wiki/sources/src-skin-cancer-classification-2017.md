@@ -3,7 +3,7 @@ title: Dermatologist-level classification of skin cancer with deep neural networ
 type: source
 tags: [CNN, CV, medical-imaging, diagnostic-accuracy, skin-cancer, transfer-learning]
 created: 2026-11-26
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [esteva2017skincancer]
 citation_key: esteva2017skincancer
@@ -112,6 +112,7 @@ The taxonomy serves two purposes in one classifier. It lets training retain clin
 
 - [src-googlenet-2014](src-googlenet-2014.md) (uses) GoogLeNet: The skin classifier is built from Inception v3, a later version of the GoogLeNet network: the authors take it with its trained weights, remove its final classification layer and train it further on skin images.
 - [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: The skin classifier starts from a network already trained on images of general objects; its last layer is removed and all layers are then trained further on labelled pictures of skin lesions.
+- [medical-imaging-ai](../concepts/medical-imaging-ai.md) (applies) Medical-imaging AI: The paper trains one image-reading network for a set medical task, sorting skin lesions, from pictures and their disease labels alone. It then tests the network against skin specialists on images with a confirmed diagnosis.
 - [src-diabetic-retinopathy-2016](src-diabetic-retinopathy-2016.md) (related) Deep learning for diabetic retinopathy: Both studies use Inception v3 to classify medical photographs and compare its performance with specialists’ judgments. One classifies skin lesions and the other detects diabetic retinopathy in retinal photographs.
 - [softmax](../concepts/softmax.md) (related) Softmax: The softmax in the skin lesion classifier's network gives a probability for each fine disease class. These probabilities are then added up to obtain the probabilities of broader disease classes.
 - [src-high-performance-medicine-2019](src-high-performance-medicine-2019.md) (later-work) High-performance medicine: A later review that describes this work.

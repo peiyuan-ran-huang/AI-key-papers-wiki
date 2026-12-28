@@ -3,7 +3,7 @@ title: "MARRVEL-MCP: an agentic interface for Mendelian disease discovery via to
 type: source
 tags: [MARRVEL-MCP, MCP, LLM, agent, tool-use, genomics, rare-disease, variant-interpretation, context-engineering, health-bio, benchmark]
 created: 2026-07-03
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [everton2026marrvelmcp]
 citation_key: everton2026marrvelmcp
@@ -149,6 +149,7 @@ Figures are handled **text-first** (consistent with the recent `health-bio` / `a
 - [src-react-2022](src-react-2022.md) (compares-with) ReAct: MARRVEL-MCP sets itself apart from general agent frameworks such as ReAct, which in its view leave the use of tools loosely specified. It builds biological meaning, checks of the input and rules of the field into the tools themselves.
 - [src-gorilla-2023](src-gorilla-2023.md) (contrasts-with) Gorilla: Both let a language model call outside services. Gorilla does it by training a model further until it writes such calls well, whereas MARRVEL-MCP leaves the model as it is and puts the work into carefully built tools for genetic databases.
 - [src-toolformer-2023](src-toolformer-2023.md) (contrasts-with) Toolformer: Toolformer is trained to decide which external tools to call and when. MARRVEL-MCP gives ready-made language models tool descriptions and lets them decide which tools to use without further training.
+- [tool-use](../concepts/tool-use.md) (applies) Tool use: The paper builds an interface through which language models call outside tools to interpret genetic variants. The model itself works out which tools to call and in what order.
 - [src-hugginggpt-2023](src-hugginggpt-2023.md) (related) HuggingGPT: Both use a language model to choose tools from their descriptions. HuggingGPT selects other AI models to carry out subtasks, while MARRVEL-MCP selects tools for working with genes, variants, and other biomedical information.
 - [in-context-learning](../concepts/in-context-learning.md) (related) In-context learning: MARRVEL-MCP touches this idea because its language models are not trained for the tools. They work out from the descriptions of the tools in the text before them which tool is needed and what it needs as input.
 - [prompting](../concepts/prompting.md) (related) Prompting: MARRVEL-MCP puts together the prompt for the language model automatically, from the descriptions of its tools, the results of database queries and the state of the work so far.

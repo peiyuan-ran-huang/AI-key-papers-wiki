@@ -3,7 +3,7 @@ title: "ToolGen: Unified Tool Retrieval and Calling via Generation"
 type: source
 tags: [NLP, agent, tool-use, retrieval, LLM, fine-tuning, generative-retrieval]
 created: 2026-07-02
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [wang2025toolgen]
 citation_key: wang2025toolgen
@@ -146,6 +146,7 @@ In-Domain, ToolGen outperforms ToolRetriever by a large margin on every metric a
 - [src-gpt-3-2020](src-gpt-3-2020.md) (compares-with) GPT-3: The paper uses GPT-3.5, a later version of GPT-3, as one of the baselines against which it measures ToolGen; ToolGen reaches the higher average score.
 - [src-reflexion-2023](src-reflexion-2023.md) (compares-with) Reflexion: Agents that improve by reflecting in words on feedback, as Reflexion does, are set apart from ToolGen, which is tested without such feedback. The authors see no conflict: the two could be combined.
 - [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: ToolGen fine-tunes all the parameters of a pretrained language model in three stages. The model learns about the tools, learns to select a tool for a request, and learns to use tools to complete tasks.
+- [tool-use](../concepts/tool-use.md) (applies) Tool use: ToolGen lets a language model call outside tools while it writes. Each tool becomes a unique token, a unit of the model's vocabulary, and knowledge of the tools is stored in the model itself.
 - [src-cot-2022](src-cot-2022.md) (cites) Chain-of-thought prompting: The ToolGen authors suggest combining their method with chain-of-thought reasoning, in which a model writes out intermediate steps before giving its answer.
 - [llm-agent-lineage](../lineages/llm-agent-lineage.md) (treated-in) Lineage of language-model agents: Shows the descent of this work among related ones.
 

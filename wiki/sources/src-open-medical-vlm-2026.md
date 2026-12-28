@@ -3,7 +3,7 @@ title: "An open vision-language model for diverse medical applications"
 type: source
 tags: [VLM, EHR, CV, multimodal, medical-imaging, foundation-model, fine-tuning, distillation, reinforcement-learning]
 created: 2026-11-07
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [sellergren2026openmedvlm]
 citation_key: sellergren2026openmedvlm
@@ -182,6 +182,7 @@ The paper combines **medical encoder adaptation**, **language-model readaptation
 - [src-llama-2023](src-llama-2023.md) (compares-with) LLaMA: On the medical test MedQA, the paper compares its result with that of OpenBioLLM, a model that carries the name of Llama 3, a later version of LLaMA.
 - [src-llava-2023](src-llava-2023.md) (compares-with) LLaVA: The study compares MedGemma with reported results for LLaVA-Med, a medical version of LLaVA that had been fine-tuned for the specific tasks.
 - [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: The authors fine-tune the image encoder in Gemma 3. They also report that fine-tuning MedGemma can work better than fine-tuning the base Gemma 3 model.
+- [medical-imaging-ai](../concepts/medical-imaging-ai.md) (applies) Medical-imaging AI: The paper introduces MedGemma, a collection of general-purpose medical models that work with images and text together and cover several kinds of medical imaging.
 - [vision-language-pretraining](../concepts/vision-language-pretraining.md) (applies) Vision-language pretraining: MedGemma continues the pre-training of the existing Gemma model on text and on medical images paired with text. This also adapts the language model to the new image encoder, which was itself trained further on such pairs.
 - [zero-shot](../concepts/zero-shot.md) (applies) Zero-shot learning: MedSigLIP, the image model offered with MedGemma, can sort medical images zero-shot: each possible finding is only described in words, without additional training for the task. MedGemma, too, was tested zero-shot, for example on chest X-rays.
 - [embedding-space](../concepts/embedding-space.md) (related) Embedding space: The study measures similarity between MedSigLIP’s numerical representations of images and text. It also trains a simple classifier using the image representations alone.

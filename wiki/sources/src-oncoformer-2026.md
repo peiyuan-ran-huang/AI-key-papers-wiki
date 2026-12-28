@@ -3,7 +3,7 @@ title: "Advancing cancer detection and treatment using longitudinal routine clin
 type: source
 tags: [oncoformer, cancer, EHR, transformer, multimodal, self-supervised, risk-prediction, health-bio]
 created: 2026-09-27
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-09-27
@@ -121,6 +121,7 @@ The paper's main contribution is a **shared, longitudinal, multimodal representa
 - [src-vit-2020](src-vit-2020.md) (uses) ViT: Oncoformer turns chest X-rays into feature vectors with a pre-trained Vision Transformer; its encoder for the visit then reads them together with the laboratory results.
 - [src-delphi-2m-2025](src-delphi-2m-2025.md) (compares-with) Delphi-2M: Delphi, a generative transformer for the natural history of human disease, was retrained on Oncoformer's cohort as a comparison for diagnosing cancer from laboratory and health-record data.
 - [src-resnet-2015](src-resnet-2015.md) (compares-with) ResNet: ResNet-50 is one of the image models with which Oncoformer is compared in diagnosing cancer from chest X-rays; it was retrained on the same cohort.
+- [ehr-foundation-model](../concepts/ehr-foundation-model.md) (applies) EHR foundation model: The paper's model first learns general patterns from patients' electronic health records over time, without labels. What it has learned is then adapted to specific prediction tasks.
 - [embedding-space](../concepts/embedding-space.md) (applies) Embedding space: Oncoformer maps laboratory results and chest X-rays into a shared space of vectors and combines them into patient representations. The study uses those representations to group patients.
 - [self-supervised-learning](../concepts/self-supervised-learning.md) (applies) Self-supervised learning: Oncoformer first learns from unlabelled health records by predicting hidden test results for the current visit and the next. It is then fine-tuned for specific clinical prediction tasks.
 

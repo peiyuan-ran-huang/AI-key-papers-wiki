@@ -3,7 +3,7 @@ title: "An image is worth 16x16 words: Transformers for image recognition at sca
 type: source
 tags: [ViT, transformer, attention, self-attention, CV, image-classification, pretraining, CNN]
 created: 2026-06-21
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [dosovitskiy2021vit]
 citation_key: dosovitskiy2021vit
@@ -220,7 +220,10 @@ Treat an image as a sequence of patch tokens and process it with a **standard Tr
 - [src-resnet-2015](src-resnet-2015.md) (uses) ResNet: ResNet, a convolutional network, has two roles here. In a modified form it is a model with which ViT is compared, and in the hybrid models its intermediate outputs replace the raw image patches as the input to the Transformer.
 - [src-efficientnet-2019](src-efficientnet-2019.md) (compares-with) EfficientNet: ViT is compared with Noisy Student, a large EfficientNet trained using a mix of labelled and unlabelled images.
 - [attention](../concepts/attention.md) (applies) Attention: ViT relies on self-attention in place of convolution: every image patch can draw on every other patch, so information from the whole image can be combined from the lowest layers on.
+- [self-attention](../concepts/self-attention.md) (applies) Self-attention: The Vision Transformer treats an image as a sequence of patches. Self-attention lets it combine information from across the whole image, even in its lowest layers.
+- [tokenization](../concepts/tokenization.md) (applies) Tokenization: The paper cuts an image into patches and feeds them to the model as a sequence, treating each patch in the same way as a word in a language application.
 - [src-dall-e-2021](src-dall-e-2021.md) (related) DALL-E: Both represent images as sequences for a Transformer. ViT embeds patches directly to classify images, while DALL-E compresses images into discrete tokens for generating images from text.
+- [normalization](../concepts/normalization.md) (related) Normalisation: The paper's image model rescales its numbers with layer normalisation before every block. In the networks used for comparison, batch normalisation, another form of this step, is replaced by group normalisation.
 - [image-network-designs](../comparisons/image-network-designs.md) (treated-in) Image network designs: Sets this work beside others on the same question.
 - [transformer-lineage](../lineages/transformer-lineage.md) (treated-in) Transformer lineage: Shows the descent of this work among related ones.
 - [src-deit-2020](src-deit-2020.md) (led-to) DeiT: A later paper whose core contribution grew out of this one.

@@ -3,7 +3,7 @@ title: "End-to-end multimodal pathology foundation model with clinical dialogue"
 type: source
 tags: [PRISM2, WSI, VLM, pathology, health-bio]
 created: 2026-09-28
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [vorontsov2026prism2]
 citation_key: vorontsov2026prism2
@@ -111,6 +111,7 @@ The method uses report-derived **clinical dialogue** as additional supervision f
 - [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: The part of PRISM2 that condenses images of whole tissue slides into a summary contains transformer layers. In these layers the pieces of the summary exchange information with one another, which is called self-attention.
 - [contrastive-learning](../concepts/contrastive-learning.md) (applies) Contrastive learning: PRISM2 uses contrastive training to align its representation of a slide with the text of the matching diagnostic summary.
 - [embedding-space](../concepts/embedding-space.md) (applies) Embedding space: PRISM2 represents pathology slides by two embeddings: a base embedding that carries over well to new tasks such as biomarker prediction, and a diagnostic embedding taken from its language model and tuned for clinical tasks such as cancer detection.
+- [medical-imaging-ai](../concepts/medical-imaging-ai.md) (applies) Medical-imaging AI: The paper presents a model that learns to read medical images, here digital images of whole pathology slides. It is trained on them together with questions and answers drawn from pathology reports.
 - [transfer-learning](../concepts/transfer-learning.md) (applies) Transfer learning: PRISM2 is meant as a starting point for other tasks: its embeddings are reused for predicting biomarkers and survival, and a version trained further on survival is set against a model trained from scratch.
 - [vision-language-pretraining](../concepts/vision-language-pretraining.md) (applies) Vision-language pretraining: PRISM2 is trained on microscope slides together with the text of pathology reports, so that the language of the reports teaches the model what matters in the images.
 - [attention](../concepts/attention.md) (related) Attention: PRISM2 uses attention layers to combine information from slide tiles, and its attention maps show which tiles received higher scores.

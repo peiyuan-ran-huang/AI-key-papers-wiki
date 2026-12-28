@@ -3,7 +3,7 @@ title: "Faster R-CNN: towards real-time object detection with region proposal ne
 type: source
 tags: [CNN, CV, object-detection, anchors]
 created: 2026-06-07
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [ren2015fasterrcnn]
 audit_scope: facts-and-teaching
@@ -22,7 +22,7 @@ lineage: [girshick2015fastrcnn, long2015fcn]
 task: object-detection
 venue: "NIPS 2015 (conference version, the paper's own ref [10]); this page's source is arXiv:1506.01497v3, the extended tech report (Jan 2016)"
 ---
-> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks (2015)
@@ -182,6 +182,7 @@ Ablations (same table): unshared RPN+ZF (300) → 58.7; an SS-trained detector t
 - [src-resnet-2015](src-resnet-2015.md) (uses) ResNet: The paper also reports Faster R-CNN with ResNet-101, a network from the ResNet paper, in place of VGG-16, and says that the method can benefit from such deeper features. The ResNet paper in turn uses Faster R-CNN to detect objects.
 - [src-vggnet-2014](src-vggnet-2014.md) (uses) VGGNet: Faster R-CNN uses VGG-16 to extract image features. Its region proposal network and detector share those features.
 - anchor-box (introduces) Anchor box: Faster R-CNN introduces anchor boxes: reference boxes of several sizes and shapes, centred at each position that the network looks at. The proposed regions are described relative to these boxes.
+- [convolution](../concepts/convolution.md) (applies) Convolution: The paper's new part, which proposes where objects may be in an image, is a network of convolutions. A small network slides over a map of image features and predicts, at each position, the bounds of possible objects and whether an object is there.
 - object-detection (applies) Object detection: Faster R-CNN is a system for object detection: it marks the objects in an image with boxes and gives each box a category with a score.
 - intersection-over-union (related) Intersection over union: Faster R-CNN uses intersection over union, a measure of the overlap of two boxes, to decide in training which anchor boxes count as an object and which do not.
 - non-maximum-suppression (related) Non-maximum suppression: Some of the regions that Faster R-CNN proposes overlap strongly. Non-maximum suppression reduces this redundancy, using the score of each region.

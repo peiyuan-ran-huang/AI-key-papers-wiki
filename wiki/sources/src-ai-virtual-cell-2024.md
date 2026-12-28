@@ -3,7 +3,7 @@ title: "How to build the virtual cell with artificial intelligence: Priorities a
 type: source
 tags: [AI, virtual-cell, cell-biology, foundation-model, multimodal]
 created: 2026-09-28
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-10-13
@@ -80,6 +80,7 @@ The paper's contribution is to **organize a research agenda**, not to claim the 
 - [src-transformer-2017](src-transformer-2017.md) (reviews) Transformer: The perspective describes the Transformer as a network with several layers that take sequences of input elements, a design it says adapts to many tasks.
 - [src-vit-2020](src-vit-2020.md) (reviews) ViT: The perspective describes how the Vision Transformer uses attention to process an entire image in parallel.
 - [embedding-space](../concepts/embedding-space.md) (applies) Embedding space: The proposed virtual cell represents biological data as learned numerical descriptions in a continuous space. The paper calls these descriptions universal representations.
+- [single-cell-foundation-model](../concepts/single-cell-foundation-model.md) (applies) Single-cell foundation model: The paper sets out a vision of a virtual cell: an AI model that simulates how molecules, cells and tissues behave. It would be put together from several connected foundation models, each representing a level of biological organisation.
 - [src-ai-multiomics-cancer-2026](src-ai-multiomics-cancer-2026.md) (related) AI for multi-omics in cancer research: Both papers describe a digital twin, a computer copy of an individual patient that helps to choose treatment. In the virtual-cell paper it would represent the patient's cells; in the cancer paper it mirrors the biology of the patient's cancer.
 - [src-transcriptformer-2026](src-transcriptformer-2026.md) (related) TranscriptFormer: Both seek a common description of cell states across species and speak of virtual instruments that work on it. This paper outlines what a whole virtual cell should achieve; TranscriptFormer is a trained model for one part, the gene activity of cells.
 - [attention](../concepts/attention.md) (related) Attention: The paper explains self-attention, by which each element of an input takes up information from the others, and describes how it can model the interactions between genes.

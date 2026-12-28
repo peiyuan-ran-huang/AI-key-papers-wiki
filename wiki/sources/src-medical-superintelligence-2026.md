@@ -3,7 +3,7 @@ title: "Medical superintelligence: foundations and aspirations"
 type: source
 tags: [AI, health-bio, medical-intelligence, clinical-reasoning, longitudinal-context, coordination, human-values, evaluation]
 created: 2026-11-07
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [liu2026medicalsuperintelligence]
 audit_scope: facts-and-teaching
@@ -91,7 +91,7 @@ The central contribution is a **system-level framing of medical intelligence thr
 
 ## Connections
 
-No links to other pages.
+- [clinical-ai-deployment-and-safety](../concepts/clinical-ai-deployment-and-safety.md) (contrasts-with) Clinical AI deployment and safety: The paper proposes dimensions for describing the medical intelligence of AI systems. It stresses that such intelligence is not the same as being ready for safe and effective use in care.
 
 ## Common confusions
 

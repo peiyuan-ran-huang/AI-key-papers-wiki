@@ -3,7 +3,7 @@ title: "High-performance medicine: the convergence of human and artificial intel
 type: source
 tags: [healthcare, clinical-validation, deep-learning, diagnostic-accuracy, workflow, safety]
 created: 2026-11-26
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [topol2019highperformancemedicine]
 citation_key: topol2019highperformancemedicine
@@ -95,6 +95,7 @@ The review's contribution is a clinical framing. It connects three settings for 
 - [src-skin-cancer-classification-2017](src-skin-cancer-classification-2017.md) (reviews) Skin cancer classification with deep networks: The review describes the study on skin cancer as one in which an algorithm that classifies skin cancer from images at least matched dermatologists, and adds that it was not carried out in a clinical setting.
 - [src-decide-ai-2022](src-decide-ai-2022.md) (related) DECIDE-AI: Both deal with testing medical AI in real care before wide use. The review calls for clinical validation before AI is introduced; DECIDE-AI is a reporting guideline for the early, small-scale clinical evaluation of AI decision support.
 - [src-tripod-ai-2024](src-tripod-ai-2024.md) (related) TRIPOD+AI: The review calls for rigorous validation of clinical AI in real care. TRIPOD+AI guides reporting of studies that develop or evaluate clinical prediction models.
+- [clinical-ai-deployment-and-safety](../concepts/clinical-ai-deployment-and-safety.md) (related) Clinical AI deployment and safety: The review says that the accuracy of an algorithm is not the same as proof that it works in medical practice. It asks for published results and validation in real-world medicine before such a system is used in care.
 
 ## Common confusions
 

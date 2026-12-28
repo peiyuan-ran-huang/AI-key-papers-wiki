@@ -3,7 +3,7 @@ title: "Autonomous biomedical research with an artificial intelligence agent"
 type: source
 tags: [agent, LLM, biomedical, tool-use, code-execution, retrieval, RL, benchmark, wet-lab, health-bio]
 created: 2026-07-19
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 audit_scope: facts-and-teaching
 audited_on: 2026-12-27
 audited_by: paper-audit-v0.29.0
@@ -112,6 +112,7 @@ Treating the **action space itself as the artefact to be built, and building it 
 - [src-uce-2026](src-uce-2026.md) (uses) UCE: UCE, a foundation model that turns single-cell measurements into embeddings, is one of the tools in the Biomni environment: the agent can call it to identify cell types and to map cells to reference datasets.
 - [src-react-2022](src-react-2022.md) (compares-with) ReAct: ReAct, a way of prompting that interleaves reasoning traces with actions, serves as a baseline: an agent that uses ReAct inside the same Biomni-E1 environment is set beside the complete Biomni agent on the test tasks of the paper.
 - [src-scbasecount-2026](src-scbasecount-2026.md) (compares-with) scBaseCount: The Biomni paper names scBaseCount, whose agents curate and continually expand a repository of single-cell data, as an earlier or concurrent agent system that is powerful but confined to one field, whereas Biomni is meant to work across many biomedical fields.
+- [ai-research-agent](../concepts/ai-research-agent.md) (applies) AI research agents: The paper introduces an AI research agent for biomedicine. It combines the reasoning of a language model with planning and with running code, and it puts together the steps for each research task without a fixed template.
 - [src-cot-2022](src-cot-2022.md) (cites) Chain-of-thought prompting: Chain-of-thought prompting, where a language model writes out intermediate reasoning steps, is the reference for the advanced reasoning that, in the view of the Biomni paper, a biomedical agent must couple with the ability to carry out highly specialized actions.
 - [src-autonomous-science-agentic-ai-2026](src-autonomous-science-agentic-ai-2026.md) (later-work) Autonomous science with agentic AI: A later review that describes this work.
 - [src-autoresearch-2026](src-autoresearch-2026.md) (later-work) AutoResearch AI: A later review that describes this work.

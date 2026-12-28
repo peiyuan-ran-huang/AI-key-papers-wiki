@@ -3,7 +3,7 @@ title: "An expert-level generalist AI for abdominal CT diagnosis"
 type: source
 tags: [RADAR, CT, abdominal-imaging, vision-language, contrastive, segmentation, health-bio]
 created: 2026-09-28
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-10-13
@@ -116,6 +116,7 @@ RADAR matches an anatomical image region with its corresponding report fragment 
 - [src-vit-2020](src-vit-2020.md) (uses) ViT: RADAR was also tried with a Vision Transformer in place of its convolutional image encoder, which did worse and was not kept. A separate Vision Transformer trained on labels serves as a baseline.
 - [src-open-medical-vlm-2026](src-open-medical-vlm-2026.md) (compares-with) MedGemma: RADAR is tested against MedGemma 1.5, a later version of MedGemma, an open model for medical images and text, on scans from a hospital in the United States. Neither model had been trained on this collection.
 - [contrastive-learning](../concepts/contrastive-learning.md) (applies) Contrastive learning: RADAR pulls the image and the report text of the same patient together and pushes those of different patients apart, organ by organ; an adaptive version takes into account that different patients can have similar findings.
+- [medical-imaging-ai](../concepts/medical-imaging-ai.md) (applies) Medical-imaging AI: RADAR is a medical-imaging model that supports the diagnosis of many conditions from CT scans of the abdomen. It learns from clinical reports instead of labels added by hand.
 - [vision-language-pretraining](../concepts/vision-language-pretraining.md) (applies) Vision-language pretraining: RADAR learns to diagnose abdominal CT scans from pairs of scan and radiology report, so that no one has to label the images by hand; afterwards it answers short text prompts that describe a finding.
 - [src-clip-2021](src-clip-2021.md) (cites) CLIP: The RADAR paper cites CLIP as an example of learning from paired images and captions. It explains why methods that succeed on everyday images are difficult to transfer to abdominal CT.
 - [src-oncoformer-2026](src-oncoformer-2026.md) (related) Oncoformer: Both are AI models that detect cancer from patient data. RADAR reads contrast-enhanced abdominal CT scans and covers many other findings as well; Oncoformer reads routine laboratory tests and chest X-rays.

@@ -3,7 +3,7 @@ title: Segment Anything
 type: source
 tags: [CV, SAM, ViT, segmentation, prompting, zero-shot]
 created: 2026-11-27
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [kirillov2023segmentanything]
 citation_key: kirillov2023segmentanything
@@ -17,12 +17,12 @@ venue: ICCV 2023
 key_innovation: "Train a promptable segmenter to return plausible masks under ambiguity and use it in a data engine that scales mask annotation."
 lineage: [xu2016interactive, vaswani2017attention, mahadevan2018interactive, brown2020gpt3, carion2020detr, forte2020interactive, cheng2021maskformer, he2021mae, sofiiuk2022ritm]
 audit_scope: facts-and-teaching
-audited_on: 2026-12-16
-audited_by: paper-audit-v0.25.0
+audited_on: 2026-12-28
+audited_by: paper-audit-v0.30.0
 cross_model_verified_by: codex(gpt-6.2-sol)
-cross_model_verified_on: 2026-12-16
+cross_model_verified_on: 2026-12-28
 ---
-> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # Segment Anything (2023)
@@ -46,11 +46,11 @@ Kirillov et al. define promptable segmentation around the validity of the return
 
 ### SAM and simulated interactions
 
-The default model uses an MAE-pretrained ViT-H/16 image encoder with windowed attention and four equally spaced global-attention blocks. The rescaled, padded $`1024\times1024`$ input maps to a $`256\times64\times64`$ image embedding. The encoder runs once per image. The prompt encoder and mask decoder take approximately 50 ms in a browser on CPU **after** the embedding is available (main §3, Supplement §B).
+The default model uses a ViT-H/16 image encoder pre-trained as a masked autoencoder (MAE; there "mask" means hidden patches of the input image, not segmentation masks). It has windowed attention and four equally spaced global-attention blocks. The rescaled, padded $`1024\times1024`$ input maps to a $`256\times64\times64`$ image embedding. The encoder runs once per image. The prompt encoder and mask decoder take approximately 50 ms in a browser on CPU **after** the embedding is available (main §3, Supplement §B).
 
 A point token adds the position encoding to a learned foreground or background embedding. A box has two tokens with distinct corner-type embeddings. The model embeds a dense mask prompt with convolutions and adds it element-wise to the image embedding. A learned embedding handles the absence of a mask prompt. Each of two decoder layers applies token [self-attention](../concepts/self-attention.md), token-to-image cross-attention, a token MLP and image-to-token cross-attention. After two transposed convolutions upsample the updated image features, the tokens attend once more to the image embedding. An MLP then maps each mask output token to weights for a spatially point-wise dot product. A separate output token supports an estimated IoU for each mask (Supplement §B, Fig. 9).
 
-For a single prompt the default ambiguity-aware model returns three mask candidates. In training the mask loss backpropagates through the lowest-loss candidate. A separate fourth mask output is used when multiple prompts are supplied. Mask supervision combines focal and Dice losses in a 20:1 ratio. The IoU head uses mean squared error against the predicted mask's IoU with the reference, with a weight of 1.0. Training simulates 11 rounds per mask. The initial prompt is a foreground point or perturbed box with equal probability. Eight subsequent points are sampled from prediction errors, using a foreground label for a false-negative region and a background label for a false-positive region. Each refinement can use the previous unthresholded mask logits. Two rounds add no new point. The default final SAM trains for 90k iterations with AdamW and a batch size of 256 images (Supplement §B).
+For a single prompt the default ambiguity-aware model returns three mask candidates. In training the mask loss backpropagates through the lowest-loss candidate. A separate fourth mask output is used when multiple prompts are supplied. Mask supervision combines focal and Dice losses in a 20:1 ratio. The IoU head uses mean squared error against the predicted mask's IoU with the reference, with a weight of 1.0. Training simulates 11 rounds per mask. The initial prompt is a foreground point or perturbed box with equal probability. Eight subsequent points are sampled from prediction errors, using a foreground label for a false-negative region and a background label for a false-positive region. Each refinement round also receives the previous prediction as unthresholded mask logits. Two rounds add no new point, so that the model learns to refine its own mask. The default final SAM trains for 90k iterations with AdamW and a batch size of 256 images (Supplement §B).
 
 ### Annotation and release
 
@@ -58,7 +58,7 @@ For a single prompt the default ambiguity-aware model returns three mask candida
 2. **Semi-automatic.** A generic-object box detector ([Faster R-CNN](src-faster-rcnn-2015.md)) trained using first-stage masks supplied locations for automatic masks. Annotators added masks for remaining objects. This yielded an additional 5.9M masks in 180k images (main §4).
 3. **Fully automatic.** The original image receives a $`32\times32`$ point grid, with additional grids over overlapping zoomed crops. Mask candidates are filtered by predicted IoU, stability to mask-logit thresholds and image coverage. Two stages of box-based non-maximal suppression remove duplicates within and across crops. The data-generation SAM trained on manual and semi-automatic data and used a three-layer decoder. The released SA-1B masks come from the automatic stage. The final default SAM trains on automatic masks (main §§4–6, Supplement §C).
 
-SA-1B uses licensed photographs with faces and vehicle plates blurred. The released images are downsampled to a shorter side of 1500 pixels. Mask annotations have no associated categories or text. Dataset, data annotation and model cards document the scope of release and training (§5, Supplement §G and Table 9).
+SA-1B uses licensed photographs with faces and vehicle plates blurred. The released images are downsampled to a shorter side of 1500 pixels. Mask annotations have no associated categories or text. Dataset, data annotation and model cards document the scope of release and training (§5, Supplement §G and Table 9). They state that SA-1B is to be used for research purposes only, and recommend that users run their own fairness evaluation for their use of SAM.
 
 ## Results
 
@@ -66,7 +66,7 @@ SA-1B uses licensed photographs with faces and vehicle plates blurred. The relea
 
 The evaluation uses 23 datasets. A center-point prompt is chosen using the reference mask's interior distance transform. The default SAM result uses the most confident mask. It beats RITM, a strong interactive segmenter and the main baseline, in mean IoU on 16 of 23 datasets. The separate oracle selects the best-matching of the three predictions with the reference mask and beats RITM on all 23. This oracle illustrates sensitivity to ambiguity (main §6.1, Fig. 7, Supplement §E.1).
 
-Human raters on a seven-dataset subset judged object validity, boundary quality and agreement with the prompt. They used a 1–10 scale. SAM received higher mean ratings than RITM and the single-output SAM variant on each of these datasets (Supplement §F and Table 8). The table reports paired tests and 99% bootstrap confidence intervals for mean score differences. Fig. 7c shows 95% confidence intervals for the rating summary. The annotation rubric and examples appear in Supplement §H.
+Human raters on a seven-dataset subset judged object validity, boundary quality and agreement with the prompt. They used a 1–10 scale. SAM received higher mean ratings than RITM and the single-output SAM variant on each of these datasets (Supplement §F and Table 8). The legend of Fig. 16f prints the two OVIS means the other way round (SAM 7.2, single-output 7.7), against Table 8 and Fig. 7c; the two values appear to be interchanged, which is this page's inference. The table reports paired tests and 99% bootstrap confidence intervals for mean score differences. Fig. 7c shows 95% confidence intervals for the rating summary. The annotation rubric and examples appear in Supplement §H.
 
 ### Downstream experiments
 
@@ -83,7 +83,7 @@ AP is average precision, R50 is recall at 50% precision and AR@1000 is average r
 
 For edge detection SAM generates masks from grid points and derives edges from the surviving mask maps (Supplement §E.2). For object proposals it uses a modified automatic generation pipeline. The single-output comparison changes the grid and NMS settings to obtain a similar number of proposals (§E.3). In the instance segmentation AP experiment, the same supervised ViTDet-H supplies detection boxes for SAM to turn into masks, followed by one refinement. The separate LVIS human-rating experiment uses reference boxes and favors SAM on the mean rating (§§E.4, F, Table 8).
 
-The text-to-mask experiment is qualitative. A separately trained text-aware variant receives CLIP image embeddings of masked regions as prompts during training. At inference it accepts the aligned CLIP text embedding. These CLIP embeddings act as prompts and are separate from SAM's cached image embedding. An additional point can disambiguate some failed text-only predictions (main §6.2 and Supplement §E.5). A separate preliminary probe finds examples of similar mask embeddings aligned with object shape or meaning within one image (§E.6).
+The text-to-mask experiment is qualitative. A separately trained text-aware variant receives CLIP image embeddings of masked regions as prompts during training. At inference it accepts the aligned CLIP text embedding. These CLIP embeddings act as prompts and are separate from SAM's cached image embedding. The authors report that an additional point often fixes a failed text-only prediction (main §6.2 and Supplement §E.5). A separate preliminary probe finds examples of similar mask embeddings aligned with object shape or meaning within one image (§E.6).
 
 ### Data quality, ablations and scope
 
@@ -93,7 +93,7 @@ The authors report that SAM can miss fine structures, add small disconnected com
 
 Country and income coverage estimates are approximate and depend on inferred locations. The paper reports that Africa, Latin America and the Caribbean, and low-income countries are underrepresented in SA-1B and in its comparison datasets (Table 1).
 
-For segmenting people, the authors observe that SAM performs similarly across perceived gender presentation and say of perceived skin tone that they “do not find a significant difference across groups”. In Table 2 all 95% confidence intervals within a grouping overlap except those for older versus middle perceived age. They acknowledge that biases may arise when SAM is used as a component in larger systems. In the clothing evaluation, one-point mIoU was 76.3 ±1.1 for perceived feminine presentation and 81.0 ±1.2 for perceived masculine presentation. Table 3 gives 90.7 ±0.5 and 92.3 ±0.4 for three points, respectively. The reported uncertainty is a 95% confidence interval half-width. The intervals for the two groups are disjoint. The authors conclude that “there is a bias when segmenting clothing across perceived gender presentation with a one point prompt” and encourage users to be mindful of this limitation. They write that the gap closes when moving from one to three points, although the three-point intervals in Table 3 still do not overlap. These results concern the measured subgroup task and the paper's evaluation protocol (Supplement §§D.1–D.2, Tables 1–3).
+For segmenting people, the authors observe that SAM performs similarly across perceived gender presentation and say of perceived skin tone that they “do not find a significant difference across groups”. Gender presentation and age are judged on the MIAP annotations of Open Images, skin tone on a proprietary dataset. In Table 2 all 95% confidence intervals within a grouping overlap except those for older versus middle perceived age, where SAM does better on people perceived as older (one-point mIoU 62.9 ±6.7 against 54.5 ±1.3). They acknowledge that biases may arise when SAM is used as a component in larger systems. In the clothing evaluation, one-point mIoU was 76.3 ±1.1 for perceived feminine presentation and 81.0 ±1.2 for perceived masculine presentation. Table 3 gives 90.7 ±0.5 and 92.3 ±0.4 for three points, respectively. The reported uncertainty is a 95% confidence interval half-width. The intervals for the two groups are disjoint. The authors conclude that “there is a bias when segmenting clothing across perceived gender presentation with a one point prompt” and encourage users to be mindful of this limitation. They write that the gap closes when moving from one to three points, although the three-point intervals in Table 3 still do not overlap. These results concern the measured subgroup task and the paper's evaluation protocol (Supplement §§D.1–D.2, Tables 1–3).
 
 ## Figures
 
@@ -130,9 +130,9 @@ A validity objective gives the promptable segmenter room to return distinct plau
 
 **Grew out of**
 
-- Xu, 2016, Deep interactive object selection (`xu2016interactive`; method; no page here). For: Segment Anything Model (SAM). Kept: training by simulated user input that is compared with the true mask. Changed: a valid mask is demanded after every prompt, also an ambiguous one, and boxes and masks serve as prompts beside points. “The promptable segmentation task suggests a natural pre-training algorithm that simulates a sequence of prompts (e.g., points, boxes, masks) for each training sample and compares the model’s mask predictions against the ground truth.” (PDF p. 4)
+- Xu, 2016, Deep interactive object selection (`xu2016interactive`; method; no page here). For: Segment Anything Model (SAM). Kept: training by simulated user input that is compared with the true mask. Changed: a valid mask is demanded after every prompt, also an ambiguous one. “The promptable segmentation task suggests a natural pre-training algorithm that simulates a sequence of prompts (e.g., points, boxes, masks) for each training sample and compares the model’s mask predictions against the ground truth.” (PDF p. 4)
 - [Transformer](src-transformer-2017.md) (`vaswani2017attention`; method). For: Segment Anything Model (SAM), a new model (image encoder, prompt encoder, lightweight mask decoder). Kept: The decoder block of the Transformer, which is the starting point for the part of the model that draws the outline of an object (the mask decoder). Changed: The block is modified so that the information on the image and the user's prompts update each other in both directions, and a part that predicts the mask follows it. “This design, inspired by \[13, 19\], employs a modification of a Transformer decoder block \[101\] followed by a dynamic mask prediction head.” (PDF p. 5)
-- Mahadevan, 2018, Iteratively trained interactive segmentation (`mahadevan2018interactive`; method; no page here). For: Segment Anything Model (SAM). Kept: training by simulated user input that is compared with the true mask. Changed: a valid mask is demanded after every prompt, also an ambiguous one, and boxes and masks serve as prompts beside points. “The promptable segmentation task suggests a natural pre-training algorithm that simulates a sequence of prompts (e.g., points, boxes, masks) for each training sample and compares the model’s mask predictions against the ground truth.” (PDF p. 4)
+- Mahadevan, 2018, Iteratively trained interactive segmentation (`mahadevan2018interactive`; method; no page here). For: Segment Anything Model (SAM). Kept: training by simulated user input that is compared with the true mask. Changed: a valid mask is demanded after every prompt, also an ambiguous one. “The promptable segmentation task suggests a natural pre-training algorithm that simulates a sequence of prompts (e.g., points, boxes, masks) for each training sample and compares the model’s mask predictions against the ground truth.” (PDF p. 4)
 - [GPT-3](src-gpt-3-2020.md) (`brown2020gpt3`; idea). For: promptable segmentation task. Kept: the idea of one pre-training task whose model then solves many other tasks through prompts. Changed: the prompt says what to segment (to mark off in the image); it can be points, a box or a rough mask as well as text, and the answer is a mask, the marked-off pixels. “We take inspiration from NLP, where the next token prediction task is used for foundation model pre-training and to solve diverse downstream tasks via prompt engineering \[10\]. To build a foundation model for segmentation, we aim to define a task with analogous capabilities.” (PDF p. 4)
 - [DETR](src-detr-2020.md) (`carion2020detr`; idea). For: Segment Anything Model (SAM). Kept: a Transformer decoder in which learned output tokens attend to the image and yield masks, and the combination of losses. Changed: prompts enter as tokens, attention runs in both directions between prompts and image, and the decoder is made light enough for real-time use. “This design, inspired by \[13, 19\], employs a modification of a Transformer decoder block \[101\] followed by a dynamic mask prediction head.” (PDF p. 5)
 - Forte, 2020, Getting to 99% accuracy in interactive segmentation (`forte2020interactive`; method; no page here). For: Segment Anything Model (SAM), a new model (image encoder, prompt encoder, lightweight mask decoder). Kept: Training in which the clicks and other hints of a user who marks an object in an image are simulated. Changed: Many more rounds of simulated hints are used for each training step: 11 rounds per mask, where earlier methods used only one or a few. “Following recent approaches \[90, 36\], we simulate an interactive segmentation setup during training.” (supplement, PDF p. 2)
@@ -147,7 +147,7 @@ A validity objective gives the promptable segmenter room to return distinct plau
 
 **Source not named**
 
-- data engine (model-in-the-loop annotation): no source named; the first stage only "resembles" classic interactive segmentation.
+- data engine (model-in-the-loop annotation): no source named; the first stage is only described as "resembling classic interactive segmentation".
 - SA-1B: no earlier dataset named as its source.
 
 ## Connections
@@ -166,9 +166,9 @@ A validity objective gives the promptable segmenter room to return distinct plau
 
 ## Common confusions
 
-- **Promptable and interactive segmentation.** Interactive segmentation, the task of baselines such as RITM, aims for a valid mask after enough user input. Promptable segmentation asks for a valid mask after any prompt, even an ambiguous one. A model trained for it can also act as a component in a larger system (main §2). Semantic, instance and panoptic segmentation are further tasks. The paper calls it unclear how to design simple prompts that implement the semantic and panoptic ones (main §7).
+- **Promptable and interactive segmentation.** Interactive segmentation, the task of baselines such as RITM, aims for a valid mask after enough user input. Promptable segmentation asks for a valid mask after any prompt, even an ambiguous one. A model trained for it can also act as a component in a larger system (main §2). It also differs from multi-task segmentation, in which one model performs a fixed set of tasks that are the same in training and testing. Semantic segmentation (every pixel gets a class) and instance segmentation (each object gets its own mask; for both see [Mask R-CNN](src-mask-rcnn-2020.md)) are further tasks, as is panoptic segmentation (both together). SAM's masks carry no class. The paper calls it unclear how to design simple prompts that implement semantic and panoptic segmentation (main §7).
 - **Segmentation prompts and text prompts.** In the linked prompting page a prompt is input text. SAM's prompts are points, boxes and masks, with free-form text as a proof of concept.
-- **Zero-shot transfer and zero-shot learning.** The paper follows CLIP's usage: datasets and tasks not seen during training. Classic zero-shot learning in computer vision concerns object categories not seen during training.
+- **Zero-shot transfer and zero-shot learning.** The paper follows CLIP's usage: datasets and tasks not seen during training. Classic zero-shot learning in computer vision, a sense that this paper does not set out, concerns object categories not seen during training (see [zero-shot](../concepts/zero-shot.md)).
 - **A valid mask and the dataset's reference mask.** A point can belong to several nested objects. Benchmark overlap scores the predicted mask against the recorded annotation. Human raters can also credit a plausible response to the prompt.
 - **Estimated IoU and oracle IoU.** At deployment SAM ranks masks with its learned score. Oracle evaluation picks a candidate using the reference for that test input, which the model does not receive during inference.
 - **Supervision and automatic labels.** MAE initializes the encoder using [self-supervision](../concepts/self-supervised-learning.md). SAM's main training uses masks as targets, even when the labels are generated by an earlier model.
@@ -178,14 +178,14 @@ A validity objective gives the promptable segmenter room to return distinct plau
 ## Glossary terms
 
 - **Segmentation mask** — A spatial map indicating which pixels belong to a selected region.
-- **Promptable segmentation** — The task of returning a valid segmentation mask for any segmentation prompt.
+- **Promptable segmentation** — The task of returning a valid segmentation mask for any segmentation prompt. Valid means a reasonable mask for at least one of the objects that the prompt could refer to.
 - **Data engine** — The three-stage annotation process in which SAM helps to label masks and is retrained on them.
 - **Image embedding** — The spatial grid of features that the image encoder computes once per image.
-- **Output token** — A learned embedding added to the prompt tokens whose updated value the decoder turns into a mask or an IoU estimate.
-- **Intersection over union (IoU)** — The intersection area divided by the union area of two masks. Mean IoU (mIoU) averages it over pairs of predicted and ground-truth masks.
+- **Output token** — A learned embedding placed beside the prompt tokens, whose updated value the decoder turns into a mask or an IoU estimate.
+- **Intersection over union (IoU)** — The intersection area divided by the union area of two masks. Mean IoU (mIoU) averages it over pairs of predicted and ground-truth masks. Here the average runs over masks and ignores any class; on pages about semantic segmentation the same abbreviation usually stands for an average over classes, so the numbers cannot be compared.
 - **Mask stability** — Agreement between masks made by applying two different thresholds to the same mask logits.
 - **Non-maximal suppression** — Greedy removal of overlapping duplicate candidates according to a ranking.
-- **Modal versus amodal mask** — Visible extent versus inferred full extent of an object behind occlusion.
+- **Modal versus amodal mask** — Visible extent versus inferred full extent of an object behind occlusion. The paper names it as one of the annotation habits of LVIS that ViTDet can learn and SAM is not trained to learn (Supplement §E.4).
 
 ## Quotes
 

@@ -3,7 +3,7 @@ title: "Distilling the Knowledge in a Neural Network"
 type: source
 tags: [CV, ASR, knowledge-distillation, model-compression, soft-targets, ensembles]
 created: 2026-11-28
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [hinton2015distilling]
 citation_key: hinton2015distilling
@@ -128,6 +128,7 @@ Distillation, as the paper names its method, treats the teacher's distribution o
 ## Connections
 
 - [src-moe-2017](src-moe-2017.md) (contrasts-with) Mixture-of-experts layer: The distillation paper trains its specialists independently on groups of categories set in advance. In the mixture-of-experts layer, a selector is trained alongside the experts and chooses which ones handle each input.
+- [mixture-of-experts](../concepts/mixture-of-experts.md) (contrasts-with) Mixture of experts: The paper sets its group of specialist models apart from a mixture of experts. The specialists can be trained in parallel, whereas in a mixture of experts the training data of each expert depend on all the others.
 - [softmax](../concepts/softmax.md) (applies) Softmax: Distillation works through the softmax, the output step that turns a network's scores into class probabilities. A higher temperature in it makes these probabilities softer, and the small model is trained to match them.
 - [src-alexnet-2012](src-alexnet-2012.md) (cites) AlexNet: The network on which the paper tries its specialist models is a deep convolutional network for which it cites AlexNet. The specialists start from this network after it has been trained.
 - [dropout](../concepts/dropout.md) (related) Dropout: The paper uses dropout when training the large network and describes it as a way of training many models that share weights.

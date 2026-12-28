@@ -3,7 +3,7 @@ title: "ELF: Embedded Language Flows"
 type: source
 tags: [NLP, diffusion, flow-matching, generative, embedding-space, self-conditioning, distillation]
 created: 2026-10-05
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [hu2026elf]
 citation_key: hu2026elf
@@ -228,6 +228,7 @@ The contribution is the continuous/discrete interface: a flow model learns clean
 - [src-gpt-2-2019](src-gpt-2-2019.md) (uses) GPT-2: The paper uses a pretrained GPT-2 model to score how predictable its generated text is. It takes a lower perplexity score as a sign of better text quality.
 - [src-t5-2019](src-t5-2019.md) (uses) T5: By default, ELF learns to generate the vectors, lists of numbers, by which a pretrained T5 encoder describes text; the weights of the encoder stay fixed. A text given as input is also handed to ELF as such vectors, in training and when the model is used.
 - [src-ddpm-2020](src-ddpm-2020.md) (compares-with) DDPM: The paper sets ELF apart from earlier language models built in the style of DDPM. There generation is a series of transitions between successive states; ELF uses Flow Matching, which describes the way from noise to data in continuous time.
+- [diffusion-process](../concepts/diffusion-process.md) (applies) Diffusion process: The paper applies the idea of removing noise step by step to language: its model cleans up numerical representations of text and turns them back into pieces of text only at the final step.
 - [embedding-space](../concepts/embedding-space.md) (applies) Embedding space: ELF represents pieces of text as vectors of numbers. It turns noise into these vectors step by step and converts them into text tokens at the final step.
 - [self-attention](../concepts/self-attention.md) (related) Self-attention: Self-attention is a standard component of ELF. When ELF generates text from a given input, such as a sentence to translate, self-attention lets the text being generated take account of that input.
 

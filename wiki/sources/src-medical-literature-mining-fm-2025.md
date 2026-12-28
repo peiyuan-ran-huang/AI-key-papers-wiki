@@ -3,7 +3,7 @@ title: "A foundation model for human-AI collaboration in medical literature mini
 type: source
 tags: [LLM, NLP, instruction-tuning, literature-mining, systematic-review, human-AI-collaboration]
 created: 2026-11-07
-last_updated: 2026-12-26
+last_updated: 2026-12-28
 status: cross-verified
 sources: [wang2025literaturemining]
 audit_scope: facts-and-teaching
@@ -170,6 +170,7 @@ The main idea is to turn existing review–publication–registry links into reu
 - [in-context-learning](../concepts/in-context-learning.md) (contrasts-with) In-context learning: In-context learning adapts a language model through guidance in the prompt, whereas LEADS is trained further on examples of its tasks. In the literature search test, general models that are given such prompts serve as the comparison.
 - [fine-tuning](../concepts/fine-tuning.md) (applies) Fine-tuning: LEADS is a general language model fine-tuned for medical literature work. The authors argue that general models that are only given prompts may fall short of such specially trained ones.
 - [instruction-tuning](../concepts/instruction-tuning.md) (applies) Instruction tuning: LEADS is made by instruction tuning: a general language model is trained further on pairs of a written request and the expected answer, here for searching, screening and extracting data from medical studies.
+- [llm-assisted-evidence-synthesis](../concepts/llm-assisted-evidence-synthesis.md) (applies) LLM-assisted evidence synthesis: The paper presents an AI model made for steps of a systematic review: searching for studies, screening them and extracting their data. It is trained on samples from existing reviews, trial publications and trial registries.
 - [src-decide-ai-2022](src-decide-ai-2022.md) (related) DECIDE-AI: Both concern early tests of people working with an AI tool. DECIDE-AI says what reports on such tests should contain when the tool supports clinical decisions; LEADS, a tool for literature work, was tried by clinicians in a pilot study.
 
 ## Common confusions

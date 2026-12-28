@@ -3,7 +3,7 @@ title: "HuggingGPT: Solving AI tasks with ChatGPT and its friends in Hugging Fac
 type: source
 tags: [HuggingGPT, LLM, agent, tool-use, task-planning, model-selection, multimodal, orchestration, in-context-learning, NLP]
 created: 2026-07-01
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [shen2023hugginggpt]
 citation_key: shen2023hugginggpt
@@ -144,6 +144,7 @@ Reading: **GPT-4 is the best planner**, but the paper notes a **"substantial gap
 - [src-flamingo-2022](src-flamingo-2022.md) (compares-with) Flamingo: Both let a language model deal with images. Flamingo joins a vision model and a language model into one; HuggingGPT keeps them apart and lets the language model pass tasks on to specialised models.
 - [src-toolformer-2023](src-toolformer-2023.md) (compares-with) Toolformer: Both let a language model use outside tools. Toolformer is trained to write tool calls into its own text; HuggingGPT works through prompts, and its tools are other AI models, which it chooses by their descriptions.
 - [src-plan-and-solve-2023](src-plan-and-solve-2023.md) (contrasts-with) Plan-and-Solve Prompting: In both, a language model first plans by splitting a task into smaller ones; the difference is who does the work. In Plan-and-Solve the same model carries out its plan to find the answer; in HuggingGPT each task goes to another AI model.
+- [tool-use](../concepts/tool-use.md) (applies) Tool use: In HuggingGPT, the outside tools of the language model are other AI models. It chooses them by their descriptions, has them carry out the tasks, and combines their results into an answer.
 - [src-zero-shot-planners-2022](src-zero-shot-planners-2022.md) (related) Language models as zero-shot planners: Both use a language model to break a task into steps. Zero-Shot Planners translates its plans into actions an embodied agent can take, while HuggingGPT assigns its tasks to specialised AI models.
 - [in-context-learning](../concepts/in-context-learning.md) (related) In-context learning: HuggingGPT steers its language model through the prompt: the prompt contains several worked examples, and a list of available models with their descriptions lets the language model choose one for each task.
 - [src-gorilla-2023](src-gorilla-2023.md) (later-work) Gorilla: A later paper that sets itself beside this work.

@@ -3,7 +3,7 @@ title: Towards end-to-end automation of AI research
 type: source
 tags: [LLM, agents, research-automation, peer-review, tree-search]
 created: 2026-11-23
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [lu2026researchautomation]
 citation_key: lu2026researchautomation
@@ -115,6 +115,7 @@ The system links research outputs across stages. The experimental journal and se
 - [src-reflexion-2023](src-reflexion-2023.md) (uses) Reflexion: The template-free AI Scientist uses the Reflexion technique when it writes a paper: after the text is generated, it reflects on it with feedback from automatic checks and vision-language models. The Automated Reviewer was also tested with Reflexion, in which the model re-evaluates its own earlier answer.
 - [src-toolformer-2023](src-toolformer-2023.md) (uses) Toolformer: The AI Scientist connects its language model to a literature search service and to the web as tools, citing Toolformer at this point, so that it can discard ideas that are too close to published work.
 - [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: In its template-based mode The AI Scientist receives starting code for a simple training run, which it then extends. The paper's example of such a run trains a small Transformer on the works of Shakespeare.
+- [ai-research-agent](../concepts/ai-research-agent.md) (applies) AI research agents: The paper presents a system that links the steps of a research project, from the idea through experiments to a manuscript and its review. The authors still selected the most promising outputs by hand at each stage.
 - [src-autonomous-science-agentic-ai-2026](src-autonomous-science-agentic-ai-2026.md) (related) Autonomous science with agentic AI: This paper presents an AI system that automates machine learning studies from start to finish. The other also examines AI in research, discussing agents that generate hypotheses and design experiments and arguing that scientific progress depends on responsible collaboration between humans and AI.
 - [src-aris-2026](src-aris-2026.md) (later-work) ARIS: A later paper that sets itself beside this work.
 - [src-autoresearch-2026](src-autoresearch-2026.md) (later-work) AutoResearch AI: A later review that describes this work.

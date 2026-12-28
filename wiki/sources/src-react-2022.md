@@ -3,7 +3,7 @@ title: "ReAct: Synergizing reasoning and acting in language models"
 type: source
 tags: [ReAct, LLM, agent, reasoning, tool-use, prompting, in-context-learning, decision-making, NLP]
 created: 2026-07-01
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [yao2023react]
 citation_key: yao2023react
@@ -158,6 +158,7 @@ The single idea: **augment the action space with language itself** ($`\hat{\math
 - [in-context-learning](../concepts/in-context-learning.md) (applies) In-context learning: ReAct is taught by examples in the prompt: a language model that is not trained further sees a few solved tasks and then produces thoughts and actions for a new task in the same way.
 - [language-model](../concepts/language-model.md) (applies) Language model: ReAct is a method for large language models: the same model writes the reasoning in words and the actions that the task needs, in turn.
 - [prompting](../concepts/prompting.md) (applies) Prompting: ReAct is itself a way of prompting: people write example solutions made of thoughts, actions and observations, and these examples are put into the prompt of the language model.
+- [tool-use](../concepts/tool-use.md) (applies) Tool use: In the paper's method, a language model takes actions that reach sources outside itself. It can, for example, query Wikipedia through a program interface and use what it retrieves to support its reasoning.
 - [llm-agent-lineage](../lineages/llm-agent-lineage.md) (treated-in) Lineage of language-model agents: Shows the descent of this work among related ones.
 - [src-dsh-superagent-2026](src-dsh-superagent-2026.md) (led-to) Super-agent design: A later paper whose core contribution grew out of this one.
 - [src-lats-2023](src-lats-2023.md) (led-to) LATS: A later paper whose core contribution grew out of this one.

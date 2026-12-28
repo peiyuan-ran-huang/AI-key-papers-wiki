@@ -47,7 +47,7 @@ In `notes/waiting-list.md` (make it with the heading `# Waiting list` if it does
 
 **Where the text can be had**: `arXiv`, `open access at <address>`, `file: <where it really lies>`, or `reader must supply`. Look at open places only: arXiv, bioRxiv, medRxiv, PubMed Central, Europe PMC, the publisher's own open page. No login, no paywall, no copy on a site that has no right to it, and no way round a page that asks whether you are a robot. There the reader downloads the file, if they may, and names it.
 
-Do not download papers here, unless the reader asks for it. If they do: open copies only, into `papers/`, then `python tools/pdftext.py` on each to see that it is a real PDF and the right paper.
+Do not download papers here, unless the reader asks for it. If they do: open copies only, into `papers/`, then `python tools/pdftext.py` on each to see that it is a real PDF and the right paper. PubMed Central prohibits downloading batches of articles from its website: for more than one file use its official service (`https://pmc.ncbi.nlm.nih.gov/tools/cloud/`), or let the reader download them.
 
 ## 5. Report
 

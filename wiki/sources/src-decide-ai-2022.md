@@ -3,7 +3,7 @@ title: "Reporting guideline for the early stage clinical evaluation of decision 
 type: source
 tags: [AI, reporting-guidelines, clinical-evaluation, human-factors, safety, health-bio]
 created: 2026-11-06
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 sources: [vasey2022decideai]
 audit_scope: facts-and-teaching
@@ -185,6 +185,7 @@ Source for all figures described here: Vasey et al. (2022), *Reporting guideline
 - [src-consort-ai-2020](src-consort-ai-2020.md) (uses) CONSORT-AI: DECIDE-AI asks studies to report which patients and input data qualify, echoing CONSORT-AI’s recommendation on input data. CONSORT-AI covers reports of randomised trials, while DECIDE-AI covers early live evaluation.
 - [src-spirit-ai-2020](src-spirit-ai-2020.md) (compares-with) SPIRIT-AI: DECIDE-AI sets itself beside SPIRIT-AI, which it describes as a guideline for the protocols of randomised trials of AI systems (SPIRIT-AI itself speaks of clinical trial protocols). DECIDE-AI is tied to a stage, the early live evaluation, and does not prescribe a study design.
 - [src-tripod-ai-2024](src-tripod-ai-2024.md) (compares-with) TRIPOD+AI: The paper sets itself beside this guideline, which it calls TRIPOD-AI: that one is specific to a particular study design, while DECIDE-AI is focused on a stage of evaluation, the early clinical use of AI-based decision support systems.
+- [clinical-ai-deployment-and-safety](../concepts/clinical-ai-deployment-and-safety.md) (applies) Clinical AI deployment and safety: The paper sets out what studies should report when an AI system is first tried in patient care on a small scale, a stage meant to check its clinical performance, its safety and how people work with it.
 - human-factors (applies) Human factors: Human factors are one of the main subjects of DECIDE-AI: studies are asked to report which human factors methods and users they included, how usable the system was, and how users' performance changed as they learned to use it.
 - [src-clinical-agent-benchmark-2026](src-clinical-agent-benchmark-2026.md) (related) Benchmark of agent systems for clinical decisions: The benchmark tests AI agents on clinical questions and assesses safety in controlled simulations. DECIDE-AI sets out what to report in early studies of AI decision support in live clinical care.
 - [src-medical-ai-safety-risks-2026](src-medical-ai-safety-risks-2026.md) (related) Safety risks in medical AI: DECIDE-AI asks early clinical studies to report safety risks and harm. The other paper proposes a classification of such risks in four levels and discusses long-term monitoring.

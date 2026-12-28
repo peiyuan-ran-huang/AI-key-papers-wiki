@@ -3,7 +3,7 @@ title: "MTEB: Massive text embedding benchmark"
 type: source
 tags: [benchmark, embeddings, NLP, evaluation, retrieval, clustering, STS, multilingual, leaderboard]
 created: 2026-09-24
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 sources: [muennighoff2023mteb]
 audit_scope: facts-and-teaching
@@ -133,6 +133,7 @@ MTEB's contribution is **breadth under one standardised protocol**: 8 embedding 
 - [src-bert-2018](src-bert-2018.md) (evaluates) BERT: MTEB tests BERT by averaging its outputs over a text to form an embedding. It also tests a supervised SimCSE model based on BERT.
 - [src-sentence-bert-2019](src-sentence-bert-2019.md) (evaluates) Sentence-BERT: MTEB tests the Sentence-BERT approach through versions of MPNet and MiniLM fine-tuned to produce text embeddings.
 - [embedding-space](../concepts/embedding-space.md) (applies) Embedding space: Embeddings are what MTEB measures: a model turns each text into a vector. In the similarity task, for instance, sentences with a similar meaning should come to lie close together.
+- [text-embedding-and-retrieval](../concepts/text-embedding-and-retrieval.md) (applies) Text embedding and retrieval: The paper offers a broad common test for text embeddings, which turn texts into lists of numbers. It finds that models geared towards judging how similar two texts are do badly at retrieval, that is, at finding texts.
 - [src-t5-2019](src-t5-2019.md) (cites) T5: Two families of models that MTEB tests, GTR and ST5, are based on the encoder part of T5; they differ from each other only in the data on which they were fine-tuned.
 - [src-transformer-2017](src-transformer-2017.md) (cites) Transformer: MTEB names the Transformer as the foundation of most recent embedding models: through self-attention it lets a language model take the context into account.
 - [src-rag-2020](src-rag-2020.md) (related) RAG: Both use embeddings to find relevant documents. RAG retrieves documents from a dense vector index, and MTEB tests how well embedding models match queries to documents.

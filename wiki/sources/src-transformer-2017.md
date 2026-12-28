@@ -3,7 +3,7 @@ title: "Attention is all you need (the Transformer)"
 type: source
 tags: [attention, self-attention, transformer, NLP, machine-translation, seq2seq]
 created: 2026-06-06
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-11-01
@@ -268,10 +268,14 @@ Sequence transduction performed with **attention alone** — specifically multi-
 - multi-head-attention (introduces) Multi-head attention: Multi-head attention was proposed by the authors of this paper. Several attention functions run in parallel, each on its own projection of the input, and their results are joined, so that the model can attend to different kinds of information at once.
 - [attention](../concepts/attention.md) (applies) Attention: Attention, which computes an output as a weighted sum of values, is what the whole architecture rests on. Earlier models mostly used it together with a recurrent network; the Transformer relies on it alone to connect input and output.
 - [cross-attention](../concepts/cross-attention.md) (applies) Cross-attention: In the decoder, one step searches the encoder's output: the questions come from the decoder, the material to be searched from the encoder. This links output to input, in the way typical of earlier models that turn one sequence into another.
+- [encoder-decoder](../concepts/encoder-decoder.md) (applies) Encoder and decoder: The Transformer keeps the division into an encoder and a decoder and builds both from layers of attention. Its decoder also directs attention to what the encoder has produced.
 - [self-attention](../concepts/self-attention.md) (applies) Self-attention: The Transformer uses self-attention to build input and output representations by relating positions within each sequence. This takes the place of recurrent and convolutional layers.
 - [src-lstm-1997](src-lstm-1997.md) (cites) LSTM: The Transformer paper cites long short-term memory as an established recurrent approach to modeling sequences.
+- [embedding-space](../concepts/embedding-space.md) (related) Embedding space: The Transformer first turns each piece of text into a learned list of numbers, its embedding. It then adds information about the position of the piece in the sequence.
 - [normalization](../concepts/normalization.md) (related) Normalisation: The Transformer uses layer normalization to rescale values after a residual connection.
 - positional-encoding (related) Positional encoding: The Transformer uses sine and cosine waves to encode where tokens occur in the sequence, giving the model information about their order.
+- [residual-connection](../concepts/residual-connection.md) (related) Residual connection: The Transformer places a residual connection around every sub-layer, the smaller units that make up its layers, in the encoder as well as in the decoder.
+- [softmax](../concepts/softmax.md) (related) Softmax: The Transformer uses softmax in two places: to turn comparison scores into the weights of its attention step, and to turn its output into probabilities for the next piece of text.
 - [transformer-lineage](../lineages/transformer-lineage.md) (treated-in) Transformer lineage: Shows the descent of this work among related ones.
 - [src-attnres-2026](src-attnres-2026.md) (led-to) Attention Residuals: A later paper whose core contribution grew out of this one.
 - [src-bert-2018](src-bert-2018.md) (led-to) BERT: A later paper whose core contribution grew out of this one.

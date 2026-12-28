@@ -3,7 +3,7 @@ title: "RoBERTa: a robustly optimized BERT pretraining approach"
 type: source
 tags: [NLP, transformer, pretraining, self-supervised, masked-language-model, BERT, fine-tuning]
 created: 2026-06-10
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 status: cross-verified
 audit_scope: facts-and-teaching
 audited_on: 2026-06-16
@@ -162,6 +162,7 @@ The paper has no numbered figures.
 - [src-transformer-2017](src-transformer-2017.md) (uses) Transformer: RoBERTa keeps the architecture of BERT, which the paper describes as a transformer. The Transformer design therefore reaches RoBERTa through BERT.
 - next-sentence-prediction (contrasts-with) Next sentence prediction: Next sentence prediction is BERT's second training task: deciding whether two text segments follow each other. RoBERTa compares training with and without it and leaves it out, since results stay equal or improve slightly.
 - masked-language-model (applies) Masked language model: RoBERTa is trained by masked language modelling: some tokens of a text are hidden, and the model learns to predict them. The paper shows that this objective stays competitive with newer ones when the training is well designed.
+- [fine-tuning](../concepts/fine-tuning.md) (related) Fine-tuning: The paper improves the first, broad training of a language model. For one set of tests, the authors then fine-tune it: they train it further, separately for each task, on the training examples of that task.
 - [tokenization](../concepts/tokenization.md) (related) Tokenization: RoBERTa uses byte-pair encoding to split text into pieces. The authors favour an encoding that can handle any text, although it gave slightly worse results on some tasks.
 - [transformer-lineage](../lineages/transformer-lineage.md) (treated-in) Transformer lineage: Shows the descent of this work among related ones.
 - [src-sentence-bert-2019](src-sentence-bert-2019.md) (led-to) Sentence-BERT: A later paper whose core contribution grew out of this one.
