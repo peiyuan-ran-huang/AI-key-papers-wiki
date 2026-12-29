@@ -17,7 +17,7 @@ cross_model_verified_on: 2026-12-23
 
 # Tokenization: how text, images and patient records are cut into the pieces that a model reads
 
-> **Status: `cross-verified`.** A `concept` page synthesised from the nine source pages in its `sources:`. Groupings and interpretations that no source page states are marked as *this page's reading*. Standard knowledge that the cited pages use without defining it is marked as *general background*.
+> **Scope.** This is a `concept` page synthesised from the nine source pages in its `sources:`. Groupings and interpretations that no source page states are marked as *this page's reading*. Standard knowledge that the cited pages use without defining it is marked as *general background*.
 
 ## TL;DR
 

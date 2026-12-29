@@ -17,7 +17,7 @@ cross_model_verified_on: 2026-12-23
 
 # Federated learning
 
-> **Status: `cross-verified`.** A `concept` page synthesised from the six source pages in its `sources:`. The facts come from those pages; a grouping, an example or a comparison marked as this page's own is not a claim of any source.
+> **Scope.** This is a `concept` page synthesised from the six source pages in its `sources:`. The facts come from those pages; a grouping, an example or a comparison marked as this page's own is not a claim of any source.
 
 ## TL;DR
 

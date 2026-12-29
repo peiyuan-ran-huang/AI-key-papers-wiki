@@ -17,7 +17,7 @@ cross_model_verified_on: 2026-12-23
 
 # Scaling laws: how to split a computing budget between model size and data
 
-> **Status: `cross-verified`.** A `concept` page synthesised from the four source pages in its `sources:`. Groupings and interpretations that no source page states are marked as *this page's reading*.
+> **Scope.** This is a `concept` page synthesised from the four source pages in its `sources:`. Groupings and interpretations that no source page states are marked as *this page's reading*.
 
 ## TL;DR
 

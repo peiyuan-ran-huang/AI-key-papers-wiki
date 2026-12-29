@@ -18,7 +18,7 @@ cross_model_verified_on: 2026-12-24
 
 # Lineage of language-model agents: what each of nineteen works grew out of
 
-> **Status: `cross-verified`.** A lineage page synthesised from the nineteen source pages in its `sources:`. Groupings and interpretations that no source page states are marked as *this page's reading*.
+> **Scope.** This is a lineage page synthesised from the nineteen source pages in its `sources:`. Groupings and interpretations that no source page states are marked as *this page's reading*.
 
 ## TL;DR
 

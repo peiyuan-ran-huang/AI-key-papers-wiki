@@ -17,7 +17,7 @@ cross_model_verified_on: 2026-12-27
 
 # Contrastive learning
 
-> **Status: `cross-verified`.** A `concept` page synthesised from the vault's `cross-verified` source pages. The claims are drawn from the four `sources:` pages; where these pages do not ground the broader theory or the pre-2019 history of contrastive learning, that gap is **declared** in *Open questions*, never filled from outside.
+> **Scope.** This is a `concept` page synthesised from the vault's `cross-verified` source pages. The claims are drawn from the four `sources:` pages; where these pages do not ground the broader theory or the pre-2019 history of contrastive learning, that gap is **declared** in *Open questions*, never filled from outside.
 
 ## TL;DR
 Contrastive learning trains a model to pull **matching ("positive") pairs** close together in a representation space while pushing **non-matching ("negative") pairs** apart, via a softmax-over-similarities loss. The vault grounds it in two guises: **single-image self-supervision** — [SimCLR](../sources/src-simclr-2020.md) and [MoCo](../sources/src-moco-2019.md) contrast two augmented *views of the same image* — and **cross-modal alignment** — [CLIP](../sources/src-clip-2021.md) contrasts an image against its caption, and [BLIP](../sources/src-blip-2022.md) uses it as one of three training objectives.

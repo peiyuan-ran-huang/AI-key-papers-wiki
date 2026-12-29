@@ -245,6 +245,8 @@ def text_lines(body: str) -> tuple[list[tuple[int, str, str]], int]:
     return out, opened if fence else 0
 
 
+STATUS_LINE = re.compile(r"([>\s]*)[\s*_#+-]*Status[\s*_]*:[\s*_]*(?:`[\w-]+`|(?:draft|audit-passed|cross-verified|canonical|"
+                         r"archived|reader-audited|reader-verified)\b)", re.I)
 BANNER = re.compile(r">\s*$|> \*\*(?:Status: `|Changed in this copy on )")  # the lines that the tools write
 
 
@@ -464,6 +466,20 @@ class Page:
             self.notes = notes_start(lines)
             self._lines = [x for x in lines if not self.notes or x[0] <= self.notes]
         return self._lines
+
+    def status_lines(self) -> list[tuple[int, str]]:
+        """(body line number, line without its status lead) of each line that states a status. Only the banner at the top
+        may do so. Lines in code blocks and under Personal Notes are left out."""
+        out = []
+        for n, line, _ in self.lines():
+            m = STATUS_LINE.match(line)
+            if m:
+                end = m.end()
+                bold = re.match(r"[>\s#+-]*\*\*(?:(?!\*\*).)*\*\*", line)
+                if bold and bold.end() > end:  # what stands in bold beside the status belongs to it
+                    end = bold.end()
+                out.append((n, m.group(1) + line[end:].lstrip(" *_.,;:")))
+        return out
 
     def links(self) -> list[Link]:
         if self._links is None:

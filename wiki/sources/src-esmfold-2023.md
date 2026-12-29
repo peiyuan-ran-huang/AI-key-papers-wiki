@@ -1,9 +1,9 @@
 ---
 title: "Evolutionary-scale prediction of atomic-level protein structure with a language model"
 type: source
-tags: [protein-structure, language-modeling, self-supervision, metagenomics]
+tags: [protein-structure, language-model, self-supervised, metagenomics]
 created: 2026-11-29
-last_updated: 2026-12-24
+last_updated: 2026-12-29
 status: cross-verified
 sources: [lin2023esmfold]
 citation_key: lin2023esmfold
@@ -17,12 +17,12 @@ venue: Science
 key_innovation: "ESMFold turns the sequence representations of a pretrained protein language model into atomic coordinates without searching for related sequences at prediction time."
 lineage: [devlin2019bert, jumper2021alphafold, rives2021esm1b]
 audit_scope: facts-and-teaching
-audited_on: 2026-12-17
-audited_by: paper-audit-v0.25.0
+audited_on: 2026-12-29
+audited_by: paper-audit-v0.31.0
 cross_model_verified_by: codex(gpt-6.2-sol)
-cross_model_verified_on: 2026-12-17
+cross_model_verified_on: 2026-12-29
 ---
-> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** It summarises research for study and is not medical advice or clinical guidance. AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # Evolutionary-scale prediction of atomic-level protein structure with a language model (2023)
@@ -35,7 +35,7 @@ Given one protein's amino acid sequence, ESMFold predicts where its atoms sit in
 
 - **Intuition.** A protein chain folds back on itself. Two residues far apart along the chain can become neighbors in space. Across evolution, a change at one site can constrain which residues work at another. Learning to guess a hidden amino acid from the visible ones gives ESM-2 a reason to learn these dependencies. ESMFold learns how they relate to positions in space by training on structures.
 - **Prerequisites.** [Self-supervised learning](../concepts/self-supervised-learning.md) explains where the training targets for missing residues come from. [Self-attention](../concepts/self-attention.md) explains how a residue can draw information from distant positions in the same chain.
-- **Analogy (epidemiology).** Imagine a model trained to fill gaps in longitudinal records. The patterns it learns could later help a second model predict an outcome in patients with just one record history each. The second stage would still need examples with outcome labels. Here the pretraining examples are protein sequences and the second-stage labels describe three-dimensional structures.
+- **Analogy (epidemiology).** Imagine a model trained to fill gaps in longitudinal records. The patterns it learns could later help a second model predict an outcome for a new patient from that patient's own record alone, without first looking up and lining up the records of similar patients. That skipped step stands for the alignment search. The second stage would still need examples with outcome labels. Here the pretraining examples are protein sequences and the second-stage labels describe three-dimensional structures.
 - **Why it mattered.** Earlier high-accuracy pipelines searched for relatives of each query protein and aligned their sequences. ESMFold shifted some of that work into pretraining shared across queries. Its speed made a structural atlas possible. Its confidence scores help a reader decide which predictions warrant closer inspection (Figs. 2–3).
 
 ## Background
@@ -44,11 +44,11 @@ A multiple sequence alignment (MSA) places corresponding positions in related pr
 
 ## Method
 
-**Learn from sequences.** ESM-2 is a family of encoder-only transformers. Its masked-language objective asks it to recover amino acids at randomly chosen positions (15%) using the surrounding sequence. The paper reports exposure to approximately 65 million unique sequences during training. It compares models from 8 million to 15 billion parameters. The language model receives sequence supervision from the hidden residues themselves (Eq. 1 and SM A.1.1, A.2).
+**Learn from sequences.** ESM-2 is a family of encoder-only transformers. It is a [language model](../concepts/language-model.md) of the masked kind, which fills in hidden positions, not of the kind that writes a sequence from left to right. Its masked-language objective asks it to recover amino acids at randomly chosen positions (15%) using the surrounding sequence. The paper reports exposure to approximately 65 million unique sequences during training. It compares models from 8 million to 15 billion parameters. The language model receives sequence supervision from the hidden residues themselves (Eq. 1 and SM A.1.1, A.2).
 
 **Test what the representations contain.** The authors first read out residue contacts by fitting a logistic regression to attention maps with 20 proteins. They separately fitted an equivariant coordinate predictor to frozen language-model representations using experimentally determined structures. These probes ask how much structure a trained readout can recover. A contact compares a pair of residues, whereas an atomic structure specifies coordinates throughout the chain (Fig. 1 and SM A.2.1, A.3.3).
 
-**Build the full predictor.** ESMFold uses the frozen **3B** ESM-2 model. A learned mixture of its layer representations feeds a trunk of **48 folding blocks**. Each block updates information about individual residues and residue pairs. A structure module converts the representations into atomic coordinates, and recycling lets the network revise the prediction. The folding head learned from individual experimental chains and high-confidence AlphaFold2 predictions. A query requires a single sequence and uses no MSA or structural template. Thus the page's self-supervised label describes ESM-2 pretraining, while the full predictor combines that encoder with a structure-supervised head (Fig. 2A and SM A.1.2, A.3.1).
+**Build the full predictor.** ESMFold uses the frozen **3B** ESM-2 model: its parameters stay as they are, so it serves as a supplier of features and is not [fine-tuned](../concepts/fine-tuning.md). A learned mixture of its layer representations feeds a trunk of **48 folding blocks**. Each block updates information about individual residues and residue pairs. A structure module converts the representations into atomic coordinates, and recycling lets the network revise the prediction. The folding head learned from individual experimental chains and high-confidence AlphaFold2 predictions. A query requires a single sequence and uses no MSA or structural template. Thus the page's self-supervised label describes ESM-2 pretraining, while the full predictor combines that encoder with a structure-supervised head (Fig. 2A and SM A.1.2, A.3.1).
 
 ## Results
 
@@ -64,22 +64,22 @@ A multiple sequence alignment (MSA) places corresponding positions in related pr
 | CAMEO, hard | 8 | 0.45 | 0.62 | 0.49 |
 | CASP14 | 51 | 0.68 | 0.85 | 0.81 |
 
-CAMEO's pooled score reflects its case mix. Half its targets were classified as easy, and only eight as hard. AlphaFold2's average advantage was larger on CASP14. As a separate control, removing the MSA from AlphaFold2 reduced its mean TM-scores to 0.41 on CAMEO and 0.38 on CASP14. The authors call this an artificial setting because AlphaFold2 was not specifically trained for single-sequence input (Fig. 2B and article p. 5).
+CAMEO's pooled score reflects its case mix. Half its targets were classified as easy, and only eight as hard. AlphaFold2's average advantage was larger on CASP14. As a separate control, removing the MSA from AlphaFold2 reduced its mean TM-scores to 0.41 on CAMEO and 0.38 on CASP14. The authors call this an artificial setting because AlphaFold2 was not explicitly trained for single sequences (Fig. 2B and article p. 5). The authors explain the gaps between ESMFold and the full AlphaFold2 by the language model's perplexity, that is, by how well ESM-2 models the sequence (lower perplexity means better modelled). On the 18 CASP14 proteins with perplexity below 7, ESMFold matches AlphaFold2 (article p. 5).
 
-**What improved accuracy, and at what cost?** In an eight-block ablation model, the CAMEO baseline was **0.74 LDDT**. Removing the language model gave **0.58** and removing the folding trunk gave **0.66** (article p. 5 and Fig. S3). On one NVIDIA V100, a 384-residue protein took **14.2 seconds**, six times faster than a single AlphaFold2 model in this comparison. The network timing excludes CPU search for MSAs and templates and the 5x from the default ensemble of models used by AlphaFold2. The speed advantage varies with length (SM A.3.4 and Fig. S2).
+**What improved accuracy, and at what cost?** In an eight-block ablation model, the CAMEO baseline was **0.74 LDDT**. Removing the language model gave **0.58** and removing the folding trunk gave **0.66** (article p. 5 and Fig. S3). On one NVIDIA V100, a 384-residue protein took **14.2 seconds**, six times faster than a single AlphaFold2 model in this comparison. The comparison leaves out the CPU time for AlphaFold2's MSA and template search, and also the factor of five that its default ensemble of models would add. The speed advantage varies with length (SM A.3.4 and Fig. S2).
 
-**Checking confidence against a reference.** On CAMEO proteins with pLDDT > 0.7, ESMFold achieved 0.83 LDDT and AlphaFold2 achieved 0.85 LDDT against experimental structures. In a separate sample of approximately 4000 metagenomic sequences, ESMFold pLDDT correlated with the LDDT of ESMFold predictions to AlphaFold2 predictions (Pearson $`r = 0.79`$). Only the CAMEO comparison used experimental structures of the target proteins as its reference (article pp. 5–6 and Figs. 2C, 3A).
+**Checking confidence against a reference.** The article gives pLDDT on a scale from 0 to 1; the supplement and Fig. 1F also use 0 to 100, so 0.7 and 70 are the same threshold. On CAMEO proteins with pLDDT > 0.7, ESMFold achieved 0.83 LDDT and AlphaFold2 achieved 0.85 LDDT against experimental structures. In a separate sample of approximately 4000 metagenomic sequences, ESMFold pLDDT correlated with the LDDT of ESMFold predictions to AlphaFold2 predictions (Pearson $`r = 0.79`$). Only the CAMEO comparison used experimental structures of the target proteins as its reference (article pp. 5–6, Figs. 1F, 2C and 3A, and SM A.1.2).
 
 **Reading the atlas.** The authors predicted structures for MGnify90 sequences of length 20 to 1024, covering 99% of the database. Approximately 225 million predictions met both high-confidence cutoffs, mean pLDDT > 0.7 and pTM > 0.7. In a random sample of **1 million high-confidence predictions**, **12.6% (125,765 proteins)** had no PDB match at a TM-score threshold of 0.5. Extrapolating that fraction to the high-confidence set gave the authors' estimate of approximately 28 million structurally distant predictions. The count depends on the reference database and search threshold. Experimental confirmation of a previously unknown fold is a different question (Figs. 3–4, article pp. 6–7 and SM A.4.2).
 
 ## Figures
 
-[figure-extract-deferred] Figure export is deferred. Descriptions use the authors' captions and supplementary text.
+[figure-extract-deferred] The figures are not reproduced here. Descriptions use the authors' captions, labels printed in the figures, the article's main text and the supplement.
 
 - **Fig. 1** follows residue contact prediction and coordinate readout as ESM-2 grows. Individual proteins improve at different model sizes. For target T1056 the final RMSD label in panel F is 2.7 Å, while the main text on article p. 4 gives 2.6 Å. The two readings are left distinct.
 - **Fig. 2** shows the model, benchmark means, confidence calibration, and examples of success and failure. The upper example in panel D is labeled T1057, also named in the caption. Article p. 5 refers to panel D while discussing T1076. The benchmark table above uses panel B.
 - **Fig. 3** separates the atlas-wide confidence distribution from the high-confidence sample used to study structural and sequence similarity. Its calibration panel compares two models' predictions on metagenomic sequences. Fig. 2C compares predictions with experimental structures on CAMEO.
-- **Fig. 4** shows selected metagenomic predictions in two groups. In panel A, six predictions (table S2) are each shown with the AlphaFold2 prediction and with the nearest PDB structure that Foldseek found by TM-score. The article cites panel A and table S2 for examples of high-confidence predictions with TM-score < 0.5 to known protein structures (article p. 7). Panels B and C show two predictions that agree well with experimental structures in the PDB while having low sequence identity to any sequence in UniRef90. They illustrate how similarity in structure can persist when similarity in sequence is hard to detect.
+- **Fig. 4** shows selected metagenomic predictions in two groups. In panel A, six predictions (table S2) are each shown with the AlphaFold2 prediction and with the nearest PDB structure that Foldseek found by TM-score. The article cites panel A and table S2 for examples of high-confidence predictions with TM-score < 0.5 to known protein structures (article p. 7), but one of the six, MGYP000911143359, has a closest TM-score of 0.67 in Fig. 4A and table S2; the other five lie between 0.38 and 0.49. Panels B and C show two predictions that agree well with experimental structures in the PDB while having low sequence identity to any sequence in UniRef90. They illustrate how similarity in structure can persist when similarity in sequence is hard to detect.
 - **Figs. S1–S4** show language-model training curves, inference timing, component ablations and DockQ scores for AlphaFold-Multimer and ESMFold predictions of chain pairs. **Figs. S5–S8** cover confidence and perplexity, an example of masked inference, comparison between two predictors on structurally remote cases, and proteins with few known relatives.
 - **Tables S1–S5** give the language-model comparisons, the selected metagenomic examples, model settings across scales, benchmark results by difficulty, and the ESM-2 architecture and training-data ablations, respectively.
 

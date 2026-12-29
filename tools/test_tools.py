@@ -11,6 +11,7 @@ import hashlib
 import io
 import json
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -222,7 +223,9 @@ FAULTS = {
     "banner": [swap(ALPHA, "> **Status: `draft`", "> **Status: `reader-verified`", False),
                swap(ALPHA, "It may contain errors", "It holds no errors", False),
                swap(ALPHA, "## TL;DR\n", "## TL;DR\n> **Status: `cross-verified` (reviewed by experts).**\n"),
-               swap(ALPHA, "## TL;DR\n", "## TL;DR\n> **Status:** `cross-verified`\n")],
+               swap(ALPHA, "## TL;DR\n", "## TL;DR\n> **Status:** `cross-verified`\n"),
+               swap(ALPHA, "## TL;DR\n", "## TL;DR\n> **Status: `draft`.** The same status once more.\n"),
+               swap(ALPHA, "## TL;DR\n", "## TL;DR\n- Status: draft\n")],
     "label": [swap(ALPHA, "made_with: reader-skills\n", ""),
               swap(ALPHA, "last_updated: 2026-01-02\n", "last_updated: 2026-01-02\naudited_on: 2026-01-02\n"),
               swap(ALPHA, "made_by: claude(test-model)", "made_by: somebody"),
@@ -967,6 +970,65 @@ class ToolTests(unittest.TestCase):
         self.assertIn(b"\n> MYREMARK 97%\n", path.read_bytes())
         self.assertTrue(any("MYREMARK" in c for c in claims.claims(Wiki(root).pages["wiki/" + ALPHA])))
         self.assertEqual(rebuild.plan(Wiki(root)), {})
+
+    def test_a_second_status_line(self) -> None:
+        root = self.edition()
+        path = root / "wiki" / ALPHA
+        whole = path.read_text(encoding="utf-8")
+        for line, left in (("> **Status: `cross-verified`.** A page on 7 papers.", "> A page on 7 papers."),
+                           ("> **Status: `cross-verified` (by experts, 2 of them).** On 7 papers.", "> On 7 papers."),
+                           ("**Status:** `cross-verified`. On 7 papers.", "On 7 papers."),
+                           ("> Status: cross-verified", "> ")):
+            write_atomic(path, whole.replace("## TL;DR\n", "## TL;DR\n" + line + "\n", 1).encode("utf-8"))
+            self.assertIn("banner", {f[0] for f in Lint(root).run()}, line)
+            wiki = Wiki(root)
+            page = wiki.pages["wiki/" + ALPHA]
+            shown = claims.working_copy(wiki, page).decode("utf-8").split("\n---\n", 1)[1]
+            self.assertIn("## TL;DR\n" + left + "\n", shown)
+            self.assertNotIn("Status", shown)
+            self.assertFalse([c for c in claims.claims(page) if "Status" in c or "cross-verified" in c], line)
+        for line in ("The status: `draft` pages are few.", "Status: open to debate"):  # these name no page's status
+            write_atomic(path, whole.replace("## TL;DR\n", "## TL;DR\n" + line + "\n", 1).encode("utf-8"))
+            self.assertNotIn("banner", {f[0] for f in Lint(root).run()}, line)
+            self.assertIn(line, claims.working_copy(Wiki(root), Wiki(root).pages["wiki/" + ALPHA]).decode("utf-8"))
+
+    def test_a_request_is_not_called_sent(self) -> None:
+        root = self.copy()
+        text = root / "paper.txt"
+        text.write_text("The text of the paper.", encoding="utf-8")
+        run = subprocess.run([sys.executable, "-B", str(root / "tools/claims.py"), "wiki/" + BETA, "--request", str(text)],
+                             capture_output=True, cwd=root)
+        said = run.stdout.decode("utf-8")
+        self.assertEqual(run.returncode, 0, said)
+        self.assertIn("1 request file(s)", said)
+        self.assertIn("Nothing has been sent.", said)
+
+    def test_the_licence_of_the_tools_goes_along(self) -> None:
+        def make(here: Path, name: str) -> tuple[Path, str]:
+            run = subprocess.run([sys.executable, "-B", str(here / "tools/new_wiki.py"), str(self.top / name), "Test"],
+                                 capture_output=True)
+            self.assertEqual(run.returncode, 0, run.stdout)
+            return self.top / name, run.stdout.decode("utf-8")
+        published = self.edition()
+        for old in ("LICENSE", "TOOLS-LICENSE"):
+            (published / old).unlink(missing_ok=True)
+        (published / "LICENSE").write_bytes(b"terms of the edition\n")
+        first, said = make(published, "licence-1")
+        self.assertEqual((first / "TOOLS-LICENSE").read_bytes(), b"terms of the edition\n")
+        self.assertNotIn("NOTE", said)
+        for text in (said, (first / "README.md").read_text(encoding="utf-8")):  # both places of the categories, first
+            self.assertTrue(text.index("tools/wiki.json") >= 0 and "CLAUDE.md" in text)
+        self.assertLess(said.index("CLAUDE.md"), said.index("/intake"))
+        (first / "LICENSE").write_bytes(b"the reader's own terms\n")
+        second, said = make(first, "licence-2")
+        self.assertEqual((second / "TOOLS-LICENSE").read_bytes(), b"terms of the edition\n")
+        self.assertFalse((second / "LICENSE").exists())
+        self.assertIn("`TOOLS-LICENSE`", (second / "README.md").read_text(encoding="utf-8"))
+        (first / "TOOLS-LICENSE").unlink()  # the reader's own LICENSE does not take its place
+        third, said = make(first, "licence-3")
+        self.assertFalse((third / "TOOLS-LICENSE").exists())
+        self.assertIn("NOTE: the licence of the rules, skills and tools was not copied", said)
+        self.assertNotIn("TOOLS-LICENSE", (third / "README.md").read_text(encoding="utf-8"))
 
     def test_an_old_erasing_is_not_undone_twice(self) -> None:
         root = self.copy()

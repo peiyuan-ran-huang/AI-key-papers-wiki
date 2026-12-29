@@ -18,7 +18,7 @@ cross_model_verified_on: 2026-12-23
 
 # Reporting guidelines for medical-AI studies: SPIRIT-AI, CONSORT-AI, DECIDE-AI, TRIPOD+AI and TRIPOD-LLM
 
-> **Status: `cross-verified`.** A `comparison` page synthesised from the five source pages it `compares:`. The facts come from those pages; a grouping or a piece of advice marked as this page's reading is its own.
+> **Scope.** This is a `comparison` page synthesised from the five source pages it `compares:`. The facts come from those pages; a grouping or a piece of advice marked as this page's reading is its own.
 
 ## TL;DR
 

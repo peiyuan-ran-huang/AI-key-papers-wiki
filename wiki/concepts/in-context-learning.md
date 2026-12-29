@@ -17,7 +17,7 @@ cross_model_verified_on: 2026-12-27
 
 # In-context learning
 
-> **Status: `cross-verified`.** A `concept` page synthesised from the vault's `cross-verified` source pages. The grounded body draws on the three `sources:` pages; why in-context learning works, and later work beyond these three papers, are named as gaps in *Open questions*.
+> **Scope.** This is a `concept` page synthesised from the vault's `cross-verified` source pages. The grounded body draws on the three `sources:` pages; why in-context learning works, and later work beyond these three papers, are named as gaps in *Open questions*.
 
 ## TL;DR
 In-context learning (ICL) is the ability of a (large) pretrained model to perform a task by **conditioning on instructions and/or worked examples placed in its input context**, using forward passes only, with **no gradient updates and no weight changes**. [GPT-3](../sources/src-gpt-3-2020.md) coined the term and demonstrated it systematically across zero-, one-, and few-shot settings; [GPT-2](../sources/src-gpt-2-2019.md) had tried the idea earlier, mostly without examples in the prompt and with much weaker results; [Flamingo](../sources/src-flamingo-2022.md) carries it over to images and videos (a few examples of an image or video with its text in the prompt, no weight updates).

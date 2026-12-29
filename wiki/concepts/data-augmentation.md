@@ -17,7 +17,7 @@ cross_model_verified_on: 2026-12-27
 
 # Data augmentation
 
-> **Status: `cross-verified`.** A `concept` page synthesised from the vault's `cross-verified` source pages. The claims are drawn from the three `sources:` pages ([SimCLR](../sources/src-simclr-2020.md), [AlexNet](../sources/src-alexnet-2012.md), [MAE](../sources/src-mae-2021.md)). Where these three sources do not cover an aspect of the concept, it is named as an explicit gap in *Open questions* rather than asserted.
+> **Scope.** This is a `concept` page synthesised from the vault's `cross-verified` source pages. The claims are drawn from the three `sources:` pages ([SimCLR](../sources/src-simclr-2020.md), [AlexNet](../sources/src-alexnet-2012.md), [MAE](../sources/src-mae-2021.md)). Where these three sources do not cover an aspect of the concept, it is named as an explicit gap in *Open questions* rather than asserted.
 
 ## TL;DR
 Data augmentation is the practice of applying **label-preserving transformations** to training inputs — random crops, horizontal reflections, colour/intensity shifts — to enlarge the training set artificially and make it more varied, classically as a defence against overfitting ([AlexNet](../sources/src-alexnet-2012.md)). In contrastive self-supervised learning on images its role changes from *regularizer* to *task definer*: in [SimCLR](../sources/src-simclr-2020.md) two augmented views of the same image *are* the learning signal (a positive pair), and the specific **composition** of random crop + colour distortion is crucial for the contrastive task. [MAE](../sources/src-mae-2021.md) is the instructive opposite case — its random masking mainly does the work that augmentation usually does, so MAE needs *minimal or no* conventional augmentation.

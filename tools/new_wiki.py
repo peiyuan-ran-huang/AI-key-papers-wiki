@@ -27,8 +27,9 @@ Open this folder in Claude Code and type, for example:
 - `/query <question>`: ask the wiki
 - `/lint`: check the form; `/erase <page> "<reason>"`: take a page out
 
-The rules are in [CLAUDE.md](CLAUDE.md). The categories in `tools/wiki.json` are those of a wiki on AI papers: change
-them there to fit your subject, before the first page if you can.
+The rules are in [CLAUDE.md](CLAUDE.md). The categories are those of the wiki that this one was made from (at first: papers on AI). They stand
+in two files, `tools/wiki.json` and `CLAUDE.md`: before the first paper, ask the assistant to change them in both to
+fit your subject. Keep the name `health-bio` for health papers: it puts the sentence on medical advice on their pages.
 
 ## Page status
 
@@ -91,10 +92,12 @@ def main(argv: list[str] | None = None) -> int:
     if (here / ".obsidian").is_dir():
         shutil.copytree(here / ".obsidian", target / ".obsidian",
                         ignore=shutil.ignore_patterns("workspace*", "__pycache__"))
-    licence = (here / "LICENSE").is_file()
-    if licence:
-        shutil.copyfile(here / "LICENSE", target / "TOOLS-LICENSE")
     cfg = json.loads((here / "tools" / "wiki.json").read_text(encoding="utf-8"))
+    # in a wiki of one's own, a file LICENSE is the reader's and says nothing about the tools
+    terms = "LICENSE" if cfg["edition"] else "TOOLS-LICENSE"
+    licence = (here / terms).is_file()
+    if licence:
+        shutil.copyfile(here / terms, target / "TOOLS-LICENSE")
     cfg["edition"], cfg["reading_path"] = False, []
     cfg["texts"]["list_intro"] = ("Every page of this wiki, listed by a script. Each link gives the page's status; "
                                   "[what each status means]({readme}#page-status).")
@@ -123,7 +126,13 @@ def main(argv: list[str] | None = None) -> int:
         print(f"STOPPED. {err}")
         return 2
     print(f"An empty wiki is in {target}")
-    print("Next: open that folder in Claude Code and type /intake or /ingest. For a history of changes: git init")
+    if not licence:
+        print(f"NOTE: the licence of the rules, skills and tools was not copied, because there is no file {terms} here. "
+              "They are under the licence of the AI Key Papers Wiki all the same.")
+    print("Next: open that folder in Claude Code. The categories are those of the wiki that this one was made "
+          "from (at first: papers on AI): first ask the assistant to change them in both tools/wiki.json and CLAUDE.md to "
+          "fit your subject, but to keep the name health-bio for health papers. Then type /intake or /ingest.")
+    print("To keep a history of changes, type git init in that folder (needs Git)")
     return 0
 
 

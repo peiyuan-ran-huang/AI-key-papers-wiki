@@ -17,7 +17,7 @@ cross_model_verified_on: 2026-11-04
 
 # Few-shot learning
 
-> **Status: `cross-verified`.** A `concept` page synthesised from the vault's `cross-verified` source pages. The claims are drawn from the two `sources:` pages ([GPT-3](../sources/src-gpt-3-2020.md), [Flamingo](../sources/src-flamingo-2022.md)). A scoping note is declared in *Open questions*: both sources use few-shot in its **in-context, no-weight-update** sense; the contrast with **gradient-based** few-shot adaptation is documented only as far as those two pages state it.
+> **Scope.** This is a `concept` page synthesised from the vault's `cross-verified` source pages. The claims are drawn from the two `sources:` pages ([GPT-3](../sources/src-gpt-3-2020.md), [Flamingo](../sources/src-flamingo-2022.md)). A scoping note is declared in *Open questions*: both sources use few-shot in its **in-context, no-weight-update** sense; the contrast with **gradient-based** few-shot adaptation is documented only as far as those two pages state it.
 
 ## TL;DR
 Few-shot learning is adapting to a task from a small handful of examples. In the sense used by both of this page's sources, the examples are placed **in the prompt** and the model performs the task in a single forward pass with **no gradient updates and no fine-tuning**: [GPT-3](../sources/src-gpt-3-2020.md) showed this for text tasks with a Transformer language model of up to 175 billion parameters, and [Flamingo](../sources/src-flamingo-2022.md) carried the same in-context few-shot paradigm into vision-language tasks. This is the **in-context** form of few-shot learning, and must be distinguished from few-shot learning that *adapts weights* on a few examples.

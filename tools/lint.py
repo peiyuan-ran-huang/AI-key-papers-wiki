@@ -27,7 +27,7 @@ CHECKS = {
     "title": "the first line after the banner is the page's one title",
     "sections": "a source page has its sections, each once and in order; every page has Connections",
     "empty": "no required section is empty",
-    "banner": "the banner under the header says the same as the header",
+    "banner": "the banner under the header says the same as the header, and no other line names the page's status",
     "label": "a page made here never looks like a page of the published edition, and names its checks",
     "link": "a relative link leads to a file of this wiki",
     "anchor": "a link to a heading leads to a heading that exists",
@@ -261,9 +261,8 @@ class Lint:
                         self.say("banner", rel, off + span[0] + 1, "is out of date; run python tools/rebuild.py")
                 except WikiError as err:
                     self.say("banner", rel, off + span[0] + 1, str(err))
-        for n, s, _ in lines:
-            named = re.match(r"[>\s*_]*Status[\s*_]*:[\s*_]*`([\w-]+)`", s) if span is None or n > span[1] else None
-            if named and (page.by_reader or named.group(1) != page.status):
+        for n, _ in page.status_lines():
+            if span is None or n > span[1]:
                 self.say("banner", rel, off + n, "a second status line; only the banner at the top names the status")
         # title
         rest = [(n, s) for n, s, _ in lines if n > start and s.strip()]

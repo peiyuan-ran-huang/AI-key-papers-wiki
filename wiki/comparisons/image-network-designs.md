@@ -18,7 +18,7 @@ cross_model_verified_on: 2026-12-23
 
 # Image network designs: from AlexNet to Swin
 
-> **Status: `cross-verified`.** A `comparison` page synthesised from the nine source pages in its `sources:`. Groupings and interpretations that no source page states are marked as *this page's reading*.
+> **Scope.** This is a `comparison` page synthesised from the nine source pages in its `sources:`. Groupings and interpretations that no source page states are marked as *this page's reading*.
 
 ## In short
 

@@ -17,7 +17,7 @@ cross_model_verified_on: 2026-12-23
 
 # EHR foundation model
 
-> **Status: `cross-verified`.** A `concept` page synthesised from the vault's `cross-verified` source pages (the eight in `sources:`). Facts and numbers come from those pages. A sentence marked *this page's reading* is a grouping or comparison made here, not a statement of any paper. A sentence marked *general background* is standard knowledge that the cited pages use without defining it.
+> **Scope.** This is a `concept` page synthesised from the vault's `cross-verified` source pages (the eight in `sources:`). Facts and numbers come from those pages. A sentence marked *this page's reading* is a grouping or comparison made here, not a statement of any paper. A sentence marked *general background* is standard knowledge that the cited pages use without defining it.
 
 ## In short
 

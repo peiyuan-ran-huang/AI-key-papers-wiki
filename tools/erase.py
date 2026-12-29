@@ -302,7 +302,7 @@ def show(eraser: Eraser, plan: dict) -> None:
                 if len(some) > 12:
                     print(f"      {mark} ... and {len(some) - 12} more")
     if eraser.reread:
-        print("\nTo read again afterwards, by a person or with /audit:")
+        print("\nTo read again afterwards, by a person or with /audit (the overview only by a person):")
         for rel, why in eraser.reread.items():
             print(f"  {rel}: {'; '.join(why)}")
     left = eraser.mentions()
@@ -420,7 +420,7 @@ def apply(root: Path, wanted: str, given: str) -> int:
           f"python tools/erase.py --undo {plan['folder']}   Delete that folder yourself when you no longer need it.")
     print("The undo works only as long as none of the changed pages is edited, so decide soon.")
     if eraser.reread:
-        print("Read again: " + ", ".join(eraser.reread))
+        print("To be read again, by a person or with /audit (the overview only by a person): " + ", ".join(eraser.reread))
     return 0
 
 

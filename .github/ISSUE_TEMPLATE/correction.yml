@@ -16,8 +16,8 @@ body:
   - type: textarea
     id: claim
     attributes:
-      label: The claim
-      description: Quote the sentence or passage on the page that you think is wrong.
+      label: The sentence, the figure number or the link
+      description: What on the page is wrong? Quote the sentence, give the number of the figure or table, or copy the link.
     validations:
       required: true
   - type: textarea

@@ -17,7 +17,7 @@ cross_model_verified_on: 2026-12-27
 
 # Convolution
 
-> **Status: `cross-verified`.** A `concept` page synthesised from the nine `cross-verified` source pages in `sources:`. The claims in the body are drawn from the nine `sources:` pages, except where a sentence is explicitly flagged in-body as *this page's own reading* or as *general background*. `## Open questions` states what the nine do not ground; those statements are themselves claims about the sources, and are held to the same standard of truth as the rest. The wiki rates its own understanding of this subject as low: every claim here comes from papers that **use** convolution, not from the work that introduced it, and several load-bearing statements rest on a single page.
+> **Scope.** This is a `concept` page synthesised from the nine `cross-verified` source pages in `sources:`. The claims in the body are drawn from the nine `sources:` pages, except where a sentence is explicitly flagged in-body as *this page's own reading* or as *general background*. `## Open questions` states what the nine do not ground; those statements are themselves claims about the sources, and are held to the same standard of truth as the rest. The wiki rates its own understanding of this subject as low: every claim here comes from papers that **use** convolution, not from the work that introduced it, and several load-bearing statements rest on a single page.
 
 ## TL;DR
 

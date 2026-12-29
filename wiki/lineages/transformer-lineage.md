@@ -18,7 +18,7 @@ cross_model_verified_on: 2026-12-24
 
 # Transformer lineage: what each of twelve works grew out of
 
-> **Status: `cross-verified`.** A lineage page synthesised from the twelve source pages in its `sources:`. Groupings and interpretations that no source page states are marked as *this page's reading*.
+> **Scope.** This is a lineage page synthesised from the twelve source pages in its `sources:`. Groupings and interpretations that no source page states are marked as *this page's reading*.
 
 ## TL;DR
 

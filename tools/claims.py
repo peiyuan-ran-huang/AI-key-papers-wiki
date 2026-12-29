@@ -52,9 +52,11 @@ def claims(page) -> list[str]:
     banner = True
     section = "top"
     skipped = {n for name, first, stop in page.sections() if name in SKIP for n in range(first, stop)}
+    old = dict(page.status_lines())
     for n, line in page.shown_body():
         text = line.strip()
         banner = banner and (not text or bool(BANNER.match(text)))
+        text = text if banner else old.get(n, line).strip()
         head = re.match(r"#{1,6}\s+(.*)", text)
         if head:
             section = head.group(1)
@@ -245,9 +247,10 @@ def same_run(folder: Path, answers: list[str], print_code: str, listed: list[str
 
 
 def working_copy(wiki: Wiki, page) -> bytes:
-    """The page without its banner and without the reader's Personal Notes."""
-    span = wiki.banner_span(page)
-    body = [line for n, line in page.shown_body() if not (span and span[0] < n <= span[1])]
+    """The page without its banner and without the reader's Personal Notes. A further status line, which lint reports,
+    loses its status here. The header and an old Wiki Log still show earlier verdicts."""
+    span, old = wiki.banner_span(page), dict(page.status_lines())
+    body = [old.get(n, line) for n, line in page.shown_body() if not (span and span[0] < n <= span[1])]
     return "\n".join(["---"] + page.header_lines + ["---"] + body).encode("utf-8")
 
 
@@ -305,7 +308,8 @@ def main(argv: list[str] | None = None) -> int:
             source = "\n\n".join(read(args.request))
             names = request(folder, listed, source, code)
             print(f"written in {shown}/: {', '.join(names)}")
-            print(f"{len(listed)} claims; source text: {len(source.split())} words, sent {len(names)} time(s)")
+            print(f"{len(listed)} claims in {len(names)} request file(s), each with the whole source text "
+                  f"({len(source.split())} words). Nothing has been sent.")
             return 0
         if not args.answers:
             write_atomic(folder / "claims.txt", "".join(f"C{n} {c}\n" for n, c in enumerate(listed, 1)).encode("utf-8"))

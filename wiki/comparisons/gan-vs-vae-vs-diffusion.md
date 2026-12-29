@@ -18,7 +18,7 @@ compares: [src-gan-2014, src-vae-2013, src-ddpm-2020, src-ncsn-2019, src-stylega
 
 # GAN, VAE and diffusion: three families of generative image models
 
-> **Status: `cross-verified`.** A `comparison` page synthesised from the vault's `cross-verified` source pages (the seven it `compares:`). Facts and numbers come from those pages. A sentence marked *this page's reading* is a grouping or comparison made here, not a statement of any paper. A sentence marked *general background* is standard knowledge that the cited pages use without defining it.
+> **Scope.** This is a `comparison` page synthesised from the vault's `cross-verified` source pages (the seven it `compares:`). Facts and numbers come from those pages. A sentence marked *this page's reading* is a grouping or comparison made here, not a statement of any paper. A sentence marked *general background* is standard knowledge that the cited pages use without defining it.
 
 ## In short
 

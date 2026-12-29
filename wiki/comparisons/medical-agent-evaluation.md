@@ -18,7 +18,7 @@ compares: [src-agentclinic-2026, src-medagentbench-2025, src-clinical-agent-benc
 
 # Medical agent evaluation: simulated consultations, virtual records and stepwise diagnosis
 
-> **Status: `cross-verified`.** A `comparison` page synthesised from the seven source pages it `compares:`. Facts and numbers come from those pages. A sentence marked *this page's reading* is a grouping or comparison made here, not a statement of any paper. A sentence marked *general background* is standard knowledge that the cited pages use without defining it.
+> **Scope.** This is a `comparison` page synthesised from the seven source pages it `compares:`. Facts and numbers come from those pages. A sentence marked *this page's reading* is a grouping or comparison made here, not a statement of any paper. A sentence marked *general background* is standard knowledge that the cited pages use without defining it.
 
 ## In short
 

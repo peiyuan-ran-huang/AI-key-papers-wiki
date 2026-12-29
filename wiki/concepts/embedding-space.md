@@ -17,7 +17,7 @@ cross_model_verified_on: 2026-09-23
 
 # Embedding space
 
-> **Status: `cross-verified`.** A `concept` page synthesised from the vault's `cross-verified` source pages. The claims are drawn from the three `sources:` pages ([CLIP](../sources/src-clip-2021.md), [SimCLR](../sources/src-simclr-2020.md), [the Transformer](../sources/src-transformer-2017.md)). A scope note is declared in *Open questions*: none of the three pages gives a *standalone formal definition* of "embedding space" — the term is grounded only as each architecture uses it.
+> **Scope.** This is a `concept` page synthesised from the vault's `cross-verified` source pages. The claims are drawn from the three `sources:` pages ([CLIP](../sources/src-clip-2021.md), [SimCLR](../sources/src-simclr-2020.md), [the Transformer](../sources/src-transformer-2017.md)). A scope note is declared in *Open questions*: none of the three pages gives a *standalone formal definition* of "embedding space" — the term is grounded only as each architecture uses it.
 
 ## TL;DR
 An **embedding space** is a vector space of learned representations for items such as tokens, images, or sentences. What proximity means depends on the architecture and training objective; the space alone does not guarantee that semantically similar items are neighbours. [CLIP](../sources/src-clip-2021.md) trains a **shared image–text embedding space** so matched pairs score above mismatched pairs. [SimCLR](../sources/src-simclr-2020.md) compares projected views of images under a contrastive loss, while [the Transformer](../sources/src-transformer-2017.md) maps discrete tokens to embedding vectors before attention computes query–key compatibility scores.

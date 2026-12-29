@@ -17,7 +17,7 @@ cross_model_verified_on: 2026-12-23
 
 # Text embedding and retrieval: from text to vectors to grounded answers
 
-> **Status: `cross-verified`.** A `concept` page synthesised from the eight source pages in its `sources:`. Groupings and interpretations that no source page states are marked as *this page's reading*.
+> **Scope.** This is a `concept` page synthesised from the eight source pages in its `sources:`. Groupings and interpretations that no source page states are marked as *this page's reading*.
 
 ## TL;DR
 

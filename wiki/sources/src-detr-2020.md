@@ -3,7 +3,7 @@ title: "End-to-End Object Detection with Transformers"
 type: source
 tags: [CV, CNN, attention, object-detection, segmentation, set-prediction]
 created: 2026-11-27
-last_updated: 2026-12-28
+last_updated: 2026-12-29
 status: cross-verified
 sources: [carion2020detr]
 citation_key: carion2020detr
@@ -17,12 +17,12 @@ venue: "ECCV 2020, LNCS, pp. 213–229"
 key_innovation: "A Transformer decoder predicts an unordered set of detections in parallel, with one-to-one assignment during training."
 lineage: [stewart2015people, vaswani2017attention]
 audit_scope: facts-and-teaching
-audited_on: 2026-12-16
-audited_by: paper-audit-v0.25.0
+audited_on: 2026-12-29
+audited_by: paper-audit-v0.31.0
 cross_model_verified_by: codex(gpt-6.2-sol)
-cross_model_verified_on: 2026-12-16
+cross_model_verified_on: 2026-12-29
 ---
-> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. This page has an open re-check: it, or a page it draws on, was edited after it passed, or a problem was recorded when it passed or later; until the re-check is done its status records that earlier pass. See [Known limitations](../../README.md#known-limitations). No human expert has reviewed it. [About page status](../../README.md#page-status)
+> **Status: `cross-verified` (written and checked by AI; not reviewed by a human expert).** AI models wrote this page, and it passed the wiki's AI checks: an audit of its content against the source; a separate AI check of its numbers, identifiers and attributions against the source, recorded as done by an OpenAI GPT model; and a check of its teaching section, its links and its consistency with other cross-verified pages. Passing means that its final audit recorded no unresolved critical or major problem; minor problems and claims the checkers could not confirm may remain. No human expert has reviewed it. [About page status](../../README.md#page-status)
 
 
 # End-to-End Object Detection with Transformers (2020)
@@ -48,7 +48,7 @@ Carion, Massa, Synnaeve, Usunier, Kirillov, and Zagoruyko report this work at EC
 
 **Feature extraction and decoding (main §§3.2 and 4, Fig. 2, supplement §§1.1 and 1.3).** An ImageNet-pretrained ResNet provides a spatial feature map. A $`1\times1`$ projection changes its channel dimension to $`d`$. DETR flattens the spatial dimensions into a sequence. The encoder uses self-attention over image positions. The decoder starts from zero content vectors and distinct learned output positional embeddings called object queries. Each decoder layer processes the slots in parallel, with self-attention among slots and cross-attention to the encoder output. In the detailed model, the positional encodings, object queries included, are added to the content before the attention query and key projections, while the value projection uses the content alone. Shared prediction heads output class probabilities and a normalized box from each final slot. The label set includes the no-object class $`\varnothing`$.
 
-**Assignment during training (main §3.1, Eqs. 1–2).** $`N`$ is chosen larger than the number of objects expected in an image, because DETR cannot predict more objects than it has slots. With $`N`$ slots, pad the target set $`y`$ to size $`N`$ with $`\varnothing`$. Let $`y_i=(c_i,b_i)`$ denote a target class and box, and let $`\hat{p}_{\sigma(i)}(c_i)`$ and $`\hat{b}_{\sigma(i)}`$ be the class probability and box for the prediction assigned to it. Hungarian assignment finds the minimizing permutation.
+**Assignment during training (main §3.1, Eqs. 1–2).** $`N`$ is set “to be significantly larger than the typical number of objects in an image”. DETR cannot predict more objects than it has slots (supplement §1.5). With $`N`$ slots, pad the target set $`y`$ to size $`N`$ with $`\varnothing`$. Let $`y_i=(c_i,b_i)`$ denote a target class and box, and let $`\hat{p}_{\sigma(i)}(c_i)`$ and $`\hat{b}_{\sigma(i)}`$ be the class probability and box for the prediction assigned to it. Hungarian assignment finds the minimizing permutation.
 
 ```math
 \hat{\sigma}=\arg\min_{\sigma\in\mathfrak{S}_N}\sum_{i=1}^{N}\mathcal{L}_{\mathrm{match}}(y_i,\hat{y}_{\sigma(i)}).
@@ -78,6 +78,7 @@ The authors used COCO 2017 with 118k training images and 5k validation images. T
 | Faster RCNN-R101-FPN+ | 246/20 | 60M | 44.0 | 63.9 | 47.8 | 27.2 | 48.1 | 56.0 |
 | DETR | 86/28 | 41M | 42.0 | 62.4 | 44.2 | 20.5 | 45.8 | 61.1 |
 | DETR-DC5 | 187/12 | 41M | 43.3 | 63.1 | 45.9 | 22.5 | 47.3 | 61.1 |
+| DETR-R101 | 152/20 | 60M | 43.5 | 63.8 | 46.4 | 21.9 | 48.0 | 61.8 |
 | DETR-DC5-R101 | 253/10 | 60M | 44.9 | 64.7 | 47.7 | 23.7 | 49.5 | 62.3 |
 
 The authors expect both detectors to improve further with longer training (main §4.1). They name training, optimization and performance on small objects as challenges that the new design brings (main §5).
@@ -108,7 +109,7 @@ Source: Carion et al. (2020), *End-to-End Object Detection with Transformers*, F
 | Main Fig. 1 | CNN and Transformer produce detections in parallel. Training pairs predictions and targets and assigns no-object to unmatched predictions. |
 | Main Fig. 2 | CNN features, spatial encodings, learned object queries, and shared feed-forward prediction heads form the detector. |
 | Main Fig. 3 | Encoder self-attention maps for selected points in a validation image illustrate separation of instances. |
-| Main Fig. 4 | Box AP and AP50 across decoder layers with and without NMS. NMS raises AP in the first layers and lowers it in the final ones. |
+| Main Fig. 4 | Box AP and AP50 across decoder layers with and without NMS, for a baseline model trained on the long schedule. The caption says of AP that NMS raises it in the first layers and lowers it in the final ones. |
 | Main Fig. 5 | A giraffe example illustrates detection beyond the largest training-image count for that class. |
 | Main Fig. 6 | Validation examples visualize DETR-DC5 decoder attention patterns around predicted objects, typically at extremities. |
 | Main Fig. 7 | The panoptic head predicts binary masks in parallel and merges them by per-pixel argmax. |
@@ -120,7 +121,7 @@ Source: Carion et al. (2020), *End-to-End Object Detection with Transformers*, F
 
 ## Key innovation
 
-The matching objective gives each real target a unique assignment. Parallel decoder attention lets the slots incorporate information about each other before producing the final set. The authors tested NMS on the output of every decoder layer. It improves AP in the first layers, the gain shrinks with depth, and in the last layers NMS lowers AP because it removes true positives (main §4.2, Fig. 4).
+The matching objective gives each real target a unique assignment. Parallel decoder attention lets the slots incorporate information about each other before producing the final set. The authors tested NMS on the output of every decoder layer of a baseline model trained on the long schedule. It improves AP in the first layers, the gain shrinks with depth, and in the last layers NMS lowers AP because it removes true positives (main §4.2, Fig. 4).
 
 ## Lineage
 
@@ -168,14 +169,16 @@ The matching objective gives each real target a unique assignment. Parallel deco
 
 - **Object query and attention query.** In [attention](../concepts/attention.md), a query is a vector computed inside a layer and compared with keys. An object query is a learned embedding, one per slot and the same for every image. DETR adds it to the slot's content before the attention query is computed, and in decoder self-attention before the key is computed as well.
 - **Object query and anchor.** An anchor, as in [Faster R-CNN](src-faster-rcnn-2015.md), is a fixed reference box, and a detector predicts offsets from it. An object query is a learned slot embedding with no box attached. A predicted box uses coordinates relative to the image. Queries can specialize in some regions or sizes, as supplement Fig. 3 illustrates.
+- **DETR's decoder and the original Transformer decoder.** The decoder of [the Transformer](src-transformer-2017.md) is autoregressive: it produces its output one element at a time, each step using what came before. DETR's decoder works on all $`N`$ slots in parallel and gives all predictions at once.
+- **DETR and YOLO.** Both predict all boxes in one pass, without a separate stage that proposes regions. [YOLO](src-yolo-2016.md) makes the grid cell that holds an object's center responsible for it, and removal of duplicates by NMS still improves its results. In DETR no slot is tied to a place in advance; the matching decides which slot answers for which object, and the slots exchange information through self-attention.
 - **Hungarian matching and NMS.** Matching assigns training targets before the loss. NMS suppresses overlapping predictions after detection. The paper tests NMS after every decoder layer, the last included, and omits it from the final detector.
-- **No-object class and panoptic stuff.** No-object denotes an unused prediction slot. Stuff categories represent labeled background regions such as sky.
+- **No-object class and panoptic stuff.** No-object denotes an unused prediction slot. The authors compare it with the “background” class of standard detectors, which marks a candidate box that holds no object. Stuff categories are something else: they are labels for regions without countable instances, such as sky. (What the background class and stuff mean, and the example, are general background, not spelled out in the paper.)
 - **Box AP, mask AP and PQ.** These measure different outputs. In Table 2, mask AP is computed on things before the final panoptic mask assembly. PQ assesses the assembled non-overlapping segmentation.
 
 ## Glossary terms
 
 - **Object query** — A learned output positional embedding that distinguishes a decoder slot.
-- **Average precision (AP)** — Here the COCO box metric averaged over several overlap (IoU) thresholds. AP50 and AP75 use the single thresholds 0.5 and 0.75. AP small, medium and large split the objects by size.
+- **Average precision (AP)** — Here the COCO box metric averaged over several overlap (IoU) thresholds. The [Faster R-CNN page](src-faster-rcnn-2015.md) writes the same metric as mAP@[.5, .95], and AP50 as mAP@0.5, so compare like with like. AP50 and AP75 use the single thresholds 0.5 and 0.75 (COCO's definition; the paper does not spell it out). AP small, medium and large split the objects by size.
 - **Bipartite matching** — A one-to-one assignment between two sets, here padded training targets and predictions.
 - **Hungarian algorithm** — The algorithm used to find the minimum-cost assignment in Eq. 1.
 - **Non-maximum suppression (NMS)** — Postprocessing that suppresses overlapping lower-scoring detections.
